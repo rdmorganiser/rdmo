@@ -204,6 +204,10 @@ class ProjectSerializer(MarkdownSerializerMixin, serializers.ModelSerializer):
     def __init__(self, *args, **kwargs):
         super().__init__(*args, **kwargs)
 
+        # add the fields for instance specific PROJECT_FIELDS
+        for field in settings.PROJECT_FIELDS:
+            self.fields[field] = serializers.CharField(read_only=True, allow_null=True)
+
         if self.instance:
             # this prefetches the ancestors of all instances for the serializer in one
             # query and caches them in the project instances

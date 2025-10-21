@@ -240,6 +240,33 @@ class ProjectViewSet(ModelViewSet):
             Value.objects.filter(project=OuterRef('pk')).order_by('-updated').values('updated')[:1]
         )
 
+        # prepare extra subqueries for project fields
+        extra_subqueries = {}
+        if settings.PROJECT_FIELDS and self.action in ('list', 'user', 'retrieve'):
+            # map the question uris to their attributes, missing questions (or questions
+            # without an attribute) are skipped silently, since they might not be imported yet
+            attributes_by_question = {
+                question.uri: question.attribute_id
+                for question in Question.objects.filter(
+                    uri__in=settings.PROJECT_FIELDS.values(),
+                    attribute__isnull=False
+                )
+            }
+            extra_subqueries.update({
+                field: Subquery(
+                    Value.objects.filter(
+                        project=OuterRef('pk'),
+                        snapshot=None,
+                        attribute_id=attributes_by_question[question_uri],
+                        set_prefix='',
+                        set_index=0,
+                        collection_index=0
+                    ).values('text')[:1]
+                )
+                for field, question_uri in settings.PROJECT_FIELDS.items()
+                if question_uri in attributes_by_question
+            })
+
         # annotate the queryset with the subqueries
         queryset = queryset.annotate(
             current_role=current_role_subquery,
@@ -252,7 +279,9 @@ class ProjectViewSet(ModelViewSet):
             # the 'updated' field from a Project always returns a valid DateTime value
             # when Greatest returns null, then Coalesce will return the value for 'updated' as a fall-back
             # when Greatest returns a value, then Coalesce will return this value
-            last_changed=Coalesce(Greatest(last_changed_subquery, 'updated'), 'updated')
+            last_changed=Coalesce(Greatest(last_changed_subquery, 'updated'), 'updated'),
+            # add extra subqueries from project fields
+            **extra_subqueries
         )
 
         # order queryset by last_changed by default
