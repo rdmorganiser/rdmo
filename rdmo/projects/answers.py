@@ -14,6 +14,7 @@ class AnswerTree:
         self.attribute_sets_map: dict
         self.attribute_set_values_map: dict
         self.resolved_conditions: dict
+        self._fields_cache = {}
 
     def compute(self, values):
         # Main function of this class, which Computes the answer tree recursively.
@@ -38,21 +39,36 @@ class AnswerTree:
         if element_type not in self.verbose:
             return {}
 
+        cache_key = (element.id, element_type)
+        if cache_key in self._fields_cache:
+            return self._fields_cache[cache_key]
+
         fields = {
             'uri': element.uri,
         }
 
         if element_type in ('catalog', 'questionset'):
             fields['title'] = markdown2html(element.title)
-            fields['help'] = markdown2html(element.help)
+            if 'help' in self.verbose:
+                fields['help'] = markdown2html(element.help)
         elif element_type == 'section':
-            fields['title'] = markdown2html(element.short_title) or markdown2html(element.title)
+            if 'title' in self.verbose:
+                fields['title'] = markdown2html(element.title)
+            else:
+                fields['title'] = markdown2html(element.short_title) or markdown2html(element.title)
         elif element_type == 'page':
-            fields['title'] = markdown2html(element.short_title) or markdown2html(element.title)
-            fields['help'] = markdown2html(element.help)
+            if 'title' in self.verbose:
+                fields['title'] = markdown2html(element.title)
+            else:
+                fields['title'] = markdown2html(element.short_title) or markdown2html(element.title)
+            if 'help' in self.verbose:
+                fields['help'] = markdown2html(element.help)
         elif element_type == 'question':
             fields['text'] = markdown2html(element.text)
-            fields['help'] =  markdown2html(element.help)
+            if 'help' in self.verbose:
+                fields['help'] = markdown2html(element.help)
+
+        self._fields_cache[cache_key] = fields
         return fields
 
     def compute_element_node(self, element, parent_set=None):
@@ -136,6 +152,13 @@ class AnswerTree:
             'set_prefix': set_prefix,
             'set_index': set_index
         }
+
+        # Include name for collection items (if present)
+        if 'set' in self.verbose and element.is_collection:
+            key = (element.attribute_id, set_prefix, set_index)
+            if key in self.attribute_set_values_map:
+                if value := self.attribute_set_values_map[key]:
+                    set_node.update({'set_title': value[0].value})
 
         # compute the next level of nodes
         set_node['elements'] = [
