@@ -52,7 +52,7 @@ def get_value_copy(value):
         external_id=value.external_id,
         value_type=value.value_type,
         unit=value.unit,
-        read_only=value.read_only,
+        disabled=value.disabled,
         created=value.created
     )
     value_copy._file_name, value_copy._file = value.file_name, value.file
