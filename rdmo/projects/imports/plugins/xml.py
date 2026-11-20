@@ -151,7 +151,7 @@ class XMLImportMixin:
         value._file_name, value._file = self.get_value_file(value_node)
         value.value_type = self.get_value_value_type(value_node)
         value.unit = self.get_value_unit(value_node)
-        value.read_only = self.get_value_read_only(value_node)
+        value.disabled = self.get_value_disabled(value_node)
         value.created = self.get_value_created(value_node)
         value.updated = self.get_value_updated(value_node)
         return value
@@ -208,8 +208,8 @@ class XMLImportMixin:
     def get_value_unit(self, value_node):
         return value_node.findtext('unit') or ''
 
-    def get_value_read_only(self, value_node):
-        return value_node.findtext('read_only') == 'True'
+    def get_value_disabled(self, value_node):
+        return value_node.findtext('disabled') == 'True'
 
     def get_value_created(self, value_node):
         return get_datetime(value_node.findtext('created'))
