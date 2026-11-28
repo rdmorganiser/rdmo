@@ -92,7 +92,7 @@ EMAIL_RECIPIENTS_INPUT = True
 INSTALLED_APPS += ['plugins']
 
 OPTIONSET_PROVIDERS = {
-    'simple': 'rdmo.options.providers.SimpleProvider'
+    'simple': 'plugins.options.providers.SimpleProvider'
 }
 
 PROJECT_ISSUE_PROVIDERS = {
