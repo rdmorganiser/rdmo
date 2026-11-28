@@ -10,11 +10,12 @@ class Import(Plugin):
     upload = False
     accept = {}
 
-    def __init__(self, *args, current_project=None, file_name=None, **kwargs):
+    def __init__(self, *args, current_project=None, file_name=None, tmp_file_name=None, **kwargs):
         super().__init__(*args, **kwargs)
 
         self.current_project = current_project
         self.file_name = file_name
+        self.tmp_file_name = tmp_file_name
 
         self.project = None
         self.now = now()

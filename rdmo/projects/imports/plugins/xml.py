@@ -222,12 +222,13 @@ class XMLImport(XMLImportMixin, Import):
         return PluginResponse(self)
 
     def render(self):
-        if self.file_name:
+        if self.tmp_file_name:
             self.session.set('file_name', self.file_name)
+            self.session.set('tmp_file_name', self.tmp_file_name)
             return Response({'key': self.key})
 
-        self.file_name = self.session.get('file_name')
-        if not self.file_name:
+        self.tmp_file_name = self.session.get('tmp_file_name')
+        if not self.tmp_file_name:
             raise Http404
 
         if self.root is None and not self.check():
@@ -241,8 +242,8 @@ class XMLImport(XMLImportMixin, Import):
         return Response(serializer.data)
 
     def submit(self):
-        self.file_name = self.session.get('file_name')
-        if not self.file_name or not self.check():
+        self.tmp_file_name = self.session.get('tmp_file_name')
+        if not self.tmp_file_name or not self.check():
             raise Http404
 
         self.project = self.get_project()
@@ -254,9 +255,9 @@ class XMLImport(XMLImportMixin, Import):
         return self.response.success()
 
     def check(self):
-        file_type, _encoding = mimetypes.guess_type(self.file_name)
+        file_type, _encoding = mimetypes.guess_type(self.tmp_file_name)
         if self.accept and file_type in self.accept:
-            self.root = read_xml_file(self.file_name)
+            self.root = read_xml_file(self.tmp_file_name)
             if self.root is not None and self.root.tag == 'project':
                 self.ns_map = get_ns_map(self.root)
                 return True

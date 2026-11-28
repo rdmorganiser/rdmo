@@ -35,9 +35,9 @@ def handle_upload(request, current_project=None):
     except KeyError as e:
         raise ValidationError({'uploaded_file': [_('This field may not be blank.')]}) from e
 
-    file_name = handle_uploaded_file(uploaded_file)
+    tmp_file_name = handle_uploaded_file(uploaded_file)
 
-    plugin = find_import_plugin(request, file_name, current_project)
+    plugin = find_import_plugin(request, uploaded_file.name, tmp_file_name, current_project)
     if plugin is None:
         raise ValidationError({'uploaded_file': [_('Files of this type cannot be imported.')]})
 
@@ -47,8 +47,14 @@ def handle_upload(request, current_project=None):
     return plugin.render()
 
 
-def find_import_plugin(request, file_name, current_project=None):
-    plugins = get_plugins('PROJECT_IMPORTS', request=request, current_project=current_project, file_name=file_name)
+def find_import_plugin(request, file_name, tmp_file_name, current_project=None):
+    plugins = get_plugins(
+        'PROJECT_IMPORTS',
+        request=request,
+        current_project=current_project,
+        file_name=file_name,
+        tmp_file_name=tmp_file_name
+    )
     for plugin in plugins.values():
         if plugin.upload and plugin.check():
             return plugin
