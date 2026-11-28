@@ -1,5 +1,6 @@
 import React, { useRef } from 'react'
 import PropTypes from 'prop-types'
+import { useSelector } from 'react-redux'
 import { isEmpty, isNil } from 'lodash'
 
 import ImportField from './ImportField'
@@ -27,6 +28,9 @@ const isImportable = (value) => !isNil(value.attribute)
 const ImportPreview = ({ project, onSubmit, onCancel }) => {
   const formRef = useRef(null)
 
+  // the buttons are disabled while the import is submitted, so that it is not submitted twice
+  const isSubmitting = useSelector((state) => state.pending.items.includes('submitImport'))
+
   // the checkboxes are not controlled, so they are set directly in the form
   const setAllChecked = (checked) => {
     formRef.current.querySelectorAll('input[name="fields"]').forEach((input) => {
@@ -36,6 +40,11 @@ const ImportPreview = ({ project, onSubmit, onCancel }) => {
 
   const handleSubmit = (event) => {
     event.preventDefault()
+
+    // e.g. submitting with the enter key, while the import is already submitted
+    if (isSubmitting) {
+      return
+    }
 
     // the form data contains the ids of all checked fields as "fields"
     onSubmit(new FormData(event.target))
@@ -48,16 +57,26 @@ const ImportPreview = ({ project, onSubmit, onCancel }) => {
           {project.file_name ? interpolate(gettext('Import from %s'), [project.file_name]) : gettext('Import')}
         </strong>
         <div className="d-flex align-items-center gap-2">
-          <button type="button" className="btn btn-sm btn-light" onClick={() => setAllChecked(true)}>
+          <button
+            type="button"
+            className="btn btn-sm btn-light"
+            onClick={() => setAllChecked(true)}
+            disabled={isSubmitting}
+          >
             {gettext('Select all')}
           </button>
-          <button type="button" className="btn btn-sm btn-light" onClick={() => setAllChecked(false)}>
+          <button
+            type="button"
+            className="btn btn-sm btn-light"
+            onClick={() => setAllChecked(false)}
+            disabled={isSubmitting}
+          >
             {gettext('Deselect all')}
           </button>
-          <button type="button" className="btn btn-sm btn-light" onClick={onCancel}>
+          <button type="button" className="btn btn-sm btn-light" onClick={onCancel} disabled={isSubmitting}>
             {gettext('Cancel')}
           </button>
-          <button type="submit" className="btn btn-sm btn-primary">
+          <button type="submit" className="btn btn-sm btn-primary" disabled={isSubmitting}>
             {gettext('Import')}
           </button>
         </div>
