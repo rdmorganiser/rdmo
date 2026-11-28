@@ -83,8 +83,8 @@ const ImportPreview = ({ project, onSubmit, onCancel }) => {
               <ImportField
                 id="catalog"
                 label={gettext('Catalog')}
-                currentValue={project.current?.catalog?.uri}
-                importedValue={project.catalog.uri}
+                currentValue={project.current?.catalog?.title}
+                importedValue={project.catalog.title}
               />
             )
           }
