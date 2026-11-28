@@ -4,7 +4,7 @@ from rest_framework import serializers
 
 from rdmo.domain.models import Attribute
 from rdmo.options.models import Option
-from rdmo.questions.models import Catalog
+from rdmo.questions.models import Catalog, Question
 
 from ..models import Project, Snapshot, Value
 
@@ -36,6 +36,8 @@ class ProjectAttributeSerializer(serializers.ModelSerializer):
         fields = (
             'id',
             'uri',
+            'key',
+            'path',
         )
 
 
@@ -48,8 +50,19 @@ class ProjectOptionSerializer(serializers.ModelSerializer):
         )
 
 
+class ProjectQuestionSerializer(serializers.ModelSerializer):
+    class Meta:
+        model = Question
+        fields = (
+            'id',
+            'uri',
+            'text',
+        )
+
+
 class ProjectCurrentValueSerializer(serializers.ModelSerializer):
     option = ProjectOptionSerializer()
+    value_and_unit = serializers.CharField(read_only=True)
 
     class Meta:
         model = Value
@@ -65,6 +78,7 @@ class ProjectCurrentValueSerializer(serializers.ModelSerializer):
             'file_name',
             'value_type',
             'unit',
+            'value_and_unit',
             'created',
             'updated',
         )
@@ -73,8 +87,10 @@ class ProjectCurrentValueSerializer(serializers.ModelSerializer):
 class ProjectValueSerializer(serializers.ModelSerializer):
     file_name = serializers.CharField(source='_file_name')
     current = ProjectCurrentValueSerializer(source='_current', read_only=True, default=None)
+    question = ProjectQuestionSerializer(source='_question', read_only=True, default=None)
     attribute = ProjectAttributeSerializer()
     option = ProjectOptionSerializer()
+    value_and_unit = serializers.CharField(read_only=True)
 
     class Meta:
         model = Value
@@ -91,14 +107,27 @@ class ProjectValueSerializer(serializers.ModelSerializer):
             'file_name',
             'value_type',
             'unit',
+            'value_and_unit',
             'created',
             'updated',
+            'question',
             'current',
+        )
+
+
+class ProjectCurrentSnapshotSerializer(serializers.ModelSerializer):
+    class Meta:
+        model = Snapshot
+        fields = (
+            'id',
+            'title',
+            'description',
         )
 
 
 class ProjectSnapshotSerializer(serializers.ModelSerializer):
     values = ProjectValueSerializer(many=True)
+    current = ProjectCurrentSnapshotSerializer(source='_current', read_only=True, default=None)
 
     class Meta:
         model = Snapshot
@@ -109,6 +138,20 @@ class ProjectSnapshotSerializer(serializers.ModelSerializer):
             'created',
             'updated',
             'values',
+            'current',
+        )
+
+
+class ProjectCurrentSerializer(serializers.ModelSerializer):
+    catalog = ProjectCatalogSerializer()
+
+    class Meta:
+        model = Project
+        fields = (
+            'id',
+            'title',
+            'description',
+            'catalog',
         )
 
 
@@ -116,6 +159,7 @@ class ProjectSerializer(serializers.ModelSerializer):
     catalog = ProjectCatalogSerializer()
     snapshots = ProjectSnapshotSerializer(many=True)
     values = ProjectValueSerializer(many=True)
+    current = ProjectCurrentSerializer(source='_current', read_only=True, default=None)
 
     class Meta:
         model = Project
@@ -127,4 +171,5 @@ class ProjectSerializer(serializers.ModelSerializer):
             'catalog',
             'snapshots',
             'values',
+            'current',
         )
