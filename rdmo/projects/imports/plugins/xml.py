@@ -240,7 +240,10 @@ class XMLImport(XMLImportMixin, Import):
         fetch_catalog(self.project)
 
         serializer = ProjectSerializer(self.project)
-        return Response(serializer.data)
+        return Response({
+            'file_name': self.session.get('file_name'),
+            **serializer.data
+        })
 
     def submit(self):
         self.tmp_file_name = self.session.get('tmp_file_name')

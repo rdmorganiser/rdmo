@@ -8,11 +8,22 @@ import { submitImport } from '../../../actions/importActions'
 import { navigateDashboard } from '../../../actions/navigationActions'
 import { fetchProject } from '../../../actions/projectActions'
 
+import ImportPreview from '../../../../common/components/ImportPreview'
+
 const Import = () => {
   const dispatch = useDispatch()
 
   const current = useSelector((state) => state.import.current)
   const label = useSelector((state) => state.import.importList?.[current?.key]?.label) ?? current?.key
+  const description = useSelector((state) => state.import.importList?.[current?.key]?.description)
+
+  const handleResponse = (response) => {
+    // the import is done (or was cancelled), the project might have changed
+    if (response?.success) {
+      dispatch(fetchProject()).catch(() => {})
+      dispatch(navigateDashboard({ area: 'transfer' }))
+    }
+  }
 
   const handleSubmit = (event) => {
     event.preventDefault()
@@ -20,26 +31,33 @@ const Import = () => {
     // the submitter adds the name of the clicked button, e.g. cancel, to the form data
     const formData = new FormData(event.target, event.nativeEvent.submitter)
 
-    dispatch(submitImport(current.key, formData))
-      .then((response) => {
-        // the import is done (or was cancelled), the project might have changed
-        if (response?.success) {
-          dispatch(fetchProject()).catch(() => {})
-          dispatch(navigateDashboard({ area: 'transfer' }))
-        }
-      })
+    dispatch(submitImport(current.key, formData)).then(handleResponse)
   }
+
+  // the preview of the imported project is confirmed, or cancelled without calling the plugin
+  const handleConfirm = (formData) => dispatch(submitImport(current.key, formData)).then(handleResponse)
+  const handleCancel = () => dispatch(navigateDashboard({ area: 'transfer' }))
 
   // wait until the import is fetched
   return !isNil(current) && (
     <div className="project-import">
-      <div className="d-flex justify-content-between align-items-center mb-5">
-        <h1 className="mb-0">{label}</h1>
+      <div className="mb-5">
+        <h1>{label}</h1>
       </div>
-
-      <div onSubmit={handleSubmit}>
-        <Html html={current.html} />
-      </div>
+      {
+        description && <p className="text-muted mb-3">{description}</p>
+      }
+      {
+        current.html ? (
+          <div onSubmit={handleSubmit}>
+            <Html html={current.html} />
+          </div>
+        ) : (
+          current.values && (
+            <ImportPreview project={current} onSubmit={handleConfirm} onCancel={handleCancel} />
+          )
+        )
+      }
     </div>
   )
 }
