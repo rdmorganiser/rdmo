@@ -26,7 +26,7 @@ def test_oauth_get_authorize(db, client, login, mocker):
     # without an access token, the frontend is told to redirect to the authorize url
     assert response.status_code == 200
     assert response.json()['redirect_url'].startswith(settings.OAUTH_PROVIDER['authorize_url'] + '?')
-    assert client.session.get(f'{oauth_session_prefix}.oauth_next') == next_url
+    assert client.session.get(f'{oauth_session_prefix}.oauth_next_url') == next_url
 
     mocked_request.assert_not_called()
 

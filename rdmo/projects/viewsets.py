@@ -1114,14 +1114,12 @@ class ProjectIssueViewSet(ProjectNestedViewSetMixin, ListModelMixin, RetrieveMod
             }) from e
 
         integration = data['integration']
-        response = integration.provider.send_issue(
-            request._request,
-            issue,
-            integration,
-            data['subject'],
-            data['message'],
-            attachments
-        )
+
+        provider = integration.provider
+        provider.request = request._request
+        provider.integration = integration
+
+        response = provider.send_issue(issue, data['subject'], data['message'], attachments)
 
         if isinstance(response, HttpResponseRedirect):
             return Response({'redirect_url': response.url})

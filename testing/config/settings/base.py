@@ -96,7 +96,7 @@ OPTIONSET_PROVIDERS = [
 ]
 
 PROJECT_ISSUE_PROVIDERS = [
-    ('simple', _('Simple provider'), 'rdmo.projects.providers.SimpleIssueProvider')
+    ('oauth', _('OAuth provider'), 'plugins.projects.providers.OauthIssueProvider')
 ]
 
 PROJECT_EXPORTS += [
@@ -117,7 +117,7 @@ OAUTH_PROVIDER = {
     'client_secret': 'secret',
     'scope': 'openid',
 }
-OAUTH_PROVIDER_URL = 'http://example.com/default/userinfo'
+OAUTH_PROVIDER_URL = 'http://example.com/api/v1'
 
 PROJECT_VALUES_VALIDATION = True
 

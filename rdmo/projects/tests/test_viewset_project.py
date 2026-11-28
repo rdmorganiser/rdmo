@@ -884,7 +884,7 @@ def test_providers(db, client, username, password):
     if password:
         assert response.status_code == 200
         assert len(response.json()) == 1
-        assert response.json()['simple']['add_label']
-        assert response.json()['simple']['description']
+        assert response.json()['oauth']['add_label']
+        assert response.json()['oauth']['description']
     else:
         assert response.status_code == 401

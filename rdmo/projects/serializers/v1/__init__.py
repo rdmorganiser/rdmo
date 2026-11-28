@@ -499,7 +499,9 @@ class ProjectIntegrationSerializer(serializers.ModelSerializer):
     def get_webhook(self, obj):
         provider = obj.provider
         if provider is not None:
-            return provider.get_webhook_data(self.context.get('request'), obj)
+            provider.request = self.context.get('request')
+            provider.integration = obj
+            return provider.get_webhook_data()
 
 
 class ProjectInviteSerializer(serializers.ModelSerializer):

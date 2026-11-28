@@ -302,7 +302,7 @@ def test_authorize(plugin, oauth_client, scoped_session):
         'scope': ['write']
     }
 
-    assert scoped_session.get('oauth_next') == '/next/'
+    assert scoped_session.get('oauth_next_url') == '/next/'
     assert oauth_client.is_pending()
 
 
@@ -310,12 +310,12 @@ def test_redirect(plugin, oauth_client, scoped_session):
     response = oauth_client.redirect('/next/')
 
     assert response.data['redirect_url'].startswith(authorize_url + '?')
-    assert scoped_session.get('oauth_next') == '/next/'
+    assert scoped_session.get('oauth_next_url') == '/next/'
 
 
 def test_callback(rf, plugin, oauth_client, scoped_session, mocker):
     scoped_session.set('oauth_state', 'state')
-    scoped_session.set('oauth_next', '/next/')
+    scoped_session.set('oauth_next_url', '/next/')
     plugin.request = get_request(rf, plugin.request.session, {'state': 'state', 'code': 'code'})
 
     mocked_post = mocker.patch('rdmo.services.client.requests.post')
@@ -344,13 +344,38 @@ def test_callback(rf, plugin, oauth_client, scoped_session, mocker):
     assert scoped_session.get('oauth_refresh_token') == 'refresh_token'
     assert scoped_session.get('oauth_expires_at') > 0
     assert scoped_session.get('oauth_state') is None
-    assert scoped_session.get('oauth_next') is None
+    assert scoped_session.get('oauth_next_url') is None
     assert not oauth_client.is_pending()
+
+
+
+def test_callback_next_method(rf, plugin, oauth_client, scoped_session, mocker):
+    # the plugin registered a method, when the authorization was started
+    oauth_client.authorize(next_method='send')
+    assert scoped_session.get('oauth_next_method') == 'send'
+
+    plugin.send = mocker.Mock(return_value=HttpResponse('send'))
+    plugin.request = get_request(rf, plugin.request.session, {
+        'state': scoped_session.get('oauth_state'),
+        'code': 'code'
+    })
+
+    mocked_post = mocker.patch('rdmo.services.client.requests.post')
+    mocked_post.return_value = mock_token_response(mocker, json={'access_token': 'access_token'})
+
+    response = oauth_client.callback()
+
+    # the method is called after the token was stored, and its response is returned
+    plugin.send.assert_called_once_with()
+    assert response.content == b'send'
+    assert scoped_session.get('oauth_access_token') == 'access_token'
+    assert scoped_session.get('oauth_next_method') is None
+    assert scoped_session.get('oauth_next_url') is None
 
 
 def test_callback_state_mismatch(rf, plugin, oauth_client, scoped_session, mocker):
     scoped_session.set('oauth_state', 'state')
-    scoped_session.set('oauth_next', '/next/')
+    scoped_session.set('oauth_next_url', '/next/')
     plugin.request = get_request(rf, plugin.request.session, {'state': 'wrong', 'code': 'code'})
 
     mocked_post = mocker.patch('rdmo.services.client.requests.post')
@@ -365,7 +390,7 @@ def test_callback_state_mismatch(rf, plugin, oauth_client, scoped_session, mocke
 
 def test_callback_error(rf, plugin, oauth_client, scoped_session, mocker):
     scoped_session.set('oauth_state', 'state')
-    scoped_session.set('oauth_next', '/next/')
+    scoped_session.set('oauth_next_url', '/next/')
     plugin.request = get_request(rf, plugin.request.session, {'state': 'state', 'error': 'access_denied'})
 
     mocked_post = mocker.patch('rdmo.services.client.requests.post')
@@ -381,7 +406,7 @@ def test_callback_error(rf, plugin, oauth_client, scoped_session, mocker):
 
 def test_callback_token_error(rf, plugin, oauth_client, scoped_session, mocker):
     scoped_session.set('oauth_state', 'state')
-    scoped_session.set('oauth_next', '/next/')
+    scoped_session.set('oauth_next_url', '/next/')
     plugin.request = get_request(rf, plugin.request.session, {'state': 'state', 'code': 'code'})
 
     mocked_post = mocker.patch('rdmo.services.client.requests.post')
@@ -397,7 +422,7 @@ def test_callback_token_error(rf, plugin, oauth_client, scoped_session, mocker):
 
 def test_callback_external_next_url(rf, plugin, oauth_client, scoped_session, mocker):
     scoped_session.set('oauth_state', 'state')
-    scoped_session.set('oauth_next', 'https://example.org/')
+    scoped_session.set('oauth_next_url', 'https://example.org/')
     plugin.request = get_request(rf, plugin.request.session, {'state': 'state', 'code': 'code'})
 
     mocked_post = mocker.patch('rdmo.services.client.requests.post')
