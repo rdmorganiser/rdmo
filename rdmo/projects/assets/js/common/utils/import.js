@@ -7,3 +7,7 @@ export const combineUploadAccept = (uploadImports) => (
     return accept
   }, {})
 )
+
+// a missing current value is treated like an empty one, so that empty imported values without a current
+// value are not shown, but an empty imported value, which would overwrite a current value, is shown
+export const isChanged = (currentValue, importedValue) => String(currentValue ?? '') !== String(importedValue ?? '')

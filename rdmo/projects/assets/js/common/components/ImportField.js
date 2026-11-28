@@ -1,7 +1,8 @@
 import React from 'react'
 import PropTypes from 'prop-types'
 import ReactDiffViewer, { DiffMethod } from 'react-diff-viewer-continued'
-import { isNil } from 'lodash'
+
+import { isChanged } from '../utils/import'
 
 const styles = {
   variables: {
@@ -28,18 +29,13 @@ const styles = {
 }
 
 const ImportField = ({ id, label, currentValue, importedValue }) => {
-  const importedString = String(importedValue ?? '')
-
-  // empty values are not shown
-  if (importedString === '') {
-    return null
-  }
-
   // if nothing changes, nothing is shown
-  const currentString = isNil(currentValue) ? null : String(currentValue)
-  if (currentString === importedString) {
+  if (!isChanged(currentValue, importedValue)) {
     return null
   }
+
+  const currentString = String(currentValue ?? '')
+  const importedString = String(importedValue ?? '')
 
   // the id of the field is sent to the server, if the checkbox is checked
   const inputId = `import-field-${id}`
@@ -60,7 +56,7 @@ const ImportField = ({ id, label, currentValue, importedValue }) => {
           {/* without a current value (e.g. for a new project), the imported value is shown as added */}
           <ReactDiffViewer
             styles={styles}
-            oldValue={currentString ?? ''}
+            oldValue={currentString}
             newValue={importedString}
             compareMethod={DiffMethod.CHARS}
             splitView={false}
