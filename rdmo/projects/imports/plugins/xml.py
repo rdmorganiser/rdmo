@@ -15,7 +15,7 @@ from rdmo.questions.models import Catalog
 
 from ...models import Project, Snapshot, Value
 from ...serializers.imports import ProjectSerializer
-from ..utils import fetch_current_project, save_project
+from ..utils import fetch_catalog, fetch_current_project, save_project
 from . import Import
 
 logger = logging.getLogger(__name__)
@@ -237,6 +237,7 @@ class XMLImport(XMLImportMixin, Import):
         self.project = self.get_project()
 
         fetch_current_project(self.project, self.current_project)
+        fetch_catalog(self.project)
 
         serializer = ProjectSerializer(self.project)
         return Response(serializer.data)
