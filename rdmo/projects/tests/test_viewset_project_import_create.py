@@ -76,7 +76,7 @@ def test_upload_render(db, client, login, username):
     else:
         assert response.status_code == 200
         assert response.json().get('key') == 'xml'
-        assert client.session.get('rdmo.projects.imports.XMLImport.xml.file_name')
+        assert client.session.get('project_imports.xml.file_name')
 
 
 @pytest.mark.parametrize('username', users)
@@ -86,7 +86,7 @@ def test_upload_post_submit(db, client, login, username, tmp_path):
     file_name = shutil.copy(xml_file, tmp_path)
 
     session = client.session
-    session['rdmo.projects.imports.XMLImport.xml.file_name'] = str(file_name)
+    session['project_imports.xml.file_name'] = str(file_name)
     session.save()
 
     url = reverse(urlnames['import'], args=['xml'])

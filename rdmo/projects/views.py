@@ -68,8 +68,4 @@ class IntegrationWebhookView(View):
         except Integration.DoesNotExist as e:
             raise Http404 from e
 
-        provider = integration.provider
-        provider.request = request
-        provider.integration = integration
-
-        return provider.webhook()
+        return integration.get_provider(request).webhook()

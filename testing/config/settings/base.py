@@ -91,24 +91,24 @@ EMAIL_RECIPIENTS_INPUT = True
 
 INSTALLED_APPS += ['plugins']
 
-OPTIONSET_PROVIDERS = [
-    ('simple', _('Simple provider'), 'rdmo.options.providers.SimpleProvider')
-]
+OPTIONSET_PROVIDERS = {
+    'simple': 'rdmo.options.providers.SimpleProvider'
+}
 
-PROJECT_ISSUE_PROVIDERS = [
-    ('oauth', _('OAuth provider'), 'plugins.projects.providers.OauthIssueProvider')
-]
+PROJECT_ISSUE_PROVIDERS = {
+    'oauth': 'plugins.projects.providers.OauthIssueProvider'
+}
 
-PROJECT_EXPORTS += [
-    ('set', _('Export Set'), 'plugins.projects.exports.SetExport'),
-    ('oauth', _('Export to external service'), 'plugins.projects.exports.OAuthExport'),
-]
+PROJECT_EXPORTS.update({
+    'set': 'plugins.projects.exports.SetExport',
+    'oauth': 'plugins.projects.exports.OAuthExport',
+})
 
-PROJECT_IMPORTS += [
-    ('set', _('Import set'), 'plugins.projects.imports.SetImport'),
-    ('url', _('Import from URL'), 'plugins.projects.imports.URLImport'),
-    ('oauth', _('Import from external service'), 'plugins.projects.imports.OAuthImport'),
-]
+PROJECT_IMPORTS.update({
+    'set': 'plugins.projects.imports.SetImport',
+    'url': 'plugins.projects.imports.URLImport',
+    'oauth': 'plugins.projects.imports.OAuthImport',
+})
 
 OAUTH_PROVIDER = {
     'authorize_url': 'http://example.com/default/authorize',

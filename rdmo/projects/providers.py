@@ -11,11 +11,10 @@ class IssueProvider(Plugin):
 
     fields = []
 
-    def __init__(self, *args, **kwargs):
+    def __init__(self, *args, integration=None, **kwargs):
         super().__init__(*args, **kwargs)
 
-        self.request = None
-        self.integration = None
+        self.integration = integration
 
     def send_issue(self, issue, subject, message, attachments):
         raise NotImplementedError

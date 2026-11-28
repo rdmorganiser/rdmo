@@ -213,10 +213,6 @@ class XMLImport(XMLImportMixin, Import):
         'text/xml': ['.xml'],
     }
 
-    def __init__(self, *args, **kwargs):
-        super().__init__(*args, **kwargs)
-        self.file_name = None
-
     @property
     def session(self):
         return PluginSession(self)

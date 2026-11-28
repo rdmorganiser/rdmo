@@ -4,12 +4,9 @@ from rdmo.core.plugins import get_plugin, get_plugins
 
 
 def handle_export(request, plugin_key, project):
-    plugin = get_plugin('PROJECT_EXPORTS', plugin_key)
+    plugin = get_plugin('PROJECT_EXPORTS', plugin_key, request=request, project=project)
     if plugin is None:
         raise Http404
-
-    plugin.request = request
-    plugin.project = project
 
     if request.method == 'GET':
         if not hasattr(plugin, 'render'):

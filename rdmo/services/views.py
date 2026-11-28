@@ -13,12 +13,11 @@ PROVIDER_TYPES = [
 def oauth_callback(request, provider_key):
     found = False
     for provider_type in PROVIDER_TYPES:
-        provider = get_plugin(provider_type, provider_key)
+        provider = get_plugin(provider_type, provider_key, request=request)
         if provider is None:
             continue
 
         found = True
-        provider.request = request
 
         if hasattr(provider, 'client') and provider.client.is_pending():
             return provider.client.callback()

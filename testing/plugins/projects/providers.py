@@ -15,7 +15,7 @@ from rdmo.services.exceptions import OauthAuthorizationRequired
 
 
 class OauthIssueProvider(IssueProvider):
-
+    label = _('OAuth provider')
     add_label = _('Add service integration')
     send_label = _('Send to service')
     description = _('This integration creates issues in an external service using OAuth.')
