@@ -3,6 +3,8 @@ import PropTypes from 'prop-types'
 import { useSelector } from 'react-redux'
 import { isEmpty, isNil } from 'lodash'
 
+import { isChanged, isImportable } from '../utils/import'
+
 import ImportField from './ImportField'
 
 // the label of a value is the text of its question, values for the attribute id contain the title of a set,
@@ -21,9 +23,6 @@ const getValueLabel = (value) => {
     )
   }
 }
-
-// values for attributes, which are not available in this instance, cannot be imported and are not shown
-const isImportable = (value) => !isNil(value.attribute)
 
 const ImportPreview = ({ project, onSubmit, onCancel }) => {
   const formRef = useRef(null)
@@ -150,19 +149,23 @@ const ImportPreview = ({ project, onSubmit, onCancel }) => {
               />
               <h3 className="mb-0">{gettext('Values')}</h3>
               {
-                isEmpty(snapshot.values.filter(isImportable)) ? (
-                  <p className="text-muted">{gettext('There are no values.')}</p>
-                ) : (
-                  snapshot.values.map((value, index) => isImportable(value) && (
-                    <ImportField
-                      key={index}
-                      id={`snapshots.${snapshotIndex}.values.${index}`}
-                      label={getValueLabel(value)}
-                      currentValue={value.current?.value_and_unit}
-                      importedValue={value.value_and_unit}
-                    />
-                  ))
-                )
+                isEmpty(snapshot.values.filter(
+                  value => (
+                    isImportable(isChanged) && isChanged(value.current?.value_and_unit, value.value_and_unit)
+                  )
+                )) ? (
+                    <p className="text-muted mb-0">{gettext('There are no values.')}</p>
+                  ) : (
+                    snapshot.values.map((value, index) => isImportable(value) && (
+                      <ImportField
+                        key={index}
+                        id={`snapshots.${snapshotIndex}.values.${index}`}
+                        label={getValueLabel(value)}
+                        currentValue={value.current?.value_and_unit}
+                        importedValue={value.value_and_unit}
+                      />
+                    ))
+                  )
               }
             </div>
           </div>
