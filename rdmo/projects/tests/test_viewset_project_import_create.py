@@ -98,6 +98,34 @@ def test_upload_post_submit(db, client, login, username, tmp_path):
         assert response.status_code == 200
 
 
+
+def test_import_get_preview(db, client, login, tmp_path):
+    login('user')
+
+    tmp_file_name = shutil.copy(xml_file, tmp_path)
+
+    session = client.session
+    session['project_imports.xml.file_name'] = 'project.xml'
+    session['project_imports.xml.tmp_file_name'] = str(tmp_file_name)
+    session.save()
+
+    url = reverse(urlnames['import'], args=['xml'])
+    response = client.get(url)
+
+    assert response.status_code == 200
+    data = response.json()
+
+    # a new project is created, so there is nothing to compare with
+    assert data['file_name'] == 'project.xml'
+    assert data['current'] is None
+    assert all(snapshot['current'] is None for snapshot in data['snapshots'])
+
+    values = data['values'] + [value for snapshot in data['snapshots'] for value in snapshot['values']]
+    assert values
+    assert all(value['current'] is None for value in values)
+    assert all('value_and_unit' in value for value in values)
+    assert any(value['question'] for value in values)
+
 def test_upload_post_no_file(db, client, login):
     login('user')
 
