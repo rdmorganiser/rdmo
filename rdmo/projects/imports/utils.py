@@ -72,6 +72,28 @@ def get_imports():
     }
 
 
+def fetch_catalog(project):
+    if project.catalog is None:
+        return
+
+    # map the attributes to the questions of the catalog, if there are several questions
+    # for an attribute, the first one is used
+    project.catalog.prefetch_elements()
+    questions = {}
+    for question in project.catalog.questions:
+        if question.attribute_id is not None:
+            questions.setdefault(question.attribute_id, question)
+
+    # add the question to each (unsaved) value of the project
+    for value in project._values:
+        value._question = questions.get(value.attribute_id)
+
+    # add the question to each (unsaved) value of the snapshots
+    for snapshot in project._snapshots:
+        for value in snapshot._values:
+            value._question = questions.get(value.attribute_id)
+
+
 def fetch_current_project(project, current_project):
     if current_project is None:
         return
