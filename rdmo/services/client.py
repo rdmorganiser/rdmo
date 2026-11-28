@@ -202,18 +202,19 @@ class OauthClient:
         for key in ['oauth_access_token', 'oauth_refresh_token', 'oauth_expires_at']:
             self.session.pop(key)
 
-    def authorize(self, next_url):
-        # store a random state and the url to return to after the callback,
-        # and return the url to redirect the user to for the authorization
+    def authorize(self, next_url=None, next_method=None):
+        # store a random state, the url to return to after the callback, and/or the name of a method
+        # of the plugin, which is called after the callback, and return the url to redirect the user to
         state = get_random_string(length=32)
         self.session.set('oauth_state', state)
-        self.session.set('oauth_next', next_url)
+        self.session.set('oauth_next_url', next_url)
+        self.session.set('oauth_next_method', next_method)
 
         return self.authorize_url + '?' + urlencode(self.get_authorize_params(state))
 
-    def redirect(self, next_url):
+    def redirect(self, next_url=None, next_method=None):
         # return a response, which tells the frontend to redirect to the authorize url
-        return Response({'redirect_url': self.authorize(next_url)})
+        return Response({'redirect_url': self.authorize(next_url, next_method)})
 
     def callback(self):
         # handle the redirect from the authorization server
@@ -233,9 +234,14 @@ class OauthClient:
 
         self.store_token(response.json())
 
-        next_url = self.session.pop('oauth_next')
+        next_url = self.session.pop('oauth_next_url')
+        next_method = self.session.pop('oauth_next_method')
+
         if next_url and url_has_allowed_host_and_scheme(next_url, allowed_hosts={self.request.get_host()}):
             return HttpResponseRedirect(next_url)
+
+        if next_method:
+            return getattr(self.plugin, next_method)()
 
         return self.render_error(_('OAuth authorization successful'), _('But no redirect could be found.'))
 
