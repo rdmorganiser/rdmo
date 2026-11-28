@@ -93,7 +93,7 @@ def test_upload_post(db, client, login, username, project_id):
     elif project_id in import_project_permission_map.get(username, []):
         assert response.status_code == 200
         assert response.json().get('key') == 'xml'
-        assert client.session.get('project_imports.xml.file_name')
+        assert client.session.get('project_imports.xml.tmp_file_name')
     else:
         assert response.status_code == 404
 
@@ -106,7 +106,7 @@ def test_import_post_submit(db, client, login, username, project_id, tmp_path):
     file_name = shutil.copy(xml_file, tmp_path)
 
     session = client.session
-    session['project_imports.xml.file_name'] = str(file_name)
+    session['project_imports.xml.tmp_file_name'] = str(file_name)
     session.save()
 
     url = reverse(urlnames['import'], args=[project_id, 'xml'])
