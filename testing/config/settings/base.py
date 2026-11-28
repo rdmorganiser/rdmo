@@ -79,10 +79,6 @@ PROJECT_SEND_ISSUE = True
 
 PROJECT_SEND_INVITE = True
 
-PROJECT_SNAPSHOT_EXPORTS = [
-    ('xml', _('RDMO XML'), 'rdmo.projects.exports.XMLExport'),
-]
-
 EMAIL_RECIPIENTS_CHOICES = [
     ('email@example.com', 'Emmi Email <email@example.com>'),
 ]
@@ -103,6 +99,10 @@ PROJECT_EXPORTS.update({
     'set': 'plugins.projects.exports.SetExport',
     'oauth': 'plugins.projects.exports.OAuthExport',
 })
+
+PROJECT_SNAPSHOT_EXPORTS = {
+    'xml': 'rdmo.projects.exports.XMLExport',
+}
 
 PROJECT_IMPORTS.update({
     'set': 'plugins.projects.imports.SetImport',
