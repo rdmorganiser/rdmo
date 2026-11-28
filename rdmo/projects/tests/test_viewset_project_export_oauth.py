@@ -12,7 +12,7 @@ project_id = 1
 
 next_url = f'/projects/{project_id}/transfer/export/oauth/'
 
-oauth_session_prefix = 'plugins.projects.exports.OAuthExport.oauth'
+oauth_session_prefix = 'project_exports.oauth'
 
 
 def test_oauth_get_authorize(db, client, login, mocker):

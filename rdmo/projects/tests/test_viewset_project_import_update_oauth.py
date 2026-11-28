@@ -11,7 +11,7 @@ project_id = 1
 
 next_url = f'/projects/{project_id}/transfer/import/oauth/'
 
-oauth_session_prefix = 'plugins.projects.imports.OAuthImport.oauth'
+oauth_session_prefix = 'project_imports.oauth'
 
 remote_project = {
     'title': 'Imported project',

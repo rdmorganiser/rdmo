@@ -434,15 +434,16 @@ class ProjectViewSet(ModelViewSet):
 
             # check if the optionset belongs to this catalog and if it has a provider
             project.prefetch_catalog()
+            provider = optionset.get_provider(request)
             if Question.objects.filter_by_catalog(project.catalog).filter(optionsets=optionset) and \
-                    optionset.provider is not None:
+                    provider is not None:
                 options = []
-                for option in optionset.provider.get_options(project, search=request.GET.get('search'),
-                                                             user=request.user, site=request.site):
+                for option in provider.get_options(project, search=request.GET.get('search'),
+                                                   user=request.user, site=request.site):
                     if 'id' not in option:
-                        raise RuntimeError(f"'id' is missing in options of '{optionset.provider.class_name}'")
+                        raise RuntimeError(f"'id' is missing in options of '{provider.label}'")
                     elif 'text' not in option:
-                        raise RuntimeError(f"'text' is missing in options of '{optionset.provider.class_name}'")
+                        raise RuntimeError(f"'text' is missing in options of '{provider.label}'")
                     if 'text_and_help' not in option:
                         if 'help' in option:
                             option['text_and_help'] = '{text} [{help}]'.format(**option)
@@ -1155,10 +1156,7 @@ class ProjectIssueViewSet(ProjectNestedViewSetMixin, ListModelMixin, RetrieveMod
 
         integration = data['integration']
 
-        provider = integration.provider
-        provider.request = request._request
-        provider.integration = integration
-
+        provider = integration.get_provider(request._request)
         response = provider.send_issue(issue, data['subject'], data['message'], attachments)
 
         if isinstance(response, HttpResponseRedirect):

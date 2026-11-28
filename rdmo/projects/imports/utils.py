@@ -13,12 +13,9 @@ from ..models import Membership, Project
 
 
 def handle_import(request, plugin_key, current_project=None):
-    plugin = get_plugin('PROJECT_IMPORTS', plugin_key)
+    plugin = get_plugin('PROJECT_IMPORTS', plugin_key, request=request, current_project=current_project)
     if plugin is None:
         raise Http404
-
-    plugin.request = request
-    plugin.current_project = current_project
 
     if request.method == 'GET':
         if not hasattr(plugin, 'render'):
@@ -51,11 +48,8 @@ def handle_upload(request, current_project=None):
 
 
 def find_import_plugin(request, file_name, current_project=None):
-    for plugin in get_plugins('PROJECT_IMPORTS').values():
-        plugin.request = request
-        plugin.current_project = current_project
-        plugin.file_name = file_name
-
+    plugins = get_plugins('PROJECT_IMPORTS', request=request, current_project=current_project, file_name=file_name)
+    for plugin in plugins.values():
         if plugin.upload and plugin.check():
             return plugin
 

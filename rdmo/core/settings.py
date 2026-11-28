@@ -374,25 +374,25 @@ PROJECT_VISIBILITY = True
 
 PROJECT_ISSUES = True
 
-PROJECT_ISSUE_PROVIDERS = []
+PROJECT_ISSUE_PROVIDERS = {}
 
 PROJECT_VIEWS = True
 
 PROJECT_CONTACT = False
 PROJECT_CONTACT_RECIPIENTS = []
 
-PROJECT_EXPORTS = [
-    ('xml', _('RDMO XML'), 'rdmo.projects.exports.XMLExport'),
-    ('csvcomma', _('CSV (comma separated)'), 'rdmo.projects.exports.CSVCommaExport'),
-    ('csvsemicolon', _('CSV (semicolon separated)'), 'rdmo.projects.exports.CSVSemicolonExport'),
-    ('json', _('JSON'), 'rdmo.projects.exports.JSONExport'),
-]
+PROJECT_EXPORTS = {
+    'xml': 'rdmo.projects.exports.XMLExport',
+    'csvcomma': 'rdmo.projects.exports.CSVCommaExport',
+    'csvsemicolon': 'rdmo.projects.exports.CSVSemicolonExport',
+    'json': 'rdmo.projects.exports.JSONExport',
+}
 
 PROJECT_SNAPSHOT_EXPORTS = []
 
-PROJECT_IMPORTS = [
-    ('xml', _('RDMO XML'), 'rdmo.projects.imports.XMLImport'),
-]
+PROJECT_IMPORTS = {
+    'xml': 'rdmo.projects.imports.XMLImport',
+}
 
 PROJECT_IMPORTS_LIST = []
 
@@ -419,7 +419,7 @@ PROJECT_VALUES_CONFLICT_THRESHOLD = 0.01
 
 NESTED_PROJECTS = True
 
-OPTIONSET_PROVIDERS = []
+OPTIONSET_PROVIDERS = {}
 
 PROJECT_VALUES_SEARCH_LIMIT = 10
 

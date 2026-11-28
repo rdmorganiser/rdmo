@@ -11,20 +11,21 @@ class Plugin:
     label = None
     description = None
 
-    def __init__(self, key, label, class_name):
+    def __init__(self, key, plugin_type, request=None):
+        # the plugin_type is the name of the setting, e.g. PROJECT_EXPORTS
         self.key = key
-        self.label = label or self.label or key
-        self.class_name = class_name
+        self.plugin_type = plugin_type
+        self.label = self.label or key
+        self.request = request
 
 
 class PluginSession:
     '''
     Stores data for a plugin in the session of the current request, the keys are prefixed with
-    the class name and the key of the plugin (or the given prefix), so that different plugins
-    do not interfere:
+    the type and the key of the plugin (or the given prefix), e.g. project_exports.xml, so that
+    different plugins do not interfere:
 
         class ExamplePlugin(Plugin):
-
             @property
             def session(self):
                 return PluginSession(self)
@@ -32,7 +33,7 @@ class PluginSession:
 
     def __init__(self, plugin, prefix=None):
         self.plugin = plugin
-        self.prefix = prefix or f'{plugin.class_name}.{plugin.key}'
+        self.prefix = prefix or f'{plugin.plugin_type.lower()}.{plugin.key}'
 
     @property
     def session(self):
@@ -86,20 +87,14 @@ class PluginResponse:
         return ValidationError(errors)
 
 
-def get_plugins(plugin_settings):
-    plugins = {}
-    for key, label, class_name in getattr(settings, plugin_settings):
-        plugins[key] = import_class(class_name)(key, label, class_name)
-    return plugins
+def get_plugins(plugin_type, **kwargs):
+    return {
+        key: get_plugin(plugin_type, key, **kwargs)
+        for key in getattr(settings, plugin_type)
+    }
 
 
-def get_plugin(plugin_settings, plugin_key):
-    try:
-        key, label, class_name = next(
-            (key, label, class_name)
-            for key, label, class_name in getattr(settings, plugin_settings)
-            if key == plugin_key
-        )
-        return import_class(class_name)(key, label, class_name)
-    except StopIteration:
-        return None
+def get_plugin(plugin_type, plugin_key, **kwargs):
+    class_path = getattr(settings, plugin_type).get(plugin_key)
+    if class_path is not None:
+        return import_class(class_path)(plugin_key, plugin_type, **kwargs)

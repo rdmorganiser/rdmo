@@ -33,7 +33,7 @@ def get_request(rf, session, params=None):
 
 @pytest.fixture
 def plugin(db, rf):
-    plugin = Plugin('example', 'Example', 'example.Plugin')
+    plugin = Plugin('example', 'EXAMPLES')
     plugin.request = get_request(rf, SessionStore())
     return plugin
 
@@ -54,10 +54,10 @@ def oauth_client(plugin):
 def scoped_session(plugin):
     class TestScopedSession:
         def get(self, key):
-            return plugin.request.session.get(f'example.Plugin.example.{key}')
+            return plugin.request.session.get(f'examples.example.{key}')
 
         def set(self, key, value):
-            plugin.request.session[f'example.Plugin.example.{key}'] = value
+            plugin.request.session[f'examples.example.{key}'] = value
 
     return TestScopedSession()
 

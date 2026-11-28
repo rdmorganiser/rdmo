@@ -15,7 +15,7 @@ integration_id = 1
 
 remote_url = 'https://example.com/issues/1'
 
-oauth_session_prefix = 'plugins.projects.providers.OauthIssueProvider.oauth'
+oauth_session_prefix = 'project_issue_providers.oauth'
 
 data = {
     'subject': 'Subject',

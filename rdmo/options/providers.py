@@ -1,3 +1,5 @@
+from django.utils.translation import gettext_lazy as _
+
 from rdmo.core.plugins import Plugin
 
 
@@ -14,7 +16,7 @@ class Provider(Plugin):
 
 
 class SimpleProvider(Provider):
-
+    label = _('Simple provider')
     refresh = True
 
     def get_options(self, project, search=None, user=None, site=None):
