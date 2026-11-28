@@ -1,3 +1,5 @@
+import { isNil } from 'lodash'
+
 // combine the accepted file types of all upload plugins
 export const combineUploadAccept = (uploadImports) => (
   uploadImports.reduce((accept, [, plugin]) => {
@@ -7,6 +9,9 @@ export const combineUploadAccept = (uploadImports) => (
     return accept
   }, {})
 )
+
+// values for attributes, which are not available in this instance, cannot be imported and are not shown
+export const isImportable = (value) => !isNil(value.attribute)
 
 // a missing current value is treated like an empty one, so that empty imported values without a current
 // value are not shown, but an empty imported value, which would overwrite a current value, is shown
