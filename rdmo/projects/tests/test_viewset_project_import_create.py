@@ -19,7 +19,6 @@ users = (
 
 plugin_keys = [
     'xml',
-    'set',
     'url',
 ]
 
