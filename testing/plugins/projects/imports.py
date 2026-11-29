@@ -72,6 +72,10 @@ class URLImport(Import):
     label = _('Import from URL')
     description = _('Import answers from an URL.')
 
+    mock_title = 'Imported project'
+    mock_description = 'This project was imported from {url} using the mock URLImport.'
+    mock_catalog_uri = 'http://example.com/terms/questions/catalog'
+
     class Form(forms.Form):
         url = forms.URLField(label=_('Import answers from this URL'), required=True)
 
@@ -93,6 +97,13 @@ class URLImport(Import):
             return self.response.success()
 
         if form.is_valid():
+            if self.current_project is None:
+                created_project = create_project(self.request, **{
+                    'title': self.mock_title,
+                    'description': self.mock_description.format(**form.cleaned_data),
+                    'catalog_uri': self.mock_catalog_uri,
+                })
+                return self.response.redirect(reverse('project', args=[created_project.id]))
             return self.response.success()
 
         return self.response.html('plugins/form.html', {
