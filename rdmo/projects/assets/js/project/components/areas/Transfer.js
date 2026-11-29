@@ -20,8 +20,9 @@ const Transfer = () => {
   const importList = useSelector((state) => state.import.importList) ?? {}
   const uploadError = useSelector((state) => state.import.uploadError)
 
-  const formImports = Object.entries(importList).filter(([, { upload }]) => !upload)
-  const uploadImports = Object.entries(importList).filter(([, { upload }]) => upload)
+  const updateImports = Object.entries(importList).filter(([, { update }]) => update)
+  const formImports = updateImports.filter(([, { upload }]) => !upload)
+  const uploadImports = updateImports.filter(([, { upload }]) => upload)
 
   const handleUpload = (file) => {
     dispatch(uploadImport(file)).then((response) => {

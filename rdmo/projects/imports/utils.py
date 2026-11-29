@@ -17,6 +17,9 @@ def handle_import(request, plugin_key, current_project=None):
     if plugin is None:
         raise Http404
 
+    if not (plugin.create if current_project is None else plugin.update):
+        raise Http404
+
     if request.method == 'GET':
         if not hasattr(plugin, 'render'):
             raise Http404
@@ -56,7 +59,11 @@ def find_import_plugin(request, file_name, tmp_file_name, current_project=None):
         tmp_file_name=tmp_file_name
     )
     for plugin in plugins.values():
-        if plugin.upload and plugin.check():
+        if (
+            plugin.upload
+            and (plugin.create if current_project is None else plugin.update)
+            and plugin.check()
+        ):
             return plugin
 
 
@@ -65,8 +72,10 @@ def get_imports():
         key: {
             'label': plugin.label,
             'description': plugin.description,
+            'create': plugin.create,
+            'update': plugin.update,
             'upload': plugin.upload,
-            'accept': plugin.accept
+            'accept': plugin.accept,
         }
         for key, plugin in get_plugins('PROJECT_IMPORTS').items()
     }
