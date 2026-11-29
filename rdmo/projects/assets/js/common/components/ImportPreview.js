@@ -1,9 +1,9 @@
 import React, { useRef } from 'react'
 import PropTypes from 'prop-types'
 import { useSelector } from 'react-redux'
-import { isEmpty, isNil } from 'lodash'
+import { isEmpty } from 'lodash'
 
-import { isImportable, isShown } from '../utils/import'
+import { getMessages, isImportable, isShown } from '../utils/import'
 
 import ImportField from './ImportField'
 
@@ -29,6 +29,10 @@ const ImportPreview = ({ project, onSubmit }) => {
 
   // the buttons are disabled while the import is submitted, so that it is not submitted twice
   const isSubmitting = useSelector((state) => state.pending.items.includes('submitImport'))
+
+  // the warnings and errors which do not belong to a field, e.g. for the file quota
+  const nonFieldWarnings = project.warnings?.non_field_warnings ?? []
+  const nonFieldErrors = project.errors?.non_field_errors ?? []
 
   // the checkboxes are not controlled, so they are set directly in the form
   const setAllChecked = (checked) => {
@@ -82,6 +86,23 @@ const ImportPreview = ({ project, onSubmit }) => {
         </div>
       </div>
 
+      {
+        !(isEmpty(nonFieldWarnings) && isEmpty(nonFieldErrors)) && (
+          <div className="card-body border-bottom d-flex flex-column gap-2">
+            {
+              nonFieldWarnings.map((warning, index) => (
+                <div key={`warning-${index}`} className="alert alert-warning mb-0">{warning}</div>
+              ))
+            }
+            {
+              nonFieldErrors.map((error, index) => (
+                <div key={`error-${index}`} className="alert alert-danger mb-0">{error}</div>
+              ))
+            }
+          </div>
+        )
+      }
+
       <div className="card-body">
         <div className="d-flex flex-column gap-3">
           <h2 className="mb-0">{gettext('Project')}</h2>
@@ -90,23 +111,25 @@ const ImportPreview = ({ project, onSubmit }) => {
             label={gettext('Title')}
             currentValue={project.current?.title}
             importedValue={project.title}
+            warnings={project.warnings?.title}
+            errors={project.errors?.title}
           />
           <ImportField
             id="description"
             label={gettext('Description')}
             currentValue={project.current?.description}
             importedValue={project.description}
+            warnings={project.warnings?.description}
+            errors={project.errors?.description}
           />
-          {
-            !isNil(project.catalog) && (
-              <ImportField
-                id="catalog"
-                label={gettext('Catalog')}
-                currentValue={project.current?.catalog?.title}
-                importedValue={project.catalog.title}
-              />
-            )
-          }
+          <ImportField
+            id="catalog"
+            label={gettext('Catalog')}
+            currentValue={project.current?.catalog?.title}
+            importedValue={project.catalog?.title}
+            warnings={project.warnings?.catalog}
+            errors={project.errors?.catalog}
+          />
         </div>
       </div>
 
@@ -124,7 +147,10 @@ const ImportPreview = ({ project, onSubmit }) => {
                   id={`values.${index}`}
                   label={getValueLabel(value)}
                   currentValue={value.current?.value_and_unit}
-                  importedValue={value.value_and_unit} />
+                  importedValue={value.value_and_unit}
+                  warnings={getMessages(value.warnings)}
+                  errors={getMessages(value.errors)}
+                />
               ))
             )
           }
@@ -141,12 +167,16 @@ const ImportPreview = ({ project, onSubmit }) => {
                 label={gettext('Title')}
                 currentValue={snapshot.current?.title}
                 importedValue={snapshot.title}
+                warnings={snapshot.warnings?.title}
+                errors={snapshot.errors?.title}
               />
               <ImportField
                 id={`snapshots.${snapshotIndex}.description`}
                 label={gettext('Description')}
                 currentValue={snapshot.current?.description}
                 importedValue={snapshot.description}
+                warnings={snapshot.warnings?.description}
+                errors={snapshot.errors?.description}
               />
               <h3 className="mb-0">{gettext('Values')}</h3>
               {
@@ -160,6 +190,8 @@ const ImportPreview = ({ project, onSubmit }) => {
                       label={getValueLabel(value)}
                       currentValue={value.current?.value_and_unit}
                       importedValue={value.value_and_unit}
+                      warnings={getMessages(value.warnings)}
+                      errors={getMessages(value.errors)}
                     />
                   ))
                 )

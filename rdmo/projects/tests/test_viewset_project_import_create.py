@@ -139,6 +139,7 @@ def test_import_post_submit_invalid(db, client, login, tmp_path, fields):
     tmp_file_name = shutil.copy(xml_file, tmp_path)
 
     session = client.session
+    session['project_imports.xml.file_name'] = 'project.xml'
     session['project_imports.xml.tmp_file_name'] = str(tmp_file_name)
     session.save()
 
@@ -147,15 +148,40 @@ def test_import_post_submit_invalid(db, client, login, tmp_path, fields):
     url = reverse(urlnames['import'], args=['xml'])
     response = client.post(url, {'fields': fields})
 
-    # a new project needs a title and a catalog
-    assert response.status_code == 400
-    assert ('title' in response.json()) == ('title' not in fields)
-    assert ('catalog' in response.json()) == ('catalog' not in fields)
+    # a new project needs a title and a catalog, the preview is returned again with the errors
+    assert response.status_code == 200
+    assert response.json()['file_name'] == 'project.xml'
+    assert ('title' in response.json()['errors']) == ('title' not in fields)
+    assert ('catalog' in response.json()['errors']) == ('catalog' not in fields)
     assert Project.objects.count() == project_count
 
     # the uploaded file is kept, so that the import can be submitted again
     assert Path(tmp_file_name).exists()
     assert client.session.get('project_imports.xml.tmp_file_name') == str(tmp_file_name)
+
+
+def test_import_get_preview_catalog_warning(db, client, login, tmp_path):
+    login('user')
+
+    # replace the catalog in the xml file with a catalog, which does not exist
+    tmp_file_name = tmp_path / 'project.xml'
+    tmp_file_name.write_text(Path(xml_file).read_text().replace(
+        'http://example.com/terms/questions/catalog"',
+        'http://example.com/terms/questions/missing"'
+    ))
+
+    session = client.session
+    session['project_imports.xml.file_name'] = 'project.xml'
+    session['project_imports.xml.tmp_file_name'] = str(tmp_file_name)
+    session.save()
+
+    url = reverse(urlnames['import'], args=['xml'])
+    response = client.get(url)
+
+    # the first available catalog is used, and a warning is shown next to the catalog
+    assert response.status_code == 200
+    assert response.json()['catalog'] is not None
+    assert list(response.json()['warnings'].keys()) == ['catalog']
 
 
 def test_import_post_cancel(db, client, login, tmp_path):

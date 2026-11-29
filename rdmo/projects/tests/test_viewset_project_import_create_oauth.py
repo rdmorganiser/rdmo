@@ -85,6 +85,27 @@ def test_oauth_post(db, client, login):
     assert project.memberships.filter(user=user, role='owner').exists()
 
 
+def test_oauth_post_no_project(db, client, login, mocker):
+    login('user')
+    session = client.session
+    session[f'{oauth_session_prefix}.oauth_access_token'] = 'access_token'
+    session.save()
+
+    project_count = Project.objects.count()
+
+    mocked_request = mocker.patch('rdmo.services.client.requests.request')
+
+    url = reverse(urlnames['import'], args=['oauth'])
+    response = client.post(url)
+
+    # the form is rendered again with the error, and no project is created
+    assert response.status_code == 200
+    assert 'Please fetch the data from the service first.' in response.json()['html']
+    assert Project.objects.count() == project_count
+
+    mocked_request.assert_not_called()
+
+
 def test_oauth_post_cancel(db, client, login, mocker):
     login('user')
     session = client.session

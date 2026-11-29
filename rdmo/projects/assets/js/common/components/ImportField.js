@@ -1,6 +1,7 @@
 import React from 'react'
 import PropTypes from 'prop-types'
 import ReactDiffViewer, { DiffMethod } from 'react-diff-viewer-continued'
+import { isEmpty } from 'lodash'
 
 import { isChanged } from '../utils/import'
 
@@ -28,9 +29,9 @@ const styles = {
   }
 }
 
-const ImportField = ({ id, label, currentValue, importedValue }) => {
-  // if nothing changes, nothing is shown
-  if (!isChanged(currentValue, importedValue)) {
+const ImportField = ({ id, label, currentValue, importedValue, warnings = [], errors = [] }) => {
+  // if nothing changes, nothing is shown, unless there are warnings or errors for this field
+  if (!isChanged(currentValue, importedValue) && isEmpty(warnings) && isEmpty(errors)) {
     return null
   }
 
@@ -65,6 +66,16 @@ const ImportField = ({ id, label, currentValue, importedValue }) => {
             disableWorker={true}
           />
         </div>
+        {
+          warnings.map((warning, index) => (
+            <div key={index} className="form-text text-warning-emphasis">{warning}</div>
+          ))
+        }
+        {
+          errors.map((error, index) => (
+            <div key={index} className="invalid-feedback d-block">{error}</div>
+          ))
+        }
       </div>
     </div>
   )
@@ -74,7 +85,9 @@ ImportField.propTypes = {
   id: PropTypes.string.isRequired,
   label: PropTypes.node.isRequired,
   currentValue: PropTypes.any,
-  importedValue: PropTypes.any
+  importedValue: PropTypes.any,
+  warnings: PropTypes.array,
+  errors: PropTypes.array
 }
 
 export default ImportField
