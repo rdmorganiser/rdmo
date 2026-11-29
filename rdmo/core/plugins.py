@@ -81,6 +81,9 @@ class PluginResponse:
     def success(self):
         return Response({'success': True})
 
+    def cancel(self):
+        return Response({'cancel': True})
+
     def redirect(self, url):
         return Response({'redirect_url': url})
 

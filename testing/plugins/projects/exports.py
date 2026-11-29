@@ -57,7 +57,7 @@ class SetExport(Export):
         form = SetExportForm(self.request.POST, dataset_choices=dataset_choices)
 
         if 'cancel' in self.request.POST:
-            return self.response.success()
+            return self.response.cancel()
 
         if form.is_valid():
             return self.response.success()
@@ -101,7 +101,7 @@ class OAuthExport(Export):
 
     def submit(self):
         if 'cancel' in self.request.POST:
-            return self.response.success()
+            return self.response.cancel()
 
         try:
             self.client.post(settings.OAUTH_PROVIDER_URL, json={

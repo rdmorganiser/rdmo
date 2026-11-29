@@ -24,7 +24,7 @@ const getValueLabel = (value) => {
   }
 }
 
-const ImportPreview = ({ project, onSubmit, onCancel }) => {
+const ImportPreview = ({ project, onSubmit }) => {
   const formRef = useRef(null)
 
   // the buttons are disabled while the import is submitted, so that it is not submitted twice
@@ -45,8 +45,9 @@ const ImportPreview = ({ project, onSubmit, onCancel }) => {
       return
     }
 
-    // the form data contains the ids of all checked fields as "fields"
-    onSubmit(new FormData(event.target))
+    // the form data contains the ids of all checked fields as "fields", and the submitter adds
+    // the name of the clicked button, i.e. cancel, so that the plugin can clean up
+    onSubmit(new FormData(event.target, event.nativeEvent.submitter))
   }
 
   return (
@@ -72,7 +73,7 @@ const ImportPreview = ({ project, onSubmit, onCancel }) => {
           >
             {gettext('Deselect all')}
           </button>
-          <button type="button" className="btn btn-sm btn-light" onClick={onCancel} disabled={isSubmitting}>
+          <button type="submit" name="cancel" className="btn btn-sm btn-light" disabled={isSubmitting}>
             {gettext('Cancel')}
           </button>
           <button type="submit" className="btn btn-sm btn-primary" disabled={isSubmitting}>
@@ -173,8 +174,7 @@ const ImportPreview = ({ project, onSubmit, onCancel }) => {
 
 ImportPreview.propTypes = {
   project: PropTypes.object.isRequired,
-  onSubmit: PropTypes.func.isRequired,
-  onCancel: PropTypes.func.isRequired
+  onSubmit: PropTypes.func.isRequired
 }
 
 export default ImportPreview
