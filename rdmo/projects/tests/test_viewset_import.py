@@ -40,6 +40,8 @@ def test_list(db, client, login, username):
 
         assert response.json()['xml']['label']
         assert response.json()['xml']['description']
+        assert response.json()['xml']['create'] is True
+        assert response.json()['xml']['update'] is True
         assert response.json()['xml']['upload'] is True
         assert response.json()['xml']['accept'] == {
             'application/xml': ['.xml'],

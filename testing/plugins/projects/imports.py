@@ -17,6 +17,7 @@ from rdmo.services.exceptions import OauthAuthorizationRequired
 class SetImport(Import):
     label = _('Import set')
     description = _('Import into single dataset, which can be selected in a form.')
+    create = False
 
     class Form(forms.Form):
         dataset = forms.CharField(label=_('Select dataset of your project'))

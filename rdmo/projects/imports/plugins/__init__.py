@@ -7,6 +7,8 @@ from rdmo.options.models import Option
 
 
 class Import(Plugin):
+    create = True
+    update = True
     upload = False
     accept = {}
 
