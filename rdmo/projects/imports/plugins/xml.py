@@ -7,8 +7,6 @@ from django.http import Http404
 from django.urls import reverse
 from django.utils.translation import gettext_lazy as _
 
-from rest_framework.response import Response
-
 from rdmo.core.plugins import PluginResponse, PluginSession
 from rdmo.core.xml import get_ns_map, get_uri, read_xml_file
 
@@ -235,7 +233,7 @@ class XMLImport(XMLImportMixin, Import):
         if self.tmp_file_name:
             self.session.set('file_name', self.file_name)
             self.session.set('tmp_file_name', self.tmp_file_name)
-            return Response({'key': self.key})
+            return self.response.json({'key': self.key})
 
         self.tmp_file_name = self.session.get('tmp_file_name')
         if not self.tmp_file_name:
@@ -250,7 +248,7 @@ class XMLImport(XMLImportMixin, Import):
         fetch_catalog(self.project)
 
         serializer = ProjectSerializer(self.project)
-        return Response({
+        return self.response.json({
             'file_name': self.session.get('file_name'),
             **serializer.data
         })
@@ -275,7 +273,7 @@ class XMLImport(XMLImportMixin, Import):
             fetch_catalog(self.project)
 
             serializer = ProjectSerializer(self.project)
-            return Response({
+            return self.response.json({
                 'file_name': self.session.get('file_name'),
                 **serializer.data
             })
