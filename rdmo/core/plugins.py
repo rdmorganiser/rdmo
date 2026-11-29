@@ -73,6 +73,9 @@ class PluginResponse:
     def __init__(self, plugin):
         self.plugin = plugin
 
+    def json(self, data):
+        return Response(data)
+
     def html(self, template_name, context=None):
         return Response({
             'html': render_to_string(template_name, context, request=self.plugin.request)
