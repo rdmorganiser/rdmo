@@ -103,7 +103,7 @@ def test_upload_post(db, client, login, username, project_id):
 
 @pytest.mark.parametrize('username', users)
 @pytest.mark.parametrize('project_id', projects)
-def test_import_post_submit(db, client, login, username, project_id, tmp_path):
+def test_import_post_submit(db, client, files, login, username, project_id, tmp_path):
     login(username)
 
     file_name = shutil.copy(xml_file, tmp_path)
