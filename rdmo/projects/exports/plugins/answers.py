@@ -1,8 +1,11 @@
+import csv
+import io
+import json
 import re
 
 from django.utils.translation import gettext_lazy as _
 
-from rdmo.core.utils import render_to_csv, render_to_json
+from rdmo.core.plugins import PluginResponse
 from rdmo.views.templatetags import view_tags
 from rdmo.views.utils import ProjectWrapper
 
@@ -62,9 +65,23 @@ class AnswersExportMixin:
 class CSVExport(AnswersExportMixin, Export):
     delimiter = ','
 
+    @property
+    def response(self):
+        return PluginResponse(self)
+
+    def get_file_name(self):
+        return f'{self.project.title}.csv'
+
     def render(self):
-        rows = [item.values() for item in self.get_data()]
-        return render_to_csv(self.project.title, rows, self.delimiter)
+        content = io.StringIO()
+        writer = csv.writer(content, delimiter=self.delimiter)
+        writer.writerows([item.values() for item in self.get_data()])
+
+        return self.response.http(
+            content.getvalue(),
+            content_type='text/csv; charset=utf-8',
+            filename=self.get_file_name()
+        )
 
 
 class CSVCommaExport(CSVExport):
@@ -85,5 +102,16 @@ class JSONExport(AnswersExportMixin, Export):
     label = _('JSON')
     description = _('Export the answers of the project as a JSON file.')
 
+    @property
+    def response(self):
+        return PluginResponse(self)
+
+    def get_file_name(self):
+        return f'{self.project.title}.json'
+
     def render(self):
-        return render_to_json(self.project.title, self.get_data())
+        return self.response.http(
+            json.dumps(self.get_data(), indent=2),
+            content_type='application/json',
+            filename=self.get_file_name()
+        )

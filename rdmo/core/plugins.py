@@ -1,4 +1,5 @@
 from django.conf import settings
+from django.http import HttpResponse
 from django.template.loader import render_to_string
 
 from rest_framework.exceptions import ValidationError
@@ -85,6 +86,17 @@ class PluginResponse:
 
     def error(self, errors):
         return ValidationError(errors)
+
+    def http(self, content, content_type=None, filename=None):
+        # returns the content directly, e.g. for exports
+        response = HttpResponse(content, content_type=content_type)
+        if filename:
+            filename = filename.replace('/', '_').replace('"', '')
+            if settings.EXPORT_CONTENT_DISPOSITION == 'attachment':
+                response['Content-Disposition'] = f'attachment; filename="{filename}"'
+            else:
+                response['Content-Disposition'] = f'filename="{filename}"'
+        return response
 
 
 def get_plugins(plugin_type, **kwargs):
