@@ -1,4 +1,8 @@
+from collections import defaultdict
+
+from django.conf import settings
 from django.contrib.sites.models import Site
+from django.core.exceptions import ValidationError as DjangoValidationError
 from django.db import transaction
 from django.http import Http404
 from django.utils.translation import gettext_lazy as _
@@ -7,8 +11,10 @@ from rest_framework.exceptions import ValidationError
 
 from rdmo.core.imports import handle_uploaded_file
 from rdmo.core.plugins import get_plugin, get_plugins
+from rdmo.core.utils import human2bytes
 
 from ..models import Membership, Project, Snapshot, Value
+from ..validators import ValueTypeValidator
 
 
 def handle_import(request, plugin_key, current_project=None):
@@ -142,6 +148,88 @@ def fetch_current_values(values, current_project, snapshot=None):
             )
 
 
+def is_included(include, field):
+    return include is None or field in include
+
+
+def validate_project(import_project, current_project=None, include=None):
+    if include is not None:
+        include = set(include)
+
+    errors = defaultdict(list)
+
+    # the project needs a title, either imported or from the current project
+    title = import_project.title if is_included(include, 'title') else getattr(current_project, 'title', '')
+    if not title:
+        errors['title'].append(_('The project needs a title.'))
+
+    # the project needs a catalog, either imported or from the current project
+    catalog = (
+        import_project.catalog if is_included(include, 'catalog')
+        else getattr(current_project, 'catalog', None)
+    )
+    if catalog is None:
+        errors['catalog'].append(_('The project needs a catalog.'))
+
+    # the file size of the project after the import, only the values of the project count for the quota
+    file_size = current_project.file_size if current_project else 0
+
+    values = getattr(import_project, '_values', [])
+    for index, import_value in enumerate(values):
+        if is_included(include, f'values.{index}'):
+            validate_value(import_value, errors)
+
+            if import_value.attribute is not None and import_value._file:
+                file_size += import_value._file.size
+
+                # the file of the current value is replaced
+                current_value = getattr(import_value, '_current', None)
+                if current_value is not None and current_value.file:
+                    file_size -= current_value.file.size
+
+    snapshots = getattr(import_project, '_snapshots', [])
+    for index, import_snapshot in enumerate(snapshots):
+        validate_snapshot(import_snapshot, index, errors, include)
+
+    if file_size > human2bytes(settings.PROJECT_FILE_QUOTA):
+        errors['quota'].append(_('The file quota for this project would be exceeded.'))
+
+    return errors
+
+
+def validate_snapshot(import_snapshot, index, errors, include=None):
+    current_snapshot = getattr(import_snapshot, '_current', None)
+
+    # a new snapshot is only created, if at least one of its fields is included (see save_snapshot)
+    if current_snapshot is None and include is not None and not any(
+        field.startswith(f'snapshots.{index}.') for field in include
+    ):
+        return
+
+    # the snapshot needs a title, either imported or from the current snapshot
+    title = (
+        import_snapshot.title if is_included(include, f'snapshots.{index}.title')
+        else getattr(current_snapshot, 'title', '')
+    )
+    if not title:
+        errors['snapshots'].append(_('Snapshot %s needs a title.') % (index + 1))
+
+    values = getattr(import_snapshot, '_values', [])
+    for value_index, import_value in enumerate(values):
+        if is_included(include, f'snapshots.{index}.values.{value_index}'):
+            validate_value(import_value, errors)
+
+
+def validate_value(import_value, errors):
+    if import_value.attribute is None:
+        return  # values for attributes, which are not in the database, are not saved
+
+    try:
+        ValueTypeValidator().validate(import_value.text, import_value.value_type)
+    except DjangoValidationError as e:
+        errors['values'].append(f'{import_value.attribute.path}: {e.message}')
+
+
 @transaction.atomic
 def save_project(
     import_project,
@@ -169,7 +257,7 @@ def save_project(
         project = current_project
 
     for field in ('title', 'description', 'catalog'):
-        if include is None or field in include:
+        if is_included(include, field):
             setattr(project, field, getattr(import_project, field))
 
     # save the project
@@ -184,23 +272,29 @@ def save_project(
     # loop over project._values and import the values (if they are included)
     values = getattr(import_project, '_values', [])
     for index, import_value in enumerate(values):
-        if include is None or f'values.{index}' in include:
+        if is_included(include, f'values.{index}'):
             save_value(import_value, project)
 
     # loop over project._snapshots import the snapshots and their values (if they are included)
     snapshots = getattr(import_project, '_snapshots', [])
     for index, import_snapshot in enumerate(snapshots):
-        save_snapshot(import_snapshot, project, f'snapshots.{index}', include)
+        save_snapshot(import_snapshot, index, project, include)
 
     return project
 
 
 @transaction.atomic
-def save_snapshot(import_snapshot, project, prefix, include=None):
+def save_snapshot(import_snapshot, index, project, include=None):
     if import_snapshot.pk is not None:
         raise RuntimeError(f'Imported snapshot {import_snapshot.pk} is already saved.')
 
     current_snapshot = getattr(import_snapshot, '_current', None)
+
+    # a new snapshot is only created, if at least one of its fields is included
+    if current_snapshot is None and include is not None and not any(
+        field.startswith(f'snapshots.{index}.') for field in include
+    ):
+        return
 
     if current_snapshot is None:
         snapshot = Snapshot(project=project, created=import_snapshot.created)
@@ -211,7 +305,7 @@ def save_snapshot(import_snapshot, project, prefix, include=None):
         snapshot = current_snapshot
 
     for field in ('title', 'description'):
-        if include is None or f'{prefix}.{field}' in include:
+        if is_included(include, f'snapshots.{index}.{field}'):
             setattr(snapshot, field, getattr(import_snapshot, field))
 
     # save the snapshot, but do not copy the current values of the project
@@ -219,8 +313,8 @@ def save_snapshot(import_snapshot, project, prefix, include=None):
 
     # loop over snapshot._values and import the values (if they are included)
     values = getattr(import_snapshot, '_values', [])
-    for index, import_value in enumerate(values):
-        if include is None or f'{prefix}.values.{index}' in include:
+    for value_index, import_value in enumerate(values):
+        if is_included(include, f'snapshots.{index}.values.{value_index}'):
             save_value(import_value, project, snapshot)
 
 

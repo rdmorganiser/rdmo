@@ -6,6 +6,8 @@ import pytest
 from django.core.files.uploadedfile import SimpleUploadedFile
 from django.urls import reverse
 
+from rdmo.projects.models import Project
+
 users = (
     'owner',
     'manager',
@@ -90,13 +92,70 @@ def test_upload_post_submit(db, client, login, username, tmp_path):
     session.save()
 
     url = reverse(urlnames['import'], args=['xml'])
-    response = client.post(url)
+    response = client.post(url, {'fields': ['title', 'catalog']})
 
     if username == 'anonymous':
         assert response.status_code == 401
     else:
         assert response.status_code == 200
 
+
+def test_import_post_submit_create(db, client, login, tmp_path):
+    login('user')
+
+    tmp_file_name = shutil.copy(xml_file, tmp_path)
+
+    session = client.session
+    session['project_imports.xml.tmp_file_name'] = str(tmp_file_name)
+    session.save()
+
+    project_count = Project.objects.count()
+
+    url = reverse(urlnames['import'], args=['xml'])
+    response = client.post(url, {'fields': ['title', 'catalog']})
+
+    assert response.status_code == 200
+    assert Project.objects.count() == project_count + 1
+
+    # the user is redirected to the new project, which is owned by the user
+    project = Project.objects.order_by('-id').first()
+    assert response.json() == {'redirect_url': reverse('project', args=[project.id])}
+    assert project.title
+    assert project.catalog is not None
+    assert project.memberships.filter(user__username='user', role='owner').exists()
+
+    # no values were checked, so no values are imported
+    assert not project.values.exists()
+
+    # the uploaded file and the data in the session are removed
+    assert not Path(tmp_file_name).exists()
+    assert client.session.get('project_imports.xml.tmp_file_name') is None
+
+
+@pytest.mark.parametrize('fields', [[], ['title'], ['catalog']])
+def test_import_post_submit_invalid(db, client, login, tmp_path, fields):
+    login('user')
+
+    tmp_file_name = shutil.copy(xml_file, tmp_path)
+
+    session = client.session
+    session['project_imports.xml.tmp_file_name'] = str(tmp_file_name)
+    session.save()
+
+    project_count = Project.objects.count()
+
+    url = reverse(urlnames['import'], args=['xml'])
+    response = client.post(url, {'fields': fields})
+
+    # a new project needs a title and a catalog
+    assert response.status_code == 400
+    assert ('title' in response.json()) == ('title' not in fields)
+    assert ('catalog' in response.json()) == ('catalog' not in fields)
+    assert Project.objects.count() == project_count
+
+    # the uploaded file is kept, so that the import can be submitted again
+    assert Path(tmp_file_name).exists()
+    assert client.session.get('project_imports.xml.tmp_file_name') == str(tmp_file_name)
 
 
 def test_import_post_cancel(db, client, login, tmp_path):

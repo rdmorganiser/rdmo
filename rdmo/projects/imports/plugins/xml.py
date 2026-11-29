@@ -14,7 +14,7 @@ from rdmo.core.xml import get_ns_map, get_uri, read_xml_file
 
 from ...models import Project, Snapshot, Value
 from ...serializers.imports import ProjectSerializer
-from ..utils import fetch_catalog, fetch_current_project, save_project
+from ..utils import fetch_catalog, fetch_current_project, save_project, validate_project
 from . import Import
 
 
@@ -249,11 +249,17 @@ class XMLImport(XMLImportMixin, Import):
 
         fetch_current_project(self.project, self.current_project)
 
+        fields = self.request.POST.getlist('fields')
+
+        errors = validate_project(self.project, self.current_project, include=fields)
+        if errors:
+            raise self.response.error(errors)
+
         project = save_project(
             self.project,
             self.current_project,
             owners=[self.request.user],
-            include=self.request.POST.getlist('fields')
+            include=fields
         )
 
         self.cleanup()
