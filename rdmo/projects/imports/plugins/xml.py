@@ -1,24 +1,21 @@
 import base64
 import io
-import logging
 import mimetypes
 
 from django.core.files import File
 from django.http import Http404
+from django.urls import reverse
 from django.utils.translation import gettext_lazy as _
 
 from rest_framework.response import Response
 
 from rdmo.core.plugins import PluginResponse, PluginSession
 from rdmo.core.xml import get_ns_map, get_uri, read_xml_file
-from rdmo.questions.models import Catalog
 
 from ...models import Project, Snapshot, Value
 from ...serializers.imports import ProjectSerializer
 from ..utils import fetch_catalog, fetch_current_project, save_project
 from . import Import
-
-logger = logging.getLogger(__name__)
 
 
 class XMLImportMixin:
@@ -53,14 +50,7 @@ class XMLImportMixin:
 
     def get_catalog(self):
         catalog_uri = get_uri(self.root.find('catalog'), self.ns_map)
-
-        available_catalogs = Catalog.objects.filter_for_user(self.request.user)
-
-        try:
-            return available_catalogs.get(uri=catalog_uri)
-        except Catalog.DoesNotExist:
-            logger.info('Catalog with uri %s does not exists. Used first available catalog.', catalog_uri)
-            return available_catalogs.first()
+        return self.find_available_catalog(catalog_uri)
 
     def get_values(self):
         values_node = self.root.find('values')
@@ -136,7 +126,7 @@ class XMLImportMixin:
     def get_value_attribute(self, value_node):
         attribute_uri = get_uri(value_node.find('attribute'), self.ns_map)
         if attribute_uri is not None:
-            return self.attributes.get(attribute_uri)
+            return self.find_attribute(attribute_uri)
 
     def get_value_set_prefix(self, value_node):
         try:
@@ -168,7 +158,7 @@ class XMLImportMixin:
     def get_value_option(self, value_node):
         option_uri = get_uri(value_node.find('option'), self.ns_map)
         if option_uri:
-            return self.options.get(option_uri)
+            return self.find_option(option_uri)
 
     def get_value_file(self, value_node):
         file_node = value_node.find('file')
@@ -254,9 +244,23 @@ class XMLImport(XMLImportMixin, Import):
 
         fetch_current_project(self.project, self.current_project)
 
-        save_project(self.project, self.current_project)
+        project = save_project(
+            self.project,
+            self.current_project,
+            owners=[self.request.user],
+            include=self.request.POST.getlist('fields')
+        )
 
-        return self.response.success()
+        self.cleanup()
+
+        if self.current_project is None:
+            return self.response.redirect(reverse('project', args=[project.id]))
+        else:
+            return self.response.success()
+
+    def cleanup(self):
+        super().cleanup()
+        self.session.drop()
 
     def check(self):
         file_type, _encoding = mimetypes.guess_type(self.tmp_file_name)

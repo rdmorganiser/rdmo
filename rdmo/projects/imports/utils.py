@@ -1,4 +1,4 @@
-from django.contrib.sites.shortcuts import get_current_site
+from django.contrib.sites.models import Site
 from django.db import transaction
 from django.http import Http404
 from django.utils.translation import gettext_lazy as _
@@ -7,9 +7,8 @@ from rest_framework.exceptions import ValidationError
 
 from rdmo.core.imports import handle_uploaded_file
 from rdmo.core.plugins import get_plugin, get_plugins
-from rdmo.questions.models import Catalog
 
-from ..models import Membership, Project
+from ..models import Membership, Project, Snapshot, Value
 
 
 def handle_import(request, plugin_key, current_project=None):
@@ -144,72 +143,85 @@ def fetch_current_values(values, current_project, snapshot=None):
 
 
 @transaction.atomic
-def create_project(request, title, description='', catalog_uri=None):
-    available_catalogs = Catalog.objects.filter_for_user(request.user)
-    catalog = available_catalogs.filter(uri=catalog_uri).first() or available_catalogs.first()
+def save_project(
+    import_project,
+    current_project=None,
+    site=None,
+    owners=None,
+    managers=None,
+    authors=None,
+    guests=None,
+    include=None,
+):
+    # include contains the ids of the checked fields in the import preview, e.g. "title", "values.0",
+    # "snapshots.0.title" or "snapshots.0.values.1", only these fields are copied from the imported
+    # project to the current project (or a new project), all other fields keep their current state,
+    # if include is not set, all fields are imported
+    if import_project.pk is not None:
+        raise RuntimeError(f'Imported project {import_project.pk} is already saved.')
 
-    project = Project.objects.create(
-        title=title,
-        description=description,
-        catalog=catalog,
-        site=get_current_site(request)
-    )
+    if include is not None:
+        include = set(include)
 
-    # add the current user as owner
-    Membership.objects.create(project=project, user=request.user, role='owner')
+    if current_project is None:
+        project = Project(created=import_project.created, site=site or Site.objects.get_current())
+    else:
+        project = current_project
+
+    for field in ('title', 'description', 'catalog'):
+        if include is None or field in include:
+            setattr(project, field, getattr(import_project, field))
+
+    # save the project
+    project.save()
+
+    # add the members to a new project
+    if current_project is None:
+        for role, users in (('owner', owners), ('manager', managers), ('author', authors), ('guest', guests)):
+            for user in users or []:
+                Membership.objects.create(project=project, user=user, role=role)
+
+    # loop over project._values and import the values (if they are included)
+    values = getattr(import_project, '_values', [])
+    for index, import_value in enumerate(values):
+        if include is None or f'values.{index}' in include:
+            save_value(import_value, project)
+
+    # loop over project._snapshots import the snapshots and their values (if they are included)
+    snapshots = getattr(import_project, '_snapshots', [])
+    for index, import_snapshot in enumerate(snapshots):
+        save_snapshot(import_snapshot, project, f'snapshots.{index}', include)
 
     return project
 
 
 @transaction.atomic
-def save_project(import_project, current_project=None):
-    if import_project.pk is not None:
-        raise RuntimeError(f'Imported project {import_project.pk} is already saved.')
-
-    if current_project is None:
-        project = import_project
-    else:
-        project = current_project
-        project.title = import_project.title
-        project.description = import_project.description
-        project.catalog = import_project.catalog
-
-    # save the project
-    project.save()
-
-    # import the values
-    for value in getattr(import_project, '_values', []):
-        save_value(value, project)
-
-    # import the snapshots and their values
-    for snapshot in getattr(import_project, '_snapshots', []):
-        save_snapshot(snapshot, project)
-
-
-@transaction.atomic
-def save_snapshot(import_snapshot, project):
+def save_snapshot(import_snapshot, project, prefix, include=None):
     if import_snapshot.pk is not None:
         raise RuntimeError(f'Imported snapshot {import_snapshot.pk} is already saved.')
 
     current_snapshot = getattr(import_snapshot, '_current', None)
 
     if current_snapshot is None:
-        snapshot = import_snapshot
-        snapshot.project = project
+        snapshot = Snapshot(project=project, created=import_snapshot.created)
     else:
         if current_snapshot.pk is None or current_snapshot.project_id != project.id:
             raise RuntimeError(f'Current snapshot {current_snapshot.pk} does not match the imported snapshot.')
 
         snapshot = current_snapshot
-        snapshot.title = import_snapshot.title
-        snapshot.description = import_snapshot.description
+
+    for field in ('title', 'description'):
+        if include is None or f'{prefix}.{field}' in include:
+            setattr(snapshot, field, getattr(import_snapshot, field))
 
     # save the snapshot, but do not copy the current values of the project
     snapshot.save(copy_values=False)
 
-    # import the values
-    for value in getattr(import_snapshot, '_values', []):
-        save_value(value, project, snapshot)
+    # loop over snapshot._values and import the values (if they are included)
+    values = getattr(import_snapshot, '_values', [])
+    for index, import_value in enumerate(values):
+        if include is None or f'{prefix}.values.{index}' in include:
+            save_value(import_value, project, snapshot)
 
 
 def save_value(import_value, project, snapshot=None):
@@ -222,9 +234,15 @@ def save_value(import_value, project, snapshot=None):
     current_value = getattr(import_value, '_current', None)
 
     if current_value is None:
-        value = import_value
-        value.project = project
-        value.snapshot = snapshot
+        value = Value(
+            project=project,
+            snapshot=snapshot,
+            attribute=import_value.attribute,
+            set_prefix=import_value.set_prefix,
+            set_index=import_value.set_index,
+            collection_index=import_value.collection_index,
+            created=import_value.created
+        )
     else:
         if (
             current_value.pk is None
@@ -238,12 +256,13 @@ def save_value(import_value, project, snapshot=None):
             raise RuntimeError(f'Current value {current_value.pk} does not match the imported value.')
 
         value = current_value
-        value.set_collection = import_value.set_collection
-        value.text = import_value.text
-        value.option = import_value.option
-        value.external_id = import_value.external_id
-        value.value_type = import_value.value_type
-        value.unit = import_value.unit
+
+    value.set_collection = import_value.set_collection
+    value.text = import_value.text
+    value.option = import_value.option
+    value.external_id = import_value.external_id
+    value.value_type = import_value.value_type
+    value.unit = import_value.unit
 
     # save the value
     value.save()
@@ -251,16 +270,7 @@ def save_value(import_value, project, snapshot=None):
     # import the file, note that the file operations are not part of the database transaction
     # of save_project or save_snapshot: if the import fails, deleted files are not restored
     # and new files are not removed
-    if import_value.file:
+    if import_value._file:
         if current_value is not None:
             value.file.delete()
-        value.copy_file(import_value.file_name, import_value.file)
-    else:
-        try:
-            name = import_value.file_import.get('name')
-            file = import_value.file_import.get('file')
-            if current_value is not None:
-                value.file.delete()
-            value.file.save(name, file)
-        except AttributeError:
-            pass
+        value.copy_file(import_value._file_name, import_value._file)
