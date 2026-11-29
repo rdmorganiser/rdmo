@@ -1,5 +1,3 @@
-from collections import defaultdict
-
 from django.conf import settings
 from django.contrib.sites.models import Site
 from django.core.exceptions import ValidationError as DjangoValidationError
@@ -153,15 +151,24 @@ def is_included(include, field):
 
 
 def validate_project(import_project, current_project=None, include=None):
+    # validates the project as it would be saved by save_project with the same arguments, the errors
+    # are added to the imported instances, returns True if the project is valid
     if include is not None:
         include = set(include)
 
-    errors = defaultdict(list)
+    import_project._errors = getattr(import_project, '_errors', {})
+
+    # errors which were added by the plugin make the project invalid, if their field is included
+    valid = not any(
+        messages and (key == 'non_field_errors' or is_included(include, key))
+        for key, messages in import_project._errors.items()
+    )
 
     # the project needs a title, either imported or from the current project
     title = import_project.title if is_included(include, 'title') else getattr(current_project, 'title', '')
     if not title:
-        errors['title'].append(_('The project needs a title.'))
+        import_project._errors.setdefault('title', []).append(_('The project needs a title.'))
+        valid = False
 
     # the project needs a catalog, either imported or from the current project
     catalog = (
@@ -169,7 +176,8 @@ def validate_project(import_project, current_project=None, include=None):
         else getattr(current_project, 'catalog', None)
     )
     if catalog is None:
-        errors['catalog'].append(_('The project needs a catalog.'))
+        import_project._errors.setdefault('catalog', []).append(_('The project needs a catalog.'))
+        valid = False
 
     # the file size of the project after the import, only the values of the project count for the quota
     file_size = current_project.file_size if current_project else 0
@@ -177,9 +185,10 @@ def validate_project(import_project, current_project=None, include=None):
     values = getattr(import_project, '_values', [])
     for index, import_value in enumerate(values):
         if is_included(include, f'values.{index}'):
-            validate_value(import_value, errors)
+            valid = validate_value(import_value) and valid
 
-            if import_value.attribute is not None and import_value._file:
+            # a File without a name is falsy, so it needs to be compared with None
+            if import_value.attribute is not None and import_value._file is not None:
                 file_size += import_value._file.size
 
                 # the file of the current value is replaced
@@ -189,45 +198,67 @@ def validate_project(import_project, current_project=None, include=None):
 
     snapshots = getattr(import_project, '_snapshots', [])
     for index, import_snapshot in enumerate(snapshots):
-        validate_snapshot(import_snapshot, index, errors, include)
+        valid = validate_snapshot(import_snapshot, f'snapshots.{index}', include) and valid
 
     if file_size > human2bytes(settings.PROJECT_FILE_QUOTA):
-        errors['quota'].append(_('The file quota for this project would be exceeded.'))
+        import_project._errors.setdefault('non_field_errors', []).append(
+            _('The file quota for this project would be exceeded.')
+        )
+        valid = False
 
-    return errors
+    return valid
 
 
-def validate_snapshot(import_snapshot, index, errors, include=None):
+def validate_snapshot(import_snapshot, field, include=None):
     current_snapshot = getattr(import_snapshot, '_current', None)
 
     # a new snapshot is only created, if at least one of its fields is included (see save_snapshot)
     if current_snapshot is None and include is not None and not any(
-        field.startswith(f'snapshots.{index}.') for field in include
+        included_field.startswith(f'{field}.') for included_field in include
     ):
-        return
+        return True
+
+    import_snapshot._errors = getattr(import_snapshot, '_errors', {})
+
+    # errors which were added by the plugin make the snapshot invalid, if their field is included
+    valid = not any(
+        messages and (key == 'non_field_errors' or is_included(include, f'{field}.{key}'))
+        for key, messages in import_snapshot._errors.items()
+    )
 
     # the snapshot needs a title, either imported or from the current snapshot
     title = (
-        import_snapshot.title if is_included(include, f'snapshots.{index}.title')
+        import_snapshot.title if is_included(include, f'{field}.title')
         else getattr(current_snapshot, 'title', '')
     )
     if not title:
-        errors['snapshots'].append(_('Snapshot %s needs a title.') % (index + 1))
+        import_snapshot._errors.setdefault('title', []).append(_('The snapshot needs a title.'))
+        valid = False
 
     values = getattr(import_snapshot, '_values', [])
-    for value_index, import_value in enumerate(values):
-        if is_included(include, f'snapshots.{index}.values.{value_index}'):
-            validate_value(import_value, errors)
+    for index, import_value in enumerate(values):
+        if is_included(include, f'{field}.values.{index}'):
+            valid = validate_value(import_value) and valid
+
+    return valid
 
 
-def validate_value(import_value, errors):
+def validate_value(import_value):
     if import_value.attribute is None:
-        return  # values for attributes, which are not in the database, are not saved
+        return True  # values for attributes, which are not in the database, are not saved
+
+    import_value._errors = getattr(import_value, '_errors', {})
+
+    # errors which were added by the plugin make the value invalid
+    valid = not any(import_value._errors.values())
 
     try:
         ValueTypeValidator().validate(import_value.text, import_value.value_type)
     except DjangoValidationError as e:
-        errors['values'].append(f'{import_value.attribute.path}: {e.message}')
+        import_value._errors.setdefault('text', []).extend(e.messages)
+        valid = False
+
+    return valid
 
 
 @transaction.atomic
@@ -278,13 +309,13 @@ def save_project(
     # loop over project._snapshots import the snapshots and their values (if they are included)
     snapshots = getattr(import_project, '_snapshots', [])
     for index, import_snapshot in enumerate(snapshots):
-        save_snapshot(import_snapshot, index, project, include)
+        save_snapshot(import_snapshot, f'snapshots.{index}', project, include)
 
     return project
 
 
 @transaction.atomic
-def save_snapshot(import_snapshot, index, project, include=None):
+def save_snapshot(import_snapshot, field, project, include=None):
     if import_snapshot.pk is not None:
         raise RuntimeError(f'Imported snapshot {import_snapshot.pk} is already saved.')
 
@@ -292,7 +323,7 @@ def save_snapshot(import_snapshot, index, project, include=None):
 
     # a new snapshot is only created, if at least one of its fields is included
     if current_snapshot is None and include is not None and not any(
-        field.startswith(f'snapshots.{index}.') for field in include
+        included_field.startswith(f'{field}.') for included_field in include
     ):
         return
 
@@ -304,17 +335,17 @@ def save_snapshot(import_snapshot, index, project, include=None):
 
         snapshot = current_snapshot
 
-    for field in ('title', 'description'):
-        if is_included(include, f'snapshots.{index}.{field}'):
-            setattr(snapshot, field, getattr(import_snapshot, field))
+    for name in ('title', 'description'):
+        if is_included(include, f'{field}.{name}'):
+            setattr(snapshot, name, getattr(import_snapshot, name))
 
     # save the snapshot, but do not copy the current values of the project
     snapshot.save(copy_values=False)
 
     # loop over snapshot._values and import the values (if they are included)
     values = getattr(import_snapshot, '_values', [])
-    for value_index, import_value in enumerate(values):
-        if is_included(include, f'snapshots.{index}.values.{value_index}'):
+    for index, import_value in enumerate(values):
+        if is_included(include, f'{field}.values.{index}'):
             save_value(import_value, project, snapshot)
 
 
@@ -364,7 +395,7 @@ def save_value(import_value, project, snapshot=None):
     # import the file, note that the file operations are not part of the database transaction
     # of save_project or save_snapshot: if the import fails, deleted files are not restored
     # and new files are not removed
-    if import_value._file:
+    if import_value._file is not None:
         if current_value is not None:
             value.file.delete()
         value.copy_file(import_value._file_name, import_value._file)

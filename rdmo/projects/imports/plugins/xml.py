@@ -30,9 +30,30 @@ class XMLImportMixin:
         project.description = self.get_description()
         project.created = self.get_created()
         project.updated = self.get_updated()
-        project.catalog = self.get_catalog()
         project._values = self.get_values()
         project._snapshots = self.get_snapshots()
+
+        catalog_uri = self.get_catalog_uri()
+        project.catalog = self.find_available_catalog(catalog_uri)
+
+        if project.catalog is None:
+            project._errors = {
+                'catalog': [
+                    _('No catalog is available for this project.'),
+                ]
+            }
+        elif catalog_uri is None:
+            project._warnings = {
+                'catalog': [
+                    _('The file does not contain a catalog, the first available catalog is used instead.'),
+                ]
+            }
+        elif project.catalog.uri != catalog_uri:
+            project._warnings = {
+                'catalog': [
+                    _('The catalog %s is not available, the first available catalog is used instead.') % catalog_uri,
+                ]
+            }
 
         return project
 
@@ -48,9 +69,8 @@ class XMLImportMixin:
     def get_updated(self):
         return self.now
 
-    def get_catalog(self):
-        catalog_uri = get_uri(self.root.find('catalog'), self.ns_map)
-        return self.find_available_catalog(catalog_uri)
+    def get_catalog_uri(self):
+        return get_uri(self.root.find('catalog'), self.ns_map)
 
     def get_values(self):
         values_node = self.root.find('values')
@@ -251,9 +271,14 @@ class XMLImport(XMLImportMixin, Import):
 
         fields = self.request.POST.getlist('fields')
 
-        errors = validate_project(self.project, self.current_project, include=fields)
-        if errors:
-            raise self.response.error(errors)
+        if not validate_project(self.project, self.current_project, include=fields):
+            fetch_catalog(self.project)
+
+            serializer = ProjectSerializer(self.project)
+            return Response({
+                'file_name': self.session.get('file_name'),
+                **serializer.data
+            })
 
         project = save_project(
             self.project,
