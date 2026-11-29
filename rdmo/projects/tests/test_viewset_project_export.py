@@ -50,7 +50,7 @@ def test_get(db, client, login, username, project_id, plugin_key):
         assert response.status_code == 401
     elif project_id in export_project_permission_map.get(username, []):
         assert response.status_code == 200
-        assert response['content-type'] == 'application/xml' if plugin_key in plugin_download else 'application/json'
+        assert response['content-type'] == ('application/xml' if plugin_key in plugin_download else 'application/json')
     else:
         assert response.status_code == 404
 
@@ -67,6 +67,6 @@ def test_post(db, client, login, username, project_id, plugin_key):
     if username == 'anonymous':
         assert response.status_code == 401
     elif project_id in export_project_permission_map.get(username, []):
-        assert response.status_code == 404 if plugin_key in plugin_download else 200
+        assert response.status_code == (404 if plugin_key in plugin_download else 200)
     else:
         assert response.status_code == 404
