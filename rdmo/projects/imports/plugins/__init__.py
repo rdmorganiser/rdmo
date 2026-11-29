@@ -1,4 +1,3 @@
-import logging
 from pathlib import Path
 
 from django.utils.functional import cached_property
@@ -8,8 +7,6 @@ from rdmo.core.plugins import Plugin
 from rdmo.domain.models import Attribute
 from rdmo.options.models import Option
 from rdmo.questions.models import Catalog
-
-logger = logging.getLogger(__name__)
 
 
 class Import(Plugin):
@@ -37,7 +34,6 @@ class Import(Plugin):
 
         catalog = available_catalogs.filter(uri=catalog_uri).first()
         if catalog is None:
-            logger.info('Catalog with uri %s does not exists. Used first available catalog.', catalog_uri)
             catalog = available_catalogs.first()
 
         return catalog

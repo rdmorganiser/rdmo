@@ -163,7 +163,10 @@ class OAuthImport(Import):
 
         project = self.session.pop('project')
         if project is None:
-            raise self.response.error({'project': [_('Please fetch the data from the service first.')]})
+            return self.response.html('plugins/form.html', {
+                'errors': [_('Please fetch the data from the service first.')],
+                'submit_label': _('Import'),
+            })
 
         if self.current_project is None:
             new_project = save_project(

@@ -91,6 +91,8 @@ class ProjectValueSerializer(serializers.ModelSerializer):
     attribute = ProjectAttributeSerializer()
     option = ProjectOptionSerializer()
     value_and_unit = serializers.CharField(read_only=True)
+    warnings = serializers.DictField(source='_warnings', read_only=True, default=dict)
+    errors = serializers.DictField(source='_errors', read_only=True, default=dict)
 
     class Meta:
         model = Value
@@ -112,6 +114,8 @@ class ProjectValueSerializer(serializers.ModelSerializer):
             'updated',
             'question',
             'current',
+            'warnings',
+            'errors',
         )
 
 
@@ -128,6 +132,8 @@ class ProjectCurrentSnapshotSerializer(serializers.ModelSerializer):
 class ProjectSnapshotSerializer(serializers.ModelSerializer):
     values = ProjectValueSerializer(many=True)
     current = ProjectCurrentSnapshotSerializer(source='_current', read_only=True, default=None)
+    warnings = serializers.DictField(source='_warnings', read_only=True, default=dict)
+    errors = serializers.DictField(source='_errors', read_only=True, default=dict)
 
     class Meta:
         model = Snapshot
@@ -139,6 +145,8 @@ class ProjectSnapshotSerializer(serializers.ModelSerializer):
             'updated',
             'values',
             'current',
+            'warnings',
+            'errors',
         )
 
 
@@ -160,6 +168,8 @@ class ProjectSerializer(serializers.ModelSerializer):
     snapshots = ProjectSnapshotSerializer(many=True)
     values = ProjectValueSerializer(many=True)
     current = ProjectCurrentSerializer(source='_current', read_only=True, default=None)
+    warnings = serializers.DictField(source='_warnings', read_only=True, default=dict)
+    errors = serializers.DictField(source='_errors', read_only=True, default=dict)
 
     class Meta:
         model = Project
@@ -172,4 +182,6 @@ class ProjectSerializer(serializers.ModelSerializer):
             'snapshots',
             'values',
             'current',
+            'warnings',
+            'errors',
         )
