@@ -1,9 +1,15 @@
+import logging
+from pathlib import Path
+
 from django.utils.functional import cached_property
 from django.utils.timezone import now
 
 from rdmo.core.plugins import Plugin
 from rdmo.domain.models import Attribute
 from rdmo.options.models import Option
+from rdmo.questions.models import Catalog
+
+logger = logging.getLogger(__name__)
 
 
 class Import(Plugin):
@@ -21,6 +27,26 @@ class Import(Plugin):
 
         self.project = None
         self.now = now()
+
+    def cleanup(self):
+        if self.tmp_file_name:
+            Path(self.tmp_file_name).unlink(missing_ok=True)
+
+    def find_available_catalog(self, catalog_uri=None):
+        available_catalogs = Catalog.objects.filter_for_user(self.request.user)
+
+        catalog = available_catalogs.filter(uri=catalog_uri).first()
+        if catalog is None:
+            logger.info('Catalog with uri %s does not exists. Used first available catalog.', catalog_uri)
+            catalog = available_catalogs.first()
+
+        return catalog
+
+    def find_attribute(self, attribute_uri):
+        return self.attributes.get(attribute_uri)
+
+    def find_option(self, option_uri):
+        return self.options.get(option_uri)
 
     @cached_property
     def attributes(self):

@@ -8,7 +8,8 @@ import requests
 
 from rdmo.core.plugins import PluginResponse, PluginSession
 from rdmo.projects.imports import Import
-from rdmo.projects.imports.utils import create_project
+from rdmo.projects.imports.utils import save_project
+from rdmo.projects.models import Project
 from rdmo.projects.plugins import ProjectValues
 from rdmo.services.client import OauthClient
 from rdmo.services.exceptions import OauthAuthorizationRequired
@@ -98,11 +99,14 @@ class URLImport(Import):
 
         if form.is_valid():
             if self.current_project is None:
-                created_project = create_project(self.request, **{
-                    'title': self.mock_title,
-                    'description': self.mock_description.format(**form.cleaned_data),
-                    'catalog_uri': self.mock_catalog_uri,
-                })
+                created_project = save_project(
+                    Project(
+                        title=self.mock_title,
+                        description=self.mock_description.format(**form.cleaned_data),
+                        catalog=self.find_available_catalog(self.mock_catalog_uri)
+                    ),
+                    owners=[self.request.user]
+                )
                 return self.response.redirect(reverse('project', args=[created_project.id]))
             return self.response.success()
 
@@ -162,11 +166,13 @@ class OAuthImport(Import):
             raise self.response.error({'project': [_('Please fetch the data from the service first.')]})
 
         if self.current_project is None:
-            new_project = create_project(
-                self.request,
-                title=project.get('title') or _('Imported project'),
-                description=project.get('description') or '',
-                catalog_uri=project.get('catalog')
+            new_project = save_project(
+                Project(
+                    title=project.get('title') or _('Imported project'),
+                    description=project.get('description') or '',
+                    catalog=self.find_available_catalog(project.get('catalog'))
+                ),
+                owners=[self.request.user]
             )
             return self.response.redirect(reverse('project', args=[new_project.id]))
 
