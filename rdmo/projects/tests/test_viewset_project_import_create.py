@@ -1,4 +1,5 @@
 import shutil
+from pathlib import Path
 
 import pytest
 
@@ -96,6 +97,28 @@ def test_upload_post_submit(db, client, login, username, tmp_path):
     else:
         assert response.status_code == 200
 
+
+
+def test_import_post_cancel(db, client, login, tmp_path):
+    login('user')
+
+    tmp_file_name = shutil.copy(xml_file, tmp_path)
+
+    session = client.session
+    session['project_imports.xml.file_name'] = 'project.xml'
+    session['project_imports.xml.tmp_file_name'] = str(tmp_file_name)
+    session.save()
+
+    url = reverse(urlnames['import'], args=['xml'])
+    response = client.post(url, {'cancel': ''})
+
+    assert response.status_code == 200
+    assert response.json() == {'cancel': True}
+
+    # the uploaded file and the data in the session are removed
+    assert not Path(tmp_file_name).exists()
+    assert client.session.get('project_imports.xml.file_name') is None
+    assert client.session.get('project_imports.xml.tmp_file_name') is None
 
 
 def test_import_get_preview(db, client, login, tmp_path):

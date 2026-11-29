@@ -19,7 +19,7 @@ const Import = () => {
 
   const handleResponse = (response) => {
     // the import is done (or was cancelled), return to the list of projects
-    if (response?.success) {
+    if (response?.success || response?.cancel) {
       dispatch(navigateImport(null))
     }
   }
@@ -33,9 +33,8 @@ const Import = () => {
     dispatch(submitImport(current.key, formData)).then(handleResponse)
   }
 
-  // the preview of the imported project is confirmed, or cancelled without calling the plugin
+  // the preview of the imported project is confirmed or cancelled
   const handleConfirm = (formData) => dispatch(submitImport(current.key, formData)).then(handleResponse)
-  const handleCancel = () => dispatch(navigateImport(null))
 
   return (
     <div className="px-4 py-5">
@@ -57,7 +56,7 @@ const Import = () => {
                   </div>
                 ) : (
                   current.values && (
-                    <ImportPreview project={current} onSubmit={handleConfirm} onCancel={handleCancel} />
+                    <ImportPreview project={current} onSubmit={handleConfirm} />
                   )
                 )
               }

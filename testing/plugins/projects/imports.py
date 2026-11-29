@@ -58,7 +58,7 @@ class SetImport(Import):
         form = self.Form(self.request.POST, dataset_choices=dataset_choices)
 
         if 'cancel' in self.request.POST:
-            return self.response.success()
+            return self.response.cancel()
 
         if form.is_valid():
             return self.response.success()
@@ -95,7 +95,7 @@ class URLImport(Import):
         form = self.Form(self.request.POST)
 
         if 'cancel' in self.request.POST:
-            return self.response.success()
+            return self.response.cancel()
 
         if form.is_valid():
             if self.current_project is None:
@@ -159,7 +159,7 @@ class OAuthImport(Import):
     def submit(self):
         if 'cancel' in self.request.POST:
             self.session.pop('project')
-            return self.response.success()
+            return self.response.cancel()
 
         project = self.session.pop('project')
         if project is None:

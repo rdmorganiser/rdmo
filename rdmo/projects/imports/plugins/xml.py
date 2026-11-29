@@ -237,6 +237,11 @@ class XMLImport(XMLImportMixin, Import):
 
     def submit(self):
         self.tmp_file_name = self.session.get('tmp_file_name')
+
+        if 'cancel' in self.request.POST:
+            self.cleanup()
+            return self.response.cancel()
+
         if not self.tmp_file_name or not self.check():
             raise Http404
 

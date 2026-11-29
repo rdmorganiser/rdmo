@@ -101,7 +101,7 @@ def test_oauth_post_cancel(db, client, login, mocker):
 
     # no project is created
     assert response.status_code == 200
-    assert response.json() == {'success': True}
+    assert response.json() == {'cancel': True}
     assert Project.objects.count() == project_count
 
     mocked_request.assert_not_called()
