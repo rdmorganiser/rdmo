@@ -220,6 +220,11 @@ class BaseApi {
         throw new ApiError(response.statusText, response.status)
       }
     }).then((blob) => {
+      // browsers download text files like text/csv instead of displaying them, use text/plain instead
+      if (!attachment && /^text\/(?!html|plain|xml)/.test(blob.type)) {
+        blob = new Blob([blob], { type: 'text/plain;charset=utf-8' })
+      }
+
       const objectUrl = URL.createObjectURL(blob)
       const a = document.createElement('a')
       a.href = objectUrl
