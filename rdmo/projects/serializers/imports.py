@@ -7,6 +7,7 @@ from rdmo.options.models import Option
 from rdmo.questions.models import Catalog, Question
 
 from ..models import Project, Snapshot, Value
+from ..utils import get_value_display
 
 
 class ImportListSerializer(serializers.ListSerializer):
@@ -62,7 +63,7 @@ class ProjectQuestionSerializer(serializers.ModelSerializer):
 
 class ProjectCurrentValueSerializer(serializers.ModelSerializer):
     option = ProjectOptionSerializer()
-    value_and_unit = serializers.CharField(read_only=True)
+    value_display = serializers.SerializerMethodField()
 
     class Meta:
         model = Value
@@ -78,10 +79,13 @@ class ProjectCurrentValueSerializer(serializers.ModelSerializer):
             'file_name',
             'value_type',
             'unit',
-            'value_and_unit',
+            'value_display',
             'created',
             'updated',
         )
+
+    def get_value_display(self, obj):
+        return get_value_display(obj, obj.file_name, obj.file if obj.file else None)
 
 
 class ProjectValueSerializer(serializers.ModelSerializer):
@@ -90,7 +94,8 @@ class ProjectValueSerializer(serializers.ModelSerializer):
     question = ProjectQuestionSerializer(source='_question', read_only=True, default=None)
     attribute = ProjectAttributeSerializer()
     option = ProjectOptionSerializer()
-    value_and_unit = serializers.CharField(read_only=True)
+    value_display = serializers.SerializerMethodField()
+    changed = serializers.BooleanField(source='_changed', read_only=True, default=True)
     warnings = serializers.DictField(source='_warnings', read_only=True, default=dict)
     errors = serializers.DictField(source='_errors', read_only=True, default=dict)
 
@@ -109,14 +114,18 @@ class ProjectValueSerializer(serializers.ModelSerializer):
             'file_name',
             'value_type',
             'unit',
-            'value_and_unit',
+            'value_display',
             'created',
             'updated',
             'question',
             'current',
+            'changed',
             'warnings',
             'errors',
         )
+
+    def get_value_display(self, obj):
+        return get_value_display(obj, obj._file_name or '', getattr(obj, '_file', None))
 
 
 class ProjectCurrentSnapshotSerializer(serializers.ModelSerializer):
@@ -132,6 +141,7 @@ class ProjectCurrentSnapshotSerializer(serializers.ModelSerializer):
 class ProjectSnapshotSerializer(serializers.ModelSerializer):
     values = ProjectValueSerializer(many=True)
     current = ProjectCurrentSnapshotSerializer(source='_current', read_only=True, default=None)
+    changed = serializers.SerializerMethodField()
     warnings = serializers.DictField(source='_warnings', read_only=True, default=dict)
     errors = serializers.DictField(source='_errors', read_only=True, default=dict)
 
@@ -145,9 +155,13 @@ class ProjectSnapshotSerializer(serializers.ModelSerializer):
             'updated',
             'values',
             'current',
+            'changed',
             'warnings',
             'errors',
         )
+
+    def get_changed(self, obj):
+        return getattr(obj, '_changed', {'title': True, 'description': True})
 
 
 class ProjectCurrentSerializer(serializers.ModelSerializer):
@@ -168,6 +182,7 @@ class ProjectSerializer(serializers.ModelSerializer):
     snapshots = ProjectSnapshotSerializer(many=True)
     values = ProjectValueSerializer(many=True)
     current = ProjectCurrentSerializer(source='_current', read_only=True, default=None)
+    changed = serializers.SerializerMethodField()
     warnings = serializers.DictField(source='_warnings', read_only=True, default=dict)
     errors = serializers.DictField(source='_errors', read_only=True, default=dict)
 
@@ -182,6 +197,10 @@ class ProjectSerializer(serializers.ModelSerializer):
             'snapshots',
             'values',
             'current',
+            'changed',
             'warnings',
             'errors',
         )
+
+    def get_changed(self, obj):
+        return getattr(obj, '_changed', {'title': True, 'description': True, 'catalog': True})

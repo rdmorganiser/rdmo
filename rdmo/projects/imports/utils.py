@@ -108,10 +108,19 @@ def fetch_catalog(project):
 
 def fetch_current_project(project, current_project):
     if current_project is None:
+        # without a current project, the project, the snapshots and the values are compared to empty ones
+        project._changed = get_project_changes(project)
+        for value in project._values:
+            value._changed = value_has_changed(value)
+        for snapshot in project._snapshots:
+            snapshot._changed = get_snapshot_changes(snapshot)
+            for value in snapshot._values:
+                value._changed = value_has_changed(value)
         return
 
     # add the current project to the (unsaved) project, and the current values to its values
     project._current = current_project
+    project._changed = get_project_changes(project, current_project)
     fetch_current_values(project._values, current_project)
     fetch_current_snapshots(project._snapshots, current_project)
 
@@ -126,9 +135,13 @@ def fetch_current_snapshots(snapshots, current_project):
         if snapshot._index < len(current_snapshots):
             current_snapshot = current_snapshots[snapshot._index]
             snapshot._current = current_snapshot
+            snapshot._changed = get_snapshot_changes(snapshot, current_snapshot)
             fetch_current_values(snapshot._values, current_project, snapshot=current_snapshot)
         else:
             snapshot._current = None
+            snapshot._changed = get_snapshot_changes(snapshot)
+            for value in snapshot._values:
+                value._changed = value_has_changed(value)
 
 
 def fetch_current_values(values, current_project, snapshot=None):
@@ -138,12 +151,74 @@ def fetch_current_values(values, current_project, snapshot=None):
         for value in current_project.values.filter(snapshot=snapshot).select_related('attribute', 'option')
     }
 
-    # add the matching current value to each (unsaved) value, or None if there is no such value
+    # add the matching current value to each (unsaved) value, or None if there is no such value,
+    # and if the value would change the current value
     for value in values:
         if value.attribute_id is not None:
             value._current = current_values.get(
                 (value.attribute_id, value.set_prefix, value.set_index, value.collection_index)
             )
+        value._changed = value_has_changed(value, getattr(value, '_current', None))
+
+
+def get_project_changes(import_project, current_project=None):
+    return {
+        'title': field_has_changed(import_project.title, getattr(current_project, 'title', None)),
+        'description': field_has_changed(import_project.description, getattr(current_project, 'description', None)),
+        'catalog': field_has_changed(import_project.catalog_id, getattr(current_project, 'catalog_id', None)),
+    }
+
+
+def get_snapshot_changes(import_snapshot, current_snapshot=None):
+    return {
+        'title': field_has_changed(import_snapshot.title, getattr(current_snapshot, 'title', None)),
+        'description': field_has_changed(import_snapshot.description, getattr(current_snapshot, 'description', None)),
+    }
+
+
+def field_has_changed(import_field, current_field=None):
+    return (import_field or '') != (current_field or '')
+
+
+def value_has_changed(import_value, current_value=None):
+    # without a current value, the value is changed if it is not empty, note that the imported
+    # (unsaved) values store their file in import_value._file and not in import_value.file
+    if current_value is None:
+        return bool(
+            import_value.text
+            or import_value.option_id
+            or import_value.external_id
+            or getattr(import_value, '_file', None) is not None
+        )
+
+    # the plugins might set None instead of an empty string, e.g. for missing nodes in the xml
+    return (
+        any(
+            (getattr(import_value, field) or '') != (getattr(current_value, field) or '')
+            for field in ('text', 'external_id', 'value_type', 'unit')
+        )
+        or import_value.option_id != current_value.option_id
+        or file_has_changed(import_value, current_value)
+    )
+
+
+def file_has_changed(import_value, current_value):
+    # without an imported file, the file of the current value is kept (see save_value)
+    import_file = getattr(import_value, '_file', None)
+    if import_file is None:
+        return False
+
+    if not current_value.file:
+        return True
+
+    # the files are only compared by their name and size, the name is cleaned like when the file is saved
+    try:
+        current_size = current_value.file.size
+    except OSError:
+        return True  # the current file is missing in the storage
+
+    import_file_name = current_value.file.storage.get_valid_name(import_value._file_name or '')
+    return import_file_name != current_value.file_name or import_file.size != current_size
 
 
 def is_included(include, field):

@@ -13,23 +13,16 @@ export const combineUploadAccept = (uploadImports) => (
 // values for attributes, which are not available in this instance, cannot be imported and are not shown
 export const isImportable = (value) => !isNil(value.attribute)
 
-// a missing current value is treated like an empty one, so that empty imported values without a current
-// value are not shown, but an empty imported value, which would overwrite a current value, is shown
-export const isChanged = (currentValue, importedValue) => String(currentValue ?? '') !== String(importedValue ?? '')
-
 // the warnings and errors of an imported instance use its fields as keys, e.g. value.warnings.text,
 // for a value, all messages are shown together, since there is only one field for each value
 export const getMessages = (messages) => Object.values(messages ?? {}).flat()
 
 // a field is only shown, if it changes the current value (or if there are warnings or errors for it)
-export const showField = (currentValue, importedValue, warnings, errors) => (
-  isChanged(currentValue, importedValue) || !isEmpty(warnings) || !isEmpty(errors)
-)
+export const showField = (changed, warnings, errors) => changed || !isEmpty(warnings) || !isEmpty(errors)
 
 // a value is only shown, if it can be imported and if it is shown as a field
 export const showValue = (value) => isImportable(value) && showField(
-  value.current?.value_and_unit,
-  value.value_and_unit,
+  value.changed,
   getMessages(value.warnings),
   getMessages(value.errors)
 )
@@ -37,15 +30,15 @@ export const showValue = (value) => isImportable(value) && showField(
 // the project section is only shown, if at least one of its fields is shown
 export const showProject = (project) => (
   showField(
-    project.current?.title, project.title,
+    project.changed?.title,
     project.warnings?.title, project.errors?.title
   ) ||
   showField(
-    project.current?.description, project.description,
+    project.changed?.description,
     project.warnings?.description, project.errors?.description
   ) ||
   showField(
-    project.current?.catalog?.title, project.catalog?.title,
+    project.changed?.catalog,
     project.warnings?.catalog, project.errors?.catalog
   )
 )

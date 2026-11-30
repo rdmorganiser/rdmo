@@ -28,9 +28,9 @@ const styles = {
   }
 }
 
-const ImportField = ({ id, label, currentValue, importedValue, warnings = [], errors = [] }) => {
+const ImportField = ({ id, label, currentValue, importedValue, changed, warnings = [], errors = [] }) => {
   // if nothing changes, nothing is shown, unless there are warnings or errors for this field
-  if (!showField(currentValue, importedValue, warnings, errors)) {
+  if (!showField(changed, warnings, errors)) {
     return null
   }
 
@@ -85,6 +85,7 @@ ImportField.propTypes = {
   label: PropTypes.node.isRequired,
   currentValue: PropTypes.any,
   importedValue: PropTypes.any,
+  changed: PropTypes.bool.isRequired,
   warnings: PropTypes.array,
   errors: PropTypes.array
 }
