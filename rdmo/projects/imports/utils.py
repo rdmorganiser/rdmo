@@ -24,12 +24,12 @@ def handle_import(request, plugin_key, current_project=None):
         raise Http404
 
     if request.method == 'GET':
-        if not hasattr(plugin, 'render'):
+        if not plugin.implements('render'):
             raise Http404
 
         return plugin.render()
     else:
-        if not hasattr(plugin, 'submit'):
+        if not plugin.implements('submit'):
             raise Http404
 
         return plugin.submit()
@@ -47,7 +47,7 @@ def handle_upload(request, current_project=None):
     if plugin is None:
         raise ValidationError({'uploaded_file': [_('Files of this type cannot be imported.')]})
 
-    if not hasattr(plugin, 'render'):
+    if not plugin.implements('render'):
         raise Http404
 
     return plugin.render()
@@ -65,6 +65,7 @@ def find_import_plugin(request, file_name, tmp_file_name, current_project=None):
         if (
             plugin.upload
             and (plugin.create if current_project is None else plugin.update)
+            and plugin.implements('check')
             and plugin.check()
         ):
             return plugin

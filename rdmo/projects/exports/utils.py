@@ -9,12 +9,12 @@ def handle_export(request, plugin_key, project):
         raise Http404
 
     if request.method == 'GET':
-        if not hasattr(plugin, 'render'):
+        if not plugin.implements('render'):
             raise Http404
 
         return plugin.render()
     else:
-        if not hasattr(plugin, 'submit'):
+        if not plugin.implements('submit'):
             raise Http404
 
         return plugin.submit()
