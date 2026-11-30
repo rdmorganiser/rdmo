@@ -1,7 +1,6 @@
 from django.core.checks import Error, register
 
 from rdmo.core.plugins import get_plugins
-from rdmo.options.providers import Provider
 
 
 @register()
@@ -23,9 +22,7 @@ def check_optionset_providers(app_configs, **kwargs):
         search = getattr(plugin, 'search', False)
         refresh = getattr(plugin, 'refresh', False)
 
-        has_get_options = getattr(type(plugin), 'get_options', None) is not Provider.get_options
-
-        if not has_get_options:
+        if not plugin.implements('get_options'):
             errors.append(
                 Error(
                     f'Optionset provider "{key}" ({type(plugin).__name__}) is missing a '

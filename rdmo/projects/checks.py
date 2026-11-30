@@ -1,9 +1,6 @@
 from django.core.checks import Error, register
 
 from rdmo.core.plugins import get_plugins
-from rdmo.projects.imports.plugins import Import
-from rdmo.projects.exports.plugins import Export
-from rdmo.projects.providers import IssueProvider
 
 
 @register()
@@ -27,9 +24,6 @@ def check_project_import_plugins(app_configs, **kwargs):
         upload = getattr(plugin, 'upload', False)
         accept = getattr(plugin, 'accept', None)
 
-        has_render = getattr(type(plugin), 'render', None) is not Import.render
-        has_submit = getattr(type(plugin), 'submit', None) is not Import.submit
-        has_check = getattr(type(plugin), 'check', None) is not Import.check
         is_accept_dict = isinstance(accept, dict) and bool(accept)
 
         if not create and not update:
@@ -42,7 +36,7 @@ def check_project_import_plugins(app_configs, **kwargs):
                 )
             )
 
-        if not has_render:
+        if not plugin.implements('render'):
             errors.append(
                 Error(
                     f'Import plugin "{key}" ({type(plugin).__name__}) is missing a '
@@ -52,7 +46,7 @@ def check_project_import_plugins(app_configs, **kwargs):
                 )
             )
 
-        if not has_submit:
+        if not plugin.implements('submit'):
             errors.append(
                 Error(
                     f'Import plugin "{key}" ({type(plugin).__name__}) is missing a '
@@ -62,7 +56,7 @@ def check_project_import_plugins(app_configs, **kwargs):
                 )
             )
 
-        if upload and not has_check:
+        if upload and not plugin.implements('check'):
             errors.append(
                 Error(
                     f'Import plugin "{key}" ({type(plugin).__name__}) has "upload" set '
@@ -81,7 +75,7 @@ def check_project_import_plugins(app_configs, **kwargs):
                         f'to True but "accept" is not a non-empty dict, the plugin would '
                         f'not accept any uploaded files.',
                         hint='Set "accept" to a dict of accepted mime types, e.g. '
-                             f'{{"application/xml": [".xml"]}}, or set "upload = False".',
+                             '{"application/xml": [".xml"]}, or set "upload = False".',
                         id='projects.E006',
                     )
                 )
@@ -120,8 +114,6 @@ def check_project_issue_providers(app_configs, **kwargs):
         send_label = getattr(plugin, 'send_label', None)
         fields = getattr(plugin, 'fields', None)
 
-        has_send_issue = getattr(type(plugin), 'send_issue', None) is not IssueProvider.send_issue
-        has_webhook = getattr(type(plugin), 'webhook', None) is not IssueProvider.webhook
         is_fields_list = isinstance(fields, list)
 
         if not add_label:
@@ -154,7 +146,7 @@ def check_project_issue_providers(app_configs, **kwargs):
                 )
             )
 
-        if not has_send_issue:
+        if not plugin.implements('send_issue'):
             errors.append(
                 Error(
                     f'Issue provider "{key}" ({type(plugin).__name__}) is missing a '
@@ -164,7 +156,7 @@ def check_project_issue_providers(app_configs, **kwargs):
                 )
             )
 
-        if not has_webhook:
+        if not plugin.implements('webhook'):
             errors.append(
                 Error(
                     f'Issue provider "{key}" ({type(plugin).__name__}) is missing a '
@@ -195,10 +187,7 @@ def check_project_export_plugins(app_configs, **kwargs):
     for key, plugin in plugins.items():
         download = getattr(plugin, 'download', False)
 
-        has_render = getattr(type(plugin), 'render', None) is not Export.render
-        has_submit = getattr(type(plugin), 'submit', None) is not Export.submit
-
-        if not has_render:
+        if not plugin.implements('render'):
             errors.append(
                 Error(
                     f'Export plugin "{key}" ({type(plugin).__name__}) is missing a '
@@ -208,7 +197,7 @@ def check_project_export_plugins(app_configs, **kwargs):
                 )
             )
 
-        if not download and not has_submit:
+        if not download and not plugin.implements('submit'):
             errors.append(
                 Error(
                     f'Export plugin "{key}" ({type(plugin).__name__}) has "download" '

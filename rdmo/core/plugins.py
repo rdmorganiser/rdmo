@@ -19,6 +19,14 @@ class Plugin:
         self.label = self.label or key
         self.request = request
 
+    @classmethod
+    def implements(cls, method):
+        # find the base class of the plugin, i.e. the class in the mro which directly inherits from Plugin
+        plugin_base_class = next(parent for parent in reversed(cls.__mro__) if Plugin in parent.__bases__)
+
+        # the method is implemented, if it is not the method of the base class
+        return getattr(cls, method, None) is not getattr(plugin_base_class, method, None)
+
 
 class PluginSession:
     '''
