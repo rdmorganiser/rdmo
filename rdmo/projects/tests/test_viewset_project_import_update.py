@@ -1,8 +1,10 @@
 import shutil
+from pathlib import Path
 
 import pytest
 
 from django.core.files.uploadedfile import SimpleUploadedFile
+from django.template.defaultfilters import filesizeformat
 from django.urls import reverse
 
 from rdmo.projects.models import Project, Value
@@ -45,7 +47,9 @@ urlnames = {
     'upload': 'v1-projects:project-update-upload',
 }
 
-xml_file = 'testing/xml/project.xml'
+xml_file = 'testing/xml/projects/project.xml'
+xml_file_with_file = 'testing/xml/projects/file.xml'
+media_file = 'testing/media/projects/1/values/240/test.txt'
 
 
 @pytest.mark.parametrize('username', users)
@@ -123,8 +127,7 @@ def test_import_post_submit(db, client, files, login, username, project_id, tmp_
         assert response.status_code == 404
 
 
-
-def test_import_get_preview(db, client, login, tmp_path):
+def test_import_get_preview(db, client, files, login, tmp_path):
     login('owner')
     project = Project.objects.get(id=1)
 
@@ -165,7 +168,7 @@ def test_import_get_preview(db, client, login, tmp_path):
 
     values = data['values'] + [value for snapshot in data['snapshots'] for value in snapshot['values']]
     for value in values:
-        assert 'value_and_unit' in value
+        assert 'value_display' in value
 
         if value['attribute'] is None:
             # the attribute is not available in this instance
@@ -179,14 +182,22 @@ def test_import_get_preview(db, client, login, tmp_path):
         question = questions.get(value['attribute']['uri'])
         assert (value['question'] or {}).get('id') == (question.id if question else None)
 
-        # the current value is shown with its value_and_unit
+        # the current value is shown with its value_display, files are shown with their size
         if value['current'] is not None:
             current_value = Value.objects.get(id=value['current']['id'])
-            assert value['current']['value_and_unit'] == str(current_value.value_and_unit)
+            if current_value.file and current_value.option is None:
+                assert value['current']['value_display'] == \
+                    f'{current_value.file_name} ({filesizeformat(current_value.file.size)})'
+            else:
+                assert value['current']['value_display'] == str(current_value.value_and_unit)
 
     # the test file contains values with questions and values, which already exist in the project
     assert any(value['question'] for value in data['values'])
     assert any(value['current'] for value in data['values'])
+
+    # the comparison with the current values is done on the server
+    assert all(isinstance(value['changed'], bool) for value in data['values'])
+
 
 def test_upload_post_no_file(db, client, login):
     login('owner')
@@ -206,3 +217,55 @@ def test_upload_post_unknown_file(db, client, login):
 
     assert response.status_code == 400
     assert 'uploaded_file' in response.json()
+
+
+def test_import_get_preview_file(db, client, files, login, tmp_path):
+    login('owner')
+
+    # the file contains one value with the file test.txt, which is the same as the file of value 240 of project 1
+    tmp_file_name = shutil.copy(xml_file_with_file, tmp_path)
+
+    session = client.session
+    session['project_imports.xml.file_name'] = 'file.xml'
+    session['project_imports.xml.tmp_file_name'] = str(tmp_file_name)
+    session.save()
+
+    url = reverse(urlnames['import'], args=[1, 'xml'])
+    response = client.get(url)
+
+    assert response.status_code == 200
+    data = response.json()
+
+    # the title, description and catalog are the same as in project 1
+    assert data['changed'] == {'title': False, 'description': False, 'catalog': False}
+
+    # the imported file is shown with its name, and since it is the same file, the value is not changed
+    assert len(data['values']) == 1
+    value = data['values'][0]
+    assert value['file_name'] == 'test.txt'
+    assert value['value_display'] == f'test.txt ({filesizeformat(891)})'
+    assert value['current']['id'] == 240
+    assert value['current']['value_display'] == f'test.txt ({filesizeformat(891)})'
+    assert value['changed'] is False
+
+
+def test_import_post_submit_file(db, client, files, login, tmp_path):
+    login('owner')
+
+    tmp_file_name = shutil.copy(xml_file_with_file, tmp_path)
+
+    session = client.session
+    session['project_imports.xml.tmp_file_name'] = str(tmp_file_name)
+    session.save()
+
+    url = reverse(urlnames['import'], args=[1, 'xml'])
+    response = client.post(url, {'fields': ['values.0']})
+
+    assert response.status_code == 200
+    assert response.json() == {'success': True}
+
+    # the file of the current value is replaced by the imported file
+    value = Value.objects.get(id=240)
+    assert value.file_name == 'test.txt'
+    with value.file.open('rb') as fp:
+        assert fp.read() == Path(media_file).read_bytes()

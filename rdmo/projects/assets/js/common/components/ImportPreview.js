@@ -114,6 +114,7 @@ const ImportPreview = ({ project, onSubmit }) => {
                   label={gettext('Title')}
                   currentValue={project.current?.title}
                   importedValue={project.title}
+                  changed={project.changed?.title}
                   warnings={project.warnings?.title}
                   errors={project.errors?.title}
                 />
@@ -122,6 +123,7 @@ const ImportPreview = ({ project, onSubmit }) => {
                   label={gettext('Description')}
                   currentValue={project.current?.description}
                   importedValue={project.description}
+                  changed={project.changed?.description}
                   warnings={project.warnings?.description}
                   errors={project.errors?.description}
                 />
@@ -130,6 +132,7 @@ const ImportPreview = ({ project, onSubmit }) => {
                   label={gettext('Catalog')}
                   currentValue={project.current?.catalog?.title}
                   importedValue={project.catalog?.title}
+                  changed={project.changed?.catalog}
                   warnings={project.warnings?.catalog}
                   errors={project.errors?.catalog}
                 />
@@ -154,8 +157,9 @@ const ImportPreview = ({ project, onSubmit }) => {
                   key={index}
                   id={`values.${index}`}
                   label={getValueLabel(value)}
-                  currentValue={value.current?.value_and_unit}
-                  importedValue={value.value_and_unit}
+                  currentValue={value.current?.value_display}
+                  importedValue={value.value_display}
+                  changed={value.changed}
                   warnings={getMessages(value.warnings)}
                   errors={getMessages(value.errors)}
                 />
@@ -175,6 +179,7 @@ const ImportPreview = ({ project, onSubmit }) => {
                 label={gettext('Title')}
                 currentValue={snapshot.current?.title}
                 importedValue={snapshot.title}
+                changed={snapshot.changed?.title}
                 warnings={snapshot.warnings?.title}
                 errors={snapshot.errors?.title}
               />
@@ -183,6 +188,7 @@ const ImportPreview = ({ project, onSubmit }) => {
                 label={gettext('Description')}
                 currentValue={snapshot.current?.description}
                 importedValue={snapshot.description}
+                changed={snapshot.changed?.description}
                 warnings={snapshot.warnings?.description}
                 errors={snapshot.errors?.description}
               />
@@ -196,8 +202,9 @@ const ImportPreview = ({ project, onSubmit }) => {
                       key={index}
                       id={`snapshots.${snapshotIndex}.values.${index}`}
                       label={getValueLabel(value)}
-                      currentValue={value.current?.value_and_unit}
-                      importedValue={value.value_and_unit}
+                      currentValue={value.current?.value_display}
+                      importedValue={value.value_display}
+                      changed={value.changed}
                       warnings={getMessages(value.warnings)}
                       errors={getMessages(value.errors)}
                     />

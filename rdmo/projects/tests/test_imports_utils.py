@@ -1,0 +1,215 @@
+import io
+from pathlib import Path
+
+import pytest
+
+from django.core.files import File
+
+from rdmo.options.models import Option
+from rdmo.projects.imports.utils import (
+    field_has_changed,
+    file_has_changed,
+    get_project_changes,
+    get_snapshot_changes,
+    value_has_changed,
+)
+from rdmo.projects.models import Project, Snapshot, Value
+from rdmo.questions.models import Catalog
+
+# value 240 of project 1 contains the file test.txt (891 bytes), which is also in testing/xml/projects/file.xml
+value_id = 240
+media_file = Path(__file__).parents[3] / 'testing' / 'media' / 'projects' / '1' / 'values' / '240' / 'test.txt'
+
+
+def get_import_value(file_name=None, file_content=None, **kwargs):
+    # like the values created by XMLImport.get_value
+    value = Value(**{'text': '', 'external_id': '', 'value_type': 'file', 'unit': '', **kwargs})
+    value._file_name = file_name
+    value._file = None if file_content is None else File(io.BytesIO(file_content))
+    return value
+
+
+def test_file_has_changed_same_file(db, files):
+    current_value = Value.objects.get(id=value_id)
+    import_value = get_import_value('test.txt', media_file.read_bytes())
+
+    assert not file_has_changed(import_value, current_value)
+
+
+def test_file_has_changed_name(db, files):
+    current_value = Value.objects.get(id=value_id)
+    import_value = get_import_value('other.txt', media_file.read_bytes())
+
+    assert file_has_changed(import_value, current_value)
+
+
+def test_file_has_changed_size(db, files):
+    current_value = Value.objects.get(id=value_id)
+    import_value = get_import_value('test.txt', media_file.read_bytes() + b'more')
+
+    assert file_has_changed(import_value, current_value)
+
+
+def test_file_has_changed_no_import_file(db, files):
+    # without an imported file, the current file is kept
+    current_value = Value.objects.get(id=value_id)
+    import_value = get_import_value()
+
+    assert not file_has_changed(import_value, current_value)
+
+
+def test_file_has_changed_no_current_file(db):
+    current_value = Value(text='', external_id='', value_type='file', unit='')
+    import_value = get_import_value('test.txt', b'content')
+
+    assert file_has_changed(import_value, current_value)
+
+
+def test_file_has_changed_missing_current_file(db, settings, tmp_path):
+    # the current file is in the database, but not in the (empty) storage
+    settings.MEDIA_ROOT = tmp_path
+    current_value = Value.objects.get(id=value_id)
+    import_value = get_import_value('test.txt', media_file.read_bytes())
+
+    assert file_has_changed(import_value, current_value)
+
+
+def test_value_has_changed_no_current_value_empty(db):
+    assert not value_has_changed(get_import_value(value_type='text'))
+
+
+def test_value_has_changed_no_current_value_text(db):
+    assert value_has_changed(get_import_value(text='Lorem ipsum', value_type='text'))
+
+
+def test_value_has_changed_no_current_value_option(db):
+    assert value_has_changed(get_import_value(option=Option.objects.first(), value_type='option'))
+
+
+def test_value_has_changed_no_current_value_file(db):
+    assert value_has_changed(get_import_value('test.txt', b'content'))
+
+
+def test_value_has_changed_same_value(db, files):
+    current_value = Value.objects.get(id=value_id)
+    import_value = get_import_value('test.txt', media_file.read_bytes())
+
+    assert not value_has_changed(import_value, current_value)
+
+
+def test_value_has_changed_none(db, files):
+    # the plugins might set None instead of an empty string
+    current_value = Value.objects.get(id=value_id)
+    import_value = get_import_value('test.txt', media_file.read_bytes(), external_id=None, unit=None)
+
+    assert not value_has_changed(import_value, current_value)
+
+
+def test_value_has_changed_text(db, files):
+    current_value = Value.objects.get(id=value_id)
+    import_value = get_import_value('test.txt', media_file.read_bytes(), text='Lorem ipsum')
+
+    assert value_has_changed(import_value, current_value)
+
+
+def test_value_has_changed_external_id(db, files):
+    current_value = Value.objects.get(id=value_id)
+    import_value = get_import_value('test.txt', media_file.read_bytes(), external_id='1')
+
+    assert value_has_changed(import_value, current_value)
+
+
+def test_value_has_changed_option(db, files):
+    current_value = Value.objects.get(id=value_id)
+    import_value = get_import_value('test.txt', media_file.read_bytes(), option=Option.objects.first())
+
+    assert value_has_changed(import_value, current_value)
+
+
+def test_value_has_changed_file(db, files):
+    current_value = Value.objects.get(id=value_id)
+    import_value = get_import_value('other.txt', media_file.read_bytes())
+
+    assert value_has_changed(import_value, current_value)
+
+
+@pytest.mark.parametrize('import_field,current_field,changed', [
+    ('Test', 'Other', True),
+    ('Test', None, True),
+    ('Test', 'Test', False),
+    ('', None, False),  # a missing field is treated like an empty one
+    (None, None, False),
+    (1, 2, True),  # e.g. the catalog_id
+    (1, 1, False),
+])
+def test_field_has_changed(import_field, current_field, changed):
+    assert field_has_changed(import_field, current_field) == changed
+
+
+def test_get_project_changes_same(db):
+    current_project = Project.objects.get(id=1)
+    import_project = Project(
+        title=current_project.title,
+        description=current_project.description,
+        catalog=current_project.catalog
+    )
+
+    assert get_project_changes(import_project, current_project) == {
+        'title': False,
+        'description': False,
+        'catalog': False
+    }
+
+
+def test_get_project_changes(db):
+    current_project = Project.objects.get(id=1)
+    import_project = Project(
+        title='Other',
+        description=current_project.description,
+        catalog=Catalog.objects.exclude(id=current_project.catalog_id).first()
+    )
+
+    assert get_project_changes(import_project, current_project) == {
+        'title': True,
+        'description': False,
+        'catalog': True
+    }
+
+
+def test_get_project_changes_no_current_project(db):
+    import_project = Project(title='Test', description='', catalog=Project.objects.get(id=1).catalog)
+
+    assert get_project_changes(import_project) == {
+        'title': True,
+        'description': False,
+        'catalog': True
+    }
+
+
+def test_get_snapshot_changes_same(db):
+    current_snapshot = Snapshot.objects.get(id=1)
+    import_snapshot = Snapshot(title=current_snapshot.title, description=current_snapshot.description)
+
+    assert get_snapshot_changes(import_snapshot, current_snapshot) == {
+        'title': False,
+        'description': False
+    }
+
+
+def test_get_snapshot_changes(db):
+    current_snapshot = Snapshot.objects.get(id=1)
+    import_snapshot = Snapshot(title='Other', description=current_snapshot.description)
+
+    assert get_snapshot_changes(import_snapshot, current_snapshot) == {
+        'title': True,
+        'description': False
+    }
+
+
+def test_get_snapshot_changes_no_current_snapshot(db):
+    import_snapshot = Snapshot(title='Test', description='')
+
+    assert get_snapshot_changes(import_snapshot) == {
+        'title': True,
+        'description': False
+    }

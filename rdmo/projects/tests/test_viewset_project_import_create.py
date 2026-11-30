@@ -4,6 +4,7 @@ from pathlib import Path
 import pytest
 
 from django.core.files.uploadedfile import SimpleUploadedFile
+from django.template.defaultfilters import filesizeformat
 from django.urls import reverse
 
 from rdmo.projects.models import Project
@@ -34,7 +35,9 @@ urlnames = {
     'upload': 'v1-projects:project-create-upload',
 }
 
-xml_file = 'testing/xml/project.xml'
+xml_file = 'testing/xml/projects/project.xml'
+xml_file_with_file = 'testing/xml/projects/file.xml'
+media_file = 'testing/media/projects/1/values/240/test.txt'
 
 
 @pytest.mark.parametrize('username', users)
@@ -226,11 +229,12 @@ def test_import_get_preview(db, client, login, tmp_path):
     assert data['file_name'] == 'project.xml'
     assert data['current'] is None
     assert all(snapshot['current'] is None for snapshot in data['snapshots'])
+    assert all(snapshot['changed']['title'] for snapshot in data['snapshots'])
 
     values = data['values'] + [value for snapshot in data['snapshots'] for value in snapshot['values']]
     assert values
     assert all(value['current'] is None for value in values)
-    assert all('value_and_unit' in value for value in values)
+    assert all('value_display' in value for value in values)
     assert any(value['question'] for value in values)
 
 def test_upload_post_no_file(db, client, login):
@@ -262,3 +266,58 @@ def test_upload_post_restricted(db, client, login, settings):
         response = client.post(url, {'uploaded_file': fp})
 
     assert response.status_code == 403
+
+
+def test_import_get_preview_file(db, client, login, tmp_path):
+    login('user')
+
+    tmp_file_name = shutil.copy(xml_file_with_file, tmp_path)
+
+    session = client.session
+    session['project_imports.xml.file_name'] = 'file.xml'
+    session['project_imports.xml.tmp_file_name'] = str(tmp_file_name)
+    session.save()
+
+    url = reverse(urlnames['import'], args=['xml'])
+    response = client.get(url)
+
+    assert response.status_code == 200
+    data = response.json()
+
+    # the file contains a title, a description and a catalog, which are all new
+    assert data['changed'] == {'title': True, 'description': True, 'catalog': True}
+
+    # the imported file is shown with its name, and since there is no current value, the value is changed
+    assert len(data['values']) == 1
+    value = data['values'][0]
+    assert value['file_name'] == 'test.txt'
+    assert value['value_display'] == f'test.txt ({filesizeformat(891)})'
+    assert value['current'] is None
+    assert value['changed'] is True
+
+
+def test_import_post_submit_file(db, client, files, login, tmp_path):
+    login('user')
+
+    tmp_file_name = shutil.copy(xml_file_with_file, tmp_path)
+
+    session = client.session
+    session['project_imports.xml.tmp_file_name'] = str(tmp_file_name)
+    session.save()
+
+    project_count = Project.objects.count()
+
+    url = reverse(urlnames['import'], args=['xml'])
+    response = client.post(url, {'fields': ['title', 'catalog', 'values.0']})
+
+    assert response.status_code == 200
+    assert Project.objects.count() == project_count + 1
+
+    # the new project contains the value with the imported file
+    project = Project.objects.order_by('-id').first()
+    assert response.json() == {'redirect_url': reverse('project', args=[project.id])}
+    assert project.values.count() == 1
+    value = project.values.get()
+    assert value.file_name == 'test.txt'
+    with value.file.open('rb') as fp:
+        assert fp.read() == Path(media_file).read_bytes()

@@ -5,6 +5,7 @@ from pathlib import Path
 from django.conf import settings
 from django.contrib.sites.models import Site
 from django.core.exceptions import ObjectDoesNotExist
+from django.template.defaultfilters import filesizeformat
 from django.template.loader import render_to_string
 from django.urls import reverse
 from django.utils.timezone import now
@@ -21,6 +22,21 @@ def get_value_path(project, snapshot=None):
         return Path('projects') / str(project.id) / 'values'
     else:
         return Path('projects') / str(project.id) / 'snapshots' / str(snapshot.id) / 'values'
+
+
+def get_value_display(value, file_name, file):
+    # like Value.value_and_unit, but files are shown with their size, since the files are compared by their
+    # name and size (see imports.utils.file_has_changed), the order is the same as in Value.value (option, file,
+    # text), note that a File without a name is falsy, so it needs to be compared with None
+    if value.option is None and file is not None:
+        try:
+            display = f'{file_name} ({filesizeformat(file.size)})'
+        except OSError:
+            display = file_name  # the file is missing in the storage
+
+        return f'{display} {value.unit}' if value.unit else display
+
+    return str(value.value_and_unit)
 
 
 def render_attachments(request, project, data):
