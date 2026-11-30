@@ -25,6 +25,15 @@ class Import(Plugin):
         self.project = None
         self.now = now()
 
+    def render(self):
+        raise NotImplementedError
+
+    def submit(self):
+        raise NotImplementedError
+
+    def check(self):
+        raise NotImplementedError
+
     def cleanup(self):
         if self.tmp_file_name:
             Path(self.tmp_file_name).unlink(missing_ok=True)

@@ -9,3 +9,9 @@ class Export(Plugin):
 
         self.project = project
         self.snapshot = snapshot
+
+    def render(self):
+        raise NotImplementedError
+
+    def submit(self):
+        raise NotImplementedError
