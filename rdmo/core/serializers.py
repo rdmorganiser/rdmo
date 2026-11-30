@@ -166,7 +166,8 @@ class ThroughModelSerializerMixin:
                 continue
 
             for parent in parents:
-                order = (getattr(parent, through_name).aggregate(order=Max('order')).get('order') or 0) + 1
+                max_order = getattr(parent, through_name).aggregate(order=Max('order'))['order']
+                order = 0 if max_order is None else max_order + 1
                 through_model(**{
                     source_name: parent,
                     target_name: instance,
