@@ -1,4 +1,3 @@
-from django.conf import settings
 from django.db import models
 
 from rest_framework.decorators import action
@@ -12,6 +11,7 @@ from rdmo.conditions.prefetch import condition_prefetch
 from rdmo.core.exports import XMLResponse
 from rdmo.core.filters import SearchFilter
 from rdmo.core.permissions import HasModelPermission, HasObjectPermission
+from rdmo.core.plugins import get_plugins
 from rdmo.core.utils import is_truthy, render_to_format
 from rdmo.core.views import ChoicesViewSet
 from rdmo.domain.utils import get_attribute_map
@@ -197,4 +197,6 @@ class AdditionalInputsViewSet(ChoicesViewSet):
 
 class ProviderViewSet(ChoicesViewSet):
     permission_classes = (IsAuthenticated, )
-    queryset = settings.OPTIONSET_PROVIDERS
+
+    def get_queryset(self):
+        return [(key, plugin.label) for key, plugin in get_plugins('OPTIONSET_PROVIDERS').items()]

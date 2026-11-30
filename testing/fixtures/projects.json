@@ -27,7 +27,7 @@
     "fields": {
       "project": 1,
       "title": "",
-      "provider_key": "simple"
+      "provider_key": "oauth"
     }
   },
   {
@@ -36,7 +36,7 @@
     "fields": {
       "project": 2,
       "title": "",
-      "provider_key": "simple"
+      "provider_key": "oauth"
     }
   },
   {

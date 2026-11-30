@@ -1,0 +1,40 @@
+from django.utils.translation import gettext_lazy as _
+
+from rdmo.core.exports import prettify_xml
+from rdmo.core.plugins import PluginResponse
+
+from ...renderers import XMLRenderer
+from ...serializers.exports import ProjectSerializer, SnapshotSerializer
+from . import Export
+
+
+class XMLExportMixin:
+    def get_serialiser(self):
+        if self.project:
+            return ProjectSerializer(self.project)
+        else:
+            return SnapshotSerializer(self.snapshot)
+
+    def get_filename(self):
+        title = self.project.title if self.project else self.snapshot.title
+        return f'{title}.xml'
+
+
+class XMLExport(XMLExportMixin, Export):
+    label = _('RDMO XML')
+    description = _('Export the project including its snapshots as an RDMO XML file, '
+                    'which can be imported into this or another RDMO instance.')
+    download = True
+
+    @property
+    def response(self):
+        return PluginResponse(self)
+
+    def render(self):
+        serializer = self.get_serialiser()
+        xml = XMLRenderer().render(serializer.data)
+        return self.response.http(
+            prettify_xml(xml),
+            content_type='application/xml',
+            filename=self.get_filename()
+        )

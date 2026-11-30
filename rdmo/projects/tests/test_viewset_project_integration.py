@@ -96,7 +96,7 @@ def test_create(db, client, username, password, project_id):
     url = reverse(urlnames['list'], args=[project_id])
     data = {
         'title': f'Integration {username} {project_id}',
-        'provider_key': 'simple',
+        'provider_key': 'oauth',
         'options': [
             {
                 'key': 'project_url',
@@ -150,7 +150,7 @@ def test_create_error2(db, client, username, password, project_id):
     url = reverse(urlnames['list'], args=[project_id])
     data = {
         'title': f'Integration {username} {project_id}',
-        'provider_key': 'simple',
+        'provider_key': 'oauth',
         'options': [
             {
                 'key': 'project_url',
@@ -177,7 +177,7 @@ def test_create_error3(db, client, username, password, project_id):
     url = reverse(urlnames['list'], args=[project_id])
     data = {
         'title': f'Integration {username} {project_id}',
-        'provider_key': 'simple',
+        'provider_key': 'oauth',
         'options': [
             {
                 'key': 'project_url',
@@ -210,7 +210,7 @@ def test_update(db, client, username, password, project_id, integration_id):
     url = reverse(urlnames['detail'], args=[project_id, integration_id])
     data = {
         'title': f'Integration {username} {project_id}-{integration_id}',
-        'provider_key': 'simple',
+        'provider_key': 'oauth',
         'options': [
             {
                 'key': 'project_url',

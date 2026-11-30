@@ -39,7 +39,10 @@ class Integration(models.Model):
 
     @property
     def provider(self):
-        return get_plugin('PROJECT_ISSUE_PROVIDERS', self.provider_key)
+        return self.get_provider()
+
+    def get_provider(self, request=None):
+        return get_plugin('PROJECT_ISSUE_PROVIDERS', self.provider_key, request=request, integration=self)
 
     def get_option_value(self, key):
         try:

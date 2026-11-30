@@ -1,0 +1,400 @@
+from django.conf import settings
+from django.contrib.sites.models import Site
+from django.core.exceptions import ValidationError as DjangoValidationError
+from django.db import transaction
+from django.http import Http404
+from django.utils.translation import gettext_lazy as _
+
+from rest_framework.exceptions import ValidationError
+
+from rdmo.core.imports import handle_uploaded_file
+from rdmo.core.plugins import get_plugin, get_plugins
+from rdmo.core.utils import human2bytes
+
+from ..models import Membership, Project, Snapshot, Value
+from ..validators import ValueTypeValidator
+
+
+def handle_import(request, plugin_key, current_project=None):
+    plugin = get_plugin('PROJECT_IMPORTS', plugin_key, request=request, current_project=current_project)
+    if plugin is None:
+        raise Http404
+
+    if not (plugin.create if current_project is None else plugin.update):
+        raise Http404
+
+    if request.method == 'GET':
+        if not hasattr(plugin, 'render'):
+            raise Http404
+
+        return plugin.render()
+    else:
+        if not hasattr(plugin, 'submit'):
+            raise Http404
+
+        return plugin.submit()
+
+
+def handle_upload(request, current_project=None):
+    try:
+        uploaded_file = request.FILES['uploaded_file']
+    except KeyError as e:
+        raise ValidationError({'uploaded_file': [_('This field may not be blank.')]}) from e
+
+    tmp_file_name = handle_uploaded_file(uploaded_file)
+
+    plugin = find_import_plugin(request, uploaded_file.name, tmp_file_name, current_project)
+    if plugin is None:
+        raise ValidationError({'uploaded_file': [_('Files of this type cannot be imported.')]})
+
+    if not hasattr(plugin, 'render'):
+        raise Http404
+
+    return plugin.render()
+
+
+def find_import_plugin(request, file_name, tmp_file_name, current_project=None):
+    plugins = get_plugins(
+        'PROJECT_IMPORTS',
+        request=request,
+        current_project=current_project,
+        file_name=file_name,
+        tmp_file_name=tmp_file_name
+    )
+    for plugin in plugins.values():
+        if (
+            plugin.upload
+            and (plugin.create if current_project is None else plugin.update)
+            and plugin.check()
+        ):
+            return plugin
+
+
+def get_imports():
+    return {
+        key: {
+            'label': plugin.label,
+            'description': plugin.description,
+            'create': plugin.create,
+            'update': plugin.update,
+            'upload': plugin.upload,
+            'accept': plugin.accept,
+        }
+        for key, plugin in get_plugins('PROJECT_IMPORTS').items()
+    }
+
+
+def fetch_catalog(project):
+    if project.catalog is None:
+        return
+
+    # map the attributes to the questions of the catalog, if there are several questions
+    # for an attribute, the first one is used
+    project.catalog.prefetch_elements()
+    questions = {}
+    for question in project.catalog.questions:
+        if question.attribute_id is not None:
+            questions.setdefault(question.attribute_id, question)
+
+    # add the question to each (unsaved) value of the project
+    for value in project._values:
+        value._question = questions.get(value.attribute_id)
+
+    # add the question to each (unsaved) value of the snapshots
+    for snapshot in project._snapshots:
+        for value in snapshot._values:
+            value._question = questions.get(value.attribute_id)
+
+
+def fetch_current_project(project, current_project):
+    if current_project is None:
+        return
+
+    # add the current project to the (unsaved) project, and the current values to its values
+    project._current = current_project
+    fetch_current_values(project._values, current_project)
+    fetch_current_snapshots(project._snapshots, current_project)
+
+
+def fetch_current_snapshots(snapshots, current_project):
+    # match the snapshots by their index, the export uses the default ordering of the snapshots as well
+    current_snapshots = list(current_project.snapshots.all())
+
+    # add the matching current snapshot to each (unsaved) snapshot, or None if there is no such snapshot,
+    # and the current values of this snapshot to its values
+    for snapshot in snapshots:
+        if snapshot._index < len(current_snapshots):
+            current_snapshot = current_snapshots[snapshot._index]
+            snapshot._current = current_snapshot
+            fetch_current_values(snapshot._values, current_project, snapshot=current_snapshot)
+        else:
+            snapshot._current = None
+
+
+def fetch_current_values(values, current_project, snapshot=None):
+    # map the values of the current project to their attribute/set_prefix/set_index/collection_index
+    current_values = {
+        (value.attribute_id, value.set_prefix, value.set_index, value.collection_index): value
+        for value in current_project.values.filter(snapshot=snapshot).select_related('attribute', 'option')
+    }
+
+    # add the matching current value to each (unsaved) value, or None if there is no such value
+    for value in values:
+        if value.attribute_id is not None:
+            value._current = current_values.get(
+                (value.attribute_id, value.set_prefix, value.set_index, value.collection_index)
+            )
+
+
+def is_included(include, field):
+    return include is None or field in include
+
+
+def validate_project(import_project, current_project=None, include=None):
+    # validates the project as it would be saved by save_project with the same arguments, the errors
+    # are added to the imported instances, returns True if the project is valid
+    if include is not None:
+        include = set(include)
+
+    import_project._errors = getattr(import_project, '_errors', {})
+
+    # errors which were added by the plugin make the project invalid, if their field is included
+    valid = not any(
+        messages and (key == 'non_field_errors' or is_included(include, key))
+        for key, messages in import_project._errors.items()
+    )
+
+    # the project needs a title, either imported or from the current project
+    title = import_project.title if is_included(include, 'title') else getattr(current_project, 'title', '')
+    if not title:
+        import_project._errors.setdefault('title', []).append(_('The project needs a title.'))
+        valid = False
+
+    # the project needs a catalog, either imported or from the current project
+    catalog = (
+        import_project.catalog if is_included(include, 'catalog')
+        else getattr(current_project, 'catalog', None)
+    )
+    if catalog is None:
+        import_project._errors.setdefault('catalog', []).append(_('The project needs a catalog.'))
+        valid = False
+
+    # the file size of the project after the import, only the values of the project count for the quota
+    file_size = current_project.file_size if current_project else 0
+
+    values = getattr(import_project, '_values', [])
+    for index, import_value in enumerate(values):
+        if is_included(include, f'values.{index}'):
+            valid = validate_value(import_value) and valid
+
+            if import_value.attribute is not None and import_value._file:
+                file_size += import_value._file.size
+
+                # the file of the current value is replaced
+                current_value = getattr(import_value, '_current', None)
+                if current_value is not None and current_value.file:
+                    file_size -= current_value.file.size
+
+    snapshots = getattr(import_project, '_snapshots', [])
+    for index, import_snapshot in enumerate(snapshots):
+        valid = validate_snapshot(import_snapshot, f'snapshots.{index}', include) and valid
+
+    if file_size > human2bytes(settings.PROJECT_FILE_QUOTA):
+        import_project._errors.setdefault('non_field_errors', []).append(
+            _('The file quota for this project would be exceeded.')
+        )
+        valid = False
+
+    return valid
+
+
+def validate_snapshot(import_snapshot, field, include=None):
+    current_snapshot = getattr(import_snapshot, '_current', None)
+
+    # a new snapshot is only created, if at least one of its fields is included (see save_snapshot)
+    if current_snapshot is None and include is not None and not any(
+        included_field.startswith(f'{field}.') for included_field in include
+    ):
+        return True
+
+    import_snapshot._errors = getattr(import_snapshot, '_errors', {})
+
+    # errors which were added by the plugin make the snapshot invalid, if their field is included
+    valid = not any(
+        messages and (key == 'non_field_errors' or is_included(include, f'{field}.{key}'))
+        for key, messages in import_snapshot._errors.items()
+    )
+
+    # the snapshot needs a title, either imported or from the current snapshot
+    title = (
+        import_snapshot.title if is_included(include, f'{field}.title')
+        else getattr(current_snapshot, 'title', '')
+    )
+    if not title:
+        import_snapshot._errors.setdefault('title', []).append(_('The snapshot needs a title.'))
+        valid = False
+
+    values = getattr(import_snapshot, '_values', [])
+    for index, import_value in enumerate(values):
+        if is_included(include, f'{field}.values.{index}'):
+            valid = validate_value(import_value) and valid
+
+    return valid
+
+
+def validate_value(import_value):
+    if import_value.attribute is None:
+        return True  # values for attributes, which are not in the database, are not saved
+
+    import_value._errors = getattr(import_value, '_errors', {})
+
+    # errors which were added by the plugin make the value invalid
+    valid = not any(import_value._errors.values())
+
+    try:
+        ValueTypeValidator().validate(import_value.text, import_value.value_type)
+    except DjangoValidationError as e:
+        import_value._errors.setdefault('text', []).extend(e.messages)
+        valid = False
+
+    return valid
+
+
+@transaction.atomic
+def save_project(
+    import_project,
+    current_project=None,
+    site=None,
+    owners=None,
+    managers=None,
+    authors=None,
+    guests=None,
+    include=None,
+):
+    # include contains the ids of the checked fields in the import preview, e.g. "title", "values.0",
+    # "snapshots.0.title" or "snapshots.0.values.1", only these fields are copied from the imported
+    # project to the current project (or a new project), all other fields keep their current state,
+    # if include is not set, all fields are imported
+    if import_project.pk is not None:
+        raise RuntimeError(f'Imported project {import_project.pk} is already saved.')
+
+    if include is not None:
+        include = set(include)
+
+    if current_project is None:
+        project = Project(created=import_project.created, site=site or Site.objects.get_current())
+    else:
+        project = current_project
+
+    for field in ('title', 'description', 'catalog'):
+        if is_included(include, field):
+            setattr(project, field, getattr(import_project, field))
+
+    # save the project
+    project.save()
+
+    # add the members to a new project
+    if current_project is None:
+        for role, users in (('owner', owners), ('manager', managers), ('author', authors), ('guest', guests)):
+            for user in users or []:
+                Membership.objects.create(project=project, user=user, role=role)
+
+    # loop over project._values and import the values (if they are included)
+    values = getattr(import_project, '_values', [])
+    for index, import_value in enumerate(values):
+        if is_included(include, f'values.{index}'):
+            save_value(import_value, project)
+
+    # loop over project._snapshots import the snapshots and their values (if they are included)
+    snapshots = getattr(import_project, '_snapshots', [])
+    for index, import_snapshot in enumerate(snapshots):
+        save_snapshot(import_snapshot, f'snapshots.{index}', project, include)
+
+    return project
+
+
+@transaction.atomic
+def save_snapshot(import_snapshot, field, project, include=None):
+    if import_snapshot.pk is not None:
+        raise RuntimeError(f'Imported snapshot {import_snapshot.pk} is already saved.')
+
+    current_snapshot = getattr(import_snapshot, '_current', None)
+
+    # a new snapshot is only created, if at least one of its fields is included
+    if current_snapshot is None and include is not None and not any(
+        included_field.startswith(f'{field}.') for included_field in include
+    ):
+        return
+
+    if current_snapshot is None:
+        snapshot = Snapshot(project=project, created=import_snapshot.created)
+    else:
+        if current_snapshot.pk is None or current_snapshot.project_id != project.id:
+            raise RuntimeError(f'Current snapshot {current_snapshot.pk} does not match the imported snapshot.')
+
+        snapshot = current_snapshot
+
+    for name in ('title', 'description'):
+        if is_included(include, f'{field}.{name}'):
+            setattr(snapshot, name, getattr(import_snapshot, name))
+
+    # save the snapshot, but do not copy the current values of the project
+    snapshot.save(copy_values=False)
+
+    # loop over snapshot._values and import the values (if they are included)
+    values = getattr(import_snapshot, '_values', [])
+    for index, import_value in enumerate(values):
+        if is_included(include, f'{field}.values.{index}'):
+            save_value(import_value, project, snapshot)
+
+
+def save_value(import_value, project, snapshot=None):
+    if import_value.pk is not None:
+        raise RuntimeError(f'Imported value {import_value.pk} is already saved.')
+
+    if import_value.attribute is None:
+        return  # skip values for attributes, which are not in the database
+
+    current_value = getattr(import_value, '_current', None)
+
+    if current_value is None:
+        value = Value(
+            project=project,
+            snapshot=snapshot,
+            attribute=import_value.attribute,
+            set_prefix=import_value.set_prefix,
+            set_index=import_value.set_index,
+            collection_index=import_value.collection_index,
+            created=import_value.created
+        )
+    else:
+        if (
+            current_value.pk is None
+            or current_value.project_id != project.id
+            or current_value.snapshot_id != (snapshot.id if snapshot else None)
+            or current_value.attribute_id != import_value.attribute_id
+            or current_value.set_prefix != import_value.set_prefix
+            or current_value.set_index != import_value.set_index
+            or current_value.collection_index != import_value.collection_index
+        ):
+            raise RuntimeError(f'Current value {current_value.pk} does not match the imported value.')
+
+        value = current_value
+
+    value.set_collection = import_value.set_collection
+    value.text = import_value.text
+    value.option = import_value.option
+    value.external_id = import_value.external_id
+    value.value_type = import_value.value_type
+    value.unit = import_value.unit
+
+    # save the value
+    value.save()
+
+    # import the file, note that the file operations are not part of the database transaction
+    # of save_project or save_snapshot: if the import fails, deleted files are not restored
+    # and new files are not removed
+    if import_value._file:
+        if current_value is not None:
+            value.file.delete()
+        value.copy_file(import_value._file_name, import_value._file)

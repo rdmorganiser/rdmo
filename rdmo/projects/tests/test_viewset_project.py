@@ -58,8 +58,6 @@ urlnames = {
     'navigation': 'v1-projects:project-navigation',
     'options': 'v1-projects:project-options',
     'resolve': 'v1-projects:project-resolve',
-    'upload_accept': 'v1-projects:project-upload-accept',
-    'imports': 'v1-projects:project-imports',
     'providers': 'v1-projects:project-providers',
 }
 
@@ -854,7 +852,7 @@ def test_options(db, client, username, password):
 
 
 def test_options_text_and_help(db, client, mocker):
-    mocker.patch('rdmo.options.providers.SimpleProvider.get_options', return_value=[
+    mocker.patch('plugins.options.providers.SimpleProvider.get_options', return_value=[
         {
             'id': 'simple_1',
             'text': 'Simple answer 1'
@@ -877,37 +875,6 @@ def test_options_text_and_help(db, client, mocker):
 
 
 @pytest.mark.parametrize('username,password', users)
-def test_upload_accept(db, client, username, password):
-    client.login(username=username, password=password)
-
-    url = reverse(urlnames['upload_accept'])
-    response = client.get(url)
-
-    if password:
-        assert response.status_code == 200
-        assert response.json() == {
-            'application/xml': ['.xml']
-        }
-    else:
-        assert response.status_code == 401
-
-
-@pytest.mark.parametrize('username,password', users)
-def test_imports(db, client, username, password):
-    client.login(username=username, password=password)
-
-    url = reverse(urlnames['imports'])
-    response = client.get(url)
-
-    if password:
-        assert response.status_code == 200
-        assert len(response.json()) == 1
-        assert response.json()[0]['key'] == 'url'
-    else:
-        assert response.status_code == 401
-
-
-@pytest.mark.parametrize('username,password', users)
 def test_providers(db, client, username, password):
     client.login(username=username, password=password)
 
@@ -917,7 +884,7 @@ def test_providers(db, client, username, password):
     if password:
         assert response.status_code == 200
         assert len(response.json()) == 1
-        assert response.json()['simple']['add_label']
-        assert response.json()['simple']['description']
+        assert response.json()['oauth']['add_label']
+        assert response.json()['oauth']['description']
     else:
         assert response.status_code == 401
