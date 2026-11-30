@@ -21,10 +21,31 @@ export const isChanged = (currentValue, importedValue) => String(currentValue ??
 // for a value, all messages are shown together, since there is only one field for each value
 export const getMessages = (messages) => Object.values(messages ?? {}).flat()
 
-// a value is only shown, if it can be imported and if it changes the current value
-// (or if there are warnings or errors for it)
-export const isShown = (value) => isImportable(value) && (
-  isChanged(value.current?.value_and_unit, value.value_and_unit) ||
-  !isEmpty(getMessages(value.warnings)) ||
-  !isEmpty(getMessages(value.errors))
+// a field is only shown, if it changes the current value (or if there are warnings or errors for it)
+export const showField = (currentValue, importedValue, warnings, errors) => (
+  isChanged(currentValue, importedValue) || !isEmpty(warnings) || !isEmpty(errors)
+)
+
+// a value is only shown, if it can be imported and if it is shown as a field
+export const showValue = (value) => isImportable(value) && showField(
+  value.current?.value_and_unit,
+  value.value_and_unit,
+  getMessages(value.warnings),
+  getMessages(value.errors)
+)
+
+// the project section is only shown, if at least one of its fields is shown
+export const showProject = (project) => (
+  showField(
+    project.current?.title, project.title,
+    project.warnings?.title, project.errors?.title
+  ) ||
+  showField(
+    project.current?.description, project.description,
+    project.warnings?.description, project.errors?.description
+  ) ||
+  showField(
+    project.current?.catalog?.title, project.catalog?.title,
+    project.warnings?.catalog, project.errors?.catalog
+  )
 )

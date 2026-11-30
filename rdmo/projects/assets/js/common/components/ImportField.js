@@ -1,9 +1,8 @@
 import React from 'react'
 import PropTypes from 'prop-types'
 import ReactDiffViewer, { DiffMethod } from 'react-diff-viewer-continued'
-import { isEmpty } from 'lodash'
 
-import { isChanged } from '../utils/import'
+import { showField } from '../utils/import'
 
 const styles = {
   variables: {
@@ -31,7 +30,7 @@ const styles = {
 
 const ImportField = ({ id, label, currentValue, importedValue, warnings = [], errors = [] }) => {
   // if nothing changes, nothing is shown, unless there are warnings or errors for this field
-  if (!isChanged(currentValue, importedValue) && isEmpty(warnings) && isEmpty(errors)) {
+  if (!showField(currentValue, importedValue, warnings, errors)) {
     return null
   }
 

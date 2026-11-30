@@ -3,7 +3,7 @@ import PropTypes from 'prop-types'
 import { useSelector } from 'react-redux'
 import { isEmpty } from 'lodash'
 
-import { getMessages, isImportable, isShown } from '../utils/import'
+import { getMessages, isImportable, showProject, showValue } from '../utils/import'
 
 import ImportField from './ImportField'
 
@@ -106,30 +106,38 @@ const ImportPreview = ({ project, onSubmit }) => {
       <div className="card-body">
         <div className="d-flex flex-column gap-3">
           <h2 className="mb-0">{gettext('Project')}</h2>
-          <ImportField
-            id="title"
-            label={gettext('Title')}
-            currentValue={project.current?.title}
-            importedValue={project.title}
-            warnings={project.warnings?.title}
-            errors={project.errors?.title}
-          />
-          <ImportField
-            id="description"
-            label={gettext('Description')}
-            currentValue={project.current?.description}
-            importedValue={project.description}
-            warnings={project.warnings?.description}
-            errors={project.errors?.description}
-          />
-          <ImportField
-            id="catalog"
-            label={gettext('Catalog')}
-            currentValue={project.current?.catalog?.title}
-            importedValue={project.catalog?.title}
-            warnings={project.warnings?.catalog}
-            errors={project.errors?.catalog}
-          />
+          {
+            showProject(project) ? (
+              <>
+                <ImportField
+                  id="title"
+                  label={gettext('Title')}
+                  currentValue={project.current?.title}
+                  importedValue={project.title}
+                  warnings={project.warnings?.title}
+                  errors={project.errors?.title}
+                />
+                <ImportField
+                  id="description"
+                  label={gettext('Description')}
+                  currentValue={project.current?.description}
+                  importedValue={project.description}
+                  warnings={project.warnings?.description}
+                  errors={project.errors?.description}
+                />
+                <ImportField
+                  id="catalog"
+                  label={gettext('Catalog')}
+                  currentValue={project.current?.catalog?.title}
+                  importedValue={project.catalog?.title}
+                  warnings={project.warnings?.catalog}
+                  errors={project.errors?.catalog}
+                />
+              </>
+            ) : (
+              <p className="help-text mb-0">{gettext('There is no project information to import.')}</p>
+            )
+          }
         </div>
       </div>
 
@@ -137,8 +145,8 @@ const ImportPreview = ({ project, onSubmit }) => {
         <div className="d-flex flex-column gap-3">
           <h2 className="mb-0">{gettext('Values')}</h2>
           {
-            isEmpty(project.values.filter(isShown)) ? (
-              <p className="text-muted">{gettext('There are no values.')}</p>
+            isEmpty(project.values.filter(showValue)) ? (
+              <p className="help-text mb-0">{gettext('There are no values to import.')}</p>
             ) : (
               // the index of the value in the full list is used for the id, to be found on the server
               project.values.map((value, index) => isImportable(value) && (
@@ -180,8 +188,8 @@ const ImportPreview = ({ project, onSubmit }) => {
               />
               <h3 className="mb-0">{gettext('Values')}</h3>
               {
-                isEmpty(snapshot.values.filter(isShown)) ? (
-                  <p className="text-muted mb-0">{gettext('There are no values.')}</p>
+                isEmpty(snapshot.values.filter(showValue)) ? (
+                  <p className="help-text mb-0">{gettext('There are no values to import.')}</p>
                 ) : (
                   snapshot.values.map((value, index) => isImportable(value) && (
                     <ImportField
