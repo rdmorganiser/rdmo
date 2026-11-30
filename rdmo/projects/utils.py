@@ -12,7 +12,7 @@ from django.utils.timezone import now
 
 from rdmo.core.mail import send_mail
 from rdmo.core.plugins import get_plugins
-from rdmo.core.utils import remove_double_newlines, render_to_format
+from rdmo.core.utils import markdown2html, remove_double_newlines, render_to_format
 
 logger = logging.getLogger(__name__)
 
@@ -33,6 +33,21 @@ def get_answer_tree_verbose(include_answers=False, include_help=False):
         verbose = (*verbose, 'help')
 
     return verbose
+
+def flatten_catalog_nodes(node, include_help=False):
+    fields = ('title', 'text')
+    if include_help:
+        fields = (*fields, 'help')
+
+    yield {
+        'model': f"questions.{node.__class__.__name__.lower()}",
+        **{field: markdown2html(getattr(node, field)) for field in fields if hasattr(node, field)}
+    }
+
+    if hasattr(node, "elements"):
+        for child_node in node.elements:
+            yield from flatten_catalog_nodes(child_node, include_help)
+
 
 def flatten_answer_tree_data(node, prefix=''):
     # compute flat list of nodes from tree, ordered by depth-first-traversal
