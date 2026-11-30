@@ -89,26 +89,17 @@ class Project(MPTTModel, Model):
         return reverse('project', kwargs={'pk': self.pk})
 
     def save(self, *args, update_fields=None, **kwargs):
-        if update_fields is not None:
-            update_fields = set(update_fields)
-            # An empty update_fields should skip the save. MPTT can expand it and persist pending changes.
-            if not update_fields:
-                return
-
         # ensure that the project hierarchy is not disturbed
         if self.id and self.parent in self.get_descendants(include_self=True):
             raise RuntimeError('A project may not be moved to be a child of itself or one of its descendants.')
 
         self._catalog_changed = False
-        if self.id is not None and (update_fields is None or update_fields & {'catalog', 'catalog_id'}):
+        if update_fields is None and self.id is not None:
             self._catalog_changed = Project.objects.filter(id=self.id).exclude(catalog_id=self.catalog_id).exists()
 
         if self._catalog_changed:
             self.progress_count = None
             self.progress_total = None
-            if update_fields is not None:
-                # Persist the cache reset alongside the catalog change in partial saves.
-                update_fields.update(('progress_count', 'progress_total'))
 
         super().save(*args, update_fields=update_fields, **kwargs)
 

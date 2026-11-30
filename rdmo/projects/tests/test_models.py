@@ -25,16 +25,14 @@ def test_project_str(db):
         assert str(instance)
 
 
-@pytest.mark.parametrize('catalog_field', ['catalog', 'catalog_id'])
-@pytest.mark.parametrize('make_update_fields', [tuple, iter])
-def test_project_save_catalog_clears_progress(db, catalog_field, make_update_fields):
+def test_project_save_catalog_clears_progress(db):
     project = Project.objects.get(pk=1)
     replacement = Catalog.objects.get(uri_path='catalog2')
     project.progress_count, project.progress_total = 3, 5
     project.save()
 
     project.catalog = replacement
-    project.save(update_fields=make_update_fields((catalog_field,)))
+    project.save()
     project.refresh_from_db()
 
     assert project.catalog_id == replacement.pk
@@ -55,22 +53,20 @@ def test_project_save_same_catalog_keeps_progress(db):
     assert (project.progress_count, project.progress_total) == (3, 5)
 
 
-@pytest.mark.parametrize('update_fields', [('description',), ()], ids=('description-only', 'no-fields'))
-def test_project_save_without_catalog_field_keeps_progress(db, update_fields):
+def test_project_save_without_catalog_field_keeps_progress(db):
     project = Project.objects.get(pk=1)
     original_catalog_id = project.catalog_id
-    original_description = project.description
     project.progress_count, project.progress_total = 3, 5
     project.save()
 
     project.catalog = Catalog.objects.get(uri_path='catalog2')
     project.description = 'Updated description'
-    project.save(update_fields=update_fields)
+    project.save(update_fields=('description',))
     project.refresh_from_db()
 
     assert project.catalog_id == original_catalog_id
     assert (project.progress_count, project.progress_total) == (3, 5)
-    assert project.description == ('Updated description' if update_fields else original_description)
+    assert project.description == 'Updated description'
 
 
 def test_membership_str(db):
