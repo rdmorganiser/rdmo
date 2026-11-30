@@ -1,14 +1,18 @@
 import React from 'react'
 import PropTypes from 'prop-types'
+import { useDebouncedCallback } from 'use-debounce'
 
 const SearchField = ({ value, onChange, onSearch, placeholder }) => {
+  const debouncedSearch = useDebouncedCallback(onSearch, 500)
 
   const handleSearch = () => {
+    debouncedSearch.cancel()
     onSearch(value)
   }
 
   const handleChange = (newValue) => {
     onChange(newValue)
+    debouncedSearch(newValue)
   }
 
   const handleButtonClick = () => {
@@ -37,9 +41,6 @@ const SearchField = ({ value, onChange, onSearch, placeholder }) => {
         type="button" className="btn btn-light btn-reset border" onClick={handleButtonClick}
         title={gettext('Reset')} aria-label={gettext('Reset')}>
         <span className="bi bi-x"></span>
-      </button>
-      <button type="button" className="btn btn-primary" onClick={handleSearch}>
-        {gettext('Search')}
       </button>
     </div>
   )
