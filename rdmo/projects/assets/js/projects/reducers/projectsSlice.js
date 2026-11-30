@@ -21,7 +21,7 @@ const projectsSlice = createSlice({
   name: 'projects',
   initialState,
   reducers: {
-    invalidateProjectPageRequests(state) {
+    incrementResultsListNumber(state) {
       state.resultsListNumber += 1
     },
     fetchProjectsInit: clearErrors,

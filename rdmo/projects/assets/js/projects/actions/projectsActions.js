@@ -15,7 +15,7 @@ export function fetchProjects(pageReset = true) {
   return function (dispatch, getState) {
     if (pageReset === true) {
       dispatch(configActions.updateConfig('params.page', '1'))
-      dispatch(actions.invalidateProjectPageRequests())
+      dispatch(actions.incrementResultsListNumber())
     }
     const { config, projects } = getState()
     const { params, myProjects } = config
