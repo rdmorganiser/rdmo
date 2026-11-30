@@ -93,13 +93,17 @@ class Project(MPTTModel, Model):
         if self.id and self.parent in self.get_descendants(include_self=True):
             raise RuntimeError('A project may not be moved to be a child of itself or one of its descendants.')
 
-        self._catalog_changed = False
-        if update_fields is None and self.id is not None:
-            self._catalog_changed = Project.objects.filter(id=self.id).exclude(catalog_id=self.catalog_id).exists()
+        self._catalog_changed = (
+            self.id is not None
+            and (update_fields is None or not {'catalog', 'catalog_id'}.isdisjoint(update_fields))
+            and Project.objects.filter(id=self.id).exclude(catalog_id=self.catalog_id).exists()
+        )
 
         if self._catalog_changed:
             self.progress_count = None
             self.progress_total = None
+            if update_fields is not None:
+                update_fields = {*update_fields, 'progress_count', 'progress_total'}
 
         super().save(*args, update_fields=update_fields, **kwargs)
 
