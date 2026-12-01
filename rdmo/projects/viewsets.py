@@ -609,7 +609,9 @@ class ProjectViewSet(ModelViewSet):
         include_help = is_truthy(request.GET.get('include_help'))
         include_answers = is_truthy(request.GET.get('include_answers'))
 
-        if include_answers:
+        if not project.catalog:
+            nodes = []
+        elif include_answers:
             nodes = flatten_answer_tree_data(
                 project.get_answer_tree(snapshot=snapshot,
                     verbose=get_answer_tree_verbose(include_answers=include_answers, include_help=include_help)))
@@ -656,7 +658,9 @@ class ProjectViewSet(ModelViewSet):
         include_help = is_truthy(request.GET.get('include_help'))
         include_answers = is_truthy(request.GET.get('include_answers'))
 
-        if include_answers:
+        if not project.catalog:
+            nodes = []
+        elif include_answers:
             nodes = flatten_answer_tree_data(
                 project.get_answer_tree(snapshot=snapshot,
                     verbose=get_answer_tree_verbose(include_answers=include_answers, include_help=include_help)))

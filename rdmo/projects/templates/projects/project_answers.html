@@ -1,6 +1,10 @@
 {% load i18n %}
 {% load view_tags %}
 
+{% if not project.catalog %}
+    {% include 'projects/project_view_missing_catalog_info.html' %}
+{% endif %}
+
 {% for node in answer_tree_nodes %}
     {% if node.model %}
         {% if node.model == "questions.catalog" %}
