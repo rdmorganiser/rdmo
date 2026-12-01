@@ -382,8 +382,7 @@ PROJECT_CONTACT_RECIPIENTS = []
 
 PROJECT_EXPORTS = {
     'xml': 'rdmo.projects.exports.XMLExport',
-    'csvcomma': 'rdmo.projects.exports.CSVCommaExport',
-    'csvsemicolon': 'rdmo.projects.exports.CSVSemicolonExport',
+    'csv': 'rdmo.projects.exports.CSVExport',
     'json': 'rdmo.projects.exports.JSONExport',
 }
 

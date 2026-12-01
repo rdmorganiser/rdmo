@@ -63,6 +63,9 @@ class AnswersExportMixin:
 
 
 class CSVExport(AnswersExportMixin, Export):
+    label = _('CSV')
+    description = _('Export the answers of the project as a CSV file.')
+
     delimiter = ','
 
     @property
@@ -87,8 +90,6 @@ class CSVExport(AnswersExportMixin, Export):
 class CSVCommaExport(CSVExport):
     label = _('CSV (comma separated)')
     description = _('Export the answers of the project as a CSV file with comma separated values.')
-
-    delimiter = ','
 
 
 class CSVSemicolonExport(CSVExport):
