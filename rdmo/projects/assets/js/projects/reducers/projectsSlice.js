@@ -27,7 +27,7 @@ const projectsSlice = createSlice({
     fetchProjectsInit: clearErrors,
     fetchProjectsSuccess(state, action) {
       const { projects, shouldConcatenate, resultsListNumber } = action.payload
-      if (shouldConcatenate && resultsListNumber !== state.resultsListNumber) {
+      if (resultsListNumber !== state.resultsListNumber) {
         return
       }
       state.projects = shouldConcatenate ? [...state.projects, ...projects.results] : projects.results

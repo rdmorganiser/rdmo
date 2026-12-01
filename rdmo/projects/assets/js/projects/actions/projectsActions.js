@@ -98,7 +98,9 @@ export function refetchLoadedPages() {
   const pendingId = 'fetchProjects'
 
   return function (dispatch, getState) {
-    const { params, myProjects } = getState().config
+    const { config, projects } = getState()
+    const { params, myProjects } = config
+    const { resultsListNumber } = projects
     const currentPage = parseInt(params?.page ?? '1', 10)
     const baseParams = { ...(params || {}) }
 
@@ -122,7 +124,7 @@ export function refetchLoadedPages() {
           results: responses.flatMap(response => response.results)
         }
 
-        return dispatch(fetchProjectsSuccess(mergedProjects, false))
+        return dispatch(fetchProjectsSuccess(mergedProjects, false, resultsListNumber))
       })
       .catch(error => dispatch(fetchProjectsError(error)))
       .finally(() => dispatch(removeFromPending(pendingId)))
