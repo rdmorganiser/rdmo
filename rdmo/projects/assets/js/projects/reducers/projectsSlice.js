@@ -4,6 +4,7 @@ const initialState = {
   ready: false,
   projects: [],
   errors: [],
+  resultsListNumber: 0,
 }
 
 const clearErrors = state => {
@@ -20,9 +21,15 @@ const projectsSlice = createSlice({
   name: 'projects',
   initialState,
   reducers: {
+    incrementResultsListNumber(state) {
+      state.resultsListNumber += 1
+    },
     fetchProjectsInit: clearErrors,
     fetchProjectsSuccess(state, action) {
-      const { projects, shouldConcatenate } = action.payload
+      const { projects, shouldConcatenate, resultsListNumber } = action.payload
+      if (resultsListNumber !== state.resultsListNumber) {
+        return
+      }
       state.projects = shouldConcatenate ? [...state.projects, ...projects.results] : projects.results
       state.ready = true
       state.projectsCount = projects.count
