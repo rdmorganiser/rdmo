@@ -25,7 +25,7 @@ def get_import_value(file_name=None, file_content=None, **kwargs):
     # like the values created by XMLImport.get_value
     value = Value(**{'text': '', 'external_id': '', 'value_type': 'file', 'unit': '', **kwargs})
     value._file_name = file_name
-    value._file = None if file_content is None else File(io.BytesIO(file_content))
+    value._file = None if file_content is None else File(io.BytesIO(file_content), name=file_name)
     return value
 
 

@@ -27,8 +27,8 @@ def get_value_path(project, snapshot=None):
 def get_value_display(value, file_name, file):
     # like Value.value_and_unit, but files are shown with their size, since the files are compared by their
     # name and size (see imports.utils.file_has_changed), the order is the same as in Value.value (option, file,
-    # text), note that a File without a name is falsy, so it needs to be compared with None
-    if value.option is None and file is not None:
+    # text)
+    if value.option is None and file:
         try:
             display = f'{file_name} ({filesizeformat(file.size)})'
         except OSError:
