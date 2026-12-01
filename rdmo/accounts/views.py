@@ -113,9 +113,10 @@ def terms_of_use_accept(request):
                 return redirect("home")
 
         # If consent was not saved, re-render the form with an error
-        return render(request,
+        return render(
+            request,
             "account/terms_of_use_accept.html",
-            {"form": form},
+            {"has_consented": False, "form": form},
         )
 
     elif request.method == "GET":
