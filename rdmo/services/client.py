@@ -16,7 +16,7 @@ from requests_toolbelt.multipart.encoder import MultipartEncoder
 
 from rdmo.core.plugins import PluginSession
 
-from .exceptions import OauthAuthorizationRequired
+from .exceptions import OauthAuthorizationRequired, OauthRequestError
 
 logger = logging.getLogger(__name__)
 
@@ -44,6 +44,8 @@ class OauthClient:
                     response = self.client.post(url, json=data)
                 except OauthAuthorizationRequired:
                     return self.client.redirect(next_url)
+                except OauthRequestError as e:
+                    raise self.response.error({'service': [e]}) from e
                 ...
 
     The client stores its state (state, access and refresh token, next url) in the session of the plugin,
@@ -109,7 +111,9 @@ class OauthClient:
     def send(self, method, url, **kwargs):
         # send a request to the upstream service, the kwargs are passed to requests,
         # raises OauthAuthorizationRequired if there is no (valid) access token,
-        # and it could not be renewed using the refresh token
+        # and it could not be renewed using the refresh token, and OauthRequestError
+        # if the request fails (e.g. connection error or timeout) or the service
+        # returns an error (4xx or 5xx)
         if (not self.access_token or self.is_expired()) and not self.refresh():
             raise OauthAuthorizationRequired
 
@@ -136,6 +140,12 @@ class OauthClient:
             self.clear_token()
             raise OauthAuthorizationRequired
 
+        try:
+            response.raise_for_status()
+        except requests.HTTPError as e:
+            logger.warning('%s error: %s (%s)', method, response.content, response.status_code)
+            raise OauthRequestError(response=response) from e
+
         return response
 
     def send_request(self, method, url, **kwargs):
@@ -157,7 +167,10 @@ class OauthClient:
             headers['Content-Type'] = encoder.content_type
             kwargs['data'] = encoder
 
-        return requests.request(method, url, headers=headers, **kwargs)
+        try:
+            return requests.request(method, url, headers=headers, **kwargs)
+        except requests.RequestException as e:
+            raise self.get_request_error(e) from e
 
     def refresh(self):
         # renew the access token using the refresh token, returns True if successful
@@ -178,13 +191,26 @@ class OauthClient:
         return True
 
     def request_token(self, data):
-        return requests.post(
-            self.token_url,
-            data=data,
-            auth=self.get_token_auth(),
-            headers=self.get_token_headers(),
-            timeout=self.timeout
-        )
+        try:
+            return requests.post(
+                self.token_url,
+                data=data,
+                auth=self.get_token_auth(),
+                headers=self.get_token_headers(),
+                timeout=self.timeout
+            )
+        except requests.RequestException as e:
+            raise self.get_request_error(e) from e
+
+    def get_request_error(self, exception):
+        logger.error('request error: %s', exception)
+
+        if isinstance(exception, requests.Timeout):
+            return OauthRequestError(_('The service did not respond in time.'))
+        elif isinstance(exception, requests.ConnectionError):
+            return OauthRequestError(_('The service could not be reached.'))
+        else:
+            return OauthRequestError(_('The request to the service failed.'))
 
     def store_token(self, token_data):
         self.session.set('oauth_access_token', token_data.get('access_token'))
@@ -224,7 +250,10 @@ class OauthClient:
         if 'error' in self.request.GET:
             return self.render_error(_('OAuth authorization not successful'), self.request.GET.get('error'))
 
-        response = self.request_token(self.get_token_data(self.request.GET.get('code')))
+        try:
+            response = self.request_token(self.get_token_data(self.request.GET.get('code')))
+        except OauthRequestError as e:
+            return self.render_error(_('OAuth error'), e.message)
 
         try:
             response.raise_for_status()

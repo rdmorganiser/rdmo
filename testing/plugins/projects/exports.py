@@ -4,13 +4,11 @@ from django.urls import reverse
 from django.utils.functional import cached_property
 from django.utils.translation import gettext_lazy as _
 
-import requests
-
 from rdmo.core.plugins import PluginResponse, PluginSession
 from rdmo.projects.exports import Export
 from rdmo.projects.plugins import ProjectValues
 from rdmo.services.client import OauthClient
-from rdmo.services.exceptions import OauthAuthorizationRequired
+from rdmo.services.exceptions import OauthAuthorizationRequired, OauthRequestError
 
 
 class SetExportForm(forms.Form):
@@ -86,13 +84,11 @@ class OAuthExport(Export):
 
     def render(self):
         try:
-            self.client.get(settings.OAUTH_PROVIDER_URL).raise_for_status()
+            self.client.get(settings.OAUTH_PROVIDER_URL)
         except OauthAuthorizationRequired:
             return self.client.redirect(self.next_url)
-        except (requests.RequestException, ValueError) as e:
-            raise self.response.error({
-                'external_service': [_('The request to the external service failed: %s') % e]
-            }) from e
+        except OauthRequestError as e:
+            raise self.response.error({'external_service': [e]}) from e
 
         return self.response.html('plugins/form.html', {
             'project': self.project,
@@ -107,12 +103,10 @@ class OAuthExport(Export):
             self.client.post(settings.OAUTH_PROVIDER_URL, json={
                 'title': self.project.title,
                 'description': self.project.description
-            }).raise_for_status()
+            })
         except OauthAuthorizationRequired:
             return self.client.redirect(self.next_url)
-        except (requests.RequestException, ValueError) as e:
-            raise self.response.error({
-                'external_service': [_('The request to the external service failed: %s') % e]
-            }) from e
+        except OauthRequestError as e:
+            raise self.response.error({'external_service': [e]}) from e
 
         return self.response.success()

@@ -4,15 +4,13 @@ from django.urls import reverse
 from django.utils.functional import cached_property
 from django.utils.translation import gettext_lazy as _
 
-import requests
-
 from rdmo.core.plugins import PluginResponse, PluginSession
 from rdmo.projects.imports import Import
 from rdmo.projects.imports.utils import save_project
 from rdmo.projects.models import Project
 from rdmo.projects.plugins import ProjectValues
 from rdmo.services.client import OauthClient
-from rdmo.services.exceptions import OauthAuthorizationRequired
+from rdmo.services.exceptions import OauthAuthorizationRequired, OauthRequestError
 
 
 class SetImport(Import):
@@ -144,9 +142,11 @@ class OAuthImport(Import):
             project = self.fetch_project()
         except OauthAuthorizationRequired:
             return self.client.redirect(self.next_url)
-        except (requests.RequestException, ValueError) as e:
+        except OauthRequestError as e:
+            raise self.response.error({'external_service': [e]}) from e
+        except ValueError as e:
             raise self.response.error({
-                'external_service': [_('The request to the external service failed: %s') % e]
+                'external_service': [_('The external service returned an invalid response.')]
             }) from e
 
         self.session.set('project', project)
@@ -188,7 +188,6 @@ class OAuthImport(Import):
 
     def fetch_project(self):
         response = self.client.get(settings.OAUTH_PROVIDER_URL)
-        response.raise_for_status()
 
         project = response.json().get('project')
         return project if isinstance(project, dict) else {}
