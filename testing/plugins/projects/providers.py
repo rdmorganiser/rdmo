@@ -5,13 +5,11 @@ from django.core.exceptions import ObjectDoesNotExist
 from django.http import Http404, HttpResponse, HttpResponseRedirect
 from django.utils.translation import gettext_lazy as _
 
-import requests
-
 from rdmo.core.plugins import PluginSession
 from rdmo.projects.models import Integration, Issue, IssueResource
 from rdmo.projects.providers import IssueProvider
 from rdmo.services.client import OauthClient
-from rdmo.services.exceptions import OauthAuthorizationRequired
+from rdmo.services.exceptions import OauthAuthorizationRequired, OauthRequestError
 
 
 class OauthIssueProvider(IssueProvider):
@@ -65,14 +63,16 @@ class OauthIssueProvider(IssueProvider):
 
         try:
             response = self.client.post(issue_data['url'], json=issue_data['data'])
-            response.raise_for_status()
             remote_url = response.json()['url']
         except OauthAuthorizationRequired:
             # after the authorization, the client calls send again
             return HttpResponseRedirect(self.client.authorize(next_method='send'))
-        except (requests.RequestException, ValueError, KeyError) as e:
+        except OauthRequestError as e:
             self.session.pop('issue')
-            return self.client.render_error(_('Integration error'), _('Something went wrong: %s') % e)
+            return self.client.render_error(_('Integration error'), e.message)
+        except (ValueError, KeyError):
+            self.session.pop('issue')
+            return self.client.render_error(_('Integration error'), _('The service returned an invalid response.'))
 
         self.session.pop('issue')
 

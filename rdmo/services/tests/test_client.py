@@ -13,7 +13,7 @@ from requests_toolbelt.multipart.encoder import MultipartEncoder
 
 from rdmo.core.plugins import Plugin
 from rdmo.services.client import OauthClient
-from rdmo.services.exceptions import OauthAuthorizationRequired
+from rdmo.services.exceptions import OauthAuthorizationRequired, OauthRequestError
 
 authorize_url = 'https://example.com/oauth/authorize'
 token_url = 'https://example.com/oauth/token'
@@ -145,6 +145,50 @@ def test_send_unauthorized(plugin, oauth_client, scoped_session, mocker):
     assert scoped_session.get('oauth_access_token') is None
 
 
+def test_send_request_error(plugin, oauth_client, scoped_session, mocker):
+    scoped_session.set('oauth_access_token', 'access_token')
+
+    mocker.patch('rdmo.services.client.requests.request', side_effect=requests.ConnectionError)
+
+    # the exception of requests is raised as OauthRequestError, the token is kept
+    with pytest.raises(OauthRequestError) as exception_info:
+        oauth_client.get(api_url)
+
+    assert exception_info.value.response is None
+    assert exception_info.value.message == 'The service could not be reached.'
+
+    assert scoped_session.get('oauth_access_token') == 'access_token'
+
+
+def test_send_refresh_request_error(plugin, oauth_client, scoped_session, mocker):
+    scoped_session.set('oauth_refresh_token', 'refresh_token')
+
+    mocker.patch('rdmo.services.client.requests.post', side_effect=requests.Timeout)
+    mocked_request = mocker.patch('rdmo.services.client.requests.request')
+
+    with pytest.raises(OauthRequestError) as exception_info:
+        oauth_client.get(api_url)
+
+    assert exception_info.value.message == 'The service did not respond in time.'
+    mocked_request.assert_not_called()
+
+
+def test_send_error(plugin, oauth_client, scoped_session, mocker):
+    scoped_session.set('oauth_access_token', 'access_token')
+
+    response = mocker.Mock(status_code=500, reason='Internal Server Error', content=b'')
+    response.raise_for_status.side_effect = requests.HTTPError('500 Server Error')
+    mocker.patch('rdmo.services.client.requests.request', return_value=response)
+
+    # an error of the service is raised as OauthRequestError, which contains the response
+    with pytest.raises(OauthRequestError) as exception_info:
+        oauth_client.get(api_url)
+
+    assert exception_info.value.response == response
+    assert exception_info.value.status_code == 500
+    assert exception_info.value.message == 'The service returned an error (500 Internal Server Error).'
+
+
 def test_send_unauthorized_refresh(plugin, oauth_client, scoped_session, mocker):
     scoped_session.set('oauth_access_token', 'access_token')
     scoped_session.set('oauth_refresh_token', 'refresh_token')
@@ -234,13 +278,16 @@ def test_send_insufficient_scope(plugin, oauth_client, scoped_session, mocker):
 def test_send_forbidden(plugin, oauth_client, scoped_session, mocker):
     scoped_session.set('oauth_access_token', 'access_token')
 
-    mocked_request = mocker.patch('rdmo.services.client.requests.request')
-    mocked_request.return_value = mocker.Mock(status_code=403, content=b'', headers={})
+    response = mocker.Mock(status_code=403, content=b'', headers={})
+    response.raise_for_status.side_effect = requests.HTTPError('403 Forbidden')
+    mocker.patch('rdmo.services.client.requests.request', return_value=response)
 
-    # any other 403 is returned to the plugin and the token is kept
-    response = oauth_client.get(api_url)
+    # any other 403 is raised as OauthRequestError and the token is kept
+    with pytest.raises(OauthRequestError) as exception_info:
+        oauth_client.get(api_url)
 
-    assert response.status_code == 403
+    assert exception_info.value.response == response
+    assert exception_info.value.status_code == 403
     assert scoped_session.get('oauth_access_token') == 'access_token'
 
 
@@ -417,6 +464,21 @@ def test_callback_token_error(rf, plugin, oauth_client, scoped_session, mocker):
 
     # the error of the token endpoint is shown and no token is stored
     assert mocked_render_error.call_args.args[1] == 'invalid_grant'
+    assert scoped_session.get('oauth_access_token') is None
+
+
+def test_callback_token_request_error(rf, plugin, oauth_client, scoped_session, mocker):
+    scoped_session.set('oauth_state', 'state')
+    scoped_session.set('oauth_next_url', '/next/')
+    plugin.request = get_request(rf, plugin.request.session, {'state': 'state', 'code': 'code'})
+
+    mocker.patch('rdmo.services.client.requests.post', side_effect=requests.ConnectionError('connection refused'))
+    mocked_render_error = mocker.patch.object(OauthClient, 'render_error', return_value=HttpResponse())
+
+    oauth_client.callback()
+
+    # the error of the request is shown and no token is stored
+    assert mocked_render_error.call_args.args[1] == 'The service could not be reached.'
     assert scoped_session.get('oauth_access_token') is None
 
 
