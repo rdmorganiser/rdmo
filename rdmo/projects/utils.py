@@ -37,10 +37,9 @@ def get_answer_tree_verbose(include_answers=False, include_help=False):
 
 def flatten_catalog_nodes(node, include_help=False):
     # compute flat list of nodes from model node tree, ordered by depth-first-traversal
-    # `'model' : str(node._meta)`: follow `ElementModelSerializerMixin`
-    # other fields follow `rdmo/projects/answers.py::get_verbose_fields`
+    # fields follow `rdmo/projects/answers.py::compute_element_node` and `rdmo/projects/answers.py::get_verbose_fields`
     yield {
-        'model': str(node._meta),
+        'model': node._meta.label_lower,
         'title': markdown2html(getattr(node,'short_title', '')) or markdown2html(getattr(node,'title', '')),
         'text': markdown2html(getattr(node,'text', '')),
         'help': markdown2html(getattr(node,'help', '')) if include_help else '',
