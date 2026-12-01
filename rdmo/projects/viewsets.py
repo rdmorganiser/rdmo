@@ -53,6 +53,7 @@ from .filters import (
     ProjectUserFilterBackend,
     SnapshotFilterBackend,
 )
+from .imports.copy import copy_project
 from .imports.utils import get_imports, handle_import, handle_upload
 from .models import Continuation, Integration, Invite, Issue, Membership, Project, Snapshot, Value, Visibility
 from .permissions import (
@@ -120,7 +121,6 @@ from .utils import (
     check_options,
     compute_set_prefix_from_set_value,
     compute_value_maps,
-    copy_project,
     get_contact_message,
     get_issue_send_content,
     get_value_path,

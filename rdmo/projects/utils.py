@@ -8,7 +8,6 @@ from django.core.exceptions import ObjectDoesNotExist
 from django.template.defaultfilters import filesizeformat
 from django.template.loader import render_to_string
 from django.urls import reverse
-from django.utils.timezone import now
 
 from rdmo.core.mail import send_mail
 from rdmo.core.utils import remove_double_newlines, render_to_format
@@ -139,85 +138,6 @@ def check_options(catalog, value):
             return False
 
     return True
-
-
-def copy_project(instance, site, owners):
-    from .models import Membership, Project, Value  # to prevent circular inclusion
-
-    timestamp = now()
-
-    tasks = instance.tasks.all()
-    views = instance.views.all()
-
-    values = instance.values.filter(snapshot=None)
-    snapshots = {
-        snapshot: instance.values.filter(snapshot=snapshot)
-        for snapshot in instance.snapshots.all()
-    }
-
-    # a completely new project instance needs to be created in order for mptt to work
-    project = Project.objects.create(
-        parent=instance.parent,
-        site=site,
-        title=instance.title,
-        description=instance.description,
-        catalog=instance.catalog,
-        created=timestamp
-    )
-
-    # save project tasks
-    for task in tasks:
-        project.tasks.add(task)
-
-    # save project views
-    for view in views:
-        project.views.add(view)
-
-    # save current project values
-    project_values = []
-    for value in values:
-        value.id = None
-        value.project = project
-        value.updated = timestamp
-
-        if value.file:
-            # file values cannot be bulk created since we need their id and only postgres provides that (reliably)
-            # https://docs.djangoproject.com/en/4.2/ref/models/querysets/#bulk-create
-            value.save()
-            value.copy_file(value.file_name, value.file)
-        else:
-            project_values.append(value)
-
-    # insert the new values using bulk_create
-    Value.objects.bulk_create(project_values)
-
-    # save project snapshots
-    for snapshot, snapshot_values in snapshots.items():
-        snapshot.id = None
-        snapshot.project = project
-        snapshot.save(copy_values=False)
-
-        project_snapshot_values = []
-        for value in snapshot_values:
-            value.id = None
-            value.project = project
-            value.snapshot = snapshot
-            value.updated = timestamp
-
-            if value.file:
-                value.save()
-                value.copy_file(value.file_name, value.file)
-            else:
-                project_snapshot_values.append(value)
-
-        # insert the new snapshot values using bulk_create
-        Value.objects.bulk_create(project_snapshot_values)
-
-    for owner in owners:
-        membership = Membership(project=project, user=owner, role='owner')
-        membership.save()
-
-    return project
 
 
 def get_invite_email_project_path(request, invite):
