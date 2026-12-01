@@ -4,6 +4,7 @@ import classNames from 'classnames'
 
 import { Link } from 'rdmo/core/assets/js/components'
 import { baseUrl } from 'rdmo/core/assets/js/utils/meta'
+import { selectPermissions } from 'rdmo/projects/assets/js/common/selectors/permissions'
 
 import { navigateDashboard } from '../actions/navigationActions'
 import { buildPath } from '../utils/location'
@@ -14,6 +15,18 @@ const Sidebar = () => {
   const { area } = useSelector((state) => state.location)
   const { project, visibility } = useSelector((state) => state.project)
   const providers = useSelector((state) => state.integration.providers) ?? {}
+  const perms = useSelector(selectPermissions)
+
+  const isShown = (item) => {
+    switch (item.area) {
+      case 'transfer':
+        return perms.can_export_project || perms.can_import_project
+      case 'integrations':
+        return Object.keys(providers).length > 0
+      default:
+        return true
+    }
+  }
 
   const menuItems = [
     {
@@ -66,7 +79,7 @@ const Sidebar = () => {
               <nav className="nav nav-pills nav-fill flex-column">
                 {
                   group.items.map((item, itemIndex) => (
-                    (item.area !== 'integrations' || Object.keys(providers).length > 0) && (
+                    isShown(item) && (
                       <Link
                         key={itemIndex}
                         href={buildPath({ area: item.area })}

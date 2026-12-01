@@ -3,6 +3,7 @@ import { useDispatch, useSelector } from 'react-redux'
 import { isEmpty } from 'lodash'
 
 import { getErrorMessages } from 'rdmo/core/assets/js/utils/errors'
+import { selectPermissions } from 'rdmo/projects/assets/js/common/selectors/permissions'
 
 import Dropzone from 'rdmo/core/assets/js/components/Dropzone'
 
@@ -18,6 +19,7 @@ const Transfer = () => {
   const exportList = useSelector((state) => state.export.exportList) ?? {}
   const importList = useSelector((state) => state.import.importList) ?? {}
   const uploadError = useSelector((state) => state.import.uploadError)
+  const perms = useSelector(selectPermissions)
 
   const updateImports = Object.entries(importList).filter(([, { update }]) => update)
   const formImports = updateImports.filter(([, { upload }]) => !upload)
@@ -39,7 +41,7 @@ const Transfer = () => {
       <h1 className="mb-5">{gettext('Export / Import')}</h1>
 
       {
-        !isEmpty(exportList) && (
+        perms.can_export_project && !isEmpty(exportList) && (
           <div className="project-transfer-exports mb-4">
             <h2>{gettext('Export')}</h2>
             <div className="row">
@@ -68,7 +70,7 @@ const Transfer = () => {
       }
 
       {
-        !(isEmpty(formImports) && isEmpty(uploadImports)) && (
+        perms.can_import_project && !(isEmpty(formImports) && isEmpty(uploadImports)) && (
           <div className="project-transfer-imports mb-4">
             <h2>{gettext('Import')}</h2>
             <div className="row">
