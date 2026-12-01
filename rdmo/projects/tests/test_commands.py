@@ -3,21 +3,44 @@ from collections import Counter
 
 import pytest
 
+from django.contrib.auth.models import User
+from django.contrib.sites.models import Site
 from django.core.management import call_command
 from django.core.management.base import CommandError
 
 from defusedxml import ElementTree
 
-from rdmo.projects.models import Project
+from rdmo.projects.models import Membership, Project
+from rdmo.questions.models import Catalog
 
-projects_without_owner = [6, 7, 8, 9, 11]
+roles = ['owner', 'manager', 'author', 'guest']
 
+# (min_role, roles printed by the command), the command prunes all projects without
+# a member with min_role or a higher role
 prune_assignments = [
-    ('guest', "['owner', 'guest', 'author', 'manager']", [6, 11]),
-    ('author', "['owner', 'author', 'manager']", [6, 9, 11]),
-    ('manager', "['owner', 'manager']", [6, 8, 9, 11]),
-    ('owner', "['owner']", projects_without_owner)
+    ('guest', ['owner', 'guest', 'author', 'manager']),
+    ('author', ['owner', 'author', 'manager']),
+    ('manager', ['owner', 'manager']),
+    ('owner', ['owner'])
 ]
+
+other_id = 11
+
+
+@pytest.fixture
+def prune_projects(db):
+    catalog = Catalog.objects.get(pk=1)
+    site = Site.objects.get(pk=1)
+
+    projects = {}
+    for role in [None, *roles]:
+        project = Project.objects.create(title='Prune Test', catalog=catalog, site=site)
+        if role is not None:
+            Membership.objects.create(project=project, user=User.objects.get(username=role), role=role)
+        projects[role] = project
+
+    return projects
+
 
 def get_prune_output(projects, remove=False):
     project_output = ""
@@ -37,11 +60,12 @@ def test_prune_projects_error(db, settings):
     assert str(e.value) == 'Role "unknown" does not exist'
 
 
-@pytest.mark.parametrize('min_role,role_list,projects', prune_assignments)
-def test_prune_projects_output(db, settings, min_role, role_list, projects):
+@pytest.mark.parametrize('min_role,role_list', prune_assignments)
+def test_prune_projects_output(db, settings, prune_projects, min_role, role_list):
     stdout, stderr = io.StringIO(), io.StringIO()
 
-    instances = Project.objects.filter(id__in=projects).all()
+    project_ids = [other_id] + [project.id for role, project in prune_projects.items() if role not in role_list]
+    instances = list(Project.objects.filter(id__in=project_ids))
     call_command('prune_projects', '--min_role', min_role, stdout=stdout, stderr=stderr)
 
     assert stdout.getvalue() == \
@@ -49,10 +73,11 @@ def test_prune_projects_output(db, settings, min_role, role_list, projects):
     assert not stderr.getvalue()
 
 
-def test_prune_projects_output2(db, settings):
+def test_prune_projects_output2(db, settings, prune_projects):
     stdout, stderr = io.StringIO(), io.StringIO()
 
-    instances = Project.objects.filter(id__in=projects_without_owner)
+    project_ids = [other_id] + [project.id for role, project in prune_projects.items() if role != 'owner']
+    instances = list(Project.objects.filter(id__in=project_ids))
     call_command('prune_projects', stdout=stdout, stderr=stderr)
 
     assert stdout.getvalue() == \
@@ -60,10 +85,11 @@ def test_prune_projects_output2(db, settings):
     assert not stderr.getvalue()
 
 
-def test_prune_projects_remove(db, settings):
+def test_prune_projects_remove(db, settings, prune_projects):
     stdout, stderr = io.StringIO(), io.StringIO()
 
-    instances = list(Project.objects.filter(id__in=projects_without_owner).all()).copy()
+    project_ids = [other_id] + [project.id for role, project in prune_projects.items() if role != 'owner']
+    instances = list(Project.objects.filter(id__in=project_ids))
 
     call_command('prune_projects', '--remove', stdout=stdout, stderr=stderr)
 
@@ -72,6 +98,7 @@ def test_prune_projects_remove(db, settings):
 
     assert std_output == prune_output
     assert not stderr.getvalue()
+    assert not Project.objects.filter(id__in=project_ids).exists()
 
     stdout, stderr = io.StringIO(), io.StringIO()
     call_command('prune_projects', '--remove', stdout=stdout, stderr=stderr)
