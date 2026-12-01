@@ -16,7 +16,7 @@
         {% elif node.model == "questions.page" %}
             <h3>{{ node.title|safe }}</h3>
         {% elif node.model == "questions.questionset" %}
-            <h4>{{ node.title|safe }}</h4>
+            <h4>{{ node.prefix }}{{ node.title|safe }}</h4>
         {% elif node.model == "questions.question" %}
             <h5>{{ node.prefix }}{{ node.text|safe }}</h5>
         {% endif %}
