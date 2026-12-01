@@ -34,26 +34,17 @@ def get_answer_tree_verbose(include_answers=False, include_help=False):
 
     return verbose
 
+
 def flatten_catalog_nodes(node, include_help=False):
-    current = {
+    # compute flat list of nodes from model node tree, ordered by depth-first-traversal
+    # `'model' : str(node._meta)`: follow `ElementModelSerializerMixin`
+    # other fields follow `rdmo/projects/answers.py::get_verbose_fields`
+    yield {
         'model': str(node._meta),
+        'title': markdown2html(getattr(node,'short_title', '')) or markdown2html(getattr(node,'title', '')),
+        'text': markdown2html(getattr(node,'text', '')),
+        'help': markdown2html(getattr(node,'help', '')) if include_help else '',
     }
-
-    if hasattr(node, 'short_title') and (st := markdown2html(node.short_title)):
-        current['title'] = st
-    elif hasattr(node, 'title'):
-        current['title'] = markdown2html(node.title)
-
-    if hasattr(node, 'text'):
-        current['text'] = markdown2html(node.text)
-
-        if hasattr(node, 'is_collection') and node.is_collection:
-            current['text'] = "[...] " + current['text']
-
-    if include_help and hasattr(node, 'help'):
-        current['help'] = markdown2html(node.help)
-
-    yield current
 
     if hasattr(node, "elements"):
         for child_node in node.elements:
