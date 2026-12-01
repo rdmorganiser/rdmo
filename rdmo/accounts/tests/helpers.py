@@ -1,9 +1,11 @@
 import sys
 import types
+from contextlib import contextmanager
 from importlib import import_module, reload
 
 import pytest
 
+from django.test import override_settings
 from django.urls import clear_url_caches, get_resolver, reverse
 
 
@@ -36,17 +38,21 @@ def reload_urls(*app_names: str, root_urlconf=None) -> None:
     get_resolver()._populate()
 
 
+@contextmanager
+def override_url_settings(**settings):
+    """Rebuild the account URL patterns when entering and leaving a settings override."""
+    try:
+        with override_settings(**settings):
+            reload_urls('rdmo.accounts.urls')
+            yield
+    finally:
+        reload_urls('rdmo.accounts.urls')
+
+
 @pytest.fixture
-def enable_terms_of_use(settings):
-    settings.ACCOUNT_TERMS_OF_USE = True
-    reload_urls('rdmo.accounts.urls')
-
-    yield
-
-    # revert settings to initial state
-    settings.ACCOUNT_TERMS_OF_USE = False
-    # 🔹 Reload URLs to reflect the changes
-    reload_urls('rdmo.accounts.urls')
+def enable_terms_of_use():
+    with override_url_settings(ACCOUNT_TERMS_OF_USE=True):
+        yield
 
 
 @pytest.fixture
