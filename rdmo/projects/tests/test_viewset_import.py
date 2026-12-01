@@ -20,6 +20,7 @@ urlnames = {
 
 plugin_keys = [
     'xml',
+    'parent',
     'set',
     'url',
     'oauth',
