@@ -189,7 +189,7 @@ def value_has_changed(import_value, current_value=None):
             import_value.text
             or import_value.option_id
             or import_value.external_id
-            or getattr(import_value, '_file', None) is not None
+            or getattr(import_value, '_file', None)
         )
 
     # the plugins might set None instead of an empty string, e.g. for missing nodes in the xml
@@ -206,7 +206,7 @@ def value_has_changed(import_value, current_value=None):
 def file_has_changed(import_value, current_value):
     # without an imported file, the file of the current value is kept (see save_value)
     import_file = getattr(import_value, '_file', None)
-    if import_file is None:
+    if not import_file:
         return False
 
     if not current_value.file:
@@ -263,8 +263,7 @@ def validate_project(import_project, current_project=None, include=None):
         if is_included(include, f'values.{index}'):
             valid = validate_value(import_value) and valid
 
-            # a File without a name is falsy, so it needs to be compared with None
-            if import_value.attribute is not None and import_value._file is not None:
+            if import_value.attribute is not None and import_value._file:
                 file_size += import_value._file.size
 
                 # the file of the current value is replaced
@@ -471,7 +470,7 @@ def save_value(import_value, project, snapshot=None):
     # import the file, note that the file operations are not part of the database transaction
     # of save_project or save_snapshot: if the import fails, deleted files are not restored
     # and new files are not removed
-    if import_value._file is not None:
+    if import_value._file:
         if current_value is not None:
             value.file.delete()
         value.copy_file(import_value._file_name, import_value._file)

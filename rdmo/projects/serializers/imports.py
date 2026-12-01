@@ -85,7 +85,7 @@ class ProjectCurrentValueSerializer(serializers.ModelSerializer):
         )
 
     def get_value_display(self, obj):
-        return get_value_display(obj, obj.file_name, obj.file if obj.file else None)
+        return get_value_display(obj, obj.file_name, obj.file)
 
 
 class ProjectValueSerializer(serializers.ModelSerializer):

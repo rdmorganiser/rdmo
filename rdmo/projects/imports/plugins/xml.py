@@ -183,10 +183,8 @@ class XMLImportMixin:
         if file_node is not None:
             file_string = file_node.text
             if file_string is not None:
-                return (
-                    file_node.attrib.get('name', 'file.dat'),
-                    File(io.BytesIO(base64.b64decode(file_string)))
-                )
+                file_name = file_node.attrib.get('name', 'file.dat')
+                return file_name, File(io.BytesIO(base64.b64decode(file_string)), name=file_name)
         return (None, None)
 
     def get_value_external_id(self, value_node):
