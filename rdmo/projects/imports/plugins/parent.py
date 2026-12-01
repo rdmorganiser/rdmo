@@ -45,6 +45,10 @@ class ParentImport(Import):
     def response(self):
         return PluginResponse(self)
 
+    @property
+    def update(self):
+        return bool(self.ancestors)
+
     @cached_property
     def ancestors(self):
         # the parent and the other ancestors of the current project, which can be viewed by the user
@@ -108,10 +112,7 @@ class ParentImport(Import):
 
     def render_form(self, form):
         return self.response.html(self.template_name, {
-            'form': form if self.ancestors else None,
-            'errors': [] if self.ancestors else [
-                _('This project has no parent project, or you are not allowed to view it.')
-            ],
+            'form': form,
             'submit_label': _('Show preview'),
         })
 

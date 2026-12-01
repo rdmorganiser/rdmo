@@ -1,4 +1,5 @@
 from django.core.checks import Error, register
+from django.utils.functional import cached_property
 
 from rdmo.core.plugins import get_plugins
 
@@ -19,12 +20,15 @@ def check_project_import_plugins(app_configs, **kwargs):
         return errors
 
     for key, plugin in plugins.items():
-        create = getattr(plugin, 'create', False)
-        update = getattr(plugin, 'update', False)
-        upload = getattr(plugin, 'upload', False)
-        accept = getattr(plugin, 'accept', None)
+        # the attributes are read from the class, since they can be properties, which depend on the
+        # current project (e.g. ParentImport.update), a property counts as possibly True and is not
+        # checked any further
+        create = getattr(type(plugin), 'create', False)
+        update = getattr(type(plugin), 'update', False)
+        upload = getattr(type(plugin), 'upload', False)
+        accept = getattr(type(plugin), 'accept', None)
 
-        is_accept_dict = isinstance(accept, dict) and bool(accept)
+        is_accept_dict = isinstance(accept, (property, cached_property)) or (isinstance(accept, dict) and bool(accept))
 
         if not create and not update:
             errors.append(

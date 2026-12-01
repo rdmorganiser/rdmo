@@ -22,6 +22,17 @@ users = (
     'anonymous',
 )
 
+view_project_permission_map = {
+    'owner': [1, 2, 3, 4, 5, 10, 12],
+    'manager': [1, 3, 5, 12],
+    'author': [1, 3, 5, 12],
+    'guest': [1, 3, 5, 12],
+    'admin': [1, 2, 3, 4, 5, 10, 11, 12],
+    'api': [1, 2, 3, 4, 5, 10, 11, 12],
+    'site': [1, 2, 3, 4, 5, 10, 11, 12],
+    'user': [12]
+}
+
 import_project_permission_map = {
     'owner': [1, 2, 3, 4, 5, 10, 12],
     'manager': [1, 3, 5, 7],
@@ -44,7 +55,7 @@ plugin_upload = [
 
 urlnames = {
     'import': 'v1-projects:project-update-import',
-    'upload': 'v1-projects:project-update-upload',
+    'upload': 'v1-projects:project-update-imports',
 }
 
 xml_file = 'testing/xml/projects/project.xml'
@@ -101,6 +112,9 @@ def test_upload_post(db, client, login, username, project_id):
         assert response.status_code == 200
         assert response.json().get('key') == 'xml'
         assert client.session.get('project_imports.xml.tmp_file_name')
+    elif project_id in view_project_permission_map.get(username, []):
+        # the user can view the project (and list the imports), but cannot upload
+        assert response.status_code == 403
     else:
         assert response.status_code == 404
 

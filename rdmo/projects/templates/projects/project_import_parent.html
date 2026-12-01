@@ -1,14 +1,8 @@
 {% load i18n %}
 {% load core_tags %}
 
-{% for error in errors %}
-<div class="alert alert-danger">{{ error }}</div>
-{% endfor %}
-
 <form method="post" class="mb-5">
     {% csrf_token %}
-
-    {% if form %}
     <input type="hidden" name="select" value="1" />
 
     {% for error in form.non_field_errors %}
@@ -18,14 +12,11 @@
     {% for field in form.visible_fields %}
         {% bootstrap_form_field field %}
     {% endfor %}
-    {% endif %}
 
     <div class="d-flex gap-2">
-        {% if form %}
         <button type="submit" class="btn btn-primary">
             {{ submit_label }}
         </button>
-        {% endif %}
         <button type="submit" name="cancel" class="btn btn-outline-secondary" formnovalidate>
             {% trans 'Cancel' %}
         </button>

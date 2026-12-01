@@ -71,7 +71,7 @@ def find_import_plugin(request, file_name, tmp_file_name, current_project=None):
             return plugin
 
 
-def get_imports():
+def get_imports(request=None, current_project=None):
     return {
         key: {
             'label': plugin.label,
@@ -81,7 +81,7 @@ def get_imports():
             'upload': plugin.upload,
             'accept': plugin.accept,
         }
-        for key, plugin in get_plugins('PROJECT_IMPORTS').items()
+        for key, plugin in get_plugins('PROJECT_IMPORTS', request=request, current_project=current_project).items()
     }
 
 

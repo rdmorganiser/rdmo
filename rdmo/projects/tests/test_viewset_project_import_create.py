@@ -32,7 +32,7 @@ plugin_upload = [
 
 urlnames = {
     'import': 'v1-projects:project-create-import',
-    'upload': 'v1-projects:project-create-upload',
+    'upload': 'v1-projects:project-create-imports',
 }
 
 xml_file = 'testing/xml/projects/project.xml'
