@@ -1,5 +1,5 @@
 import re
-from datetime import datetime, timedelta
+from datetime import timedelta
 
 import pytest
 
@@ -737,44 +737,23 @@ def test_shibboleth_login_view(db, client, settings, username, password):
             assertRedirects(response, reverse('projects'))
 
 
-# @pytest.mark.parametrize('shibboleth', boolean_toggle)
-# @pytest.mark.parametrize('shibboleth_login_url', (None, '/shibboleth/login'))
-# @pytest.mark.parametrize('username,password', users)
-# def test_shibboleth_for_projects_url(db, client, settings, shibboleth, shibboleth_login_url, username, password):
-#     settings.SHIBBOLETH = shibboleth
-#     settings.SHIBBOLETH_LOGIN_URL = shibboleth_login_url
-#     settings.ACCOUNT = False
-#     reload_urls('rdmo.accounts.urls')
+def test_shibboleth_for_projects_url(db, client, settings):
+    settings.SHIBBOLETH = True
+    settings.SHIBBOLETH_LOGIN_URL = '/shibboleth/login'
+    settings.ACCOUNT = False
+    settings.SOCIALACCOUNT = False
+    reload_urls('rdmo.accounts.urls')
 
-#     client.login(username='anonymous', password=None)
+    projects_url = reverse('projects')
+    response = client.get(projects_url)
+    assertRedirects(response, f"{reverse('account_login')}?next={projects_url}", fetch_redirect_response=False)
 
-#     # Try to access projects
-#     url = reverse('projects')
-#     response = client.get(url)
+    response = client.get(response.url)
+    assertContains(response, f'href="{reverse("shibboleth_login")}"')
 
-#     if settings.SHIBBOLETH and settings.SHIBBOLETH_LOGIN_URL:
-#         print(settings.SHIBBOLETH, settings.SHIBBOLETH_LOGIN_URL)
-#         # Anyonymous user is redirected to login
-#         assert response.status_code == 302
-
-#         assertRedirects(response, reverse('account_login') + '?next=' + reverse('projects'))
-
-#         response = client.get(response.url)
-
-#         # Shibboleth login is shown
-#         assert response.status_code == 200
-#         assertContains(response, 'href="/account/shibboleth/login/">')
-
-#         # Redirected user logs in
-#         client.login(username=username, password=password)
-#         response = client.get(response)
-
-#         if password:
-#             # Logged in user lands on projects
-#             assert response.status_code == 200
-#         else:
-#             # Anonymous user is redirected to shibboleth login
-#             assert response.status_code == 404
+    assert client.login(username='user', password='user')
+    response = client.get(projects_url)
+    assert response.status_code == 200
 
 
 @pytest.mark.parametrize('account', boolean_toggle)
@@ -828,9 +807,7 @@ def test_navigation_uses_logout_form_without_allauth(db, client, settings):
 
 @pytest.mark.parametrize('username,password', users)
 @pytest.mark.usefixtures('enable_terms_of_use')
-def test_terms_of_use_middleware_redirect_and_accept(
-    db, client, settings, django_user_model, username, password
-):
+def test_terms_of_use_middleware_redirect_and_accept(db, client, django_user_model, username, password):
     # Arrange with enable_terms_of_use
 
     # Ensure there are no existing consent entries for the user
@@ -874,13 +851,14 @@ def test_terms_of_use_middleware_redirect_and_accept(
 @pytest.mark.usefixtures('enable_terms_of_use')
 def test_terms_of_use_middleware_invalidate_terms_version(db, client, settings, django_user_model):
     # Arrange constants, settings and user
-    past_datetime = (datetime.now() - timedelta(days=10)).strftime(format="%Y-%m-%d")
-    future_datetime = (datetime.now() + timedelta(days=10)).strftime(format="%Y-%m-%d")
+    today = timezone.now().date()
+    past_date = (today - timedelta(days=10)).isoformat()
+    future_date = (today + timedelta(days=10)).isoformat()
 
     # Arrange user object
     username = password = 'user'
     user = django_user_model.objects.get(username=username)
-    _consent = ConsentFieldValue.objects.create(user=user, consent=True)
+    ConsentFieldValue.objects.create(user=user, consent=True)
 
     # Assert - Access the home page, user has a valid consent
     # settings.ACCOUNT_TERMS_OF_USE_DATE is not set
@@ -891,14 +869,14 @@ def test_terms_of_use_middleware_invalidate_terms_version(db, client, settings, 
     assert client.session[CONSENT_SESSION_DATE_KEY] is None
 
     # Act - change the version date setting to a distant future
-    settings.ACCOUNT_TERMS_OF_USE_DATE = future_datetime
+    settings.ACCOUNT_TERMS_OF_USE_DATE = future_date
     response = client.get(reverse('projects'))
 
     # Assert - consent is now invalid and should redirect to terms_of_use_accept
     terms_accept_url = reverse('terms_of_use_accept')
     assertRedirects(response, terms_accept_url)
     assert client.session[CONSENT_SESSION_KEY] is False
-    assert client.session[CONSENT_SESSION_DATE_KEY] == future_datetime
+    assert client.session[CONSENT_SESSION_DATE_KEY] == future_date
 
     # The accept page must offer renewal rather than treating the outdated row as accepted.
     response = client.get(terms_accept_url)
@@ -909,10 +887,13 @@ def test_terms_of_use_middleware_invalidate_terms_version(db, client, settings, 
     response = client.post(terms_accept_url, {'consent': True})
     # Assert - consent was not saved because version date is in the future
     assert not ConsentFieldValue.objects.filter(user=user).exists()
+    assert response.context['has_consented'] is False
+    assert response.context['form'].is_bound
+    assertContains(response, 'name="consent"')
     assertContains(response, 'could not be saved')
 
-    # Act - change the version date setting to a past datetime
-    settings.ACCOUNT_TERMS_OF_USE_DATE = past_datetime
+    # Act - change the version date setting to a past date
+    settings.ACCOUNT_TERMS_OF_USE_DATE = past_date
     response = client.get(reverse('projects'))
     assertRedirects(response, terms_accept_url)
 
@@ -921,7 +902,7 @@ def test_terms_of_use_middleware_invalidate_terms_version(db, client, settings, 
     # Assert - the consent should now be updated since the version date is valid
     assert ConsentFieldValue.objects.filter(user=user).exists()
     assert client.session[CONSENT_SESSION_KEY] is True
-    assert client.session[CONSENT_SESSION_DATE_KEY] == past_datetime
+    assert client.session[CONSENT_SESSION_DATE_KEY] == past_date
     assertRedirects(response, reverse('projects'))
 
 
@@ -929,8 +910,9 @@ def test_terms_of_use_middleware_invalidate_terms_version(db, client, settings, 
 def test_terms_of_use_accept_renews_outdated_consent(db, client, settings, django_user_model):
     user = django_user_model.objects.get(username='user')
     consent = ConsentFieldValue.objects.create(user=user, consent=True)
-    ConsentFieldValue.objects.filter(pk=consent.pk).update(updated=timezone.now() - timedelta(days=1))
-    settings.ACCOUNT_TERMS_OF_USE_DATE = datetime.now().strftime(format="%Y-%m-%d")
+    now = timezone.now()
+    ConsentFieldValue.objects.filter(pk=consent.pk).update(updated=now - timedelta(days=1))
+    settings.ACCOUNT_TERMS_OF_USE_DATE = now.date().isoformat()
     client.login(username='user', password='user')
 
     response = client.get(reverse('terms_of_use_accept'))
@@ -956,6 +938,7 @@ def test_terms_of_use_accept_requires_consent(db, client, django_user_model):
     response = client.post(reverse('terms_of_use_accept'), {})
 
     assertTemplateUsed(response, 'account/terms_of_use_accept.html')
+    assert response.context['has_consented'] is False
     assert response.context['form'].is_bound
     assert 'consent' in response.context['form'].errors
     assertContains(response, 'name="consent"')
