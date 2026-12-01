@@ -391,6 +391,7 @@ PROJECT_SNAPSHOT_EXPORTS = {}
 
 PROJECT_IMPORTS = {
     'xml': 'rdmo.projects.imports.XMLImport',
+    'parent': 'rdmo.projects.imports.ParentImport',
 }
 
 PROJECT_FILE_QUOTA = '10Mb'
