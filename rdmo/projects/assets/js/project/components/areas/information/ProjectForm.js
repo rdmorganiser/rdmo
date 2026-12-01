@@ -249,7 +249,7 @@ const ProjectForm = ({
 
       <div className="mb-3">
         <label>{gettext('Catalog')}</label>
-        <div className="form-text mb-2">{gettext('The catalog used for this project.')}</div>
+        <div className="form-text mb-2"><Template template="project_view_catalog_help" /></div>
         {
           selectCatalog == 'select' ? (
             <Select

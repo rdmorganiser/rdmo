@@ -1,7 +1,6 @@
 {% load i18n %}
+{% load core_tags %}
 
 <p class="text-muted">
-  {% blocktrans trimmed %}
-    The title for this project.
-  {% endblocktrans %}
+    {% model_field_help 'projects.Project' 'title' %}
 </p>
