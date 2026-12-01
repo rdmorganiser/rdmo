@@ -10,11 +10,17 @@ from django.urls import reverse
 from django.urls.exceptions import NoReverseMatch
 from django.utils import timezone
 
-from pytest_django.asserts import assertContains, assertNotContains, assertRedirects, assertTemplateUsed
+from pytest_django.asserts import (
+    assertContains,
+    assertNotContains,
+    assertRedirects,
+    assertTemplateNotUsed,
+    assertTemplateUsed,
+)
 
 from rdmo.accounts.models import CONSENT_SESSION_DATE_KEY, CONSENT_SESSION_KEY, ConsentFieldValue
 
-from .helpers import enable_terms_of_use, reload_urls  # noqa: F401
+from .helpers import enable_terms_of_use, override_url_settings, reload_urls  # noqa: F401
 
 users = (
     ('editor', 'editor'),
@@ -713,47 +719,36 @@ def test_shibboleth_for_home_url(db, client, settings, shibboleth, username, pas
         assertContains(response, 'href="' + reverse('shibboleth_login'))
 
 
-@pytest.mark.parametrize('username,password', users)
-def test_shibboleth_login_view(db, client, settings, username, password):
-    settings.SHIBBOLETH = True
-    settings.SHIBBOLETH_LOGIN_URL = '/shibboleth/login'
-    reload_urls('rdmo.accounts.urls')
-    # Anonymous user lands on home
-    client.login(username='anonymous', password=None)
-
-    if settings.SHIBBOLETH and settings.SHIBBOLETH_LOGIN_URL:
+def test_shibboleth_login_view(db, client, login):
+    shibboleth_login_url = '/shibboleth/login'
+    with override_url_settings(SHIBBOLETH=True, SHIBBOLETH_LOGIN_URL=shibboleth_login_url):
         url = reverse('shibboleth_login')
         response = client.get(url)
+        assertRedirects(response, f'{shibboleth_login_url}?target={url}', fetch_redirect_response=False)
 
-        # Anyonymous user is redirected to login
-        assertRedirects(response,
-                        settings.SHIBBOLETH_LOGIN_URL + f'?target={response.request["PATH_INFO"]}',
-                        target_status_code=404)
-
-        # Redirected user logs in
-        if password:
-            client.login(username=username, password=password)
-            response = client.get(url)
-            assertRedirects(response, reverse('projects'))
+        login('user')
+        response = client.get(url)
+        assertRedirects(response, reverse('projects'))
 
 
-def test_shibboleth_for_projects_url(db, client, settings):
-    settings.SHIBBOLETH = True
-    settings.SHIBBOLETH_LOGIN_URL = '/shibboleth/login'
-    settings.ACCOUNT = False
-    settings.SOCIALACCOUNT = False
-    reload_urls('rdmo.accounts.urls')
+def test_shibboleth_for_projects_url(db, client, login):
+    with override_url_settings(
+        SHIBBOLETH=True,
+        ACCOUNT=False,
+        SOCIALACCOUNT=False,
+        LOGIN_FORM=False,
+    ):
+        projects_url = reverse('projects')
+        login_url = reverse('account_login')
+        response = client.get(projects_url)
+        assertRedirects(response, f'{login_url}?next={projects_url}', fetch_redirect_response=False)
 
-    projects_url = reverse('projects')
-    response = client.get(projects_url)
-    assertRedirects(response, f"{reverse('account_login')}?next={projects_url}", fetch_redirect_response=False)
+        response = client.get(response.url)
+        assertContains(response, f'href="{reverse("shibboleth_login")}"')
+        assertTemplateNotUsed(response, 'account/login_form.html')
 
-    response = client.get(response.url)
-    assertContains(response, f'href="{reverse("shibboleth_login")}"')
-
-    assert client.login(username='user', password='user')
-    response = client.get(projects_url)
-    assert response.status_code == 200
+        login('user')
+        assert client.get(projects_url).status_code == 200
 
 
 @pytest.mark.parametrize('account', boolean_toggle)
