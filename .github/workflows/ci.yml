@@ -168,16 +168,33 @@ jobs:
         DJANGO_DEBUG: True
         GITHUB_DB_BACKEND: ${{ matrix.db-backend }}
     - name: Run end-to-end tests
+      id: e2e
+      # Record all traces and screenshots because pytest-playwright's
+      # failure-only modes can discard artifacts for teardown-only failures,
+      # otherwise we could use --tracing=retain-on-failure --screenshot=only-on-failure.
       run: |
         pytest -p randomly -p no:cacheprovider --reuse-db --numprocesses=auto --dist=loadscope \
-          -m e2e --nomigrations --playwright-timeout=10000
+          -m e2e --nomigrations --playwright-timeout=10000 \
+          --tracing=on --screenshot=on --output="$RUNNER_TEMP/rdmo-playwright"
       env:
         DJANGO_DEBUG: True
+        # Allow synchronous Django ORM operations alongside Playwright's event loop.
+        DJANGO_ALLOW_ASYNC_UNSAFE: "true"
         GITHUB_DB_BACKEND: ${{ matrix.db-backend }}
-    - uses: actions/upload-artifact@043fb46d1a93c77aae656e7c1c64a875d1fc6a0a  # v7.0.1
+    - name: Upload end-to-end screenshots
+      uses: actions/upload-artifact@043fb46d1a93c77aae656e7c1c64a875d1fc6a0a  # v7.0.1
       with:
         name: screenshots
         path: screenshots/**/*.png
+    - name: Upload end-to-end failure diagnostics
+      if: ${{ failure() && steps.e2e.outcome == 'failure' }}
+      uses: actions/upload-artifact@043fb46d1a93c77aae656e7c1c64a875d1fc6a0a  # v7.0.1
+      with:
+        name: e2e-failure
+        retention-days: 7
+        path: |
+          ${{ runner.temp }}/rdmo-playwright/
+          screenshots/**/*.png
 
   coveralls:
     name: Indicate completion to coveralls
