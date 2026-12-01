@@ -35,14 +35,25 @@ def get_answer_tree_verbose(include_answers=False, include_help=False):
     return verbose
 
 def flatten_catalog_nodes(node, include_help=False):
-    fields = ('title', 'text')
-    if include_help:
-        fields = (*fields, 'help')
-
-    yield {
-        'model': f"questions.{node.__class__.__name__.lower()}",
-        **{field: markdown2html(getattr(node, field)) for field in fields if hasattr(node, field)}
+    current = {
+        'model': str(node._meta),
     }
+
+    if hasattr(node, 'short_title') and (st := markdown2html(node.short_title)):
+        current['title'] = st
+    elif hasattr(node, 'title'):
+        current['title'] = markdown2html(node.title)
+
+    if hasattr(node, 'text'):
+        current['text'] = markdown2html(node.text)
+
+        if hasattr(node, 'is_collection') and node.is_collection:
+            current['text'] = "[...] " + current['text']
+
+    if include_help and hasattr(node, 'help'):
+        current['help'] = markdown2html(node.help)
+
+    yield current
 
     if hasattr(node, "elements"):
         for child_node in node.elements:
