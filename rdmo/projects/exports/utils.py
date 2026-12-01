@@ -20,12 +20,12 @@ def handle_export(request, plugin_key, project):
         return plugin.submit()
 
 
-def get_exports():
+def get_exports(request=None, project=None):
     return {
         key: {
             'label': plugin.label,
             'description': plugin.description,
             'download': plugin.download
         }
-        for key, plugin in get_plugins('PROJECT_EXPORTS').items()
+        for key, plugin in get_plugins('PROJECT_EXPORTS', request=request, project=project).items()
     }

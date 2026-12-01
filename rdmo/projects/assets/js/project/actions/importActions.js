@@ -13,7 +13,7 @@ export function fetchImports() {
     dispatch(errorActions.clearError('imports'))
     dispatch(actions.fetchImportsInit())
 
-    return ProjectApi.fetchImports()
+    return ProjectApi.fetchImports(projectId)
       .then(importList => dispatch(actions.fetchImportsSuccess(importList)))
       .catch(error => dispatch(errorActions.setError('imports', error, gettext('Imports'))))
       .finally(() => dispatch(removeFromPending('fetchImports')))

@@ -23,7 +23,7 @@ class ProjectsApi extends BaseApi {
   }
 
   static fetchImports() {
-    return this.get('/api/v1/projects/imports/')
+    return this.get('/api/v1/projects/projects/imports/')
   }
 
   static uploadImport(file) {

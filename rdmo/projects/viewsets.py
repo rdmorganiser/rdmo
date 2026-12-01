@@ -56,11 +56,14 @@ from .imports.copy import copy_project
 from .imports.utils import get_imports, handle_import, handle_upload
 from .models import Continuation, Integration, Invite, Issue, Membership, Project, Snapshot, Value, Visibility
 from .permissions import (
+    HasProjectCreateImportsModelPermission,
     HasProjectCreatePermission,
     HasProjectExportModelPermission,
     HasProjectExportObjectPermission,
     HasProjectImportModelPermission,
     HasProjectImportObjectPermission,
+    HasProjectImportsModelPermission,
+    HasProjectImportsObjectPermission,
     HasProjectIssueSendModelPermission,
     HasProjectIssueSendObjectPermission,
     HasProjectLeavePermission,
@@ -740,6 +743,16 @@ class ProjectViewSet(ModelViewSet):
 
     @action(
         detail=True,
+        methods=['get'],
+        url_path=r'exports',
+        url_name='exports',
+        permission_classes=(HasModelPermission | HasProjectPermission, )
+    )
+    def exports(self, request, pk):
+        return Response(get_exports(request, self.get_object()))
+
+    @action(
+        detail=True,
         methods=['get', 'post'],
         url_path=r'exports/(?P<key>[^/]+)',
         permission_classes=(HasProjectExportModelPermission | HasProjectExportObjectPermission, )
@@ -759,11 +772,15 @@ class ProjectViewSet(ModelViewSet):
 
     @action(
         detail=False,
-        methods=['post'],
+        methods=['get'],
         url_path=r'imports',
-        url_name='create-upload',
-        permission_classes=(HasProjectCreatePermission, )
+        url_name='create-imports',
+        permission_classes=(HasProjectCreateImportsModelPermission, )
     )
+    def create_imports(self, request):
+        return Response(get_imports(request))
+
+    @create_imports.mapping.post
     def create_upload(self, request):
         return handle_upload(request)
 
@@ -779,11 +796,15 @@ class ProjectViewSet(ModelViewSet):
 
     @action(
         detail=True,
-        methods=['post'],
+        methods=['get'],
         url_path=r'imports',
-        url_name='update-upload',
-        permission_classes=(HasProjectImportModelPermission | HasProjectImportObjectPermission, )
+        url_name='update-imports',
+        permission_classes=(HasProjectImportsModelPermission | HasProjectImportsObjectPermission, )
     )
+    def update_imports(self, request, pk):
+        return Response(get_imports(request, self.get_object()))
+
+    @update_imports.mapping.post
     def update_upload(self, request, pk):
         return handle_upload(request, self.get_object())
 
@@ -1558,20 +1579,6 @@ class CatalogViewSet(ListModelMixin, GenericViewSet):
             queryset.filter(Q(pk__in=availability_subquery) | Q(projects__user=self.request.user))
             .order_by('-available', 'order', 'id').distinct()
         )
-
-
-class ExportViewSet(GenericViewSet):
-    permission_classes = (IsAuthenticated, )
-
-    def list(self, request, *args, **kwargs):
-        return Response(get_exports())
-
-
-class ImportViewSet(GenericViewSet):
-    permission_classes = (IsAuthenticated, )
-
-    def list(self, request, *args, **kwargs):
-        return Response(get_imports())
 
 
 class RoleViewSet(ChoicesViewSet):

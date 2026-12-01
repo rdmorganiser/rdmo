@@ -18,10 +18,10 @@ users = (
 
 import_project_permission_map = {
     'owner': [1, 2, 3, 4, 5, 10, 12],
-    'manager': [1, 3, 5, 7],
-    'admin': [1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12],
-    'api': [1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12],
-    'site': [1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12],
+    'manager': [1, 3, 5],
+    'admin': [1, 2, 3, 4, 5, 10, 11, 12],
+    'api': [1, 2, 3, 4, 5, 10, 11, 12],
+    'site': [1, 2, 3, 4, 5, 10, 11, 12],
 }
 
 # the ancestors of the projects, which can be viewed by the user, the manager is
@@ -54,22 +54,20 @@ def test_parent_get(db, client, login, username, project_id):
 
     if username == 'anonymous':
         assert response.status_code == 401
-    elif project_id in import_project_permission_map.get(username, []):
+    elif (
+        project_id in import_project_permission_map.get(username, [])
+        and ancestors_map.get(username, {}).get(project_id)
+    ):
         assert response.status_code == 200
 
+        # the form contains a radio button for each ancestor
         html = response.json()['html']
-        ancestors = ancestors_map.get(username, {}).get(project_id, [])
-        if ancestors:
-            # the form contains a radio button for each ancestor
-            assert html.count('type="radio"') == len(ancestors)
-            for ancestor_id in ancestors:
-                assert f'value="{ancestor_id}"' in html
-            assert 'alert-danger' not in html
-        else:
-            # the error is shown instead of the form
-            assert 'type="radio"' not in html
-            assert 'alert-danger' in html
+        ancestors = ancestors_map[username][project_id]
+        assert html.count('type="radio"') == len(ancestors)
+        for ancestor_id in ancestors:
+            assert f'value="{ancestor_id}"' in html
     else:
+        # the import is not available for projects without a (visible) parent
         assert response.status_code == 404
 
 
@@ -126,8 +124,7 @@ def test_parent_post_form_not_visible(db, client, login):
     url = reverse(urlnames['import'], args=[3, 'parent'])
     response = client.post(url, {'select': 1, 'ancestor': 2})
 
-    assert response.status_code == 200
-    assert 'html' in response.json()
+    assert response.status_code == 404
     assert session_key not in client.session
 
 

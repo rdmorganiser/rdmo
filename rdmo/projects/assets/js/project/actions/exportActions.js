@@ -12,7 +12,7 @@ export function fetchExports() {
     dispatch(errorActions.clearError('exports'))
     dispatch(actions.fetchExportsInit())
 
-    return ProjectApi.fetchExports()
+    return ProjectApi.fetchExports(projectId)
       .then(exportList => dispatch(actions.fetchExportsSuccess(exportList)))
       .catch(error => dispatch(errorActions.setError('exports', error, gettext('Exports'))))
       .finally(() => dispatch(removeFromPending('fetchExports')))

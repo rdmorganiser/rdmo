@@ -174,8 +174,8 @@ export default class ProjectApi extends BaseApi {
     }
   }
 
-  static fetchExports() {
-    return this.get('/api/v1/projects/exports/')
+  static fetchExports(projectId) {
+    return this.get(`/api/v1/projects/projects/${projectId}/exports/`)
   }
 
   static fetchProjectExport(projectId, key) {
@@ -190,8 +190,8 @@ export default class ProjectApi extends BaseApi {
     return this.postFormData(`/api/v1/projects/projects/${projectId}/exports/${key}/`, formData)
   }
 
-  static fetchImports() {
-    return this.get('/api/v1/projects/imports/')
+  static fetchImports(projectId) {
+    return this.get(`/api/v1/projects/projects/${projectId}/imports/`)
   }
 
   static uploadProjectImport(projectId, file) {
