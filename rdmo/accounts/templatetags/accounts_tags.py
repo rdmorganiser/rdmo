@@ -19,8 +19,6 @@ def user_data_as_dl(user):
         key=_('Name'),
         value=get_full_name(user),
     )
-    for additional_value in user.additional_values.all():
-        html += f'<dt>{additional_value.field.text}</dt><dd>{additional_value.value}</dd>'
     html += '</dl>'
     return mark_safe(html)
 
