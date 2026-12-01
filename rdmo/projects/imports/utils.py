@@ -341,6 +341,7 @@ def save_project(
     import_project,
     current_project=None,
     site=None,
+    parent=None,
     owners=None,
     managers=None,
     authors=None,
@@ -358,7 +359,7 @@ def save_project(
         include = set(include)
 
     if current_project is None:
-        project = Project(created=import_project.created, site=site or Site.objects.get_current())
+        project = Project(created=import_project.created, site=site or Site.objects.get_current(), parent=parent)
     else:
         project = current_project
 
