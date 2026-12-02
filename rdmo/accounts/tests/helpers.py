@@ -36,7 +36,7 @@ def reload_urls(*app_names: str, root_urlconf=None) -> None:
 
 
 @contextmanager
-def override_url_settings(**settings):
+def override_account_settings(**settings):
     """Rebuild the account URL patterns when entering and leaving a settings override."""
     try:
         with override_settings(**settings):

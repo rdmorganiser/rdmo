@@ -5,12 +5,12 @@ import pytest
 
 from django.urls import reverse
 
-from .helpers import override_url_settings
+from .helpers import override_account_settings
 
 
 @pytest.fixture
 def enable_terms_of_use():
-    with override_url_settings(ACCOUNT_TERMS_OF_USE=True):
+    with override_account_settings(ACCOUNT_TERMS_OF_USE=True):
         yield
 
 
