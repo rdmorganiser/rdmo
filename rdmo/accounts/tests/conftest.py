@@ -5,20 +5,13 @@ import pytest
 
 from django.urls import reverse
 
-from .helpers import reload_urls
+from .helpers import override_url_settings
 
 
 @pytest.fixture
-def enable_terms_of_use(settings):
-    settings.ACCOUNT_TERMS_OF_USE = True
-    reload_urls('rdmo.accounts.urls')
-
-    yield
-
-    # revert settings to initial state
-    settings.ACCOUNT_TERMS_OF_USE = False
-    # 🔹 Reload URLs to reflect the changes
-    reload_urls('rdmo.accounts.urls')
+def enable_terms_of_use():
+    with override_url_settings(ACCOUNT_TERMS_OF_USE=True):
+        yield
 
 
 @pytest.fixture

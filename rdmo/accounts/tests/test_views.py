@@ -20,7 +20,7 @@ from pytest_django.asserts import (
 
 from rdmo.accounts.models import CONSENT_SESSION_DATE_KEY, CONSENT_SESSION_KEY, ConsentFieldValue
 
-from .helpers import enable_terms_of_use, override_url_settings, reload_urls  # noqa: F401
+from .helpers import override_url_settings, reload_urls
 
 users = (
     ('editor', 'editor'),
