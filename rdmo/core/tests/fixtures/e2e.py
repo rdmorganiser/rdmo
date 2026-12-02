@@ -20,9 +20,9 @@ def pytest_addoption(parser):
     )
 
 
-def pytest_runtest_setup(item):
-    """pytest-playwright needs this setting to be enabled, before any fixture of an e2e test is set up."""
-    if item.get_closest_marker("e2e"):
+def pytest_collection_finish(session):
+    """Allow Django's sync ORM for the whole run if it contains e2e tests (Playwright's event loop needs it)."""
+    if any(item.get_closest_marker("e2e") for item in session.items):
         os.environ.setdefault("DJANGO_ALLOW_ASYNC_UNSAFE", "true")
 
 
