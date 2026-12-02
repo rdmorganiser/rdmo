@@ -9,33 +9,45 @@ const Dropzone = ({ label, activeLabel, acceptedTypes, disabled = false, inputPr
   const { getRootProps, getInputProps, isDragActive } = useDropzone({
     accept: acceptedTypes,
     disabled,
-    onDropAccepted: acceptedFiles => {
-      if (acceptedFiles.length > 0) {
+    multiple: false,
+    onDrop: (acceptedFiles, rejectedFiles) => {
+      if (rejectedFiles.some(({ errors }) => errors.some(({ code }) => code === 'too-many-files'))) {
+        // react-dropzone accepts the first file and rejects only the surplus,
+        // but we reject the whole drop if more than one file was dropped
+        setErrorMessage(gettext('Please select only one file.'))
+      } else if (rejectedFiles.length > 0) {
+        setErrorMessage(interpolate(gettext('%s has unsupported file type'), [rejectedFiles[0].file.path]))
+      } else if (acceptedFiles.length > 0) {
         onDrop(acceptedFiles[0])
         setErrorMessage('')
       }
-    },
-    onDropRejected: rejectedFiles => {
-      setErrorMessage(interpolate(gettext('%s has unsupported file type'), [rejectedFiles[0].path]))
     }
   })
 
   return (
-    <div {...getRootProps({className: classNames('dropzone', {'drag-active': isDragActive, disabled})})} >
-      <input {...getInputProps(inputProps)} />
+    <>
+      <div {...getRootProps({className: classNames('dropzone', {'drag-active': isDragActive, disabled})})} >
+        <input {...getInputProps(inputProps)} />
+        {
+          isDragActive ? (
+            <div>
+              {activeLabel || gettext('Drop the file here ...')}
+            </div>
+          ) : (
+            <div>
+              {label || gettext('Drag and drop a file here or click to select a file')}
+            </div>
+          )
+        }
+      </div>
       {
-        isDragActive ? (
-          <div>
-            {activeLabel || gettext('Drop the file here ...')}
-          </div>
-        ) : (
-          <div>
-            {label || gettext('Drag and drop a file here or click to select a file')}
-          </div>
+        errorMessage && (
+          <ul className="list-unstyled mt-2 mb-0">
+            <li className="text-danger">{errorMessage}</li>
+          </ul>
         )
       }
-      {errorMessage && <div className="alert alert-danger mt-2">{errorMessage}</div>}
-    </div>
+    </>
   )
 }
 
