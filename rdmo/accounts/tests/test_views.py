@@ -20,7 +20,7 @@ from pytest_django.asserts import (
 
 from rdmo.accounts.models import CONSENT_SESSION_DATE_KEY, CONSENT_SESSION_KEY, ConsentFieldValue
 
-from .helpers import enable_terms_of_use, override_url_settings, reload_urls  # noqa: F401
+from .helpers import override_account_settings, reload_urls
 
 users = (
     ('editor', 'editor'),
@@ -739,7 +739,7 @@ def test_shibboleth_for_home_url(db, client, settings, shibboleth, username, pas
 
 def test_shibboleth_login_view(db, client, login):
     shibboleth_login_url = '/shibboleth/login'
-    with override_url_settings(SHIBBOLETH=True, SHIBBOLETH_LOGIN_URL=shibboleth_login_url):
+    with override_account_settings(SHIBBOLETH=True, SHIBBOLETH_LOGIN_URL=shibboleth_login_url):
         url = reverse('shibboleth_login')
         response = client.get(url)
         assertRedirects(response, f'{shibboleth_login_url}?target={url}', fetch_redirect_response=False)
@@ -750,7 +750,7 @@ def test_shibboleth_login_view(db, client, login):
 
 
 def test_shibboleth_for_projects_url(db, client, login):
-    with override_url_settings(
+    with override_account_settings(
         SHIBBOLETH=True,
         ACCOUNT=False,
         SOCIALACCOUNT=False,
