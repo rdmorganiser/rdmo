@@ -101,21 +101,27 @@ def test_post_profile_update(db, client, settings, django_user_model, profile_up
 
     client.login(username='user', password='user')
 
+    user = django_user_model.objects.get(username='user')
+    original_name = (user.first_name, user.last_name)
+    original_email = user.email
+
     url = reverse('profile_update')
     data = {
         'email': 'test@example.com',
         'first_name': 'Albert',
         'last_name': 'Admin',
-        'text': 'text',
-        'textarea': 'textarea'
     }
     response = client.post(url, data)
+    user.refresh_from_db()
 
+    assert user.email == original_email
     if settings.PROFILE_UPDATE:
         assert response.status_code == 302
         assert response.url == reverse('home')
+        assert (user.first_name, user.last_name) == (data['first_name'], data['last_name'])
     else:
         assert response.status_code == 200
+        assert (user.first_name, user.last_name) == original_name
 
 
 @pytest.mark.parametrize('profile_update', boolean_toggle)
@@ -184,22 +190,28 @@ def test_post_profile_update_next(db, client, settings, django_user_model, profi
 
     client.login(username='user', password='user')
 
+    user = django_user_model.objects.get(username='user')
+    original_name = (user.first_name, user.last_name)
+    original_email = user.email
+
     url = reverse('profile_update')
     data = {
         'email': 'test@example.com',
         'first_name': 'Albert',
         'last_name': 'Admin',
-        'text': 'text',
-        'textarea': 'textarea',
         'next': reverse('projects')
     }
     response = client.post(url, data)
+    user.refresh_from_db()
 
+    assert user.email == original_email
     if settings.PROFILE_UPDATE:
         assert response.status_code == 302
         assert response.url == reverse('projects')
+        assert (user.first_name, user.last_name) == (data['first_name'], data['last_name'])
     else:
         assert response.status_code == 200
+        assert (user.first_name, user.last_name) == original_name
 
 
 @pytest.mark.parametrize('profile_update', boolean_toggle)
@@ -213,22 +225,28 @@ def test_post_profile_update_next2(db, client, settings, django_user_model, prof
 
     client.login(username='user', password='user')
 
+    user = django_user_model.objects.get(username='user')
+    original_name = (user.first_name, user.last_name)
+    original_email = user.email
+
     url = reverse('profile_update')
     data = {
         'email': 'test@example.com',
         'first_name': 'Albert',
         'last_name': 'Admin',
-        'text': 'text',
-        'textarea': 'textarea',
         'next': reverse('profile_update')
     }
     response = client.post(url, data)
+    user.refresh_from_db()
 
+    assert user.email == original_email
     if settings.PROFILE_UPDATE:
         assert response.status_code == 302
         assert response.url == reverse('home')
+        assert (user.first_name, user.last_name) == (data['first_name'], data['last_name'])
     else:
         assert response.status_code == 200
+        assert (user.first_name, user.last_name) == original_name
 
 
 @pytest.mark.parametrize('account', boolean_toggle)
