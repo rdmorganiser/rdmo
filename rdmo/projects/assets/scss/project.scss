@@ -4,8 +4,54 @@
 }
 
 .project-hierarchy {
+    --rdmo-hierarchy-line-color: var(--bs-border-color);
+    --rdmo-hierarchy-line-x: 0.25rem;   // horizontal position of the vertical line (below the start of the parent title)
+    --rdmo-hierarchy-line-y: 0.875rem;  // vertical position of the horizontal line (center of the first text line)
+
+    margin-bottom: 0;
+    padding-left: 0;
+    list-style: none;
+
+    li {
+        padding: 0.125rem 0;
+        line-height: 1.5rem;
+    }
+
     ul {
-        margin-bottom: 0;
+        margin: 0;
+        padding-left: 0;
+        list-style: none;
+
+        li {
+            position: relative;
+            padding-left: 1.25rem;
+
+            // vertical line connecting the siblings
+            &:before {
+                position: absolute;
+                top: 0;
+                bottom: 0;
+                left: var(--rdmo-hierarchy-line-x);
+                border-left: 1px solid var(--rdmo-hierarchy-line-color);
+                content: '';
+            }
+
+            // the last sibling only gets the upper part of the vertical line
+            &:last-child:before {
+                bottom: auto;
+                height: var(--rdmo-hierarchy-line-y);
+            }
+
+            // horizontal line to the node
+            &:after {
+                position: absolute;
+                top: var(--rdmo-hierarchy-line-y);
+                left: var(--rdmo-hierarchy-line-x);
+                width: 0.75rem;
+                border-top: 1px solid var(--rdmo-hierarchy-line-color);
+                content: '';
+            }
+        }
     }
 }
 
