@@ -10,7 +10,7 @@ import ExportsDropdown from './ExportsDropdown'
 const DocumentTile = ({ title, help, onClick, onExport }) => (
   <div className="card card-tile cursor-pointer mb-4" onClick={onClick}>
     <div className="d-flex">
-      <Img src="/core/img/document.png" className="img-fluid" alt={gettext('Document image')} />
+      <Img src="/core/img/document.png" className="document-img img-fluid" alt={gettext('Document image')} />
       <div className="card-body overflow-hidden">
         <div className="d-flex flex-column justify-content-center h-100 foo">
           <div>
