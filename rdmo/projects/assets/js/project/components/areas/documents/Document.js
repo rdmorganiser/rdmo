@@ -56,7 +56,9 @@ const Document = () => {
   return current && (
     <div className="project-view">
       <div className="d-lg-flex justify-content-between align-items-center gap-3 mb-5">
-        <h1 className="flex-grow-1 mb-lg-0">{current.title}</h1>
+        <h1 className="flex-grow-1 mb-lg-0">
+          <Html html={current.title} />
+        </h1>
         <button className="link" onClick={handleBack}>
           <i className="bi bi-arrow-left"></i> {gettext('Back')}
         </button>

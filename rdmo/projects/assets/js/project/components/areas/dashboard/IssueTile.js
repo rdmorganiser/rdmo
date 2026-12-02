@@ -2,6 +2,8 @@ import React from 'react'
 import PropTypes from 'prop-types'
 import classNames from 'classnames'
 
+import Html from 'rdmo/core/assets/js/components/Html'
+
 const IssueTile = ({
   title,
   label,
@@ -24,7 +26,11 @@ const IssueTile = ({
             label && <strong className="text-secondary small mb-2">{label}</strong>
           }
           {
-            title && <h3 className="card-title mb-3">{title}</h3>
+            title && (
+              <h3 className="card-title mb-3">
+                <Html html={title} />
+              </h3>
+            )
           }
 
           <div className="card-text">{children}</div>

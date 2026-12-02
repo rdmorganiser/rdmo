@@ -1,6 +1,7 @@
 import React from 'react'
 import PropTypes from 'prop-types'
 
+import Html from 'rdmo/core/assets/js/components/Html'
 import Img from 'rdmo/core/assets/js/components/Img'
 import Truncate from 'rdmo/core/assets/js/components/Truncate'
 
@@ -14,10 +15,10 @@ const DocumentTile = ({ title, help, onClick, onExport }) => (
         <div className="d-flex flex-column justify-content-center h-100 foo">
           <div>
             <h3 className="card-title mb-2">
-              <Truncate text={title} selector=".card-body" />
+              <Truncate text={<Html html={title} />} selector=".card-body" />
             </h3>
             <p className="card-text text-muted mb-2">
-              <Truncate text={help} selector=".card-body" />
+              <Truncate text={<Html html={help} />} selector=".card-body" />
             </p>
             <ExportsDropdown onExport={onExport} align="start" />
           </div>

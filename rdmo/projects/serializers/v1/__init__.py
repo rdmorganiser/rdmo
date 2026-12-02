@@ -619,7 +619,8 @@ class ProjectIssueTaskConditionSerializer(serializers.ModelSerializer):
             'target_option_text',
         )
 
-class ProjectIssueTaskSerializer(serializers.ModelSerializer):
+class ProjectIssueTaskSerializer(MarkdownSerializerMixin, serializers.ModelSerializer):
+    markdown_fields = ('title', 'text')
 
     task_type_display = serializers.CharField(source='get_task_type_display', read_only=True)
     task_area_display = serializers.CharField(source='get_task_area_display', read_only=True)
@@ -745,7 +746,8 @@ class ProjectValueSerializer(serializers.ModelSerializer):
         )
 
 
-class ProjectViewsSerializer(serializers.ModelSerializer):
+class ProjectViewsSerializer(MarkdownSerializerMixin, serializers.ModelSerializer):
+    markdown_fields = ('title', 'help')
 
     class Meta:
         model = View
@@ -787,7 +789,8 @@ class ProjectFileSerializer(serializers.ModelSerializer):
         )
 
 
-class ProjectViewSerializer(serializers.ModelSerializer):
+class ProjectViewSerializer(MarkdownSerializerMixin, serializers.ModelSerializer):
+    markdown_fields = ('title', 'help')
 
     html = serializers.SerializerMethodField()
     attachments = serializers.SerializerMethodField()
