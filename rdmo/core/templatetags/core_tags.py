@@ -1,5 +1,7 @@
 from django import template
+from django.apps import apps
 from django.conf import settings
+from django.core.exceptions import FieldDoesNotExist
 from django.template import TemplateDoesNotExist
 from django.template.defaultfilters import stringfilter
 from django.template.loader import get_template, render_to_string
@@ -47,6 +49,15 @@ def render_lang_template(template_name, escape_html=False):
         except TemplateDoesNotExist:
             pass
     return ''
+
+
+@register.simple_tag
+def model_field_help(model_label, field_name):
+    model = apps.get_model(model_label)
+    try:
+        return model._meta.get_field(field_name).help_text
+    except FieldDoesNotExist:
+        return ''
 
 
 @register.simple_tag()
