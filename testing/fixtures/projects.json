@@ -231,42 +231,6 @@
   },
   {
     "model": "projects.issue",
-    "pk": 15,
-    "fields": {
-      "project": 6,
-      "task": 8,
-      "status": "open"
-    }
-  },
-  {
-    "model": "projects.issue",
-    "pk": 16,
-    "fields": {
-      "project": 7,
-      "task": 8,
-      "status": "open"
-    }
-  },
-  {
-    "model": "projects.issue",
-    "pk": 17,
-    "fields": {
-      "project": 8,
-      "task": 8,
-      "status": "open"
-    }
-  },
-  {
-    "model": "projects.issue",
-    "pk": 18,
-    "fields": {
-      "project": 9,
-      "task": 8,
-      "status": "open"
-    }
-  },
-  {
-    "model": "projects.issue",
     "pk": 19,
     "fields": {
       "project": 10,
@@ -333,42 +297,6 @@
     "pk": 26,
     "fields": {
       "project": 5,
-      "task": 7,
-      "status": "open"
-    }
-  },
-  {
-    "model": "projects.issue",
-    "pk": 27,
-    "fields": {
-      "project": 6,
-      "task": 7,
-      "status": "open"
-    }
-  },
-  {
-    "model": "projects.issue",
-    "pk": 28,
-    "fields": {
-      "project": 7,
-      "task": 7,
-      "status": "open"
-    }
-  },
-  {
-    "model": "projects.issue",
-    "pk": 29,
-    "fields": {
-      "project": 8,
-      "task": 7,
-      "status": "open"
-    }
-  },
-  {
-    "model": "projects.issue",
-    "pk": 30,
-    "fields": {
-      "project": 9,
       "task": 7,
       "status": "open"
     }
@@ -447,42 +375,6 @@
   },
   {
     "model": "projects.issue",
-    "pk": 39,
-    "fields": {
-      "project": 6,
-      "task": 2,
-      "status": "open"
-    }
-  },
-  {
-    "model": "projects.issue",
-    "pk": 40,
-    "fields": {
-      "project": 7,
-      "task": 2,
-      "status": "open"
-    }
-  },
-  {
-    "model": "projects.issue",
-    "pk": 41,
-    "fields": {
-      "project": 8,
-      "task": 2,
-      "status": "open"
-    }
-  },
-  {
-    "model": "projects.issue",
-    "pk": 42,
-    "fields": {
-      "project": 9,
-      "task": 2,
-      "status": "open"
-    }
-  },
-  {
-    "model": "projects.issue",
     "pk": 43,
     "fields": {
       "project": 11,
@@ -531,42 +423,6 @@
     "pk": 48,
     "fields": {
       "project": 5,
-      "task": 9,
-      "status": "open"
-    }
-  },
-  {
-    "model": "projects.issue",
-    "pk": 49,
-    "fields": {
-      "project": 6,
-      "task": 9,
-      "status": "open"
-    }
-  },
-  {
-    "model": "projects.issue",
-    "pk": 50,
-    "fields": {
-      "project": 7,
-      "task": 9,
-      "status": "open"
-    }
-  },
-  {
-    "model": "projects.issue",
-    "pk": 51,
-    "fields": {
-      "project": 8,
-      "task": 9,
-      "status": "open"
-    }
-  },
-  {
-    "model": "projects.issue",
-    "pk": 52,
-    "fields": {
-      "project": 9,
       "task": 9,
       "status": "open"
     }
@@ -645,42 +501,6 @@
   },
   {
     "model": "projects.issue",
-    "pk": 61,
-    "fields": {
-      "project": 6,
-      "task": 5,
-      "status": "open"
-    }
-  },
-  {
-    "model": "projects.issue",
-    "pk": 62,
-    "fields": {
-      "project": 7,
-      "task": 5,
-      "status": "open"
-    }
-  },
-  {
-    "model": "projects.issue",
-    "pk": 63,
-    "fields": {
-      "project": 8,
-      "task": 5,
-      "status": "open"
-    }
-  },
-  {
-    "model": "projects.issue",
-    "pk": 64,
-    "fields": {
-      "project": 9,
-      "task": 5,
-      "status": "open"
-    }
-  },
-  {
-    "model": "projects.issue",
     "pk": 65,
     "fields": {
       "project": 10,
@@ -753,42 +573,6 @@
   },
   {
     "model": "projects.issue",
-    "pk": 73,
-    "fields": {
-      "project": 6,
-      "task": 6,
-      "status": "open"
-    }
-  },
-  {
-    "model": "projects.issue",
-    "pk": 74,
-    "fields": {
-      "project": 7,
-      "task": 6,
-      "status": "open"
-    }
-  },
-  {
-    "model": "projects.issue",
-    "pk": 75,
-    "fields": {
-      "project": 8,
-      "task": 6,
-      "status": "open"
-    }
-  },
-  {
-    "model": "projects.issue",
-    "pk": 76,
-    "fields": {
-      "project": 9,
-      "task": 6,
-      "status": "open"
-    }
-  },
-  {
-    "model": "projects.issue",
     "pk": 77,
     "fields": {
       "project": 10,
@@ -811,42 +595,6 @@
     "fields": {
       "project": 12,
       "task": 6,
-      "status": "open"
-    }
-  },
-  {
-    "model": "projects.issue",
-    "pk": 80,
-    "fields": {
-      "project": 6,
-      "task": 1,
-      "status": "open"
-    }
-  },
-  {
-    "model": "projects.issue",
-    "pk": 81,
-    "fields": {
-      "project": 7,
-      "task": 1,
-      "status": "open"
-    }
-  },
-  {
-    "model": "projects.issue",
-    "pk": 82,
-    "fields": {
-      "project": 8,
-      "task": 1,
-      "status": "open"
-    }
-  },
-  {
-    "model": "projects.issue",
-    "pk": 83,
-    "fields": {
-      "project": 9,
-      "task": 1,
       "status": "open"
     }
   },
@@ -963,33 +711,6 @@
     "pk": 11,
     "fields": {
       "project": 3,
-      "user": 8,
-      "role": "guest"
-    }
-  },
-  {
-    "model": "projects.membership",
-    "pk": 12,
-    "fields": {
-      "project": 7,
-      "user": 6,
-      "role": "manager"
-    }
-  },
-  {
-    "model": "projects.membership",
-    "pk": 13,
-    "fields": {
-      "project": 8,
-      "user": 7,
-      "role": "author"
-    }
-  },
-  {
-    "model": "projects.membership",
-    "pk": 14,
-    "fields": {
-      "project": 9,
       "user": 8,
       "role": "guest"
     }
@@ -6682,94 +6403,6 @@
       "rght": 4,
       "tree_id": 3,
       "level": 2,
-      "views": [
-        1
-      ]
-    }
-  },
-  {
-    "model": "projects.project",
-    "pk": 6,
-    "fields": {
-      "created": "2021-10-12T07:55:13.007Z",
-      "updated": "2021-10-12T13:57:34.993Z",
-      "parent": null,
-      "site": 1,
-      "title": "Prune Test",
-      "description": "This is a test!",
-      "catalog": 1,
-      "progress_total": null,
-      "progress_count": null,
-      "lft": 1,
-      "rght": 2,
-      "tree_id": 4,
-      "level": 0,
-      "views": [
-        1
-      ]
-    }
-  },
-  {
-    "model": "projects.project",
-    "pk": 7,
-    "fields": {
-      "created": "2021-10-12T07:55:14.007Z",
-      "updated": "2021-10-12T13:57:35.993Z",
-      "parent": null,
-      "site": 1,
-      "title": "Prune Test",
-      "description": "This is a test!",
-      "catalog": 1,
-      "progress_total": null,
-      "progress_count": null,
-      "lft": 1,
-      "rght": 2,
-      "tree_id": 5,
-      "level": 0,
-      "views": [
-        1
-      ]
-    }
-  },
-  {
-    "model": "projects.project",
-    "pk": 8,
-    "fields": {
-      "created": "2021-10-12T07:55:15.007Z",
-      "updated": "2021-10-12T13:57:36.993Z",
-      "parent": null,
-      "site": 1,
-      "title": "Prune Test",
-      "description": "This is a test!",
-      "catalog": 1,
-      "progress_total": null,
-      "progress_count": null,
-      "lft": 1,
-      "rght": 2,
-      "tree_id": 6,
-      "level": 0,
-      "views": [
-        1
-      ]
-    }
-  },
-  {
-    "model": "projects.project",
-    "pk": 9,
-    "fields": {
-      "created": "2021-10-12T07:55:13.007Z",
-      "updated": "2021-10-12T13:57:34.993Z",
-      "parent": null,
-      "site": 1,
-      "title": "Prune Test",
-      "description": "This is a test!",
-      "catalog": 1,
-      "progress_total": null,
-      "progress_count": null,
-      "lft": 1,
-      "rght": 2,
-      "tree_id": 7,
-      "level": 0,
       "views": [
         1
       ]
