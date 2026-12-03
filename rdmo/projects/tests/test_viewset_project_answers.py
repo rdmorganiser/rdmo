@@ -264,7 +264,7 @@ def test_view_includes_answers(db, client, include_answers):
 
     url = reverse(urlnames['answers'], args=[project_id])
 
-    response = client.get(url, {'include_answers': 'true'} if include_answers else {})
+    response = client.get(url, {'include_answers': 'true'} if include_answers else {'include_answers': 'false'})
     content = response.data["html"]
 
     assert include_answers != ('Questions for' in content)
@@ -281,7 +281,7 @@ def test_view_export_includes_answers(db, client, export_format, include_answers
 
     url = reverse(urlnames['answers-export'], args=[project_id, export_format])
 
-    response = client.get(url, {'include_answers': 'true'} if include_answers else {})
+    response = client.get(url, {'include_answers': 'true'} if include_answers else {'include_answers': 'false'})
     content = response.content.decode()
 
     assert include_answers != ('Questions for' in content)
