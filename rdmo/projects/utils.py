@@ -12,7 +12,8 @@ from django.utils.timezone import now
 
 from rdmo.core.mail import send_mail
 from rdmo.core.plugins import get_plugins
-from rdmo.core.utils import remove_double_newlines
+from rdmo.core.utils import remove_double_newlines, render_to_format
+from rdmo.views.utils import ProjectWrapper
 
 logger = logging.getLogger(__name__)
 
@@ -22,6 +23,46 @@ def get_value_path(project, snapshot=None):
         return Path('projects') / str(project.id) / 'values'
     else:
         return Path('projects') / str(project.id) / 'snapshots' / str(snapshot.id) / 'values'
+
+
+def render_attachments(request, project, data):
+    snapshot = data.get('attachments_snapshot')
+    attachments_format = data.get('attachments_format')
+    attachments = []
+
+    if data['attachments_answers'] or data['attachments_views']:
+        project.prefetch_catalog()
+
+    if data['attachments_answers']:
+        response = render_to_format(
+            request, attachments_format, project.title, 'projects/project_answers_export.html', {
+                'project': project,
+                'snapshot': snapshot,
+                'project_wrapper': ProjectWrapper(project, snapshot)
+            }
+        )
+        attachments.append((
+            f'{project.title}-answers.{attachments_format}', response.content, response['Content-Type']
+        ))
+
+    for view in data['attachments_views']:
+        response = render_to_format(
+            request, attachments_format, project.title, 'projects/project_view_export.html', {
+                'project': project,
+                'snapshot': snapshot,
+                'html': view.render(project, snapshot),
+                'resource_path': get_value_path(project, snapshot)
+            }
+        )
+        attachments.append((
+            f'{project.title}-{view.title}.{attachments_format}', response.content, response['Content-Type']
+        ))
+
+    for value in data['attachments_files']:
+        with value.file.open('rb') as file:
+            attachments.append((value.file_name, file.read(), value.file_type))
+
+    return attachments
 
 
 def is_last_owner(project, user):
@@ -66,9 +107,9 @@ def check_conditions(conditions, attribute_values_map, set_prefix=None, set_inde
     return False
 
 
-def check_options(project, value):
+def check_options(catalog, value):
     # loop over all values of a question and check if value.option matches the optionsets of the question
-    for question in filter(lambda q: q.attribute == value.attribute, project.catalog.questions):
+    for question in filter(lambda q: q.attribute == value.attribute, catalog.questions):
         question_options = [
             option.id
             for optionset in question.optionsets.all()
@@ -327,7 +368,6 @@ def compute_set_prefix_from_set_value(set_value, value):
 
 def get_contact_message(request, project):
     project_url = project.get_absolute_url()
-    project_interview_url = reverse('project_interview', args=[project.id])
 
     context = {
         'user': request.user,
@@ -336,21 +376,22 @@ def get_contact_message(request, project):
         'project_url': request.build_absolute_uri(project_url)
     }
 
+    page = None
     page_id = request.GET.get('page')
-    if page_id:
+    if page_id and project.catalog is not None:
         page = project.catalog.get_page(page_id)
         if page:
             context.update({
                 'page': page,
-                'page_url': request.build_absolute_uri(f'{project_interview_url}{page_id}/')
+                'page_url': request.build_absolute_uri(f'{project_url}interview/{page_id}/')
             })
 
     questionset_id = request.GET.get('questionset')
-    if questionset_id:
+    if questionset_id and project.catalog is not None:
         context['questionset'] = project.catalog.get_questionset(questionset_id)
 
     question_id = request.GET.get('question')
-    if question_id:
+    if question_id and project.catalog is not None:
         context['question'] = project.catalog.get_question(question_id)
 
     value_ids = request.GET.getlist('values')
@@ -377,6 +418,23 @@ def get_contact_message(request, project):
     return {
         'subject': subject,
         'message': remove_double_newlines(message)
+    }
+
+
+def get_issue_send_content(request, issue):
+    project = issue.project
+    context = {
+        'issue': issue,
+        'project': project,
+        'project_url': request.build_absolute_uri(project.get_absolute_url()),
+        'site': Site.objects.get_current(),
+        'site_url': request.build_absolute_uri(reverse('home')),
+        'user': request.user
+    }
+
+    return {
+        'subject': render_to_string('projects/issue_send_subject.txt', context, request=request),
+        'message': render_to_string('projects/issue_send_message.txt', context, request=request)
     }
 
 

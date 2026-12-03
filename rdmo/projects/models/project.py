@@ -1,4 +1,3 @@
-
 from django.conf import settings
 from django.contrib.sites.models import Site
 from django.db import models
@@ -89,64 +88,89 @@ class Project(MPTTModel, Model):
     def get_absolute_url(self):
         return reverse('project', kwargs={'pk': self.pk})
 
-    def save(self, *args, **kwargs):
+    def save(self, *args, update_fields=None, **kwargs):
         # ensure that the project hierarchy is not disturbed
         if self.id and self.parent in self.get_descendants(include_self=True):
             raise RuntimeError('A project may not be moved to be a child of itself or one of its descendants.')
 
-        super().save(*args, **kwargs)
+        self._catalog_changed = (
+            self.id is not None
+            and (update_fields is None or not {'catalog', 'catalog_id'}.isdisjoint(update_fields))
+            and Project.objects.filter(id=self.id).exclude(catalog_id=self.catalog_id).exists()
+        )
+
+        if self._catalog_changed:
+            self.progress_count = None
+            self.progress_total = None
+            if update_fields is not None:
+                update_fields = {*update_fields, 'progress_count', 'progress_total'}
+
+        super().save(*args, update_fields=update_fields, **kwargs)
 
     @property
     def catalog_uri(self) -> str | None:
         if self.catalog is not None:
             return self.catalog.uri
 
-    @cached_property
-    def member(self) -> list:
-        return self.user.all()
+    @property
+    def catalog_title(self) -> str | None:
+        if self.catalog is not None:
+            return self.catalog.title
+
+    @property
+    def catalog_help(self) -> str | None:
+        if self.catalog is not None:
+            return self.catalog.help
 
     @cached_property
-    def owners_str(self) -> str:
-        return ', '.join(['' if x is None else str(x) for x in self.user.filter(membership__role='owner')])
+    def member(self) -> list:
+        return self.get_prefetched_members()
 
     @property
     def owners(self) -> list:
-        return self.get_members('owner')
+        return self.get_prefetched_members('owner')
 
     @property
     def managers(self) -> list:
-        return self.get_members('manager')
+        return self.get_prefetched_members('manager')
 
     @property
     def authors(self) -> list:
-        return self.get_members('author')
+        return self.get_prefetched_members('author')
 
     @property
     def guests(self) -> list:
-        return self.get_members('guest')
+        return self.get_prefetched_members('guest')
+
+    @property
+    def groups(self) -> list:
+        return [group for user in self.owners for group in user.groups.all()]
+
+    @cached_property
+    def owners_str(self) -> str:
+        return ', '.join(['' if user is None else str(user) for user in self.owners])
 
     @cached_property
     def groups_str(self) -> str:
         return ', '.join(str(i) for i in self.groups if i is not None)
 
     @property
-    def groups(self) -> list:
-        return {group for user in self.get_members('owner') for group in user.groups.all()}
+    def has_visibility(self) -> bool:
+        return hasattr(self, 'visibility')
 
     @property
     def file_size(self) -> int:
         queryset = self.values.filter(snapshot=None).exclude(models.Q(file='') | models.Q(file=None))
         return sum([value.file.size for value in queryset])
 
-    def get_members(self, role):
-        try:
-            # membership_list is created by the Prefetch call in the viewset
-            return [membership.user for membership in self.memberships_list if membership.role == role]
-        except AttributeError:
-            # membership_list does not exist
-            return self.user.filter(memberships__role=role)
+    def prefetch_catalog(self):
+        if self.catalog is not None:
+            self.catalog.prefetch_elements()
 
     def get_answer_tree(self, snapshot=None, verbose=None):
+        if self.catalog is None:
+            return {}
+
         verbose = verbose or ()
         values = self.values.filter(snapshot=snapshot).order_by(
             'attribute_id', 'set_prefix', 'set_index', 'collection_index'
@@ -158,6 +182,25 @@ class Project(MPTTModel, Model):
             self.catalog,
             verbose=verbose
         ).compute(values)
+
+    def get_cached_ancestors(self):
+        # this caches the ancestors, different to a @cached_property, this is also done
+        # in the __init__ of ProjectSerializer
+        if not hasattr(self, '_cached_ancestors'):
+            self._cached_ancestors = self.get_ancestors()
+        return self._cached_ancestors
+
+    def get_prefetched_members(self, role=None):
+        try:
+            # prefetched_memberships is created by the Prefetch call in the viewset
+            return [
+                membership.user
+                for membership in self.prefetched_memberships
+                if role in [None, membership.role]
+            ]
+        except AttributeError:
+            # membership_list does not exist
+            return self.user.filter(memberships__role=role) if role is not None else self.user.all()
 
 
 @receiver(pre_delete, sender=Project)

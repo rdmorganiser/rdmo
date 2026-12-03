@@ -1,5 +1,7 @@
 import pytest
 
+from rdmo.questions.models import Catalog
+
 from ..models import Integration, Issue, Membership, Project, Snapshot, Value, Visibility
 
 projects = [1, 2, 3, 4, 5]
@@ -21,6 +23,50 @@ def test_project_str(db):
     instances = Project.objects.all()
     for instance in instances:
         assert str(instance)
+
+
+def test_project_save_catalog_clears_progress(db):
+    project = Project.objects.get(pk=1)
+    replacement = Catalog.objects.get(uri_path='catalog2')
+    project.progress_count, project.progress_total = 3, 5
+    project.save()
+
+    project.catalog = replacement
+    project.save()
+    project.refresh_from_db()
+
+    assert project.catalog_id == replacement.pk
+    assert project.progress_count is None
+    assert project.progress_total is None
+
+
+def test_project_save_same_catalog_keeps_progress(db):
+    project = Project.objects.get(pk=1)
+    project.progress_count, project.progress_total = 3, 5
+    project.save()
+
+    project.description = 'Updated description'
+    project.save()
+    project.refresh_from_db()
+
+    assert project.description == 'Updated description'
+    assert (project.progress_count, project.progress_total) == (3, 5)
+
+
+def test_project_save_without_catalog_field_keeps_progress(db):
+    project = Project.objects.get(pk=1)
+    original_catalog_id = project.catalog_id
+    project.progress_count, project.progress_total = 3, 5
+    project.save()
+
+    project.catalog = Catalog.objects.get(uri_path='catalog2')
+    project.description = 'Updated description'
+    project.save(update_fields=('description',))
+    project.refresh_from_db()
+
+    assert project.catalog_id == original_catalog_id
+    assert (project.progress_count, project.progress_total) == (3, 5)
+    assert project.description == 'Updated description'
 
 
 def test_membership_str(db):

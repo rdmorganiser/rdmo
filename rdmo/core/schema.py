@@ -1,14 +1,15 @@
 
 
+from rest_framework import serializers
+
 from drf_spectacular.extensions import OpenApiViewExtension
-from drf_spectacular.utils import OpenApiParameter, extend_schema, extend_schema_view
+from drf_spectacular.utils import OpenApiParameter, extend_schema, extend_schema_view, inline_serializer
 
 
 def filter_endpoints(endpoints):
     for (path, path_regex, method, callback) in endpoints:
         if not path.startswith((
             '/api/v1/management/',
-            '/api/v1/overlays/'
         )):
             yield (path, path_regex, method, callback)
 
@@ -144,6 +145,33 @@ class OptionViewSetExtension(OperationIdMixin, ExportViewSetMixin, ViewExtension
     operation_id_template = 'options_options_{}'
 
 
+class ProjectViewSetExtension(ViewExtension):
+    target_class = 'rdmo.projects.viewsets.ProjectViewSet'
+    actions = ('index', )
+
+    def get_extend_schema_args(self, action):
+        from rdmo.projects.serializers.v1 import ProjectIndexSerializer
+
+        return {
+            'description': (
+                'Returns only the ID and title of each project in the result.  \n'
+                'Without query parameters, returns the first page of accessible projects in title order.'
+            ),
+            'parameters': [
+                OpenApiParameter(
+                    'around', int,
+                    description=(
+                        'ID of the project to show with its alphabetical neighbors.  \n'
+                        'If the project is unavailable, returns the first page.  \n'
+                        'Ignored when search is non-empty.'
+                    )
+                ),
+                OpenApiParameter('search', str, description='Filter by project title or owner details.')
+            ],
+            'responses': ProjectIndexSerializer(many=True)
+        }
+
+
 class ProjectIntegrationViewSetExtension(ParentLookupIdMixin, ModelViewSetMixin, ViewExtension):
     target_class = 'rdmo.projects.viewsets.ProjectIntegrationViewSet'
 
@@ -154,11 +182,49 @@ class ProjectInviteViewSetExtension(ParentLookupIdMixin, ModelViewSetMixin, View
 
 class ProjectIssueViewSetExtension(ParentLookupIdMixin, ViewExtension):
     target_class = 'rdmo.projects.viewsets.ProjectIssueViewSet'
-    actions = ['list', 'retrieve', 'update', 'partial_update']
+    actions = ('list', 'retrieve', 'update', 'partial_update', 'send_content', 'send_email', 'send_integration')
+
+    def get_extend_schema_args(self, action):
+        schema_args = super().get_extend_schema_args(action)
+
+        if action == 'send_content':
+            schema_args.update({
+                'responses': {
+                    200: inline_serializer(
+                        name='ProjectIssueSendContentResponse',
+                        fields={
+                            'subject': serializers.CharField(),
+                            'message': serializers.CharField()
+                        }
+                    )
+                }
+            })
+        elif action == 'send_email':
+            from rdmo.projects.serializers.v1 import ProjectIssueSendEmailSerializer
+
+            schema_args.update({
+                'request': ProjectIssueSendEmailSerializer,
+                'responses': {204: None}
+            })
+        elif action == 'send_integration':
+            from rdmo.projects.serializers.v1 import ProjectIssueSendIntegrationSerializer
+
+            schema_args.update({
+                'request': ProjectIssueSendIntegrationSerializer,
+                'responses': {
+                    200: inline_serializer(
+                        name='ProjectIssueSendIntegrationResponse',
+                        fields={'redirect_url': serializers.URLField()}
+                    )
+                }
+            })
+
+        return schema_args
 
 
 class ProjectMembershipViewSetExtension(ParentLookupIdMixin, ModelViewSetMixin, ViewExtension):
     target_class = 'rdmo.projects.viewsets.ProjectMembershipViewSet'
+    actions = ['hierarchy', 'leave']
 
 
 class ProjectPageViewSetExtension(ParentLookupIdMixin, ViewExtension):
