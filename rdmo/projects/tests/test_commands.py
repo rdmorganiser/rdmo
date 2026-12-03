@@ -24,17 +24,22 @@ prune_assignments = [
     ('owner', ['owner'])
 ]
 
+catalog_id = 1
+site_id = 1
 other_id = 11
 
 
 @pytest.fixture
 def prune_projects(db):
-    catalog = Catalog.objects.get(pk=1)
-    site = Site.objects.get(pk=1)
+    catalog = Catalog.objects.get(pk=catalog_id)
+    site = Site.objects.get(pk=site_id)
 
-    projects = {}
+    projects = {
+        'other': Project.objects.get(pk=other_id),  # existing project without members
+    }
+
     for role in [None, *roles]:
-        project = Project.objects.create(title='Prune Test', catalog=catalog, site=site)
+        project = Project.objects.create(title=f'Prune Test - {role or "no members"}', catalog=catalog, site=site)
         if role is not None:
             Membership.objects.create(project=project, user=User.objects.get(username=role), role=role)
         projects[role] = project
@@ -64,32 +69,42 @@ def test_prune_projects_error(db, settings):
 def test_prune_projects_output(db, settings, prune_projects, min_role, role_list):
     stdout, stderr = io.StringIO(), io.StringIO()
 
-    project_ids = [other_id] + [project.id for role, project in prune_projects.items() if role not in role_list]
-    instances = list(Project.objects.filter(id__in=project_ids))
+    existing_project_ids = set(Project.objects.values_list('id', flat=True))
+    prune_project_ids = {project.id for role, project in prune_projects.items() if role not in role_list}
+
+    instances = list(Project.objects.filter(id__in=prune_project_ids))
     call_command('prune_projects', '--min_role', min_role, stdout=stdout, stderr=stderr)
 
     assert stdout.getvalue() == \
         f"Found projects without {role_list}:\n{get_prune_output(instances)}"
     assert not stderr.getvalue()
 
+    assert set(Project.objects.values_list('id', flat=True)) == existing_project_ids
 
-def test_prune_projects_output2(db, settings, prune_projects):
+
+def test_prune_projects_default_role(db, settings, prune_projects):
     stdout, stderr = io.StringIO(), io.StringIO()
 
-    project_ids = [other_id] + [project.id for role, project in prune_projects.items() if role != 'owner']
-    instances = list(Project.objects.filter(id__in=project_ids))
+    existing_project_ids = set(Project.objects.values_list('id', flat=True))
+    prune_project_ids = {project.id for role, project in prune_projects.items() if role != 'owner'}
+
+    instances = list(Project.objects.filter(id__in=prune_project_ids))
     call_command('prune_projects', stdout=stdout, stderr=stderr)
 
     assert stdout.getvalue() == \
         f"Found projects without ['owner']:\n{get_prune_output(instances)}"
     assert not stderr.getvalue()
 
+    assert set(Project.objects.values_list('id', flat=True)) == existing_project_ids
+
 
 def test_prune_projects_remove(db, settings, prune_projects):
     stdout, stderr = io.StringIO(), io.StringIO()
 
-    project_ids = [other_id] + [project.id for role, project in prune_projects.items() if role != 'owner']
-    instances = list(Project.objects.filter(id__in=project_ids))
+    existing_project_ids = set(Project.objects.values_list('id', flat=True))
+    prune_project_ids = {project.id for role, project in prune_projects.items() if role != 'owner'}
+
+    instances = list(Project.objects.filter(id__in=prune_project_ids))
 
     call_command('prune_projects', '--remove', stdout=stdout, stderr=stderr)
 
@@ -98,7 +113,8 @@ def test_prune_projects_remove(db, settings, prune_projects):
 
     assert std_output == prune_output
     assert not stderr.getvalue()
-    assert not Project.objects.filter(id__in=project_ids).exists()
+    assert not Project.objects.filter(id__in=prune_project_ids).exists()
+    assert set(Project.objects.values_list('id', flat=True)) == existing_project_ids - prune_project_ids
 
     stdout, stderr = io.StringIO(), io.StringIO()
     call_command('prune_projects', '--remove', stdout=stdout, stderr=stderr)
