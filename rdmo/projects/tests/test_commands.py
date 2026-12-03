@@ -56,7 +56,7 @@ def get_prune_output(projects, remove=False):
     return project_output
 
 
-def test_prune_projects_error(db, settings):
+def test_prune_projects_error(db):
     stdout, stderr = io.StringIO(), io.StringIO()
 
     with pytest.raises(CommandError) as e:
@@ -66,7 +66,7 @@ def test_prune_projects_error(db, settings):
 
 
 @pytest.mark.parametrize('min_role,role_list', prune_assignments)
-def test_prune_projects_output(db, settings, prune_projects, min_role, role_list):
+def test_prune_projects_output(prune_projects, min_role, role_list):
     stdout, stderr = io.StringIO(), io.StringIO()
 
     existing_project_ids = set(Project.objects.values_list('id', flat=True))
@@ -82,7 +82,7 @@ def test_prune_projects_output(db, settings, prune_projects, min_role, role_list
     assert set(Project.objects.values_list('id', flat=True)) == existing_project_ids
 
 
-def test_prune_projects_default_role(db, settings, prune_projects):
+def test_prune_projects_default_role(prune_projects):
     stdout, stderr = io.StringIO(), io.StringIO()
 
     existing_project_ids = set(Project.objects.values_list('id', flat=True))
@@ -98,7 +98,7 @@ def test_prune_projects_default_role(db, settings, prune_projects):
     assert set(Project.objects.values_list('id', flat=True)) == existing_project_ids
 
 
-def test_prune_projects_remove(db, settings, prune_projects):
+def test_prune_projects_remove(prune_projects):
     stdout, stderr = io.StringIO(), io.StringIO()
 
     existing_project_ids = set(Project.objects.values_list('id', flat=True))
