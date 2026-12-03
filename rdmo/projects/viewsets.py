@@ -556,11 +556,16 @@ class ProjectViewSet(ModelViewSet):
 
     @action(detail=True, methods=['get'], permission_classes=(HasModelPermission | HasProjectPermission, ))
     def hierarchy(self, request, pk):
-        # get the cached family of this project
         project = self.get_object()
-        cached_trees = project.get_family().get_cached_trees()
+
+        if settings.PROJECT_HIERARCHY_FULL:
+            queryset = project.get_root().get_descendants(include_self=True)
+        else:
+            queryset = project.get_family()
+
+        cached_trees = queryset.get_cached_trees()
         serializer_context = self.get_serializer_context()
-        serializer_context['project'] = self.get_object()
+        serializer_context['project'] = project
         serializer = ProjectHierarchySerializer(cached_trees[0], context=serializer_context)
         return Response(serializer.data)
 
