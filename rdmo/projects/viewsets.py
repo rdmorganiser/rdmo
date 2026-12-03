@@ -607,7 +607,7 @@ class ProjectViewSet(ModelViewSet):
             raise Http404 from e
 
         include_help = is_truthy(request.GET.get('include_help'))
-        include_answers = is_truthy(request.GET.get('include_answers'))
+        include_answers = is_truthy(request.GET.get('include_answers', 'true'))
 
         if not project.catalog:
             nodes = []
@@ -656,7 +656,7 @@ class ProjectViewSet(ModelViewSet):
             raise Http404 from e
 
         include_help = is_truthy(request.GET.get('include_help'))
-        include_answers = is_truthy(request.GET.get('include_answers'))
+        include_answers = is_truthy(request.GET.get('include_answers', 'true'))
 
         if not project.catalog:
             nodes = []
