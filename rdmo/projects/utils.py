@@ -13,6 +13,7 @@ from django.utils.timezone import now
 from rdmo.core.mail import send_mail
 from rdmo.core.plugins import get_plugins
 from rdmo.core.utils import remove_double_newlines, render_to_format
+from rdmo.tasks.constants import TaskTypes
 from rdmo.views.utils import ProjectWrapper
 
 logger = logging.getLogger(__name__)
@@ -105,6 +106,82 @@ def check_conditions(conditions, attribute_values_map, set_prefix=None, set_inde
             return True
 
     return False
+
+
+def prepare_list_issues(project, issues):
+    # collect the prefetched task conditions and the attributes needed for resolution and dates
+    tasks = {issue.task_id: issue.task for issue in issues}
+    conditions_by_task = {task_id: list(task.conditions.all()) for task_id, task in tasks.items()}
+    resolution_source_ids = {
+        condition.source_id
+        for task_id, task in tasks.items() if task.task_type == TaskTypes.TASK
+        for condition in conditions_by_task[task_id]
+    }
+    date_attribute_ids = {
+        attribute_id for task in tasks.values() for attribute_id in (task.start_attribute_id, task.end_attribute_id)
+    }
+    value_attribute_ids = (resolution_source_ids | date_attribute_ids) - {None}
+    attribute_values_map = {}
+    if value_attribute_ids:
+        # keep the default value ordering for positional date pairing
+        values = project.values.filter(snapshot=None, attribute_id__in=value_attribute_ids)
+        attribute_values_map, _, _ = compute_value_maps(values.select_related('option'))
+
+    # all task types can link to questions, including conditions with a null source
+    question_sources_by_task = {
+        task_id: frozenset(condition.source_id for condition in conditions)
+        for task_id, conditions in conditions_by_task.items()
+    }
+    questions_by_sources = compute_list_questions(project, set(question_sources_by_task.values()))
+
+    # reuse condition results across issues and populate the fields read by the list serializer
+    resolved_conditions = {}
+    for issue in issues:
+        task = issue.task
+        conditions = conditions_by_task[task.id]
+        issue.prepared_resolve = task.task_type != TaskTypes.TASK or (
+            bool(conditions) and check_conditions(conditions, attribute_values_map,
+                                                  resolved_conditions=resolved_conditions)
+        )
+        issue.prepared_dates = issue.compute_dates(
+            attribute_values_map.get(task.start_attribute_id, ()),
+            attribute_values_map.get(task.end_attribute_id, ()),
+        )
+        issue.prepared_questions = questions_by_sources.get(question_sources_by_task[task.id], ())
+
+
+def compute_list_questions(project, source_sets):
+    question_source_ids = set().union(*source_sets)
+    if not question_source_ids or project.catalog is None:
+        return {}
+
+    # A future catalog traversal shared with AnswerTree could yield these placements before
+    # visibility checks and answer-set expansion. Issues also link to questions under hidden
+    # elements and unanswered collections, once per catalog placement.
+    catalog = project.catalog
+    catalog.prefetch_elements()
+    pages_by_question = defaultdict(list)
+    for page in catalog.pages:
+        # Only direct questions count, once for each occurrence of the page in the catalog.
+        for question_id in {link.question_id for link in page.page_questions.all()}:
+            pages_by_question[question_id].append(page)
+
+    questions_by_attribute = defaultdict(list)
+    for index, question in enumerate(catalog.questions):
+        if question.attribute_id in question_source_ids:
+            question.page_list = pages_by_question.get(question.id, [])
+            questions_by_attribute[question.attribute_id].append((index, question))
+
+    # restore catalog order after gathering matches from different attributes
+    questions_by_sources = {}
+    for source_ids in source_sets:
+        question_occurrences = []
+        for source_id in source_ids:
+            question_occurrences.extend(questions_by_attribute.get(source_id, ()))
+        question_occurrences.sort(key=lambda occurrence: occurrence[0])
+        questions_by_sources[source_ids] = [question for _, question in question_occurrences]
+
+    return questions_by_sources
 
 
 def check_options(catalog, value):

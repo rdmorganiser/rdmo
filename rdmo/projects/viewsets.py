@@ -26,6 +26,7 @@ from django_filters.rest_framework import DjangoFilterBackend
 from rest_framework_extensions.mixins import NestedViewSetMixin
 
 from rdmo.conditions.models import Condition
+from rdmo.conditions.prefetch import condition_prefetch
 from rdmo.core.constants import VALUE_TYPE_FILE
 from rdmo.core.exceptions import SendMailException
 from rdmo.core.mail import send_mail
@@ -84,6 +85,7 @@ from .serializers.v1 import (
     ProjectInviteCreateSerializer,
     ProjectInviteSerializer,
     ProjectInviteUpdateSerializer,
+    ProjectIssueListSerializer,
     ProjectIssueSendEmailSerializer,
     ProjectIssueSendIntegrationSerializer,
     ProjectIssueSerializer,
@@ -118,6 +120,7 @@ from .utils import (
     get_issue_send_content,
     get_upload_accept,
     get_value_path,
+    prepare_list_issues,
     render_attachments,
     send_contact_message,
     send_invite_email,
@@ -946,7 +949,10 @@ class ProjectIntegrationViewSet(ProjectNestedViewSetMixin, ModelViewSet):
     )
 
     def get_queryset(self):
-        return Integration.objects.filter(project=self.project)
+        queryset = Integration.objects.filter(project=self.project)
+        if self.action == 'list':
+            queryset = queryset.prefetch_related('options')
+        return queryset
 
 
 class ProjectInviteViewSet(ProjectNestedViewSetMixin, ProjectUserViewSetMixin, ModelViewSet):
@@ -988,6 +994,7 @@ class ProjectIssueViewSet(ProjectNestedViewSetMixin, ListModelMixin, RetrieveMod
                           UpdateModelMixin, GenericViewSet):
     permission_classes = (HasModelPermission | HasProjectPermission, )
     serializer_class = ProjectIssueSerializer
+    pagination_class = None
 
     filter_backends = (DjangoFilterBackend, )
     filterset_fields = (
@@ -998,7 +1005,18 @@ class ProjectIssueViewSet(ProjectNestedViewSetMixin, ListModelMixin, RetrieveMod
     )
 
     def get_queryset(self):
-        return Issue.objects.filter(project=self.project).prefetch_related('resources').select_related('task')
+        queryset = Issue.objects.filter(project=self.project).prefetch_related('resources').select_related('task')
+        if self.action == 'list':
+            queryset = queryset.prefetch_related(condition_prefetch('task__conditions'))
+        return queryset
+
+    def list(self, request, *args, **kwargs):
+        issues = list(self.filter_queryset(self.get_queryset()))
+        if issues:
+            prepare_list_issues(self.project, issues)
+
+        serializer = ProjectIssueListSerializer(issues, many=True, context=self.get_serializer_context())
+        return Response(serializer.data)
 
     @action(
         detail=True,
