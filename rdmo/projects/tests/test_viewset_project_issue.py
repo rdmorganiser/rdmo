@@ -1,12 +1,28 @@
 import pytest
 
 from django.core import mail
+from django.db import connection
 from django.http import HttpResponse, HttpResponseRedirect
+from django.test.utils import CaptureQueriesContext
 from django.urls import reverse
 
-from rdmo.core.constants import VALUE_TYPE_FILE
+from rdmo.conditions.models import Condition
+from rdmo.core.constants import VALUE_TYPE_DATETIME, VALUE_TYPE_FILE
+from rdmo.questions.models import (
+    Catalog,
+    CatalogSection,
+    Page,
+    PageQuestion,
+    PageQuestionSet,
+    Question,
+    QuestionSet,
+    Section,
+    SectionPage,
+)
+from rdmo.tasks.constants import TaskTypes
+from rdmo.tasks.models import Task
 
-from ..models import Issue, Project
+from ..models import Issue, IssueResource, Project, Value
 
 users = (
     ('owner', 'owner'),
@@ -59,6 +75,31 @@ issues_visible = [8, 9, 21, 33, 55, 67, 79]
 issue_status = ('open', 'in_progress', 'closed')
 
 
+@pytest.fixture
+def issue_with_dates_and_questions(db):
+    issue = Issue.objects.select_related('project', 'task').get(pk=1)
+    issue.project.issues.exclude(pk=issue.pk).update(status=Issue.ISSUE_STATUS_CLOSED)
+
+    task = issue.task
+    task.days_before = 2
+    task.days_after = 3
+    task.title_lang1 = '**Issue**'
+    task.save(update_fields=('days_before', 'days_after', 'title_lang1'))
+    task.conditions.set([Condition.objects.get(uri_path='options_equal_one')])
+
+    for attribute_id, texts in (
+        (task.start_attribute_id, ('2026-01-10', 'invalid', '2026-01-30')),
+        (task.end_attribute_id, ('2026-01-12', '2026-01-22', '2026-02-01')),
+    ):
+        for index, value in enumerate(texts):
+            issue.project.values.update_or_create(
+                snapshot=None, attribute_id=attribute_id, set_prefix='', set_index=0, collection_index=index,
+                defaults={'text': value, 'value_type': VALUE_TYPE_DATETIME},
+            )
+
+    return issue
+
+
 @pytest.mark.parametrize('username,password', users)
 @pytest.mark.parametrize('project_id', projects)
 def test_list(db, client, username, password, project_id):
@@ -82,6 +123,190 @@ def test_list(db, client, username, password, project_id):
         assert all(isinstance(item['dates'], list) for item in response_items)
     else:
         assert response.status_code == 404
+
+
+def test_list_dates_and_detail_agree(client, issue_with_dates_and_questions):
+    issue = issue_with_dates_and_questions
+    task = issue.task
+    Value.objects.create(project_id=2, attribute=task.start_attribute, text='2026-03-01',
+                         value_type=VALUE_TYPE_DATETIME, collection_index=3)
+
+    assert client.login(username='owner', password='owner')
+    list_url = reverse(urlnames['list'], args=[issue.project_id])
+    detail_url = reverse(urlnames['detail'], args=[issue.project_id, issue.id])
+    response = client.get(list_url, {'task': task.id})
+    assert response.status_code == 200
+    item, = response.json()
+    assert item['resolve'] is True
+    assert item['dates'] == [
+        {'start_date': '2026-01-08', 'end_date': '2026-01-15'},
+        {'end_date': '2026-01-23'},
+        {'start_date': '2026-01-28', 'end_date': '2026-02-04'},
+    ]
+    assert item['task']['conditions'][0]['target_option_text'] == 'One'
+    assert '<strong>Issue</strong>' in item['task']['title']
+    assert client.get(detail_url).json() == item
+
+    response = client.patch(detail_url, {'status': 'closed'}, content_type='application/json')
+    assert response.status_code == 200
+    assert client.get(list_url, {'task': task.id}).json() == [{**item, 'status': 'closed'}]
+
+
+def test_list_preserves_question_and_page_occurrences(db, client):
+    issue = Issue.objects.select_related('project', 'task').get(pk=44)
+    project = issue.project
+    project.catalog_id = 2  # The empty catalog from the shared fixtures.
+    project.save(update_fields=('catalog',))
+
+    section = Section.objects.get(pk=5)
+    CatalogSection.objects.filter(catalog_id=1, section=section).update(catalog_id=project.catalog_id)
+    first_page = Page.objects.get(pk=71)
+    second_page = Page.objects.get(pk=72)
+    section.section_pages.exclude(page__in=(first_page, second_page)).delete()
+    SectionPage.objects.create(section=section, page=first_page, order=12)
+
+    direct_question = Question.objects.get(pk=71)
+    PageQuestion.objects.create(page=first_page, question=direct_question, order=1)
+    PageQuestion.objects.create(page=second_page, question=direct_question, order=-1)
+    null_attribute_question = Question.objects.get(pk=72)
+    null_attribute_question.attribute = None
+    null_attribute_question.save(update_fields=('attribute',))
+
+    questionset = QuestionSet.objects.get(pk=90)
+    nested_question = Question.objects.get(pk=95)
+    PageQuestionSet.objects.create(page=first_page, questionset=questionset, order=-1)
+
+    nested_condition = Condition.objects.get(uri_path='text_not_empty')
+    nested_condition.source_id = nested_question.attribute_id
+    nested_condition.save(update_fields=('source',))
+    null_source_condition = Condition.objects.get(uri_path='text_empty')
+    null_source_condition.source = None
+    null_source_condition.save(update_fields=('source',))
+
+    task = issue.task
+    task.conditions.set([Condition.objects.get(uri_path='options_not_equal_one'),
+                         nested_condition, null_source_condition])
+
+    assert client.login(username='owner', password='owner')
+    response = client.get(reverse(urlnames['list'], args=[issue.project_id]), {'task': task.id})
+    assert response.status_code == 200
+    item, = response.json()
+    assert item['resolve'] is True
+    direct = (direct_question.id, [first_page.id, second_page.id, first_page.id])
+    nested = (nested_question.id, [])
+    assert [(question['id'], [page['id'] for page in question['pages']]) for question in item['questions']] == [
+        nested, direct, direct, direct, (null_attribute_question.id, [second_page.id]), nested, direct, direct,
+    ]
+    assert client.get(reverse(urlnames['detail'], args=[issue.project_id, issue.id])).json() == item
+
+
+def test_list_resolves_conditions_without_live_values(client, issue_with_dates_and_questions):
+    issue = issue_with_dates_and_questions
+    equal_condition = Condition.objects.get(uri_path='text_equal_test')
+    empty_condition = Condition.objects.get(uri_path='text_empty')
+    null_source_condition = Condition.objects.get(uri_path='options_empty')
+    null_source_condition.source = None
+    null_source_condition.save(update_fields=('source',))
+    # Keep the fixture's matching snapshot answer and move its matching live answer to another project.
+    issue.project.values.filter(snapshot=None, attribute_id=equal_condition.source_id).update(project_id=2)
+
+    expected = {issue.id: True}
+    other_issues = issue.project.issues.exclude(pk=issue.pk).select_related('task').order_by('pk')[:4]
+    cases = (([], False), ([null_source_condition], False), ([empty_condition], True), ([equal_condition], False))
+    for other_issue, (conditions, resolve) in zip(other_issues, cases, strict=True):
+        other_issue.task.task_type = TaskTypes.TASK
+        other_issue.task.save(update_fields=('task_type',))
+        other_issue.task.conditions.set(conditions)
+        other_issue.status = Issue.ISSUE_STATUS_OPEN
+        other_issue.save(update_fields=('status',))
+        expected[other_issue.id] = resolve
+
+    assert client.login(username='owner', password='owner')
+    response = client.get(reverse(urlnames['list'], args=[issue.project_id]), {'status': Issue.ISSUE_STATUS_OPEN})
+    assert response.status_code == 200
+    assert {item['id']: item['resolve'] for item in response.json()} == expected
+
+
+@pytest.mark.performance
+def test_list_prepares_only_filtered_issues(
+    client, issue_with_dates_and_questions, mocker, django_assert_max_num_queries
+):
+    issue = issue_with_dates_and_questions
+    condition_resolve = mocker.spy(Condition, 'resolve')
+    catalog_prefetch = mocker.spy(Catalog, 'prefetch_elements')
+
+    assert client.login(username='owner', password='owner')
+    url = reverse(urlnames['list'], args=[issue.project_id])
+    with CaptureQueriesContext(connection) as populated_queries:
+        response = client.get(url, {'status': Issue.ISSUE_STATUS_OPEN})
+    assert response.status_code == 200
+    assert [item['id'] for item in response.json()] == [issue.id]
+    condition_resolve.assert_called_once()
+    assert condition_resolve.call_args.args[0].source_id == issue.task.conditions.get().source_id
+    catalog_prefetch.assert_called_once()
+    catalog_prefetch.reset_mock()
+
+    with django_assert_max_num_queries(len(populated_queries)) as queries:
+        response = client.get(url, {'status': Issue.ISSUE_STATUS_IN_PROGRESS})
+
+    assert response.status_code == 200
+    assert response.json() == []
+    assert not any(Value._meta.db_table in query['sql'] for query in queries)
+    catalog_prefetch.assert_not_called()
+
+
+@pytest.mark.performance
+def test_list_queries(client, issue_with_dates_and_questions, mocker, django_assert_num_queries):
+    issue = issue_with_dates_and_questions
+    condition = issue.task.conditions.get()
+    integration_id = issue.resources.get().integration_id
+    # An option-backed date value also exercises the option join during conversion.
+    Value.objects.create(project=issue.project, attribute=issue.task.start_attribute,
+                         option=condition.target_option, collection_index=3)
+    catalog_prefetch = mocker.spy(Catalog, 'prefetch_elements')
+    condition_resolve = mocker.spy(Condition, 'resolve')
+    assert client.login(username='owner', password='owner')
+    url = reverse(urlnames['list'], args=[issue.project_id])
+    filters = {'status': Issue.ISSUE_STATUS_OPEN}
+
+    with CaptureQueriesContext(connection) as single_queries:
+        response = client.get(url, filters)
+
+    assert response.status_code == 200
+    first_item, = response.json()
+    assert first_item['resolve'] is True
+    assert first_item['dates']
+    assert first_item['questions']
+    assert first_item['resources']
+    catalog_prefetch.assert_called_once()
+    catalog_prefetch.reset_mock()
+    condition_resolve.reset_mock()
+
+    other_issues = issue.project.issues.exclude(pk=issue.pk).select_related('task').order_by('pk')[:5]
+    for other_issue in other_issues:
+        task = other_issue.task
+        task.task_type = TaskTypes.TASK
+        task.start_attribute_id = issue.task.start_attribute_id
+        task.end_attribute_id = issue.task.end_attribute_id
+        task.save(update_fields=('task_type', 'start_attribute', 'end_attribute'))
+        task.conditions.set([condition])
+        other_issue.status = Issue.ISSUE_STATUS_OPEN
+        other_issue.save(update_fields=('status',))
+        IssueResource.objects.create(issue=other_issue, integration_id=integration_id,
+                                     url=f'https://example.com/issues/{other_issue.pk}')
+
+    with django_assert_num_queries(len(single_queries)) as multiple_queries:
+        response = client.get(url, filters)
+
+    assert response.status_code == 200
+    items = {item['id']: item for item in response.json()}
+    assert len(items) == 6
+    assert items[issue.id] == first_item
+    assert all(item['resolve'] and item['dates'] and item['questions'] and item['resources'] for item in items.values())
+    for table in (Value._meta.db_table, IssueResource._meta.db_table, Task.conditions.through._meta.db_table):
+        assert sum(table in query['sql'] for query in multiple_queries) == 1
+    catalog_prefetch.assert_called_once()
+    condition_resolve.assert_called_once()
 
 
 @pytest.mark.parametrize('username,password', [('owner', 'owner'), ('guest', 'guest')])
