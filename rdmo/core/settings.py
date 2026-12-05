@@ -211,6 +211,7 @@ SPECTACULAR_SETTINGS = {
     'SWAGGER_UI_DIST': 'SIDECAR',
     'SWAGGER_UI_FAVICON_HREF': 'SIDECAR',
     'REDOC_DIST': 'SIDECAR',
+    'COMPONENT_SPLIT_REQUEST': True,  # renders FileFields in requests as binary, so that Swagger UI shows a file input
 }
 
 SETTINGS_EXPORT = [
