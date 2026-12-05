@@ -2,6 +2,8 @@ import pytest
 
 from django.urls import reverse
 
+from rdmo.projects.models import Value
+
 users = (
     'owner',
     'manager',
@@ -120,3 +122,17 @@ def test_get_snapshot_not_found(db, client, login, snapshot_id):
     response = client.get(url)
 
     assert response.status_code == 404
+
+
+def test_get_missing_file(db, client, files, login):
+    login('owner')
+
+    # remove the file of value 240 from the storage, but keep the value
+    value = Value.objects.get(id=240)
+    value.file.storage.delete(value.file.name)
+
+    url = reverse(urlnames['export'], args=[1, 'xml'])
+    response = client.get(url)
+
+    assert response.status_code == 200
+    assert response['content-type'] == 'application/xml'

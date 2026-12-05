@@ -1,4 +1,5 @@
 import shutil
+import tempfile
 from pathlib import Path
 
 import pytest
@@ -71,7 +72,8 @@ def test_import_post(db, client, login, username, plugin_key):
 
 
 @pytest.mark.parametrize('username', users)
-def test_upload_render(db, client, login, username):
+def test_upload_render(db, client, login, monkeypatch, tmp_path, username):
+    monkeypatch.setattr(tempfile, 'tempdir', str(tmp_path))
     login(username)
 
     url = reverse(urlnames['upload'])
@@ -242,6 +244,7 @@ def test_import_get_preview(db, client, login, tmp_path):
     assert all('value_display' in value for value in values)
     assert any(value['question'] for value in values)
 
+
 def test_upload_post_no_file(db, client, login):
     login('user')
 
@@ -257,6 +260,32 @@ def test_upload_post_unknown_file(db, client, login):
 
     url = reverse(urlnames['upload'])
     response = client.post(url, {'uploaded_file': SimpleUploadedFile('project.txt', b'not a project')})
+
+    assert response.status_code == 400
+    assert 'uploaded_file' in response.json()
+
+
+def test_upload_post_invalid_xml(db, client, login, monkeypatch, tmp_path):
+    monkeypatch.setattr(tempfile, 'tempdir', str(tmp_path))
+    login('user')
+
+    url = reverse(urlnames['upload'])
+    response = client.post(url, {'uploaded_file': SimpleUploadedFile('project.xml', b'<project>')})
+
+    assert response.status_code == 400
+    assert response.json()['uploaded_file'][0].startswith('XML Parsing Error')
+
+    # the temporary file was removed
+    assert not list(tmp_path.iterdir())
+
+
+def test_upload_post_too_large(db, client, login, settings):
+    settings.PROJECT_IMPORT_MAX_SIZE = '10b'
+    login('user')
+
+    url = reverse(urlnames['upload'])
+    with open(xml_file, 'rb') as fp:
+        response = client.post(url, {'uploaded_file': fp})
 
     assert response.status_code == 400
     assert 'uploaded_file' in response.json()
