@@ -6,7 +6,7 @@ import { Html } from 'rdmo/core/assets/js/components'
 
 import Errors from 'rdmo/core/assets/js/components/Errors'
 
-import { navigateImport, submitImport } from '../actions/importActions'
+import { navigateImports, submitImport } from '../actions/importActions'
 
 import ImportPreview from '../../common/components/ImportPreview'
 
@@ -21,9 +21,9 @@ const Import = () => {
   )
 
   const handleResponse = (response) => {
-    // the import is done (or was cancelled), return to the list of projects
+    // the import is done (or was cancelled), return to the imports
     if (response?.success || response?.cancel) {
-      dispatch(navigateImport(null))
+      dispatch(navigateImports())
     }
   }
 

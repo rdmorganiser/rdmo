@@ -1,5 +1,3 @@
-import { isNil } from 'lodash'
-
 import * as errorActions from 'rdmo/core/assets/js/actions/errorsActions'
 import { addToPending, removeFromPending } from 'rdmo/core/assets/js/actions/pendingActions'
 import { serializeError } from 'rdmo/core/assets/js/utils/errors'
@@ -9,15 +7,31 @@ import { updateLocation } from '../utils/location'
 
 import ProjectsApi from '../api/ProjectsApi'
 
-export function navigateImport(importKey) {
+export function navigate({ imports = false, importKey = null } = {}) {
   return function (dispatch) {
-    updateLocation({ importKey })
-    dispatch(actions.setImportKey(importKey))
+    // a single import is always shown below the imports
+    const location = { imports: imports || Boolean(importKey), importKey }
 
-    if (!isNil(importKey)) {
+    updateLocation(location)
+    dispatch(actions.setLocation(location))
+    dispatch(actions.clearUploadError())
+
+    if (importKey) {
       dispatch(fetchImport(importKey))
     }
   }
+}
+
+export function navigateProjects() {
+  return navigate()
+}
+
+export function navigateImports() {
+  return navigate({ imports: true })
+}
+
+export function navigateImport(importKey) {
+  return navigate({ imports: true, importKey })
 }
 
 export function fetchImports() {
