@@ -45,10 +45,7 @@ class SetExport(Export):
 
         form = SetExportForm(dataset_choices=dataset_choices)
 
-        return self.response.html('plugins/form.html', {
-            'form': form,
-            'submit_label': _('Export'),
-        })
+        return self.render_form(form)
 
     def submit(self):
         dataset_choices = self.session.get('dataset_choices', [])
@@ -60,7 +57,10 @@ class SetExport(Export):
         if form.is_valid():
             return self.response.success()
 
-        return self.response.html('plugins/form.html', {
+        return self.render_form(form)
+
+    def render_form(self, form):
+        return self.response.html('projects/project_plugin_form.html', {
             'form': form,
             'submit_label': _('Export'),
         })
@@ -90,7 +90,7 @@ class OAuthExport(Export):
         except OauthRequestError as e:
             raise self.response.error({'external_service': [e]}) from e
 
-        return self.response.html('plugins/form.html', {
+        return self.response.html('projects/project_plugin_form.html', {
             'project': self.project,
             'submit_label': _('Export'),
         })

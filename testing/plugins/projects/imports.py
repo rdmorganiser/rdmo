@@ -46,10 +46,7 @@ class SetImport(Import):
 
         form = self.Form(dataset_choices=dataset_choices)
 
-        return self.response.html('plugins/form.html', {
-            'form': form,
-            'submit_label': _('Import'),
-        })
+        return self.render_form(form)
 
     def submit(self):
         dataset_choices = self.session.get('dataset_choices', [])
@@ -59,11 +56,19 @@ class SetImport(Import):
             return self.response.cancel()
 
         if form.is_valid():
-            return self.response.success()
+            return self.render_success()
 
-        return self.response.html('plugins/form.html', {
+        return self.render_form(form)
+
+    def render_form(self, form):
+        return self.response.html('projects/project_plugin_form.html', {
             'form': form,
             'submit_label': _('Import'),
+        })
+
+    def render_success(self):
+        return self.response.html('projects/project_plugin_success.html', {
+            'message': _('Your export was successful.')
         })
 
 
@@ -84,10 +89,7 @@ class URLImport(Import):
 
     def render(self):
         form = self.Form()
-        return self.response.html('plugins/form.html', {
-            'form': form,
-            'submit_label': _('Import'),
-        })
+        return self.render_form(form)
 
     def submit(self):
         form = self.Form(self.request.POST)
@@ -108,7 +110,10 @@ class URLImport(Import):
                 return self.response.redirect(reverse('project', args=[created_project.id]))
             return self.response.success()
 
-        return self.response.html('plugins/form.html', {
+        return self.render_form(form)
+
+    def render_form(self, form):
+        return self.response.html('projects/project_plugin_form.html', {
             'form': form,
             'submit_label': _('Import'),
         })
@@ -151,7 +156,7 @@ class OAuthImport(Import):
 
         self.session.set('project', project)
 
-        return self.response.html('plugins/form.html', {
+        return self.response.html('projects/project_plugin_form.html', {
             'project': project,
             'submit_label': _('Import'),
         })
@@ -163,7 +168,7 @@ class OAuthImport(Import):
 
         project = self.session.pop('project')
         if project is None:
-            return self.response.html('plugins/form.html', {
+            return self.response.html('projects/project_plugin_form.html', {
                 'errors': [_('Please fetch the data from the service first.')],
                 'submit_label': _('Import'),
             })
