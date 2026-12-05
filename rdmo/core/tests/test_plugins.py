@@ -1,7 +1,7 @@
 import pytest
 
 from rdmo.options.providers import Provider
-from rdmo.projects.exports import CSVCommaExport, XMLExport
+from rdmo.projects.exports import CSVExport, XMLExport
 from rdmo.projects.imports import Import, XMLImport
 from rdmo.projects.providers import IssueProvider
 
@@ -36,8 +36,8 @@ class SimpleProvider(Provider):
     (XMLImport, 'check', True),
     (XMLExport, 'render', True),
     (XMLExport, 'submit', False),  # the export is downloaded directly
-    (CSVCommaExport, 'render', True),  # render is implemented by CSVExport
-    (CSVCommaExport, 'submit', False),
+    (CSVExport, 'render', True),  # render is implemented by CSVExport
+    (CSVExport, 'submit', False),
     # methods implemented in a mixin, which does not inherit from Plugin
     (MixinImport, 'render', True),
     (MixinImport, 'submit', False),
