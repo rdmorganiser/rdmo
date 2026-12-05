@@ -182,8 +182,12 @@ export default class ProjectApi extends BaseApi {
     return this.get(`/api/v1/projects/projects/${projectId}/exports/${key}/`)
   }
 
-  static downloadProjectExport(projectId, key) {
-    return this.download(`/api/v1/projects/projects/${projectId}/exports/${key}/`)
+  static downloadProjectExport(projectId, key, snapshotId) {
+    if (isNil(snapshotId)) {
+      return this.download(`/api/v1/projects/projects/${projectId}/exports/${key}/`)
+    } else {
+      return this.download(`/api/v1/projects/projects/${projectId}/snapshots/${snapshotId}/exports/${key}/`)
+    }
   }
 
   static submitProjectExport(projectId, key, formData) {

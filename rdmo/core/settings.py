@@ -237,7 +237,6 @@ SETTINGS_EXPORT = [
     'PROJECT_ISSUES',
     'PROJECT_VIEWS',
     'PROJECT_EXPORTS',
-    'PROJECT_SNAPSHOT_EXPORTS',
     'PROJECT_IMPORTS',
     'PROJECT_SEND_ISSUE',
     'NESTED_PROJECTS',
@@ -383,8 +382,6 @@ PROJECT_EXPORTS = {
     'csv': 'rdmo.projects.exports.CSVExport',
     'json': 'rdmo.projects.exports.JSONExport',
 }
-
-PROJECT_SNAPSHOT_EXPORTS = {}
 
 PROJECT_IMPORTS = {
     'xml': 'rdmo.projects.imports.XMLImport',

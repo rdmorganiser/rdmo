@@ -57,5 +57,7 @@ def test_list(db, client, login, username, project_id):
         assert response.json()['xml']['label']
         assert response.json()['xml']['description']
         assert response.json()['xml']['download'] is True
+        assert response.json()['xml']['snapshots'] is True
+        assert response.json()['set']['snapshots'] is False
     else:
         assert response.status_code == 404

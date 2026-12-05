@@ -10,13 +10,13 @@ from . import Export
 
 class XMLExportMixin:
     def get_serialiser(self):
-        if self.project:
-            return ProjectSerializer(self.project)
-        else:
+        if self.snapshot:
             return SnapshotSerializer(self.snapshot)
+        else:
+            return ProjectSerializer(self.project)
 
     def get_filename(self):
-        title = self.project.title if self.project else self.snapshot.title
+        title = self.snapshot.title if self.snapshot else self.project.title
         return f'{title}.xml'
 
 
@@ -25,6 +25,7 @@ class XMLExport(XMLExportMixin, Export):
     description = _('Export the project including its snapshots as an RDMO XML file, '
                     'which can be imported into this or another RDMO instance.')
     download = True
+    snapshots = True
 
     @property
     def response(self):

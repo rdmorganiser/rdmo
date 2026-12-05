@@ -757,8 +757,25 @@ class ProjectViewSet(ModelViewSet):
         url_path=r'exports/(?P<key>[^/]+)',
         permission_classes=(HasProjectExportModelPermission | HasProjectExportObjectPermission, )
     )
-    def export(self, request, pk, key):
-        return handle_export(request, key, self.get_object())
+    def export(self, request, pk, key, snapshot_id=None):
+        project = self.get_object()
+
+        try:
+            snapshot = project.snapshots.get(pk=snapshot_id) if snapshot_id else None
+        except Snapshot.DoesNotExist as e:
+            raise Http404 from e
+
+        return handle_export(request, key, project, snapshot)
+
+    @action(
+        detail=True,
+        methods=['get', 'post'],
+        url_path=r'snapshots/(?P<snapshot_id>\d+)/exports/(?P<key>[^/]+)',
+        permission_classes=(HasProjectExportModelPermission | HasProjectExportObjectPermission, )
+    )
+    def export_snapshot(self, request, pk, key, snapshot_id):
+        # extra method since DRF does not officially support optional named parameters inside url_path
+        return self.export(request, pk, key, snapshot_id)
 
     @action(
         detail=False,

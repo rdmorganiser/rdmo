@@ -33,8 +33,23 @@ plugin_download = [
     'xml',
 ]
 
+plugin_snapshot = [
+    'xml',
+]
+
+# the snapshots of each project in the fixtures
+project_snapshots = {
+    1: [1, 7],
+    2: [3],
+    3: [4],
+    4: [5],
+    5: [6],
+    12: [8],
+}
+
 urlnames = {
     'export': 'v1-projects:project-export',
+    'export-snapshot': 'v1-projects:project-export-snapshot',
 }
 
 @pytest.mark.parametrize('username', users)
@@ -70,3 +85,37 @@ def test_post(db, client, login, username, project_id, plugin_key):
         assert response.status_code == (404 if plugin_key in plugin_download else 200)
     else:
         assert response.status_code == 404
+
+
+@pytest.mark.parametrize('username', users)
+@pytest.mark.parametrize('project_id', projects)
+@pytest.mark.parametrize('plugin_key', plugin_keys)
+def test_get_snapshot(db, client, login, username, project_id, plugin_key):
+    login(username)
+
+    snapshot_id = project_snapshots[project_id][0]
+
+    url = reverse(urlnames['export-snapshot'], args=[project_id, snapshot_id, plugin_key])
+    response = client.get(url)
+
+    if username == 'anonymous':
+        assert response.status_code == 401
+    elif project_id in export_project_permission_map.get(username, []):
+        if plugin_key in plugin_snapshot:
+            assert response.status_code == 200
+            assert response['content-type'] == 'application/xml'
+        else:
+            assert response.status_code == 404
+    else:
+        assert response.status_code == 404
+
+
+@pytest.mark.parametrize('snapshot_id', [8, 999])
+def test_get_snapshot_not_found(db, client, login, snapshot_id):
+    # snapshot 8 belongs to project 12, not to project 1
+    login('owner')
+
+    url = reverse(urlnames['export-snapshot'], args=[1, snapshot_id, 'xml'])
+    response = client.get(url)
+
+    assert response.status_code == 404
