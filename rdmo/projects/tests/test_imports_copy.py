@@ -6,20 +6,28 @@ from rdmo.core.tests.utils import compute_checksum
 from ..imports.copy import copy_project
 from ..models import Project
 
+project_id = 1
+site_id = 2
+user_id = 1
+progress = (84, 136)
+
 
 def test_copy_project(db, files):
-    project = Project.objects.get(id=1)
-    site = Site.objects.get(id=2)
-    user = User.objects.get(id=1)
+    project = Project.objects.get(id=project_id)
+    site = Site.objects.get(id=site_id)
+    user = User.objects.get(id=user_id)
     project_copy = copy_project(project, site, [user])
 
     # re fetch the original project
-    project = Project.objects.get(id=1)
+    project = Project.objects.get(id=project_id)
 
     # check that site and owners are correct
     assert project_copy.site == site
     assert list(project_copy.owners) == [user]
     assert list(project_copy.user.values('id')) == [{'id': user.id}]
+
+    # check that the progress was computed
+    assert (project_copy.progress_count, project_copy.progress_total) == progress
 
     # check that no ids are the same
     assert project_copy.id != project.id

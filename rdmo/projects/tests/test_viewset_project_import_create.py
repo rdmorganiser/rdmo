@@ -39,6 +39,8 @@ xml_file = 'testing/xml/projects/project.xml'
 xml_file_with_file = 'testing/xml/projects/file.xml'
 media_file = 'testing/media/projects/1/values/240/test.txt'
 
+progress = (0, 62)
+
 
 @pytest.mark.parametrize('username', users)
 @pytest.mark.parametrize('plugin_key', plugin_keys)
@@ -126,6 +128,9 @@ def test_import_post_submit_create(db, client, login, tmp_path):
     assert project.title
     assert project.catalog is not None
     assert project.memberships.filter(user__username='user', role='owner').exists()
+
+    # the progress was computed
+    assert (project.progress_count, project.progress_total) == progress
 
     # no values were checked, so no values are imported
     assert not project.values.exists()
