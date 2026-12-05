@@ -66,6 +66,29 @@ class SetExport(Export):
         })
 
 
+class ScriptExport(Export):
+    label = _('Script')
+    description = _('Render a template with a script tag, which is executed regardless of the settings.')
+
+    execute_script_tags = True
+
+    @property
+    def response(self):
+        return PluginResponse(self)
+
+    def render(self):
+        return self.response.html('plugins/script_export.html', {
+            'project_id': self.project.id,
+            'submit_label': _('Export'),
+        })
+
+    def submit(self):
+        if 'cancel' in self.request.POST:
+            return self.response.cancel()
+
+        return self.response.success()
+
+
 class OAuthExport(Export):
     label = _('Export to external service')
     description = _('Export the title and description of the project to an external service.')

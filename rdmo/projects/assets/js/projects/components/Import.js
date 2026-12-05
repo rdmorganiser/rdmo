@@ -16,6 +16,9 @@ const Import = () => {
   const current = useSelector((state) => state.import.current)
   const label = useSelector((state) => state.import.importList?.[current?.key]?.label) ?? current?.key
   const description = useSelector((state) => state.import.importList?.[current?.key]?.description)
+  const executeScriptTags = useSelector(
+    (state) => state.import.importList?.[current?.key]?.execute_script_tags
+  )
 
   const handleResponse = (response) => {
     // the import is done (or was cancelled), return to the list of projects
@@ -52,7 +55,7 @@ const Import = () => {
               {
                 current.html ? (
                   <div onSubmit={handleSubmit}>
-                    <Html html={current.html} />
+                    <Html html={current.html} executeScriptTags={executeScriptTags} />
                   </div>
                 ) : (
                   current.values && (

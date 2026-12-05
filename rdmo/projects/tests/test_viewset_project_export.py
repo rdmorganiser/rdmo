@@ -27,6 +27,7 @@ projects = [1, 2, 3, 4, 5, 12]
 plugin_keys = [
     'xml',
     'set',
+    'script',
 ]
 
 plugin_download = [
