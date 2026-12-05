@@ -8,7 +8,6 @@ import { selectPermissions } from 'rdmo/projects/assets/js/common/selectors/perm
 import Dropzone from 'rdmo/core/assets/js/components/Dropzone'
 
 import { combineUploadAccept } from '../../../common/utils/import'
-import { downloadExport } from '../../actions/exportActions'
 import { uploadImport } from '../../actions/importActions'
 import { navigateDashboard } from '../../actions/navigationActions'
 import { Tile } from '../helper'
@@ -17,6 +16,7 @@ const Transfer = () => {
   const dispatch = useDispatch()
 
   const exportList = useSelector((state) => state.export.exportList) ?? {}
+  const formExports = Object.entries(exportList).filter(([, { download }]) => !download)
   const importList = useSelector((state) => state.import.importList) ?? {}
   const uploadError = useSelector((state) => state.import.uploadError)
   const perms = useSelector(selectPermissions)
@@ -41,24 +41,20 @@ const Transfer = () => {
       <h1 className="mb-5">{gettext('Export / Import')}</h1>
 
       {
-        perms.can_export_project && !isEmpty(exportList) && (
+        perms.can_export_project && !isEmpty(formExports) && (
           <div className="project-transfer-exports mb-4">
             <h2>{gettext('Export')}</h2>
             <div className="row">
               {
-                Object.entries(exportList).map(([key, { label, description, download }]) => (
+                formExports.map(([key, { label, description }]) => (
                   <Tile
                     key={key}
                     className="col-lg-4 mb-4"
                     title={label}
-                    buttonLabel={download ? gettext('Download') : gettext('Export')}
+                    buttonLabel={gettext('Export')}
                     buttonClassName="btn-primary"
-                    buttonIconClassName={download ? 'bi bi-download' : 'bi bi-arrow-right'}
-                    onClick={
-                      () => dispatch(
-                        download ? downloadExport(key) : navigateDashboard({ area: 'transfer', exportKey: key })
-                      )
-                    }
+                    buttonIconClassName="bi bi-arrow-right"
+                    onClick={() => dispatch(navigateDashboard({ area: 'transfer', exportKey: key }))}
                   >
                     <p className="text-secondary">{description}</p>
                   </Tile>

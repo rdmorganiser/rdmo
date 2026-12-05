@@ -1,8 +1,11 @@
 import React from 'react'
 import { useDispatch, useSelector } from 'react-redux'
-import { isNil } from 'lodash'
+import { isEmpty, isNil } from 'lodash'
+
+import { selectPermissions } from 'rdmo/projects/assets/js/common/selectors/permissions'
 
 import { downloadAnswers, downloadView } from '../../actions/documentActions'
+import { downloadExport } from '../../actions/exportActions'
 import { navigateDashboard } from '../../actions/navigationActions'
 
 import SnapshotsDropdown from '../helper/SnapshotsDropdown'
@@ -13,6 +16,13 @@ const Documents = () => {
 
   const { snapshotId, viewId, detail } = useSelector((state) => state.location)
   const views = useSelector((state) => state.document.views) ?? []
+  const exportList = useSelector((state) => state.export.exportList) ?? {}
+  const perms = useSelector(selectPermissions)
+
+  // exports which are downloaded directly, only for the current project (not for snapshots)
+  const downloadExports = (perms.can_export_project && !snapshotId) ? (
+    Object.entries(exportList).filter(([, { download }]) => download)
+  ) : []
   const area = snapshotId ? 'snapshots' : 'documents'
 
   const handleSnapshotChange = (snapshot) => {
@@ -65,6 +75,27 @@ const Documents = () => {
           />
         </div>
       </div>
+
+      {
+        !isEmpty(downloadExports) && (
+          <>
+            <h2>{gettext('Exports')}</h2>
+            <div className="row mb-4">
+              {
+                downloadExports.map(([key, { label, description }]) => (
+                  <div key={key} className="col-lg-6">
+                    <ViewTile
+                      title={label}
+                      help={description}
+                      onDownload={() => dispatch(downloadExport(key))}
+                    />
+                  </div>
+                ))
+              }
+            </div>
+          </>
+        )
+      }
     </div>
   )
 }

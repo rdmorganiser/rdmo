@@ -1,4 +1,5 @@
-export { default as ExportsDropdown } from './ExportsDropdown'
+export { default as DownloadButton } from './DownloadButton'
+export { default as DownloadDropdown } from './DownloadDropdown'
 export { default as HelpTextToggle } from './HelpTextToggle'
 export { default as IntegrationsDropdown } from './IntegrationsDropdown'
 export { default as SnapshotsDropdown } from './SnapshotsDropdown'
