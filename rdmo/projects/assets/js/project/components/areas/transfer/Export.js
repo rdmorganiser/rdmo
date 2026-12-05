@@ -12,6 +12,7 @@ const Export = () => {
 
   const current = useSelector((state) => state.export.current)
   const label = useSelector((state) => state.export.exportList?.[current?.key]?.label) ?? current?.key
+  const description = useSelector((state) => state.export.exportList?.[current?.key]?.description)
 
   const handleSubmit = (event) => {
     event.preventDefault()
@@ -34,7 +35,9 @@ const Export = () => {
       <div className="d-flex justify-content-between align-items-center mb-5">
         <h1 className="mb-0">{label}</h1>
       </div>
-
+      {
+        description && <p className="text-muted mb-3">{description}</p>
+      }
       <div onSubmit={handleSubmit}>
         <Html html={current.html} />
       </div>
