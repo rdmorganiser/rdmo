@@ -2,11 +2,10 @@ import React from 'react'
 import { useDispatch, useSelector } from 'react-redux'
 import { isEmpty, isNil } from 'lodash'
 
-import { selectPermissions } from 'rdmo/projects/assets/js/common/selectors/permissions'
-
 import { downloadAnswers, downloadView } from '../../actions/documentActions'
 import { downloadExport } from '../../actions/exportActions'
 import { navigateDashboard } from '../../actions/navigationActions'
+import { selectDownloadExports } from '../../selectors/transfer'
 
 import SnapshotsDropdown from '../helper/SnapshotsDropdown'
 import ViewTile from '../helper/ViewTile'
@@ -16,13 +15,10 @@ const Documents = () => {
 
   const { snapshotId, viewId, detail } = useSelector((state) => state.location)
   const views = useSelector((state) => state.document.views) ?? []
-  const exportList = useSelector((state) => state.export.exportList) ?? {}
-  const perms = useSelector(selectPermissions)
+  const exportList = useSelector(selectDownloadExports)
 
-  // exports which are downloaded directly, only for the current project (not for snapshots)
-  const downloadExports = (perms.can_export_project && !snapshotId) ? (
-    Object.entries(exportList).filter(([, { download }]) => download)
-  ) : []
+  // exports are only shown for the current project (not for snapshots)
+  const downloadExports = snapshotId ? [] : exportList
   const area = snapshotId ? 'snapshots' : 'documents'
 
   const handleSnapshotChange = (snapshot) => {

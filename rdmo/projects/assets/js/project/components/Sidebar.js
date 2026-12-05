@@ -4,9 +4,9 @@ import classNames from 'classnames'
 
 import { Link } from 'rdmo/core/assets/js/components'
 import { baseUrl } from 'rdmo/core/assets/js/utils/meta'
-import { selectPermissions } from 'rdmo/projects/assets/js/common/selectors/permissions'
 
 import { navigateDashboard } from '../actions/navigationActions'
+import { selectFormExports, selectUpdateImports } from '../selectors/transfer'
 import { buildPath } from '../utils/location'
 
 const Sidebar = () => {
@@ -15,12 +15,17 @@ const Sidebar = () => {
   const { area } = useSelector((state) => state.location)
   const { project, visibility } = useSelector((state) => state.project)
   const providers = useSelector((state) => state.integration.providers) ?? {}
-  const perms = useSelector(selectPermissions)
+  const hasExports = useSelector(selectFormExports).length > 0
+  const hasImports = useSelector(selectUpdateImports).length > 0
+
+  const transferName = (hasExports && hasImports) ? gettext('Export / Import') : (
+    hasExports ? gettext('Export') : gettext('Import')
+  )
 
   const isShown = (item) => {
     switch (item.area) {
       case 'transfer':
-        return perms.can_export_project || perms.can_import_project
+        return hasExports || hasImports
       case 'integrations':
         return Object.keys(providers).length > 0
       default:
@@ -48,7 +53,7 @@ const Sidebar = () => {
       items: [
         { area: 'information', name: gettext('Project information'), icon: 'bi-info-square' },
         { area: 'memberships', name: gettext('Membership'), icon: 'bi-people' },
-        { area: 'transfer', name: gettext('Export / Import'), icon: 'bi-arrow-down-up' },
+        { area: 'transfer', name: transferName, icon: 'bi-arrow-down-up' },
         { area: 'integrations', name: gettext('Integrations'), icon: 'bi-wrench'},
       ],
     },
