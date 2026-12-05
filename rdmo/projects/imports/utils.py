@@ -1,3 +1,5 @@
+from pathlib import Path
+
 from django.conf import settings
 from django.contrib.sites.models import Site
 from django.core.exceptions import ValidationError as DjangoValidationError
@@ -42,14 +44,24 @@ def handle_upload(request, current_project=None):
     except KeyError as e:
         raise ValidationError({'uploaded_file': [_('This field may not be blank.')]}) from e
 
+    max_size = human2bytes(settings.PROJECT_IMPORT_MAX_SIZE)
+    if max_size and uploaded_file.size > max_size:
+        raise ValidationError({'uploaded_file': [
+            _('The file exceeds the maximum size of %s.') % settings.PROJECT_IMPORT_MAX_SIZE
+        ]})
+
     tmp_file_name = handle_uploaded_file(uploaded_file)
 
-    plugin = find_import_plugin(request, uploaded_file.name, tmp_file_name, current_project)
-    if plugin is None:
-        raise ValidationError({'uploaded_file': [_('Files of this type cannot be imported.')]})
+    try:
+        plugin = find_import_plugin(request, uploaded_file.name, tmp_file_name, current_project)
+        if plugin is None:
+            raise ValidationError({'uploaded_file': [_('Files of this type cannot be imported.')]})
 
-    if not plugin.implements('render'):
-        raise Http404
+        if not plugin.implements('render'):
+            raise Http404
+    except Exception:
+        Path(tmp_file_name).unlink(missing_ok=True)
+        raise
 
     return plugin.render()
 

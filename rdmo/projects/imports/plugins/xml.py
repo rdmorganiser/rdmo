@@ -7,6 +7,8 @@ from django.http import Http404
 from django.urls import reverse
 from django.utils.translation import gettext_lazy as _
 
+from rest_framework.exceptions import ValidationError
+
 from rdmo.core.plugins import PluginResponse, PluginSession
 from rdmo.core.xml import get_ns_map, get_uri, read_xml_file
 
@@ -297,7 +299,11 @@ class XMLImport(XMLImportMixin, Import):
     def check(self):
         file_type, _encoding = mimetypes.guess_type(self.tmp_file_name)
         if self.accept and file_type in self.accept:
-            self.root = read_xml_file(self.tmp_file_name)
+            try:
+                self.root = read_xml_file(self.tmp_file_name, raise_exception=True)
+            except Exception as e:
+                raise ValidationError({'uploaded_file': [_('XML Parsing Error') + f': {e!s}']}) from e
+
             if self.root is not None and self.root.tag == 'project':
                 self.ns_map = get_ns_map(self.root)
                 return True
