@@ -33,8 +33,7 @@ urlnames = {
 
 plugin_keys = [
     'xml',
-    'csvcomma',
-    'csvsemicolon',
+    'csv',
     'json',
     'set',
     'oauth',
