@@ -12,6 +12,7 @@ from rdmo.core.plugins import get_plugin, get_plugins
 from rdmo.core.utils import human2bytes
 
 from ..models import Membership, Project, Snapshot, Value
+from ..progress import compute_progress
 from ..validators import ValueTypeValidator
 
 
@@ -387,6 +388,11 @@ def save_project(
     snapshots = getattr(import_project, '_snapshots', [])
     for index, import_snapshot in enumerate(snapshots):
         save_snapshot(import_snapshot, f'snapshots.{index}', project, include)
+
+    # update the progress, since the values (or the catalog) might have changed
+    project.catalog.prefetch_elements()
+    project.progress_count, project.progress_total = compute_progress(project)
+    project.save()
 
     return project
 

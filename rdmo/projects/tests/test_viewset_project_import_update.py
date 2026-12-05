@@ -62,6 +62,10 @@ xml_file = 'testing/xml/projects/project.xml'
 xml_file_with_file = 'testing/xml/projects/file.xml'
 media_file = 'testing/media/projects/1/values/240/test.txt'
 
+project_id = 1
+value_id = 240
+progress = (84, 136)
+
 
 @pytest.mark.parametrize('username', users)
 @pytest.mark.parametrize('project_id', projects)
@@ -272,14 +276,20 @@ def test_import_post_submit_file(db, client, files, login, tmp_path):
     session['project_imports.xml.tmp_file_name'] = str(tmp_file_name)
     session.save()
 
-    url = reverse(urlnames['import'], args=[1, 'xml'])
+    url = reverse(urlnames['import'], args=[project_id, 'xml'])
+    Project.objects.filter(id=project_id).update(progress_count=None, progress_total=None)
+
     response = client.post(url, {'fields': ['values.0']})
 
     assert response.status_code == 200
     assert response.json() == {'success': True}
 
+    # the progress was computed
+    project = Project.objects.get(id=project_id)
+    assert (project.progress_count, project.progress_total) == progress
+
     # the file of the current value is replaced by the imported file
-    value = Value.objects.get(id=240)
+    value = Value.objects.get(id=value_id)
     assert value.file_name == 'test.txt'
     with value.file.open('rb') as fp:
         assert fp.read() == Path(media_file).read_bytes()
