@@ -12,7 +12,7 @@ import { downloadExport } from '../../actions/exportActions'
 import { uploadImport } from '../../actions/importActions'
 import { navigateDashboard } from '../../actions/navigationActions'
 
-import IssueTile from './dashboard/IssueTile'
+import Tile from './dashboard/Tile'
 
 const Transfer = () => {
   const dispatch = useDispatch()
@@ -48,7 +48,7 @@ const Transfer = () => {
             <div className="row">
               {
                 Object.entries(exportList).map(([key, { label, description, download }]) => (
-                  <IssueTile
+                  <Tile
                     key={key}
                     className="col-lg-4 mb-4"
                     title={label}
@@ -62,7 +62,7 @@ const Transfer = () => {
                     }
                   >
                     <p className="text-secondary">{description}</p>
-                  </IssueTile>
+                  </Tile>
                 ))
               }
             </div>
@@ -77,7 +77,7 @@ const Transfer = () => {
             <div className="row">
               {
                 formImports.map(([key, { label, description }]) => (
-                  <IssueTile
+                  <Tile
                     key={key}
                     className="col-lg-4 mb-4"
                     title={label}
@@ -87,12 +87,12 @@ const Transfer = () => {
                     onClick={() => dispatch(navigateDashboard({ area: 'transfer', importKey: key }))}
                   >
                     <p className="text-secondary">{description}</p>
-                  </IssueTile>
+                  </Tile>
                 ))
               }
               {
                 !isEmpty(uploadImports) && (
-                  <IssueTile
+                  <Tile
                     className="col-lg-4 mb-4"
                     title={gettext('Upload')}
                   >
@@ -109,7 +109,7 @@ const Transfer = () => {
                         <div key={index} className="alert alert-danger mt-2 mb-0">{message}</div>
                       ))
                     }
-                  </IssueTile>
+                  </Tile>
                 )
               }
             </div>
