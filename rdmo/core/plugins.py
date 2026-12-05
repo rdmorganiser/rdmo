@@ -12,6 +12,10 @@ class Plugin:
     label = None
     description = None
 
+    # overrides settings.TEMPLATES_EXECUTE_SCRIPT_TAGS for the html rendered by this plugin
+    # in the frontend, None means that the setting is used
+    execute_script_tags = None
+
     def __init__(self, key, plugin_type, request=None):
         # the plugin_type is the name of the setting, e.g. PROJECT_EXPORTS
         self.key = key

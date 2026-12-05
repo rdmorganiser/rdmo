@@ -97,6 +97,7 @@ PROJECT_ISSUE_PROVIDERS = {
 
 PROJECT_EXPORTS.update({
     'set': 'plugins.projects.exports.SetExport',
+    'script': 'plugins.projects.exports.ScriptExport',
     'oauth': 'plugins.projects.exports.OAuthExport',
 })
 

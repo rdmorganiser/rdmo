@@ -11,6 +11,9 @@ const Export = () => {
   const dispatch = useDispatch()
 
   const current = useSelector((state) => state.export.current)
+  const executeScriptTags = useSelector(
+    (state) => state.export.exportList?.[current?.key]?.execute_script_tags
+  )
   const label = useSelector((state) => state.export.exportList?.[current?.key]?.label) ?? current?.key
   const description = useSelector((state) => state.export.exportList?.[current?.key]?.description)
 
@@ -39,7 +42,7 @@ const Export = () => {
         description && <p className="text-muted mb-3">{description}</p>
       }
       <div onSubmit={handleSubmit}>
-        <Html html={current.html} />
+        <Html html={current.html} executeScriptTags={executeScriptTags} />
       </div>
     </div>
   )

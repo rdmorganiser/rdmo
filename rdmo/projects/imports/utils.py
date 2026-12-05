@@ -80,6 +80,7 @@ def get_imports(request=None, current_project=None):
             'update': plugin.update,
             'upload': plugin.upload,
             'accept': plugin.accept,
+            'execute_script_tags': plugin.execute_script_tags,
         }
         for key, plugin in get_plugins('PROJECT_IMPORTS', request=request, current_project=current_project).items()
     }

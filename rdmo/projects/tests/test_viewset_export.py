@@ -36,6 +36,7 @@ plugin_keys = [
     'csv',
     'json',
     'set',
+    'script',
     'oauth',
 ]
 
@@ -59,5 +60,7 @@ def test_list(db, client, login, username, project_id):
         assert response.json()['xml']['download'] is True
         assert response.json()['xml']['snapshots'] is True
         assert response.json()['set']['snapshots'] is False
+        assert response.json()['xml']['execute_script_tags'] is None
+        assert response.json()['script']['execute_script_tags'] is True
     else:
         assert response.status_code == 404
