@@ -3,26 +3,23 @@ import { useDispatch, useSelector } from 'react-redux'
 import { isEmpty } from 'lodash'
 
 import { getErrorMessages } from 'rdmo/core/assets/js/utils/errors'
-import { selectPermissions } from 'rdmo/projects/assets/js/common/selectors/permissions'
 
 import Dropzone from 'rdmo/core/assets/js/components/Dropzone'
 
 import { combineUploadAccept } from '../../../common/utils/import'
 import { uploadImport } from '../../actions/importActions'
 import { navigateDashboard } from '../../actions/navigationActions'
+import { selectFormExports, selectUpdateImports } from '../../selectors/transfer'
 
 import Tile from './dashboard/Tile'
 
 const Transfer = () => {
   const dispatch = useDispatch()
 
-  const exportList = useSelector((state) => state.export.exportList) ?? {}
-  const formExports = Object.entries(exportList).filter(([, { download }]) => !download)
-  const importList = useSelector((state) => state.import.importList) ?? {}
+  const formExports = useSelector(selectFormExports)
+  const updateImports = useSelector(selectUpdateImports)
   const uploadError = useSelector((state) => state.import.uploadError)
-  const perms = useSelector(selectPermissions)
 
-  const updateImports = Object.entries(importList).filter(([, { update }]) => update)
   const formImports = updateImports.filter(([, { upload }]) => !upload)
   const uploadImports = updateImports.filter(([, { upload }]) => upload)
 
@@ -39,10 +36,16 @@ const Transfer = () => {
 
   return (
     <div className="project-transfer">
-      <h1 className="mb-5">{gettext('Export / Import')}</h1>
+      <h1 className="mb-5">
+        {
+          (!isEmpty(formExports) && !isEmpty(updateImports)) ? gettext('Export / Import') : (
+            !isEmpty(formExports) ? gettext('Export') : gettext('Import')
+          )
+        }
+      </h1>
 
       {
-        perms.can_export_project && !isEmpty(formExports) && (
+        !isEmpty(formExports) && (
           <div className="project-transfer-exports mb-4">
             <h2>{gettext('Export')}</h2>
             <div className="row">
@@ -67,7 +70,7 @@ const Transfer = () => {
       }
 
       {
-        perms.can_import_project && !(isEmpty(formImports) && isEmpty(uploadImports)) && (
+        !isEmpty(updateImports) && (
           <div className="project-transfer-imports mb-4">
             <h2>{gettext('Import')}</h2>
             <div className="row">
