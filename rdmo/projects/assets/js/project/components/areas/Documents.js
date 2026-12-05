@@ -17,8 +17,8 @@ const Documents = () => {
   const views = useSelector((state) => state.document.views) ?? []
   const exportList = useSelector(selectDownloadExports)
 
-  // exports are only shown for the current project (not for snapshots)
-  const downloadExports = snapshotId ? [] : exportList
+  // for snapshots, only the exports which support snapshots are shown
+  const downloadExports = snapshotId ? exportList.filter(([, { snapshots }]) => snapshots) : exportList
   const area = snapshotId ? 'snapshots' : 'documents'
 
   const handleSnapshotChange = (snapshot) => {
@@ -83,7 +83,7 @@ const Documents = () => {
                     <DocumentTile
                       title={label}
                       help={description}
-                      onDownload={() => dispatch(downloadExport(key))}
+                      onDownload={() => dispatch(downloadExport(key, snapshotId))}
                     />
                   </div>
                 ))

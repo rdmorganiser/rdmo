@@ -100,10 +100,6 @@ PROJECT_EXPORTS.update({
     'oauth': 'plugins.projects.exports.OAuthExport',
 })
 
-PROJECT_SNAPSHOT_EXPORTS = {
-    'xml': 'rdmo.projects.exports.XMLExport',
-}
-
 PROJECT_IMPORTS.update({
     'set': 'plugins.projects.imports.SetImport',
     'url': 'plugins.projects.imports.URLImport',

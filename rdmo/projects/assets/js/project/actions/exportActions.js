@@ -38,13 +38,13 @@ export function fetchExport(key) {
   }
 }
 
-export function downloadExport(key) {
+export function downloadExport(key, snapshotId = null) {
   return function (dispatch) {
     dispatch(addToPending('downloadExport'))
     dispatch(errorActions.clearError('export'))
     dispatch(actions.downloadExportInit())
 
-    return ProjectApi.downloadProjectExport(projectId, key)
+    return ProjectApi.downloadProjectExport(projectId, key, snapshotId)
       .then(() => dispatch(actions.downloadExportSuccess()))
       .catch(error => dispatch(errorActions.setError('export', error, gettext('Export'))))
       .finally(() => dispatch(removeFromPending('downloadExport')))
