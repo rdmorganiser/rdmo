@@ -1,6 +1,7 @@
 import { createSlice } from '@reduxjs/toolkit'
 
 const initialState = {
+  imports: false,
   importKey: null,
   importList: null,
   current: null,
@@ -13,8 +14,9 @@ const importSlice = createSlice({
   name: 'import',
   initialState,
   reducers: {
-    setImportKey(state, action) {
-      state.importKey = action.payload
+    setLocation(state, action) {
+      state.imports = action.payload.imports
+      state.importKey = action.payload.importKey
     },
     fetchImportsInit: keepState,
     fetchImportsSuccess(state, action) {

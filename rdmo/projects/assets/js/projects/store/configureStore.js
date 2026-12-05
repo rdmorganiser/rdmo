@@ -76,13 +76,14 @@ export default function configureStore() {
       store.dispatch(importActions.fetchImports())
     })
 
-    // /projects/import/<key>/ opens the import directly, e.g. after an OAuth authorization
-    store.dispatch(importActions.navigateImport(parseLocation().importKey))
+    // /projects/imports/ shows the imports, /projects/imports/<key>/ opens an import directly,
+    // e.g. after an OAuth authorization
+    store.dispatch(importActions.navigate(parseLocation()))
   })
 
   // this event is triggered when the forward/back buttons are used
   window.addEventListener('popstate', () => {
-    store.dispatch(importActions.navigateImport(parseLocation().importKey))
+    store.dispatch(importActions.navigate(parseLocation()))
   })
 
   return store

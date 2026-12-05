@@ -11,9 +11,8 @@ import { baseUrl } from 'rdmo/core/assets/js/utils/meta'
 
 import Errors from 'rdmo/core/assets/js/components/Errors'
 
-import { combineUploadAccept } from '../../common/utils/import'
 import { combinePermissions } from '../../common/utils/permissions'
-import { clearUploadError, navigateImport, uploadImport } from '../actions/importActions'
+import { navigateImports } from '../actions/importActions'
 import * as projectsActions from '../actions/projectsActions'
 import { HEADER_FORMATTERS, SORTABLE_COLUMNS } from '../utils'
 
@@ -21,8 +20,9 @@ import CopyProjectModal from '../../common/components/CopyProjectModal'
 import ProjectDeleteModal from '../../project/components/areas/information/ProjectDeleteModal'
 import ProjectForm from '../../project/components/areas/information/ProjectForm'
 
-import { PendingInvitations, ProjectFilters, ProjectImport, Table } from './helper'
+import { PendingInvitations, ProjectFilters, Table } from './helper'
 import Import from './Import'
+import Imports from './Imports'
 
 const Main = () => {
   const dispatch = useDispatch()
@@ -30,14 +30,13 @@ const Main = () => {
   const projectsObject = useSelector(state => state.projects)
   const currentUserObject = useSelector(state => state.currentUser)
   const isFetchingProjects = useSelector(state => state.pending.items.includes('fetchProjects'))
-  const { importKey, importList, uploadError } = useSelector(state => state.import)
+  const { imports, importKey } = useSelector(state => state.import)
 
   const [selectedProject, setSelectedProject] = useState(null)
 
   const { showTopButton, scrollToTop } = useScrollToTop()
 
   const { show: showInvitations, open: openInvitations, close: closeInvitations } = useModal()
-  const { show: showImport, open: openImport, close: closeImport } = useModal()
   const { show: showEdit, open: openEdit, close: closeEdit } = useModal()
   const { show: showCreate, open: openCreate, close: closeCreate } = useModal()
   const { show: showDelete, open: openDelete, close: closeDelete } = useModal()
@@ -50,6 +49,7 @@ const Main = () => {
   const [page, setPage] = useConfig('params.page', 1)
 
   if (importKey) return <Import />
+  if (imports) return <Imports />
   if (!projectsObject.ready) return <Errors />
   const { catalogs, invites, projects, projectsCount, hasNext } = projectsObject
   const { currentUser } = currentUserObject
@@ -78,12 +78,6 @@ const Main = () => {
     title: gettext('Pending invitations'),
     show: showInvitations,
     onClose: closeInvitations
-  }
-
-  const importModalProps = {
-    title: gettext('Import project'),
-    show: showImport,
-    onClose: closeImport
   }
 
   const createModalProps = {
@@ -155,32 +149,6 @@ const Main = () => {
   const handleView = () => {
     toggleMyProjects()
     dispatch(projectsActions.fetchProjects())
-  }
-
-  // only plugins which can create projects are used here, plugins with upload are used
-  // with the dropzone, the other plugins are opened directly
-  const createImports = Object.entries(importList ?? {}).filter(([, { create }]) => create)
-  const formImports = createImports.filter(([, { upload }]) => !upload)
-  const uploadImports = createImports.filter(([, { upload }]) => upload)
-
-  const handleUpload = (file) => {
-    dispatch(uploadImport(file)).then((response) => {
-      // the upload returns the key of the plugin, which accepted the file
-      if (response?.key) {
-        closeImport()
-        dispatch(navigateImport(response.key))
-      }
-    })
-  }
-
-  const handleOpenImport = () => {
-    dispatch(clearUploadError())
-    openImport()
-  }
-
-  const handleImport = (key) => {
-    closeImport()
-    dispatch(navigateImport(key))
   }
 
   const buildAncestorLink = (ancestors) => {
@@ -389,7 +357,7 @@ const Main = () => {
                 </button>
               )
             }
-            <button type="button" className="link font-small" onClick={handleOpenImport}>
+            <button type="button" className="link font-small" onClick={() => dispatch(navigateImports())}>
               <i className="bi bi-download" aria-hidden="true"></i> {gettext('Import project')}
             </button>
             <button type="button" className="link font-small" onClick={openCreate}>
@@ -435,14 +403,6 @@ const Main = () => {
             <PendingInvitations invitations={invites} />
           </Modal>
 
-          <Modal {...importModalProps}>
-            <ProjectImport
-              uploadAccept={combineUploadAccept(uploadImports)}
-              formImports={formImports}
-              uploadError={uploadError}
-              onUpload={handleUpload}
-              onImport={handleImport} />
-          </Modal>
           <Modal {...editModalProps}>
             {
               selectedProject && (

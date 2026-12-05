@@ -9,7 +9,7 @@ urlnames = {
     'import': 'v1-projects:project-create-import',
 }
 
-next_url = '/projects/import/oauth/'
+next_url = '/projects/imports/oauth/'
 
 oauth_session_prefix = 'project_imports.oauth'
 
