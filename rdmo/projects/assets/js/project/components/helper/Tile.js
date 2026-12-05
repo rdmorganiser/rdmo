@@ -2,7 +2,7 @@ import React from 'react'
 import PropTypes from 'prop-types'
 import classNames from 'classnames'
 
-const IssueTile = ({
+const Tile = ({
   title,
   label,
   buttonLabel,
@@ -60,7 +60,7 @@ const IssueTile = ({
   )
 }
 
-IssueTile.propTypes = {
+Tile.propTypes = {
   title: PropTypes.string,
   label: PropTypes.node,
   buttonLabel: PropTypes.node,
@@ -72,4 +72,4 @@ IssueTile.propTypes = {
   onCardClick: PropTypes.func
 }
 
-export default IssueTile
+export default Tile

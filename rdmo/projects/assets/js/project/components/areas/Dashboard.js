@@ -11,7 +11,7 @@ import { updateProjectIssue } from '../../actions/issueActions'
 import { navigateDashboard } from '../../actions/navigationActions'
 import { clearProjectErrors } from '../../actions/projectActions'
 import { fetchProjectSnapshots } from '../../actions/snapshotActions'
-import { IssueTile } from '../helper'
+import { Tile } from '../helper'
 
 import IssueDate from '../../../common/components/IssueDate'
 
@@ -169,7 +169,7 @@ const Dashboard = () => {
                       stepIssues.map((issue, index) => {
                         const isActiveStep = activeStepIssue?.id === issue.id
                         return (
-                          <IssueTile
+                          <Tile
                             key={issue.id}
                             className="col-lg-6 mb-4"
                             title={issue.task.title}
@@ -189,7 +189,7 @@ const Dashboard = () => {
                             }
                           >
                             <p className="text-secondary">{issue.task.text}</p>
-                          </IssueTile>
+                          </Tile>
                         )
                       })
                     }
@@ -210,13 +210,13 @@ const Dashboard = () => {
                   <div className="row">
                     {
                       visibleTaskIssues.map((issue) => (
-                        <IssueTile
+                        <Tile
                           key={issue.id}
                           className="col-lg-6 mb-4"
                           onCardClick={() => handleOpenIssue(issue)}
                         >
                           {renderVisibleIssue(issue)}
-                        </IssueTile>
+                        </Tile>
                       ))
                     }
                   </div>
@@ -236,13 +236,13 @@ const Dashboard = () => {
                   <div className="row">
                     {
                       visibleRecommendationIssues.map((issue) => (
-                        <IssueTile
+                        <Tile
                           key={issue.id}
                           className="col-lg-6 mb-4"
                           onCardClick={() => handleOpenIssue(issue)}
                         >
                           {renderVisibleIssue(issue)}
-                        </IssueTile>
+                        </Tile>
                       ))
                     }
                   </div>
@@ -256,7 +256,7 @@ const Dashboard = () => {
                   <div className="row">
                     {
                       guidanceIssues.map((issue) => (
-                        <IssueTile
+                        <Tile
                           key={issue.id}
                           className="col-lg-4 mb-4"
                           title={issue.task.title}
@@ -269,7 +269,7 @@ const Dashboard = () => {
                           }
                         >
                           <p className="text-secondary">{issue.task.text}</p>
-                        </IssueTile>
+                        </Tile>
                       ))
                     }
                   </div>
