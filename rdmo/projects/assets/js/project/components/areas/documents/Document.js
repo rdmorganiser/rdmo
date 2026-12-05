@@ -9,7 +9,7 @@ import Html from 'rdmo/core/assets/js/components/Html'
 import { downloadAnswers, downloadView } from '../../../actions/documentActions'
 import { navigateDashboard } from '../../../actions/navigationActions'
 
-import ExportsDropdown from './ExportsDropdown'
+import DownloadDropdown from './DownloadDropdown'
 import HelpTextToggle from './HelpTextToggle'
 import SnapshotsDropdown from './SnapshotsDropdown'
 
@@ -68,7 +68,7 @@ const Document = () => {
           )
         }
         <SnapshotsDropdown onChange={handleSnapshotChange}/>
-        <ExportsDropdown onExport={handleExport} />
+        <DownloadDropdown onExport={handleExport} />
       </div>
       {
         current.help && (

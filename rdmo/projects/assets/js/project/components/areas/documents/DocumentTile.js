@@ -5,9 +5,10 @@ import Html from 'rdmo/core/assets/js/components/Html'
 import Img from 'rdmo/core/assets/js/components/Img'
 import Truncate from 'rdmo/core/assets/js/components/Truncate'
 
-import ExportsDropdown from './ExportsDropdown'
+import DownloadButton from './DownloadButton'
+import DownloadDropdown from './DownloadDropdown'
 
-const DocumentTile = ({ title, help, onClick, onExport }) => (
+const DocumentTile = ({ title, help, onClick, onExport, onDownload }) => (
   <div className="card card-tile cursor-pointer mb-4" onClick={onClick}>
     <div className="d-flex">
       <Img src="/core/img/document.png" className="document-img img-fluid" alt={gettext('Document image')} />
@@ -20,7 +21,13 @@ const DocumentTile = ({ title, help, onClick, onExport }) => (
             <p className="card-text text-muted mb-2">
               <Truncate text={<Html html={help} />} selector=".card-body" />
             </p>
-            <ExportsDropdown onExport={onExport} align="start" />
+            {
+              onDownload ? (
+                <DownloadButton onDownload={onDownload} />
+              ) : onExport && (
+                <DownloadDropdown onExport={onExport} align="start" />
+              )
+            }
           </div>
         </div>
       </div>
@@ -32,7 +39,8 @@ DocumentTile.propTypes = {
   title: PropTypes.string.isRequired,
   help: PropTypes.string,
   onClick: PropTypes.func,
-  onExport: PropTypes.func
+  onExport: PropTypes.func,
+  onDownload: PropTypes.func
 }
 
 export default DocumentTile
