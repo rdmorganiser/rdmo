@@ -9,6 +9,7 @@ from django.utils.translation import gettext_lazy as _
 
 from rest_framework.exceptions import ValidationError
 
+from rdmo.core.constants import VALUE_TYPE_TEXT
 from rdmo.core.plugins import PluginResponse, PluginSession
 from rdmo.core.xml import get_ns_map, get_uri, read_xml_file
 
@@ -190,19 +191,13 @@ class XMLImportMixin:
         return (None, None)
 
     def get_value_external_id(self, value_node):
-        external_id_node = value_node.find('external_id')
-        if external_id_node is not None:
-            return external_id_node.text or ''
+        return value_node.findtext('external_id') or ''
 
     def get_value_value_type(self, value_node):
-        value_type_node = value_node.find('value_type')
-        if value_type_node is not None:
-            return value_type_node.text or ''
+        return value_node.findtext('value_type') or VALUE_TYPE_TEXT
 
     def get_value_unit(self, value_node):
-        unit_node = value_node.find('unit')
-        if unit_node is not None:
-            return unit_node.text or ''
+        return value_node.findtext('unit') or ''
 
     def get_value_created(self, value_node):
         return value_node.find('created').text or self.now

@@ -8,6 +8,7 @@ from django.core.files.uploadedfile import SimpleUploadedFile
 from django.template.defaultfilters import filesizeformat
 from django.urls import reverse
 
+from rdmo.core.constants import VALUE_TYPE_TEXT
 from rdmo.projects.models import Project
 
 users = (
@@ -38,6 +39,7 @@ urlnames = {
 
 xml_file = 'testing/xml/projects/project.xml'
 xml_file_with_file = 'testing/xml/projects/file.xml'
+xml_file_missing_nodes = 'testing/xml/projects/missing_nodes.xml'
 media_file = 'testing/media/projects/1/values/240/test.txt'
 
 progress = (0, 62)
@@ -140,6 +142,39 @@ def test_import_post_submit_create(db, client, login, tmp_path):
     # the uploaded file and the data in the session are removed
     assert not Path(tmp_file_name).exists()
     assert client.session.get('project_imports.xml.tmp_file_name') is None
+
+
+def test_import_post_submit_create_missing_nodes(db, client, login, tmp_path):
+    login('user')
+
+    # the values in this file have no external_id, value_type and unit nodes, like in files from
+    # older RDMO versions, since the fields are not nullable, the defaults need to be used
+    tmp_file_name = shutil.copy(xml_file_missing_nodes, tmp_path)
+
+    session = client.session
+    session['project_imports.xml.tmp_file_name'] = str(tmp_file_name)
+    session.save()
+
+    # check all values of the project
+    fields = ['title', 'catalog', 'values.0', 'values.1', 'values.2']
+
+    project_count = Project.objects.count()
+
+    url = reverse(urlnames['import'], args=['xml'])
+    response = client.post(url, {'fields': fields})
+
+    assert response.status_code == 200
+    assert Project.objects.count() == project_count + 1
+
+    project = Project.objects.order_by('-id').first()
+    assert response.json() == {'redirect_url': reverse('project', args=[project.id])}
+
+    # the values are imported with the default value type and empty unit and external_id
+    values = project.values.filter(snapshot=None)
+    assert values.count() == 3
+    assert set(values.values_list('value_type', flat=True)) == {VALUE_TYPE_TEXT}
+    assert set(values.values_list('unit', flat=True)) == {''}
+    assert set(values.values_list('external_id', flat=True)) == {''}
 
 
 @pytest.mark.parametrize('fields', [[], ['title'], ['catalog']])
