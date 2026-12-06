@@ -89,7 +89,7 @@ class ProjectCurrentValueSerializer(serializers.ModelSerializer):
 
 
 class ProjectValueSerializer(serializers.ModelSerializer):
-    file_name = serializers.CharField(source='_file_name')
+    file_name = serializers.CharField(source='_file_name', read_only=True, default=None)
     current = ProjectCurrentValueSerializer(source='_current', read_only=True, default=None)
     question = ProjectQuestionSerializer(source='_question', read_only=True, default=None)
     attribute = ProjectAttributeSerializer()
@@ -125,7 +125,9 @@ class ProjectValueSerializer(serializers.ModelSerializer):
         )
 
     def get_value_display(self, obj):
-        return get_value_display(obj, obj._file_name or '', getattr(obj, '_file', None))
+        file_name = getattr(obj, '_file_name', None) or ''
+        file = getattr(obj, '_file', None)
+        return get_value_display(obj, file_name, file)
 
 
 class ProjectCurrentSnapshotSerializer(serializers.ModelSerializer):

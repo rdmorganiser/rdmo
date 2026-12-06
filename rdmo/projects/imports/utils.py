@@ -235,8 +235,9 @@ def file_has_changed(import_value, current_value):
     except OSError:
         return True  # the current file is missing in the storage
 
-    import_file_name = current_value.file.storage.get_valid_name(import_value._file_name or '')
-    return import_file_name != current_value.file_name or import_file.size != current_size
+    import_file_name = getattr(import_value, '_file_name', None) or ''
+    valid_file_name = current_value.file.storage.get_valid_name(import_file_name)
+    return valid_file_name != current_value.file_name or import_file.size != current_size
 
 
 def is_included(include, field):
@@ -280,8 +281,9 @@ def validate_project(import_project, current_project=None, include=None):
         if is_included(include, f'values.{index}'):
             valid = validate_value(import_value) and valid
 
-            if import_value.attribute is not None and import_value._file:
-                file_size += import_value._file.size
+            import_file = getattr(import_value, '_file', None)
+            if import_value.attribute is not None and import_file:
+                file_size += import_file.size
 
                 # the file of the current value is replaced
                 current_value = getattr(import_value, '_current', None)
@@ -493,7 +495,9 @@ def save_value(import_value, project, snapshot=None):
     # import the file, note that the file operations are not part of the database transaction
     # of save_project or save_snapshot: if the import fails, deleted files are not restored
     # and new files are not removed
-    if import_value._file:
+    import_file = getattr(import_value, '_file', None)
+    if import_file:
         if current_value is not None:
             value.file.delete()
-        value.copy_file(import_value._file_name, import_value._file)
+        import_file_name = getattr(import_value, '_file_name', None)
+        value.copy_file(import_file_name, import_file)

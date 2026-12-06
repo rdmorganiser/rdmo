@@ -5,15 +5,20 @@ import pytest
 
 from django.core.files import File
 
+from rdmo.domain.models import Attribute
 from rdmo.options.models import Option
 from rdmo.projects.imports.utils import (
+    fetch_current_project,
     field_has_changed,
     file_has_changed,
     get_project_changes,
     get_snapshot_changes,
+    save_project,
+    validate_project,
     value_has_changed,
 )
 from rdmo.projects.models import Project, Snapshot, Value
+from rdmo.projects.serializers.imports import ProjectSerializer
 from rdmo.questions.models import Catalog
 
 # value 240 of project 1 contains the file test.txt (891 bytes), which is also in testing/xml/projects/file.xml
@@ -213,3 +218,27 @@ def test_get_snapshot_changes_no_current_snapshot(db):
         'title': True,
         'description': False
     }
+
+
+def test_import_values_without_file_attributes(db):
+    # plugins can create plain values, without setting value._file and value._file_name
+    current_project = Project.objects.get(id=1)
+    attribute = Attribute.objects.get(id=3)  # has a text value in project 1, which is updated
+
+    import_project = Project(title=current_project.title, catalog=current_project.catalog)
+    import_project._values = [
+        Value(attribute=attribute, set_prefix='', set_index=0, collection_index=0, text='Imported', value_type='text')
+    ]
+    import_project._snapshots = []
+
+    fetch_current_project(import_project, current_project)
+
+    data = ProjectSerializer(import_project).data
+    assert data['values'][0]['file_name'] is None
+    assert data['values'][0]['value_display'] == 'Imported'
+
+    assert validate_project(import_project, current_project, include=['values.0'])
+
+    project = save_project(import_project, current_project, include=['values.0'])
+    value = project.values.get(snapshot=None, attribute=attribute, set_prefix='', set_index=0, collection_index=0)
+    assert value.text == 'Imported'
