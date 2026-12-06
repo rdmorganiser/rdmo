@@ -5,7 +5,6 @@ from django.http import HttpResponse
 from django.template.loader import render_to_string
 from django.utils.http import content_disposition_header
 
-from rest_framework.exceptions import ValidationError
 from rest_framework.response import Response
 
 from .utils import import_class
@@ -111,9 +110,6 @@ class PluginResponse:
 
     def location(self, location):
         return Response({'location': location})
-
-    def error(self, errors):
-        return ValidationError(errors)
 
     def http(self, content, content_type=None, filename=None):
         # returns the content directly, e.g. for exports

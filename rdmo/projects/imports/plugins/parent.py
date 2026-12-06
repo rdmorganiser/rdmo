@@ -25,7 +25,7 @@ class ParentImportForm(forms.Form):
 
         self.fields['ancestor'].choices = [
             (ancestor.id, ancestor.title)
-            for level, ancestor in enumerate(ancestors or [])
+            for ancestor in ancestors or []
         ]
 
 

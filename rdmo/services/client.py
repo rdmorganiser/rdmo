@@ -45,7 +45,7 @@ class OauthClient:
                 except OauthAuthorizationRequired:
                     return self.client.redirect(next_url)
                 except OauthRequestError as e:
-                    raise self.response.error({'service': [e]}) from e
+                    raise ValidationError({'service': [e]}) from e
                 ...
 
     The client stores its state (state, access and refresh token, next url) in the session of the plugin,

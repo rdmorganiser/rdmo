@@ -15,7 +15,7 @@ class XMLExportMixin:
         else:
             return ProjectSerializer(self.project)
 
-    def get_filename(self):
+    def get_file_name(self):
         title = self.snapshot.title if self.snapshot else self.project.title
         return f'{title}.xml'
 
@@ -36,5 +36,5 @@ class XMLExport(XMLExportMixin, Export):
         return self.response.http(
             prettify_xml(xml),
             content_type='application/xml',
-            filename=self.get_filename()
+            filename=self.get_file_name()
         )

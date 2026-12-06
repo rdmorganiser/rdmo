@@ -4,6 +4,8 @@ from django.urls import reverse
 from django.utils.functional import cached_property
 from django.utils.translation import gettext_lazy as _
 
+from rest_framework.exceptions import ValidationError
+
 from rdmo.core.plugins import PluginResponse, PluginSession
 from rdmo.projects.exports import Export
 from rdmo.projects.plugins import ProjectValues
@@ -111,7 +113,7 @@ class OAuthExport(Export):
         except OauthAuthorizationRequired:
             return self.client.redirect(self.next_url)
         except OauthRequestError as e:
-            raise self.response.error({'external_service': [e]}) from e
+            raise ValidationError({'external_service': [e]}) from e
 
         return self.response.html('projects/project_plugin_form.html', {
             'project': self.project,
@@ -130,6 +132,6 @@ class OAuthExport(Export):
         except OauthAuthorizationRequired:
             return self.client.redirect(self.next_url)
         except OauthRequestError as e:
-            raise self.response.error({'external_service': [e]}) from e
+            raise ValidationError({'external_service': [e]}) from e
 
         return self.response.success()

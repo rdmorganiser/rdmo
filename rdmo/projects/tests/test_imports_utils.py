@@ -220,7 +220,7 @@ def test_get_snapshot_changes_no_current_snapshot(db):
     }
 
 
-def test_fetch_current_snapshots_by_index(db):
+def test_fetch_current_snapshots_by_index(db, files):
     # the snapshots are matched by their index, which counts from the oldest snapshot, so that a snapshot
     # which was added to the current project after the export does not shift the matching
     current_project = Project.objects.get(id=1)
@@ -232,7 +232,39 @@ def test_fetch_current_snapshots_by_index(db):
     import_project._snapshots = [
         Snapshot(title=first_snapshot.title),
         Snapshot(title=second_snapshot.title),
-        Snapshot(title='Newer'),  # created after the two snapshots of the current project
+    ]
+    for index, snapshot in enumerate(import_project._snapshots):
+        snapshot._index = index
+        snapshot._values = []
+
+    fetch_current_project(import_project, current_project)
+
+    assert [snapshot._current.id for snapshot in import_project._snapshots] == [
+        first_snapshot.id, second_snapshot.id
+    ]
+    assert import_project._snapshots[0]._changed['title'] is False
+    assert import_project._snapshots[1]._changed['title'] is False
+
+    # no snapshot is created, the new snapshot of the current project is not changed
+    project = save_project(import_project, current_project, include=[
+        'snapshots.0.title',
+        'snapshots.1.title',
+    ])
+    assert project.snapshots.count() == 3
+    assert Snapshot.objects.get(id=new_snapshot.id).title == 'New'
+
+
+def test_fetch_current_snapshots_by_index_new_snapshot(db):
+    # the imported snapshots without a matching current snapshot are created
+    current_project = Project.objects.get(id=1)
+    first_snapshot, second_snapshot = Snapshot.objects.get(id=1), Snapshot.objects.get(id=7)
+
+    import_project = Project(title=current_project.title, catalog=current_project.catalog)
+    import_project._values = []
+    import_project._snapshots = [
+        Snapshot(title=first_snapshot.title),
+        Snapshot(title=second_snapshot.title),
+        Snapshot(title='Newer'),
     ]
     for index, snapshot in enumerate(import_project._snapshots):
         snapshot._index = index
@@ -243,18 +275,15 @@ def test_fetch_current_snapshots_by_index(db):
     assert [getattr(snapshot._current, 'id', None) for snapshot in import_project._snapshots] == [
         first_snapshot.id, second_snapshot.id, None
     ]
-    assert import_project._snapshots[0]._changed['title'] is False
-    assert import_project._snapshots[1]._changed['title'] is False
+    assert import_project._snapshots[2]._changed['title'] is True
 
-    # the unmatched snapshot is created, the new snapshot of the current project is not changed
     project = save_project(import_project, current_project, include=[
         'snapshots.0.title',
         'snapshots.1.title',
         'snapshots.2.title',
     ])
-    assert project.snapshots.count() == 4
+    assert project.snapshots.count() == 3
     assert project.snapshots.filter(title='Newer').exists()
-    assert Snapshot.objects.get(id=new_snapshot.id).title == 'New'
 
 
 def test_import_values_without_file_attributes(db):

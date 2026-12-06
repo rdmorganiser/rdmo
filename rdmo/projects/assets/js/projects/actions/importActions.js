@@ -55,6 +55,8 @@ export function uploadImport(file) {
 
     return ProjectsApi.uploadImport(file)
       .then(response => {
+        handleRedirect(response?.redirect_url)
+
         dispatch(actions.uploadImportSuccess())
         return response
       })

@@ -4,6 +4,8 @@ from django.urls import reverse
 from django.utils.functional import cached_property
 from django.utils.translation import gettext_lazy as _
 
+from rest_framework.exceptions import ValidationError
+
 from rdmo.core.plugins import PluginResponse, PluginSession
 from rdmo.projects.imports import Import
 from rdmo.projects.imports.utils import save_project
@@ -148,9 +150,9 @@ class OAuthImport(Import):
         except OauthAuthorizationRequired:
             return self.client.redirect(self.next_url)
         except OauthRequestError as e:
-            raise self.response.error({'external_service': [e]}) from e
+            raise ValidationError({'external_service': [e]}) from e
         except ValueError as e:
-            raise self.response.error({
+            raise ValidationError({
                 'external_service': [_('The external service returned an invalid response.')]
             }) from e
 
