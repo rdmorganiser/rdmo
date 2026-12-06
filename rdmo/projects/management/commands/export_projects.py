@@ -97,10 +97,10 @@ class Command(BaseCommand):
     def export_projects(self):
         for project in self.get_queryset():
             export_plugin = get_plugin('PROJECT_EXPORTS', self.format, project=project)
-            if export_plugin is None:
+            if export_plugin is None or not export_plugin.implements('download'):
                 raise CommandError(f'Format "{self.format}" is not supported.')
 
-            response = export_plugin.render()
+            response = export_plugin.download()
 
             self.write_file(self.path / str(project.id), response)
 

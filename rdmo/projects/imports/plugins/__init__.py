@@ -12,7 +12,6 @@ from rdmo.questions.models import Catalog
 class Import(Plugin):
     create = True
     update = True
-    upload = False
     accept = {}
 
     def __init__(self, *args, current_project=None, file_name=None, tmp_file_name=None, **kwargs):
@@ -25,13 +24,24 @@ class Import(Plugin):
         self.project = None
         self.now = now()
 
-    def render(self):
-        raise NotImplementedError
-
-    def submit(self):
+    def upload(self):
+        # handles an uploaded file (self.file_name, self.tmp_file_name) after check returned True, e.g. stores
+        # the file in the session, and returns the key of the plugin, so that the frontend can show the import,
+        # imports which implement this method are used for uploaded files with the types in self.accept
         raise NotImplementedError
 
     def check(self):
+        # checks if the uploaded file can be imported by this plugin, returns True or False
+        raise NotImplementedError
+
+    def render(self):
+        # handles GET requests to the import, e.g. returns the html of a form (using PluginResponse.html),
+        # or the preview of the imported project (using PluginResponse.json and the ProjectSerializer)
+        raise NotImplementedError
+
+    def submit(self):
+        # handles POST requests to the import, e.g. the submitted form or the confirmed preview, returns the
+        # form or preview again (with errors), or a success, cancel or redirect response (see PluginResponse)
         raise NotImplementedError
 
     def cleanup(self):

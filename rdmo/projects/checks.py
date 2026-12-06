@@ -25,7 +25,6 @@ def check_project_import_plugins(app_configs, **kwargs):
         # checked any further
         create = getattr(type(plugin), 'create', False)
         update = getattr(type(plugin), 'update', False)
-        upload = getattr(type(plugin), 'upload', False)
         accept = getattr(type(plugin), 'accept', None)
 
         is_accept_dict = isinstance(accept, (property, cached_property)) or (isinstance(accept, dict) and bool(accept))
@@ -40,57 +39,58 @@ def check_project_import_plugins(app_configs, **kwargs):
                 )
             )
 
-        if not plugin.implements('render'):
+        if not plugin.implements('upload') and not plugin.implements('render'):
             errors.append(
                 Error(
-                    f'Import plugin "{key}" ({type(plugin).__name__}) is missing a '
-                    f'"render" method, which is needed for the import preview.',
-                    hint='Add a "render" method to the plugin.',
+                    f'Import plugin "{key}" ({type(plugin).__name__}) has neither an '
+                    f'"upload" nor a "render" method, it cannot be used at all.',
+                    hint='Add an "upload" method, or "render" and "submit" methods, to the plugin.',
                     id='projects.E003',
                 )
             )
 
-        if not plugin.implements('submit'):
+        if plugin.implements('render') != plugin.implements('submit'):
             errors.append(
                 Error(
-                    f'Import plugin "{key}" ({type(plugin).__name__}) is missing a '
-                    f'"submit" method, which is needed for the actual import.',
-                    hint='Add a "submit" method to the plugin.',
+                    f'Import plugin "{key}" ({type(plugin).__name__}) implements only one of '
+                    f'the "render" and "submit" methods, which are needed together for the '
+                    f'form or preview of the import.',
+                    hint='Add the missing method, or remove the other one, if the plugin '
+                         'imports uploaded files directly in its "upload" method.',
                     id='projects.E004',
                 )
             )
 
-        if upload and not plugin.implements('check'):
+        if plugin.implements('upload') and not plugin.implements('check'):
             errors.append(
                 Error(
-                    f'Import plugin "{key}" ({type(plugin).__name__}) has "upload" set '
-                    f'to True but is missing a "check" method, which is needed to '
+                    f'Import plugin "{key}" ({type(plugin).__name__}) has an "upload" '
+                    f'method but is missing a "check" method, which is needed to '
                     f'validate uploaded files.',
-                    hint='Either set "upload = False" or add a "check" method to the plugin.',
+                    hint='Either remove the "upload" method or add a "check" method to the plugin.',
                     id='projects.E005',
                 )
             )
 
-        if upload:
-            if not is_accept_dict:
-                errors.append(
-                    Error(
-                        f'Import plugin "{key}" ({type(plugin).__name__}) has "upload" set '
-                        f'to True but "accept" is not a non-empty dict, the plugin would '
-                        f'not accept any uploaded files.',
-                        hint='Set "accept" to a dict of accepted mime types, e.g. '
-                             '{"application/xml": [".xml"]}, or set "upload = False".',
-                        id='projects.E006',
-                    )
-                )
-
-        if not upload and accept:
+        if plugin.implements('upload') and not is_accept_dict:
             errors.append(
                 Error(
-                    f'Import plugin "{key}" ({type(plugin).__name__}) has "upload" set '
-                    f'to False but "accept" is set, the "accept" attribute is not used '
-                    f'when "upload" is disabled.',
-                    hint='Either set "upload = True" or remove the "accept" attribute.',
+                    f'Import plugin "{key}" ({type(plugin).__name__}) has an "upload" '
+                    f'method but "accept" is not a non-empty dict, the plugin would '
+                    f'not accept any uploaded files.',
+                    hint='Set "accept" to a dict of accepted mime types, e.g. '
+                         '{"application/xml": [".xml"]}, or remove the "upload" method.',
+                    id='projects.E006',
+                )
+            )
+
+        if not plugin.implements('upload') and accept:
+            errors.append(
+                Error(
+                    f'Import plugin "{key}" ({type(plugin).__name__}) has no "upload" '
+                    f'method but "accept" is set, the "accept" attribute is only used '
+                    f'for uploaded files.',
+                    hint='Either add an "upload" method or remove the "accept" attribute.',
                     id='projects.E007',
                 )
             )
@@ -189,25 +189,23 @@ def check_project_export_plugins(app_configs, **kwargs):
         return errors
 
     for key, plugin in plugins.items():
-        download = getattr(plugin, 'download', False)
-
-        if not plugin.implements('render'):
+        if not plugin.implements('download') and not plugin.implements('render'):
             errors.append(
                 Error(
-                    f'Export plugin "{key}" ({type(plugin).__name__}) is missing a '
-                    f'"render" method, which is needed for the export.',
-                    hint='Add a "render" method to the plugin.',
+                    f'Export plugin "{key}" ({type(plugin).__name__}) has neither a '
+                    f'"download" nor a "render" method, it cannot be used at all.',
+                    hint='Add a "download" method, or "render" and "submit" methods, to the plugin.',
                     id='projects.E102',
                 )
             )
 
-        if not download and not plugin.implements('submit'):
+        if plugin.implements('render') and not plugin.implements('submit'):
             errors.append(
                 Error(
-                    f'Export plugin "{key}" ({type(plugin).__name__}) has "download" '
-                    f'set to False but is missing a "submit" method, which is needed '
-                    f'when the export is not downloaded directly.',
-                    hint='Either set "download = True" or add a "submit" method to the plugin.',
+                    f'Export plugin "{key}" ({type(plugin).__name__}) has a "render" '
+                    f'method but is missing a "submit" method, which is needed to '
+                    f'handle the form of the export.',
+                    hint='Either remove the "render" method or add a "submit" method to the plugin.',
                     id='projects.E103',
                 )
             )

@@ -25,9 +25,8 @@ const Export = () => {
 
     dispatch(submitExport(current.key, formData))
       .then((response) => {
-        // the export is done (or was cancelled)
-        if (response?.success || response?.cancel) {
-          dispatch(navigateDashboard({ area: 'transfer' }))
+        if (response?.success || response?.cancel || response?.location) {
+          dispatch(navigateDashboard(response.location ?? { area: 'transfer' }))
         }
       })
   }

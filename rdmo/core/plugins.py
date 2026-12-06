@@ -102,6 +102,9 @@ class PluginResponse:
     def redirect(self, url):
         return Response({'redirect_url': url})
 
+    def location(self, location):
+        return Response({'location': location})
+
     def error(self, errors):
         return ValidationError(errors)
 

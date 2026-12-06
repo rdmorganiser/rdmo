@@ -188,9 +188,9 @@ export default class ProjectApi extends BaseApi {
 
   static downloadProjectExport(projectId, key, snapshotId) {
     if (isNil(snapshotId)) {
-      return this.download(`/api/v1/projects/projects/${projectId}/exports/${key}/`)
+      return this.download(`/api/v1/projects/projects/${projectId}/exports/${key}/download/`)
     } else {
-      return this.download(`/api/v1/projects/projects/${projectId}/snapshots/${snapshotId}/exports/${key}/`)
+      return this.download(`/api/v1/projects/projects/${projectId}/snapshots/${snapshotId}/exports/${key}/download/`)
     }
   }
 

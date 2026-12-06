@@ -13,7 +13,6 @@ from . import Export
 
 
 class AnswersExportMixin:
-    download = True
 
     def get_data(self):
         # prefetch most elements of the catalog
@@ -75,7 +74,7 @@ class CSVExport(AnswersExportMixin, Export):
     def get_file_name(self):
         return f'{self.project.title}.csv'
 
-    def render(self):
+    def download(self):
         content = io.StringIO()
         writer = csv.writer(content, delimiter=self.delimiter)
         writer.writerows([item.values() for item in self.get_data()])
@@ -110,7 +109,7 @@ class JSONExport(AnswersExportMixin, Export):
     def get_file_name(self):
         return f'{self.project.title}.json'
 
-    def render(self):
+    def download(self):
         return self.response.http(
             json.dumps(self.get_data(), indent=2),
             content_type='application/json',

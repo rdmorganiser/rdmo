@@ -27,6 +27,10 @@ export function uploadImport(file) {
 
     return ProjectApi.uploadProjectImport(projectId, file)
       .then(response => {
+        if (response?.redirect_url) {
+          window.location.href = response.redirect_url
+        }
+
         dispatch(actions.uploadImportSuccess())
         return response
       })
@@ -48,6 +52,7 @@ export function fetchImport(key) {
         }
 
         dispatch(actions.fetchImportSuccess({ key, ...response }))
+        return response
       })
       .catch(error => dispatch(errorActions.setError('import', error, gettext('Import'))))
       .finally(() => dispatch(removeFromPending('fetchImport')))

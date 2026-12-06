@@ -210,7 +210,6 @@ class XMLImport(XMLImportMixin, Import):
     label = _('RDMO XML')
     description = _('Import a project from an RDMO XML file.')
 
-    upload = True
     accept = {
         'application/xml': ['.xml'],
         'text/xml': ['.xml'],
@@ -224,17 +223,14 @@ class XMLImport(XMLImportMixin, Import):
     def response(self):
         return PluginResponse(self)
 
+    def upload(self):
+        self.session.set('file_name', self.file_name)
+        self.session.set('tmp_file_name', self.tmp_file_name)
+        return self.response.json({'key': self.key})
+
     def render(self):
-        if self.tmp_file_name:
-            self.session.set('file_name', self.file_name)
-            self.session.set('tmp_file_name', self.tmp_file_name)
-            return self.response.json({'key': self.key})
-
         self.tmp_file_name = self.session.get('tmp_file_name')
-        if not self.tmp_file_name:
-            raise Http404
-
-        if self.root is None and not self.check():
+        if not self.tmp_file_name or not self.check():
             raise Http404
 
         self.project = self.get_project()

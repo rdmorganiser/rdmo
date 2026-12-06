@@ -21,10 +21,9 @@ const Import = () => {
   )
 
   const handleResponse = (response) => {
-    // the import is done (or was cancelled), the project might have changed
-    if (response?.success || response?.cancel) {
+    if (response?.success || response?.cancel || response?.location) {
       dispatch(fetchProject()).catch(() => {})
-      dispatch(navigateDashboard({ area: 'transfer' }))
+      dispatch(navigateDashboard(response.location ?? { area: 'transfer' }))
     }
   }
 

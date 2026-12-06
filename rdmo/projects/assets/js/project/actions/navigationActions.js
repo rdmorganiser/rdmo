@@ -100,10 +100,20 @@ export function navigateDashboard(location, back = null) {
           dispatch(clearUploadError())
           dispatch(fetchExports())
           dispatch(fetchImports())
+
+          // the render method of an export or import plugin can return a location to navigate to
           if (!isNil(location.exportKey)) {
-            dispatch(fetchExport(location.exportKey))
+            dispatch(fetchExport(location.exportKey)).then((response) => {
+              if (response?.location) {
+                dispatch(navigateDashboard(response.location))
+              }
+            })
           } else if (!isNil(location.importKey)) {
-            dispatch(fetchImport(location.importKey))
+            dispatch(fetchImport(location.importKey)).then((response) => {
+              if (response?.location) {
+                dispatch(navigateDashboard(response.location))
+              }
+            })
           }
           break
       }

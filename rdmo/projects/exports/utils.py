@@ -4,12 +4,7 @@ from rdmo.core.plugins import get_plugin, get_plugins
 
 
 def handle_export(request, plugin_key, project, snapshot=None):
-    plugin = get_plugin('PROJECT_EXPORTS', plugin_key, request=request, project=project, snapshot=snapshot)
-    if plugin is None:
-        raise Http404
-
-    if snapshot and not plugin.snapshots:
-        raise Http404
+    plugin = get_export_plugin(request, plugin_key, project, snapshot)
 
     if request.method == 'GET':
         if not plugin.implements('render'):
@@ -23,12 +18,32 @@ def handle_export(request, plugin_key, project, snapshot=None):
         return plugin.submit()
 
 
+def handle_download(request, plugin_key, project, snapshot=None):
+    plugin = get_export_plugin(request, plugin_key, project, snapshot)
+
+    if not plugin.implements('download'):
+        raise Http404
+
+    return plugin.download()
+
+
+def get_export_plugin(request, plugin_key, project, snapshot=None):
+    plugin = get_plugin('PROJECT_EXPORTS', plugin_key, request=request, project=project, snapshot=snapshot)
+    if plugin is None:
+        raise Http404
+
+    if snapshot and not plugin.snapshots:
+        raise Http404
+
+    return plugin
+
+
 def get_exports(request=None, project=None):
     return {
         key: {
             'label': plugin.label,
             'description': plugin.description,
-            'download': plugin.download,
+            'download': plugin.implements('download'),
             'snapshots': plugin.snapshots,
             'execute_script_tags': plugin.execute_script_tags
         }

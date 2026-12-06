@@ -31,14 +31,18 @@ class SimpleProvider(Provider):
 
 @pytest.mark.parametrize('plugin_class,method,implements', [
     # the plugins of rdmo, methods which are not implemented only raise NotImplementedError in the base class
+    (XMLImport, 'upload', True),
     (XMLImport, 'render', True),
     (XMLImport, 'submit', True),
     (XMLImport, 'check', True),
-    (XMLExport, 'render', True),
-    (XMLExport, 'submit', False),  # the export is downloaded directly
-    (CSVExport, 'render', True),  # render is implemented by CSVExport
+    (XMLExport, 'download', True),
+    (XMLExport, 'render', False),  # the export is downloaded directly
+    (XMLExport, 'submit', False),
+    (CSVExport, 'download', True),  # download is implemented by CSVExport
+    (CSVExport, 'render', False),
     (CSVExport, 'submit', False),
     # methods implemented in a mixin, which does not inherit from Plugin
+    (MixinImport, 'upload', False),
     (MixinImport, 'render', True),
     (MixinImport, 'submit', False),
     (MixinImport, 'check', True),

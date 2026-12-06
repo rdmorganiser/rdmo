@@ -42,7 +42,7 @@ from rdmo.views.utils import ProjectWrapper
 
 from .constants import ROLE_CHOICES, ROLE_RANKS
 from .exceptions import CatalogMissingConflict, CatalogMissingNotFound
-from .exports.utils import get_exports, handle_export
+from .exports.utils import get_exports, handle_download, handle_export
 from .filters import (
     AttributeFilterBackend,
     OptionFilterBackend,
@@ -181,7 +181,16 @@ class ProjectViewSet(ModelViewSet):
             membership_queryset = membership_queryset.prefetch_related('user__socialaccount_set')
 
         queryset = Project.objects.filter_user(self.request.user, filter_for_user).distinct()
-        if self.action in ('navigation', 'answers', 'export', 'update_import', 'update_upload'):
+        if self.action in (
+            'answers',
+            'export',
+            'export_download',
+            'export_snapshot',
+            'export_snapshot_download',
+            'navigation',
+            'update_import',
+            'update_upload',
+        ):
             # these actions only need the project catalog and visibility before computing the answer tree.
             return queryset.select_related('catalog', 'visibility')
         elif self.action in ('resolve', 'resolve_post'):
@@ -816,6 +825,32 @@ class ProjectViewSet(ModelViewSet):
     def export_snapshot(self, request, pk, key, snapshot_id):
         # extra method since DRF does not officially support optional named parameters inside url_path
         return self.export(request, pk, key, snapshot_id)
+
+    @action(
+        detail=True,
+        methods=['get'],
+        url_path=r'exports/(?P<key>[^/]+)/download',
+        permission_classes=(HasProjectExportModelPermission | HasProjectExportObjectPermission, )
+    )
+    def export_download(self, request, pk, key, snapshot_id=None):
+        project = self.get_object()
+
+        try:
+            snapshot = project.snapshots.get(pk=snapshot_id) if snapshot_id else None
+        except Snapshot.DoesNotExist as e:
+            raise Http404 from e
+
+        return handle_download(request, key, project, snapshot)
+
+    @action(
+        detail=True,
+        methods=['get'],
+        url_path=r'snapshots/(?P<snapshot_id>\d+)/exports/(?P<key>[^/]+)/download',
+        permission_classes=(HasProjectExportModelPermission | HasProjectExportObjectPermission, )
+    )
+    def export_snapshot_download(self, request, pk, key, snapshot_id):
+        # extra method since DRF does not officially support optional named parameters inside url_path
+        return self.export_download(request, pk, key, snapshot_id)
 
     @action(
         detail=False,

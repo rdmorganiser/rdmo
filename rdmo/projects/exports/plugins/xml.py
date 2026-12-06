@@ -24,14 +24,13 @@ class XMLExport(XMLExportMixin, Export):
     label = _('RDMO XML')
     description = _('Export the project including its snapshots as an RDMO XML file, '
                     'which can be imported into this or another RDMO instance.')
-    download = True
     snapshots = True
 
     @property
     def response(self):
         return PluginResponse(self)
 
-    def render(self):
+    def download(self):
         serializer = self.get_serialiser()
         xml = XMLRenderer().render(serializer.data)
         return self.response.http(

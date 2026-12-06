@@ -57,13 +57,10 @@ def handle_upload(request, current_project=None):
         if plugin is None:
             raise ValidationError({'uploaded_file': [_('Files of this type cannot be imported.')]})
 
-        if not plugin.implements('render'):
-            raise Http404
+        return plugin.upload()
     except Exception:
         Path(tmp_file_name).unlink(missing_ok=True)
         raise
-
-    return plugin.render()
 
 
 def find_import_plugin(request, file_name, tmp_file_name, current_project=None):
@@ -76,7 +73,7 @@ def find_import_plugin(request, file_name, tmp_file_name, current_project=None):
     )
     for plugin in plugins.values():
         if (
-            plugin.upload
+            plugin.implements('upload')
             and (plugin.create if current_project is None else plugin.update)
             and plugin.implements('check')
             and plugin.check()
@@ -91,7 +88,7 @@ def get_imports(request=None, current_project=None):
             'description': plugin.description,
             'create': plugin.create,
             'update': plugin.update,
-            'upload': plugin.upload,
+            'upload': plugin.implements('upload'),
             'accept': plugin.accept,
             'execute_script_tags': plugin.execute_script_tags,
         }

@@ -53,6 +53,8 @@ project_snapshots = {
 urlnames = {
     'export': 'v1-projects:project-export',
     'export-snapshot': 'v1-projects:project-export-snapshot',
+    'download': 'v1-projects:project-export-download',
+    'download-snapshot': 'v1-projects:project-export-snapshot-download',
 }
 
 @pytest.mark.parametrize('username', users)
@@ -67,8 +69,12 @@ def test_get(db, client, login, username, project_id, plugin_key):
     if username == 'anonymous':
         assert response.status_code == 401
     elif project_id in export_project_permission_map.get(username, []):
-        assert response.status_code == 200
-        assert response['content-type'] == ('application/xml' if plugin_key in plugin_download else 'application/json')
+        # exports which are downloaded do not implement render
+        if plugin_key in plugin_download:
+            assert response.status_code == 404
+        else:
+            assert response.status_code == 200
+            assert response['content-type'] == 'application/json'
     else:
         assert response.status_code == 404
 
@@ -93,12 +99,43 @@ def test_post(db, client, login, username, project_id, plugin_key):
 @pytest.mark.parametrize('username', users)
 @pytest.mark.parametrize('project_id', projects)
 @pytest.mark.parametrize('plugin_key', plugin_keys)
-def test_get_snapshot(db, client, login, username, project_id, plugin_key):
+def test_get_download(db, client, login, username, project_id, plugin_key):
+    login(username)
+
+    url = reverse(urlnames['download'], args=[project_id, plugin_key])
+    response = client.get(url)
+
+    if username == 'anonymous':
+        assert response.status_code == 401
+    elif project_id in export_project_permission_map.get(username, []):
+        # only exports which implement download can be downloaded
+        if plugin_key in plugin_download:
+            assert response.status_code == 200
+            assert response['content-type'] == 'application/xml'
+        else:
+            assert response.status_code == 404
+    else:
+        assert response.status_code == 404
+
+
+def test_post_download(db, client, login):
+    login('owner')
+
+    url = reverse(urlnames['download'], args=[1, 'xml'])
+    response = client.post(url)
+
+    assert response.status_code == 405
+
+
+@pytest.mark.parametrize('username', users)
+@pytest.mark.parametrize('project_id', projects)
+@pytest.mark.parametrize('plugin_key', plugin_keys)
+def test_get_download_snapshot(db, client, login, username, project_id, plugin_key):
     login(username)
 
     snapshot_id = project_snapshots[project_id][0]
 
-    url = reverse(urlnames['export-snapshot'], args=[project_id, snapshot_id, plugin_key])
+    url = reverse(urlnames['download-snapshot'], args=[project_id, snapshot_id, plugin_key])
     response = client.get(url)
 
     if username == 'anonymous':
@@ -113,12 +150,22 @@ def test_get_snapshot(db, client, login, username, project_id, plugin_key):
         assert response.status_code == 404
 
 
+def test_get_snapshot(db, client, login):
+    # the xml export supports snapshots, but it is downloaded and does not implement render
+    login('owner')
+
+    url = reverse(urlnames['export-snapshot'], args=[1, 1, 'xml'])
+    response = client.get(url)
+
+    assert response.status_code == 404
+
+
 @pytest.mark.parametrize('snapshot_id', [8, 999])
-def test_get_snapshot_not_found(db, client, login, snapshot_id):
+def test_get_download_snapshot_not_found(db, client, login, snapshot_id):
     # snapshot 8 belongs to project 12, not to project 1
     login('owner')
 
-    url = reverse(urlnames['export-snapshot'], args=[1, snapshot_id, 'xml'])
+    url = reverse(urlnames['download-snapshot'], args=[1, snapshot_id, 'xml'])
     response = client.get(url)
 
     assert response.status_code == 404
@@ -131,7 +178,7 @@ def test_get_missing_file(db, client, files, login):
     value = Value.objects.get(id=240)
     value.file.storage.delete(value.file.name)
 
-    url = reverse(urlnames['export'], args=[1, 'xml'])
+    url = reverse(urlnames['download'], args=[1, 'xml'])
     response = client.get(url)
 
     assert response.status_code == 200

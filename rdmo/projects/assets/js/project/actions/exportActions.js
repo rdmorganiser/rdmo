@@ -32,6 +32,7 @@ export function fetchExport(key) {
         }
 
         dispatch(actions.fetchExportSuccess({ key, ...response }))
+        return response
       })
       .catch(error => dispatch(errorActions.setError('export', error, gettext('Export'))))
       .finally(() => dispatch(removeFromPending('fetchExport')))
