@@ -10,7 +10,7 @@ import Errors from 'rdmo/core/assets/js/components/Errors'
 import { combineUploadAccept } from '../../common/utils/import'
 import { navigateImport, navigateProjects, uploadImport } from '../actions/importActions'
 
-import Tile from '../../project/components/areas/dashboard/Tile'
+import Tile from '../../common/components/Tile'
 
 const Imports = () => {
   const dispatch = useDispatch()

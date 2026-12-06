@@ -11,7 +11,7 @@ import { uploadImport } from '../../actions/importActions'
 import { navigateDashboard } from '../../actions/navigationActions'
 import { selectFormExports, selectUpdateImports } from '../../selectors/transfer'
 
-import Tile from './dashboard/Tile'
+import Tile from '../../../common/components/Tile'
 
 const Transfer = () => {
   const dispatch = useDispatch()

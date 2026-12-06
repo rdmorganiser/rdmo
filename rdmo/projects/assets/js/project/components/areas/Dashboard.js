@@ -13,11 +13,11 @@ import { clearProjectErrors } from '../../actions/projectActions'
 import { fetchProjectSnapshots } from '../../actions/snapshotActions'
 
 import IssueDate from '../../../common/components/IssueDate'
+import Tile from '../../../common/components/Tile'
 
 import IssueModal from './dashboard/IssueModal'
 import SendIssueModal from './dashboard/SendIssueModal'
 import ShowClosedIssues from './dashboard/ShowClosedIssues'
-import Tile from './dashboard/Tile'
 
 const Dashboard = () => {
   const dispatch = useDispatch()
