@@ -1,4 +1,5 @@
 import shutil
+import tempfile
 from pathlib import Path
 
 import pytest
@@ -7,6 +8,7 @@ from django.core.files.uploadedfile import SimpleUploadedFile
 from django.template.defaultfilters import filesizeformat
 from django.urls import reverse
 
+from rdmo.projects.imports.utils import get_import_token
 from rdmo.projects.models import Project, Value
 from rdmo.questions.models import Catalog
 
@@ -135,7 +137,7 @@ def test_import_post_submit(db, client, files, login, username, project_id, tmp_
     session.save()
 
     url = reverse(urlnames['import'], args=[project_id, 'xml'])
-    response = client.post(url)
+    response = client.post(url, {'token': get_import_token(file_name)})
 
     if username == 'anonymous':
         assert response.status_code == 401
@@ -164,6 +166,7 @@ def test_import_get_preview(db, client, files, login, tmp_path):
 
     # the name of the uploaded file and the current project
     assert data['file_name'] == 'project.xml'
+    assert data['token'] == get_import_token(tmp_file_name)
     assert data['current']['id'] == project.id
     assert data['current']['title'] == project.title
     assert data['current']['catalog']['uri'] == project.catalog.uri
@@ -279,7 +282,7 @@ def test_import_post_submit_file(db, client, files, login, tmp_path):
     url = reverse(urlnames['import'], args=[project_id, 'xml'])
     Project.objects.filter(id=project_id).update(progress_count=None, progress_total=None)
 
-    response = client.post(url, {'fields': ['values.0']})
+    response = client.post(url, {'fields': ['values.0'], 'token': get_import_token(tmp_file_name)})
 
     assert response.status_code == 200
     assert response.json() == {'success': True}
@@ -293,3 +296,84 @@ def test_import_post_submit_file(db, client, files, login, tmp_path):
     assert value.file_name == 'test.txt'
     with value.file.open('rb') as fp:
         assert fp.read() == Path(media_file).read_bytes()
+
+
+def test_import_post_submit_outdated_token(db, client, files, login, tmp_path):
+    login('owner')
+
+    # the preview was shown for the previous file, which was then replaced by a newer upload
+    previous_tmp_file_name = tmp_path / 'previous.xml'
+    tmp_file_name = shutil.copy(xml_file, tmp_path)
+
+    session = client.session
+    session['project_imports.xml.tmp_file_name'] = str(tmp_file_name)
+    session.save()
+
+    project = Project.objects.get(id=project_id)
+    title = project.title
+    values = set(project.values.values_list('id', 'text'))
+
+    url = reverse(urlnames['import'], args=[project.id, 'xml'])
+    response = client.post(url, {
+        'fields': ['title', 'values.0', 'values.1'],
+        'token': get_import_token(previous_tmp_file_name)
+    })
+
+    # the newer upload is not imported, and the project is not changed
+    assert response.status_code == 400
+    assert 'uploaded_file' in response.json()
+    project.refresh_from_db()
+    assert project.title == title
+    assert set(project.values.values_list('id', 'text')) == values
+
+    # the newer upload is kept
+    assert Path(tmp_file_name).exists()
+    assert client.session.get('project_imports.xml.tmp_file_name') == str(tmp_file_name)
+
+
+def test_import_post_cancel_outdated_token(db, client, files, login, tmp_path):
+    login('owner')
+
+    # the preview was shown for the previous file, which was then replaced by a newer upload
+    previous_tmp_file_name = tmp_path / 'previous.xml'
+    tmp_file_name = shutil.copy(xml_file, tmp_path)
+
+    session = client.session
+    session['project_imports.xml.tmp_file_name'] = str(tmp_file_name)
+    session.save()
+
+    url = reverse(urlnames['import'], args=[project_id, 'xml'])
+    response = client.post(url, {'cancel': '', 'token': get_import_token(previous_tmp_file_name)})
+
+    # cancelling the outdated preview does not remove the newer upload
+    assert response.status_code == 400
+    assert 'uploaded_file' in response.json()
+    assert Path(tmp_file_name).exists()
+    assert client.session.get('project_imports.xml.tmp_file_name') == str(tmp_file_name)
+
+
+def test_upload_post_removes_previous_upload(db, client, files, login, monkeypatch, tmp_path):
+    monkeypatch.setattr(tempfile, 'tempdir', str(tmp_path))
+    login('owner')
+
+    previous_tmp_file_name = shutil.copy(xml_file, tmp_path / 'previous.xml')
+
+    # a previous upload (here for a new project), which was neither imported nor cancelled
+    session = client.session
+    session['project_imports.xml.file_name'] = 'previous.xml'
+    session['project_imports.xml.tmp_file_name'] = str(previous_tmp_file_name)
+    session.save()
+
+    url = reverse(urlnames['upload'], args=[project_id])
+    with open(xml_file, 'rb') as fp:
+        response = client.post(url, {'uploaded_file': fp})
+
+    assert response.status_code == 200
+    assert response.json() == {'key': 'xml'}
+
+    # the file of the previous upload is removed, and the new upload is stored instead
+    tmp_file_name = client.session.get('project_imports.xml.tmp_file_name')
+    assert not Path(previous_tmp_file_name).exists()
+    assert Path(tmp_file_name).exists()
+    assert tmp_file_name != str(previous_tmp_file_name)
+    assert client.session.get('project_imports.xml.file_name') == 'project.xml'

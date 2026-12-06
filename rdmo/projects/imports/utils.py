@@ -1,3 +1,4 @@
+import hashlib
 from pathlib import Path
 
 from django.conf import settings
@@ -94,6 +95,11 @@ def get_imports(request=None, current_project=None):
         }
         for key, plugin in get_plugins('PROJECT_IMPORTS', request=request, current_project=current_project).items()
     }
+
+
+def get_import_token(tmp_file_name):
+    # identifies an uploaded file, without exposing its path, since the name of the file is unique
+    return hashlib.sha256(str(tmp_file_name).encode()).hexdigest()
 
 
 def fetch_catalog(project):

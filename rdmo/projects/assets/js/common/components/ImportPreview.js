@@ -56,6 +56,10 @@ const ImportPreview = ({ project, onSubmit }) => {
 
   return (
     <form ref={formRef} className="import-preview card card-tile mb-5" onSubmit={handleSubmit}>
+      {
+        // the token identifies the imported file, so that the preview cannot be submitted for a different file
+        project.token && <input type="hidden" name="token" value={project.token} />
+      }
       <div className="card-header sticky-top d-flex align-items-center justify-content-between gap-2">
         <strong>
           {project.file_name ? interpolate(gettext('Import from %s'), [project.file_name]) : gettext('Import')}

@@ -9,6 +9,7 @@ from django.template.defaultfilters import filesizeformat
 from django.urls import reverse
 
 from rdmo.core.constants import VALUE_TYPE_TEXT
+from rdmo.projects.imports.utils import get_import_token
 from rdmo.projects.models import Project
 
 users = (
@@ -101,7 +102,7 @@ def test_upload_post_submit(db, client, login, username, tmp_path):
     session.save()
 
     url = reverse(urlnames['import'], args=['xml'])
-    response = client.post(url, {'fields': ['title', 'catalog']})
+    response = client.post(url, {'fields': ['title', 'catalog'], 'token': get_import_token(file_name)})
 
     if username == 'anonymous':
         assert response.status_code == 401
@@ -121,7 +122,7 @@ def test_import_post_submit_create(db, client, login, tmp_path):
     project_count = Project.objects.count()
 
     url = reverse(urlnames['import'], args=['xml'])
-    response = client.post(url, {'fields': ['title', 'catalog']})
+    response = client.post(url, {'fields': ['title', 'catalog'], 'token': get_import_token(tmp_file_name)})
 
     assert response.status_code == 200
     assert Project.objects.count() == project_count + 1
@@ -161,7 +162,7 @@ def test_import_post_submit_create_missing_nodes(db, client, login, tmp_path):
     project_count = Project.objects.count()
 
     url = reverse(urlnames['import'], args=['xml'])
-    response = client.post(url, {'fields': fields})
+    response = client.post(url, {'fields': fields, 'token': get_import_token(tmp_file_name)})
 
     assert response.status_code == 200
     assert Project.objects.count() == project_count + 1
@@ -191,11 +192,12 @@ def test_import_post_submit_invalid(db, client, login, tmp_path, fields):
     project_count = Project.objects.count()
 
     url = reverse(urlnames['import'], args=['xml'])
-    response = client.post(url, {'fields': fields})
+    response = client.post(url, {'fields': fields, 'token': get_import_token(tmp_file_name)})
 
     # a new project needs a title and a catalog, the preview is returned again with the errors
     assert response.status_code == 200
     assert response.json()['file_name'] == 'project.xml'
+    assert response.json()['token'] == get_import_token(tmp_file_name)
     assert ('title' in response.json()['errors']) == ('title' not in fields)
     assert ('catalog' in response.json()['errors']) == ('catalog' not in fields)
     assert Project.objects.count() == project_count
@@ -240,7 +242,7 @@ def test_import_post_cancel(db, client, login, tmp_path):
     session.save()
 
     url = reverse(urlnames['import'], args=['xml'])
-    response = client.post(url, {'cancel': ''})
+    response = client.post(url, {'cancel': '', 'token': get_import_token(tmp_file_name)})
 
     assert response.status_code == 200
     assert response.json() == {'cancel': True}
@@ -249,6 +251,51 @@ def test_import_post_cancel(db, client, login, tmp_path):
     assert not Path(tmp_file_name).exists()
     assert client.session.get('project_imports.xml.file_name') is None
     assert client.session.get('project_imports.xml.tmp_file_name') is None
+
+
+def test_import_post_submit_no_token(db, client, login, tmp_path):
+    login('user')
+
+    tmp_file_name = shutil.copy(xml_file, tmp_path)
+
+    session = client.session
+    session['project_imports.xml.tmp_file_name'] = str(tmp_file_name)
+    session.save()
+
+    project_count = Project.objects.count()
+
+    url = reverse(urlnames['import'], args=['xml'])
+    response = client.post(url, {'fields': ['title', 'catalog']})
+
+    # the preview cannot be submitted without the token, nothing is imported and the upload is kept
+    assert response.status_code == 400
+    assert 'uploaded_file' in response.json()
+    assert Project.objects.count() == project_count
+    assert Path(tmp_file_name).exists()
+
+
+def test_import_post_submit_outdated_token(db, client, login, tmp_path):
+    login('user')
+
+    # the preview was shown for the previous file, which was then replaced by a newer upload
+    previous_tmp_file_name = tmp_path / 'previous.xml'
+    tmp_file_name = shutil.copy(xml_file, tmp_path)
+
+    session = client.session
+    session['project_imports.xml.tmp_file_name'] = str(tmp_file_name)
+    session.save()
+
+    project_count = Project.objects.count()
+
+    url = reverse(urlnames['import'], args=['xml'])
+    response = client.post(url, {'fields': ['title', 'catalog'], 'token': get_import_token(previous_tmp_file_name)})
+
+    # the newer upload is not imported and kept
+    assert response.status_code == 400
+    assert 'uploaded_file' in response.json()
+    assert Project.objects.count() == project_count
+    assert Path(tmp_file_name).exists()
+    assert client.session.get('project_imports.xml.tmp_file_name') == str(tmp_file_name)
 
 
 def test_import_get_preview(db, client, login, tmp_path):
@@ -269,6 +316,7 @@ def test_import_get_preview(db, client, login, tmp_path):
 
     # a new project is created, so there is nothing to compare with
     assert data['file_name'] == 'project.xml'
+    assert data['token'] == get_import_token(tmp_file_name)
     assert data['current'] is None
     assert all(snapshot['current'] is None for snapshot in data['snapshots'])
     assert all(snapshot['changed']['title'] for snapshot in data['snapshots'])
@@ -377,7 +425,7 @@ def test_import_post_submit_file(db, client, files, login, tmp_path):
     project_count = Project.objects.count()
 
     url = reverse(urlnames['import'], args=['xml'])
-    response = client.post(url, {'fields': ['title', 'catalog', 'values.0']})
+    response = client.post(url, {'fields': ['title', 'catalog', 'values.0'], 'token': get_import_token(tmp_file_name)})
 
     assert response.status_code == 200
     assert Project.objects.count() == project_count + 1

@@ -1,3 +1,5 @@
+from pathlib import Path
+
 from django.conf import settings
 from django.http import HttpResponse
 from django.template.loader import render_to_string
@@ -63,6 +65,10 @@ class PluginSession:
 
     def pop(self, key, default=None):
         return self.session.pop(self.get_session_key(key), default)
+
+    def pop_file(self, key):
+        if file_path := self.pop(key):
+            Path(file_path).unlink(missing_ok=True)
 
     def drop(self):
         # remove all keys of this plugin from the session

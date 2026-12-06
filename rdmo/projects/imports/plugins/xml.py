@@ -15,7 +15,7 @@ from rdmo.core.xml import get_ns_map, get_uri, read_xml_file
 
 from ...models import Project, Snapshot, Value
 from ...serializers.imports import ProjectSerializer
-from ..utils import fetch_catalog, fetch_current_project, save_project, validate_project
+from ..utils import fetch_catalog, fetch_current_project, get_import_token, save_project, validate_project
 from . import Import
 
 
@@ -224,6 +224,7 @@ class XMLImport(XMLImportMixin, Import):
         return PluginResponse(self)
 
     def upload(self):
+        self.session.pop_file('tmp_file_name')  # remove the file of a possible previous upload
         self.session.set('file_name', self.file_name)
         self.session.set('tmp_file_name', self.tmp_file_name)
         return self.response.json({'key': self.key})
@@ -241,17 +242,23 @@ class XMLImport(XMLImportMixin, Import):
         serializer = ProjectSerializer(self.project)
         return self.response.json({
             'file_name': self.session.get('file_name'),
+            'token': get_import_token(self.tmp_file_name),
             **serializer.data
         })
 
     def submit(self):
         self.tmp_file_name = self.session.get('tmp_file_name')
+        if not self.tmp_file_name:
+            raise Http404
+
+        if self.request.POST.get('token') != get_import_token(self.tmp_file_name):
+            raise self.response.error({'uploaded_file': [_('The import was changed in the meantime.')]})
 
         if 'cancel' in self.request.POST:
             self.cleanup()
             return self.response.cancel()
 
-        if not self.tmp_file_name or not self.check():
+        if not self.check():
             raise Http404
 
         self.project = self.get_project()
@@ -266,6 +273,7 @@ class XMLImport(XMLImportMixin, Import):
             serializer = ProjectSerializer(self.project)
             return self.response.json({
                 'file_name': self.session.get('file_name'),
+                'token': get_import_token(self.tmp_file_name),
                 **serializer.data
             })
 
