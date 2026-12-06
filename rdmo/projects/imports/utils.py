@@ -287,8 +287,8 @@ def validate_project(import_project, current_project=None, include=None):
 
                 # the file of the current value is replaced
                 current_value = getattr(import_value, '_current', None)
-                if current_value is not None and current_value.file:
-                    file_size -= current_value.file.size
+                if current_value is not None:
+                    file_size -= current_value.file_size
 
     snapshots = getattr(import_project, '_snapshots', [])
     for index, import_snapshot in enumerate(snapshots):

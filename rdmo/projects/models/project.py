@@ -161,7 +161,7 @@ class Project(MPTTModel, Model):
     @property
     def file_size(self) -> int:
         queryset = self.values.filter(snapshot=None).exclude(models.Q(file='') | models.Q(file=None))
-        return sum([value.file.size for value in queryset])
+        return sum(value.file_size for value in queryset)
 
     def prefetch_catalog(self):
         if self.catalog is not None:

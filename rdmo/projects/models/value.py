@@ -240,6 +240,15 @@ class Value(Model):
             return Path(self.file.name).relative_to(resource_path).as_posix()
 
     @property
+    def file_size(self) -> int:
+        if self.file:
+            try:
+                return self.file.size
+            except OSError:
+                pass
+        return 0
+
+    @property
     def attribute_uri(self) -> str:
         if self.attribute is not None:
             return self.attribute.uri
