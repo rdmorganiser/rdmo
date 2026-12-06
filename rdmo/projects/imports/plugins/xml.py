@@ -234,7 +234,10 @@ class XMLImport(XMLImportMixin, Import):
         if not self.tmp_file_name or not self.check():
             raise Http404
 
-        self.project = self.get_project()
+        try:
+            self.project = self.get_project()
+        except (AttributeError, TypeError, ValueError) as e:
+            raise self.response.error({'uploaded_file': [_('The file is not a valid RDMO XML file.')]}) from e
 
         fetch_current_project(self.project, self.current_project)
         fetch_catalog(self.project)
@@ -261,7 +264,10 @@ class XMLImport(XMLImportMixin, Import):
         if not self.check():
             raise Http404
 
-        self.project = self.get_project()
+        try:
+            self.project = self.get_project()
+        except (AttributeError, TypeError, ValueError) as e:
+            raise self.response.error({'uploaded_file': [_('The file is not a valid RDMO XML file.')]}) from e
 
         fetch_current_project(self.project, self.current_project)
 

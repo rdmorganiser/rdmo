@@ -41,6 +41,7 @@ urlnames = {
 xml_file = 'testing/xml/projects/project.xml'
 xml_file_with_file = 'testing/xml/projects/file.xml'
 xml_file_missing_nodes = 'testing/xml/projects/missing_nodes.xml'
+xml_file_malformed = 'testing/xml/projects/malformed.xml'
 media_file = 'testing/media/projects/1/values/240/test.txt'
 
 progress = (0, 62)
@@ -360,6 +361,41 @@ def test_upload_post_invalid_xml(db, client, login, monkeypatch, tmp_path):
 
     # the temporary file was removed
     assert not list(tmp_path.iterdir())
+
+
+def test_import_get_preview_malformed_xml(db, client, login, tmp_path):
+    login('user')
+
+    tmp_file_name = shutil.copy(xml_file_malformed, tmp_path)
+
+    session = client.session
+    session['project_imports.xml.tmp_file_name'] = str(tmp_file_name)
+    session.save()
+
+    url = reverse(urlnames['import'], args=['xml'])
+    response = client.get(url)
+
+    assert response.status_code == 400
+    assert response.json() == {'uploaded_file': ['The file is not a valid RDMO XML file.']}
+
+
+def test_import_post_submit_malformed_xml(db, client, login, tmp_path):
+    login('user')
+
+    tmp_file_name = shutil.copy(xml_file_malformed, tmp_path)
+
+    session = client.session
+    session['project_imports.xml.tmp_file_name'] = str(tmp_file_name)
+    session.save()
+
+    project_count = Project.objects.count()
+
+    url = reverse(urlnames['import'], args=['xml'])
+    response = client.post(url, {'fields': ['title', 'catalog'], 'token': get_import_token(tmp_file_name)})
+
+    assert response.status_code == 400
+    assert response.json() == {'uploaded_file': ['The file is not a valid RDMO XML file.']}
+    assert Project.objects.count() == project_count
 
 
 def test_upload_post_too_large(db, client, login, settings):
