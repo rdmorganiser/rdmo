@@ -4,16 +4,18 @@ import ReactDiffViewer, { DiffMethod } from 'react-diff-viewer-continued'
 
 import { showField } from '../utils/import'
 
+// the colors are defined as css variables for .diff-viewer (see rdmo/core/assets/scss/base/diff.scss),
+// so that they can be changed by a theme without rebuilding the frontend
 const styles = {
   variables: {
     light: {
-      diffViewerBackground: '#fff',
-      addedBackground: '#eafaf0',
-      removedBackground: '#fff0f2',
-      changedBackground: '#fff',
-      gutterBackground: '#fff',
-      wordAddedBackground: '#a7e8b8',
-      wordRemovedBackground: '#f5b5bf'
+      diffViewerBackground: 'var(--rdmo-diff-bg)',
+      addedBackground: 'var(--rdmo-diff-added-bg)',
+      removedBackground: 'var(--rdmo-diff-removed-bg)',
+      changedBackground: 'var(--rdmo-diff-bg)',
+      gutterBackground: 'var(--rdmo-diff-bg)',
+      wordAddedBackground: 'var(--rdmo-diff-word-added-bg)',
+      wordRemovedBackground: 'var(--rdmo-diff-word-removed-bg)'
     }
   },
   diffContainer: {
@@ -52,7 +54,7 @@ const ImportField = ({ id, label, currentValue, importedValue, changed, warnings
       />
       <div className="flex-grow-1">
         <label className="form-check-label" htmlFor={inputId}>{label}</label>
-        <div className="mt-1">
+        <div className="diff-viewer mt-1">
           {/* without a current value (e.g. for a new project), the imported value is shown as added */}
           <ReactDiffViewer
             styles={styles}
