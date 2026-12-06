@@ -114,6 +114,12 @@ class HasProjectExportObjectPermission(HasProjectPermission):
         return ('projects.export_project_object', )
 
 
+class HasProjectSnapshotExportObjectPermission(HasProjectPermission):
+
+    def get_required_object_permissions(self, method, model_cls):
+        return ('projects.export_snapshot_object', )
+
+
 class HasProjectImportModelPermission(HasModelPermission):
 
     def get_required_permissions(self, method, model_cls):

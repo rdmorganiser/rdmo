@@ -5,7 +5,7 @@ import { isEmpty, isNil } from 'lodash'
 import { downloadAnswers, downloadView } from '../../actions/documentActions'
 import { downloadExport } from '../../actions/exportActions'
 import { navigateDashboard } from '../../actions/navigationActions'
-import { selectDownloadExports } from '../../selectors/transfer'
+import { selectDownloadExports, selectSnapshotDownloadExports } from '../../selectors/transfer'
 
 import DocumentTile from './documents/DocumentTile'
 import SnapshotsDropdown from './documents/SnapshotsDropdown'
@@ -15,10 +15,11 @@ const Documents = () => {
 
   const { snapshotId, viewId, detail } = useSelector((state) => state.location)
   const views = useSelector((state) => state.document.views) ?? []
-  const exportList = useSelector(selectDownloadExports)
+  const projectExports = useSelector(selectDownloadExports)
+  const snapshotExports = useSelector(selectSnapshotDownloadExports)
 
   // for snapshots, only the exports which support snapshots are shown
-  const downloadExports = snapshotId ? exportList.filter(([, { snapshots }]) => snapshots) : exportList
+  const downloadExports = snapshotId ? snapshotExports : projectExports
   const area = snapshotId ? 'snapshots' : 'documents'
 
   const handleSnapshotChange = (snapshot) => {

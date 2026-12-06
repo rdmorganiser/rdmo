@@ -86,7 +86,7 @@ export function navigateDashboard(location, back = null) {
         case 'documents':
           dispatch(fetchProjectSnapshots())
           dispatch(fetchProjectViews())
-          if (permissions.can_export_project) {
+          if (permissions.can_export_project || permissions.can_export_snapshot) {
             dispatch(fetchExports())
           }
           break

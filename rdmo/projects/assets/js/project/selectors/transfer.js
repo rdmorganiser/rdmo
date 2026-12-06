@@ -13,6 +13,16 @@ export const selectDownloadExports = createSelector(
   )
 )
 
+// exports of snapshots, which are downloaded directly, they are shown in the documents area for a snapshot
+export const selectSnapshotDownloadExports = createSelector(
+  [selectExportList, selectPermissions],
+  (exportList, perms) => (
+    perms.can_export_snapshot ? (
+      Object.entries(exportList ?? {}).filter(([, { download, snapshots }]) => download && snapshots)
+    ) : []
+  )
+)
+
 // exports which use a form, they are shown in the transfer area
 export const selectFormExports = createSelector(
   [selectExportList, selectPermissions],

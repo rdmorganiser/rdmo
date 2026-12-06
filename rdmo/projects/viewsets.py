@@ -72,6 +72,7 @@ from .permissions import (
     HasProjectPermission,
     HasProjectProgressModelPermission,
     HasProjectProgressObjectPermission,
+    HasProjectSnapshotExportObjectPermission,
     HasProjectsPermission,
     HasProjectVisibilityModelPermission,
     HasProjectVisibilityObjectPermission,
@@ -820,7 +821,7 @@ class ProjectViewSet(ModelViewSet):
         detail=True,
         methods=['get', 'post'],
         url_path=r'snapshots/(?P<snapshot_id>\d+)/exports/(?P<key>[^/]+)',
-        permission_classes=(HasProjectExportModelPermission | HasProjectExportObjectPermission, )
+        permission_classes=(HasProjectExportModelPermission | HasProjectSnapshotExportObjectPermission, )
     )
     def export_snapshot(self, request, pk, key, snapshot_id):
         # extra method since DRF does not officially support optional named parameters inside url_path
@@ -846,7 +847,7 @@ class ProjectViewSet(ModelViewSet):
         detail=True,
         methods=['get'],
         url_path=r'snapshots/(?P<snapshot_id>\d+)/exports/(?P<key>[^/]+)/download',
-        permission_classes=(HasProjectExportModelPermission | HasProjectExportObjectPermission, )
+        permission_classes=(HasProjectExportModelPermission | HasProjectSnapshotExportObjectPermission, )
     )
     def export_snapshot_download(self, request, pk, key, snapshot_id):
         # extra method since DRF does not officially support optional named parameters inside url_path
