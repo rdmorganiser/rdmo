@@ -1,5 +1,7 @@
 import pytest
 
+from django.core.exceptions import ValidationError as DjangoValidationError
+
 from rest_framework.exceptions import ValidationError as RestFrameworkValidationError
 
 from ..validators import ValueTypeValidator
@@ -109,5 +111,12 @@ def test_serializer(db, value_type, text):
 @pytest.mark.parametrize('value_type,text', data_error)
 def test_serializer_error(db, value_type, text):
     validator = ValueTypeValidator()
-    with pytest.raises(RestFrameworkValidationError):
+    with pytest.raises(RestFrameworkValidationError) as drf_excinfo:
         validator({'value_type': value_type, 'text': text})
+
+    with pytest.raises(DjangoValidationError) as django_excinfo:
+        validator.validate(text, value_type)
+
+    # the drf error contains the messages of the django error, not its string representation
+    # (e.g. ['Enter a valid URL.'] and not ["['Enter a valid URL.']"])
+    assert drf_excinfo.value.detail['text'] == django_excinfo.value.messages

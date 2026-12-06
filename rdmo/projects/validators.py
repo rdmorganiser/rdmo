@@ -107,7 +107,7 @@ class ValueTypeValidator:
             self.validate(text, value_type)
         except ValidationError as e:
             raise serializers.ValidationError({
-                'text': [e]
+                'text': e.messages
             }) from e
 
     def validate(self, text, value_type):
