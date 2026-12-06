@@ -236,6 +236,20 @@ def test_upload_post_unknown_file(db, client, login):
     assert 'uploaded_file' in response.json()
 
 
+def test_upload_post_invalid_xml(db, client, login, monkeypatch, tmp_path):
+    monkeypatch.setattr(tempfile, 'tempdir', str(tmp_path))
+    login('owner')
+
+    url = reverse(urlnames['upload'], args=[1])
+    response = client.post(url, {'uploaded_file': SimpleUploadedFile('project.xml', b'<project>')})
+
+    assert response.status_code == 400
+    assert response.json() == {'uploaded_file': ['Files of this type cannot be imported.']}
+
+    # the temporary file was removed
+    assert not list(tmp_path.iterdir())
+
+
 def test_import_get_preview_file(db, client, files, login, tmp_path):
     login('owner')
 

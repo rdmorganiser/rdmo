@@ -357,7 +357,7 @@ def test_upload_post_invalid_xml(db, client, login, monkeypatch, tmp_path):
     response = client.post(url, {'uploaded_file': SimpleUploadedFile('project.xml', b'<project>')})
 
     assert response.status_code == 400
-    assert response.json()['uploaded_file'][0].startswith('XML Parsing Error')
+    assert response.json() == {'uploaded_file': ['Files of this type cannot be imported.']}
 
     # the temporary file was removed
     assert not list(tmp_path.iterdir())

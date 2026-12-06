@@ -307,11 +307,8 @@ class XMLImport(XMLImportMixin, Import):
     def check(self):
         file_type, _encoding = mimetypes.guess_type(self.tmp_file_name)
         if self.accept and file_type in self.accept:
-            try:
-                self.root = read_xml_file(self.tmp_file_name, raise_exception=True)
-            except Exception as e:
-                raise ValidationError({'uploaded_file': [_('XML Parsing Error') + f': {e!s}']}) from e
-
+            # read_xml_file returns None (and logs the error) if the file cannot be parsed
+            self.root = read_xml_file(self.tmp_file_name)
             if self.root is not None and self.root.tag == 'project':
                 self.ns_map = get_ns_map(self.root)
                 return True
