@@ -14,7 +14,7 @@ users = (
     'anonymous'
 )
 
-n_path = 153
+n_path = 155
 
 @pytest.mark.parametrize('username', users)
 def test_openapi_schema(db, client, login, username):
