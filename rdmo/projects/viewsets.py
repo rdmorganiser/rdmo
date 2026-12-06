@@ -188,8 +188,10 @@ class ProjectViewSet(ModelViewSet):
             'export_download',
             'export_snapshot',
             'export_snapshot_download',
+            'exports',
             'navigation',
             'update_import',
+            'update_imports',
             'update_upload',
         ):
             # these actions only need the project catalog and visibility before computing the answer tree.

@@ -1,3 +1,5 @@
+from collections import defaultdict
+
 from django.utils.timezone import now
 
 from ..models import Project, Snapshot, Value
@@ -14,10 +16,14 @@ def copy_project(instance, site, owners):
         catalog=instance.catalog,
         created=now()
     )
-    project_copy._values = [
-        get_value_copy(value)
-        for value in instance.values.filter(snapshot=None).select_related('attribute', 'option')
-    ]
+
+    # fetch the values of the project and of all snapshots with one query, and group them by
+    # their snapshot, the values of the project itself have snapshot_id None
+    values = defaultdict(list)
+    for value in instance.values.select_related('attribute', 'option'):
+        values[value.snapshot_id].append(get_value_copy(value))
+
+    project_copy._values = values[None]
     project_copy._snapshots = []
     for index, snapshot in enumerate(instance.snapshots.all()):
         snapshot_copy = Snapshot(
@@ -26,10 +32,7 @@ def copy_project(instance, site, owners):
             created=snapshot.created
         )
         snapshot_copy._index = index
-        snapshot_copy._values = [
-            get_value_copy(value)
-            for value in instance.values.filter(snapshot=snapshot).select_related('attribute', 'option')
-        ]
+        snapshot_copy._values = values[snapshot.id]
         project_copy._snapshots.append(snapshot_copy)
 
     return save_project(project_copy, site=site, parent=instance.parent, owners=owners)

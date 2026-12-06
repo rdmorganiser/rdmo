@@ -9,7 +9,7 @@ from . import Export
 
 
 class XMLExportMixin:
-    def get_serialiser(self):
+    def get_serializer(self):
         if self.snapshot:
             return SnapshotSerializer(self.snapshot)
         else:
@@ -31,7 +31,7 @@ class XMLExport(XMLExportMixin, Export):
         return PluginResponse(self)
 
     def download(self):
-        serializer = self.get_serialiser()
+        serializer = self.get_serializer()
         xml = XMLRenderer().render(serializer.data)
         return self.response.http(
             prettify_xml(xml),

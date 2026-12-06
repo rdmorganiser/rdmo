@@ -398,8 +398,9 @@ def test_import_post_submit_malformed_xml(db, client, login, tmp_path):
     assert Project.objects.count() == project_count
 
 
-def test_upload_post_too_large(db, client, login, settings):
-    settings.PROJECT_IMPORT_MAX_SIZE = '10b'
+@pytest.mark.parametrize('max_size', ['10b', '0'])
+def test_upload_post_too_large(db, client, login, settings, max_size):
+    settings.PROJECT_IMPORT_MAX_SIZE = max_size
     login('user')
 
     url = reverse(urlnames['upload'])

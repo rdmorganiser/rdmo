@@ -225,7 +225,7 @@ class OauthClient:
             self.session.pop('oauth_expires_at')
 
     def clear_token(self):
-        for key in ['oauth_access_token', 'oauth_refresh_token', 'oauth_expires_at']:
+        for key in ('oauth_access_token', 'oauth_refresh_token', 'oauth_expires_at'):
             self.session.pop(key)
 
     def authorize(self, next_url=None, next_method=None):

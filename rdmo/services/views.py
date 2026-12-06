@@ -3,11 +3,11 @@ from django.utils.translation import gettext_lazy as _
 
 from rdmo.core.plugins import get_plugin
 
-PROVIDER_TYPES = [
+PROVIDER_TYPES = (
     'PROJECT_ISSUE_PROVIDERS',
     'PROJECT_EXPORTS',
-    'PROJECT_IMPORTS'
-]
+    'PROJECT_IMPORTS',
+)
 
 
 def oauth_callback(request, provider_key):
