@@ -144,11 +144,11 @@ def fetch_current_project(project, current_project):
 
 
 def fetch_current_snapshots(snapshots, current_project):
-    # match the snapshots by their index, the export uses the default ordering of the snapshots as well
-    current_snapshots = list(current_project.snapshots.all())
+    # match the snapshots by their index, which counts from the oldest snapshot
+    current_snapshots = list(current_project.snapshots.order_by('created'))
 
-    # add the matching current snapshot to each (unsaved) snapshot, or None if there is no such snapshot,
-    # and the current values of this snapshot to its values
+    # add the matching current snapshot to each (unsaved) snapshot, or None if there is no such snapshot
+    # (it will be created as a new snapshot), and the current values of this snapshot to its values
     for snapshot in snapshots:
         if snapshot._index < len(current_snapshots):
             current_snapshot = current_snapshots[snapshot._index]

@@ -171,13 +171,9 @@ def test_import_get_preview(db, client, files, login, tmp_path):
     assert data['current']['title'] == project.title
     assert data['current']['catalog']['uri'] == project.catalog.uri
 
-    # the snapshots are matched to the current snapshots by their index
-    current_snapshots = list(project.snapshots.all())
-    for index, snapshot in enumerate(data['snapshots']):
-        if index < len(current_snapshots):
-            assert snapshot['current']['id'] == current_snapshots[index].id
-        else:
-            assert snapshot['current'] is None
+    # the snapshots are matched to the current snapshots by their index (counted from the oldest),
+    # project.xml contains the two snapshots of project 1 (newest first), they are reversed by the import
+    assert [snapshot['current']['id'] for snapshot in data['snapshots']] == [1, 7]
 
     # the first question of the catalog for each attribute, like in fetch_catalog
     catalog = Catalog.objects.get(uri=data['catalog']['uri'])

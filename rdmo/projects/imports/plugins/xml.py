@@ -86,9 +86,12 @@ class XMLImportMixin:
     def get_snapshots(self):
         snapshots_node = self.root.find('snapshots')
         if snapshots_node is not None:
+            # the export orders the snapshots by -created (newest first), they are reversed, so that
+            # the index counts from the oldest snapshot (see fetch_current_snapshots)
+            snapshot_nodes = reversed(snapshots_node.findall('snapshot'))
             return [
                 self.get_snapshot(snapshot_index, snapshot_node)
-                for snapshot_index, snapshot_node in enumerate(snapshots_node.findall('snapshot'))
+                for snapshot_index, snapshot_node in enumerate(snapshot_nodes)
             ]
         else:
             return []

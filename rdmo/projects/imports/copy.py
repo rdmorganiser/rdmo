@@ -25,7 +25,7 @@ def copy_project(instance, site, owners):
 
     project_copy._values = values[None]
     project_copy._snapshots = []
-    for index, snapshot in enumerate(instance.snapshots.all()):
+    for index, snapshot in enumerate(instance.snapshots.order_by('created')):
         snapshot_copy = Snapshot(
             title=snapshot.title,
             description=snapshot.description,
