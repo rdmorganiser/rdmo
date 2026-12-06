@@ -12,7 +12,7 @@ from rest_framework.exceptions import ValidationError
 
 from rdmo.core.imports import handle_uploaded_file
 from rdmo.core.plugins import get_plugin, get_plugins
-from rdmo.core.utils import human2bytes
+from rdmo.core.utils import get_file_size, human2bytes
 
 from ..models import Membership, Project, Snapshot, Value
 from ..progress import compute_progress
@@ -46,7 +46,7 @@ def handle_upload(request, current_project=None):
         raise ValidationError({'uploaded_file': [_('This field may not be blank.')]}) from e
 
     max_size = human2bytes(settings.PROJECT_IMPORT_MAX_SIZE)
-    if uploaded_file.size > max_size:
+    if get_file_size(uploaded_file, default=0) > max_size:
         raise ValidationError({'uploaded_file': [
             _('The file exceeds the maximum size of %s.') % settings.PROJECT_IMPORT_MAX_SIZE
         ]})
@@ -230,14 +230,13 @@ def file_has_changed(import_value, current_value):
         return True
 
     # the files are only compared by their name and size, the name is cleaned like when the file is saved
-    try:
-        current_size = current_value.file.size
-    except OSError:
+    current_size = get_file_size(current_value.file)
+    if current_size is None:
         return True  # the current file is missing in the storage
 
     import_file_name = getattr(import_value, '_file_name', None) or ''
     valid_file_name = current_value.file.storage.get_valid_name(import_file_name)
-    return valid_file_name != current_value.file_name or import_file.size != current_size
+    return valid_file_name != current_value.file_name or get_file_size(import_file, default=0) != current_size
 
 
 def is_included(include, field):
@@ -283,12 +282,12 @@ def validate_project(import_project, current_project=None, include=None):
 
             import_file = getattr(import_value, '_file', None)
             if import_value.attribute is not None and import_file:
-                file_size += import_file.size
+                file_size += get_file_size(import_file, default=0)
 
                 # the file of the current value is replaced
                 current_value = getattr(import_value, '_current', None)
                 if current_value is not None:
-                    file_size -= current_value.file_size
+                    file_size -= get_file_size(current_value.file, default=0)
 
     snapshots = getattr(import_project, '_snapshots', [])
     for index, import_snapshot in enumerate(snapshots):

@@ -2,9 +2,11 @@ import datetime
 
 import pytest
 
+from django.core.files.base import ContentFile
 from django.utils import translation
 
 from rdmo.core.utils import (
+    get_file_size,
     human2bytes,
     join_url,
     parse_date_from_string,
@@ -12,6 +14,10 @@ from rdmo.core.utils import (
     remove_double_newlines,
     sanitize_url,
 )
+from rdmo.projects.models import Value
+
+# value 240 of project 1 contains the file test.txt (891 bytes)
+value_id = 240
 
 urls = (
     ('', ''),
@@ -85,6 +91,31 @@ def test_join_url():
 @pytest.mark.parametrize('human,bytes', human2bytes_test_values)
 def test_human2bytes(human: str | None, bytes: float):
     assert human2bytes(human) == bytes
+
+
+def test_get_file_size(db, files):
+    value = Value.objects.get(id=value_id)
+    assert get_file_size(value.file) == 891
+
+
+def test_get_file_size_no_file(db):
+    value = Value(text='Lorem ipsum')
+    assert get_file_size(value.file) is None
+    assert get_file_size(value.file, default=0) == 0
+
+
+@pytest.mark.parametrize('file', [None, ContentFile(b'Lorem ipsum')])  # a file without a name is falsy
+def test_get_file_size_none(file):
+    assert get_file_size(file) is None
+    assert get_file_size(file, default=0) == 0
+
+
+def test_get_file_size_missing_file(db, settings, tmp_path):
+    # the file is in the database, but not in the (empty) storage
+    settings.MEDIA_ROOT = tmp_path
+    value = Value.objects.get(id=value_id)
+    assert get_file_size(value.file) is None
+    assert get_file_size(value.file, default=0) == 0
 
 
 @pytest.mark.parametrize("locale, date_string, expected_date", valid_date_strings)

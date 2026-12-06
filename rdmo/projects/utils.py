@@ -10,7 +10,7 @@ from django.template.loader import render_to_string
 from django.urls import reverse
 
 from rdmo.core.mail import send_mail
-from rdmo.core.utils import remove_double_newlines, render_to_format
+from rdmo.core.utils import get_file_size, remove_double_newlines, render_to_format
 from rdmo.views.utils import ProjectWrapper
 
 logger = logging.getLogger(__name__)
@@ -28,10 +28,11 @@ def get_value_display(value, file_name, file):
     # name and size (see imports.utils.file_has_changed), the order is the same as in Value.value (option, file,
     # text)
     if value.option is None and file:
-        try:
-            display = f'{file_name} ({filesizeformat(file.size)})'
-        except OSError:
+        file_size = get_file_size(file)
+        if file_size is None:
             display = file_name  # the file is missing in the storage
+        else:
+            display = f'{file_name} ({filesizeformat(file_size)})'
 
         return f'{display} {value.unit}' if value.unit else display
 

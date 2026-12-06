@@ -10,6 +10,7 @@ from django.utils.translation import gettext_lazy as _
 from mptt.models import MPTTModel, TreeForeignKey
 
 from rdmo.core.models import Model
+from rdmo.core.utils import get_file_size
 from rdmo.questions.models import Catalog
 from rdmo.tasks.models import Task
 from rdmo.views.models import View
@@ -161,7 +162,7 @@ class Project(MPTTModel, Model):
     @property
     def file_size(self) -> int:
         queryset = self.values.filter(snapshot=None).exclude(models.Q(file='') | models.Q(file=None))
-        return sum(value.file_size for value in queryset)
+        return sum(get_file_size(value.file, default=0) for value in queryset)
 
     def prefetch_catalog(self):
         if self.catalog is not None:

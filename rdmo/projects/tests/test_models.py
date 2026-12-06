@@ -6,9 +6,6 @@ from ..models import Integration, Issue, Membership, Project, Snapshot, Value, V
 
 projects = [1, 2, 3, 4, 5]
 
-# value 240 of project 1 contains the file test.txt (891 bytes)
-value_id = 240
-
 
 def test_integration_str(db):
     instances = Integration.objects.all()
@@ -94,23 +91,6 @@ def test_visibility_str(db):
     instances = Visibility.objects.all()
     for instance in instances:
         assert str(instance)
-
-
-def test_value_file_size(db, files):
-    value = Value.objects.get(id=value_id)
-    assert value.file_size == 891
-
-
-def test_value_file_size_no_file(db):
-    value = Value(text='Lorem ipsum')
-    assert value.file_size == 0
-
-
-def test_value_file_size_missing_file(db, settings, tmp_path):
-    # the file is in the database, but not in the (empty) storage
-    settings.MEDIA_ROOT = tmp_path
-    value = Value.objects.get(id=value_id)
-    assert value.file_size == 0
 
 
 def test_project_file_size(db, files):

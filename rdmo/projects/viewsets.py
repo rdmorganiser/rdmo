@@ -31,7 +31,7 @@ from rdmo.core.exceptions import SendMailException
 from rdmo.core.mail import send_mail
 from rdmo.core.permissions import HasModelPermission
 from rdmo.core.plugins import get_plugins
-from rdmo.core.utils import human2bytes, is_truthy, render_to_format, return_file_response
+from rdmo.core.utils import get_file_size, human2bytes, is_truthy, render_to_format, return_file_response
 from rdmo.core.views import ChoicesViewSet
 from rdmo.options.models import OptionSet
 from rdmo.questions.models import Catalog, Page, Question, QuestionSet
@@ -1412,7 +1412,8 @@ class ProjectValueViewSet(ProjectNestedViewSetMixin, ModelViewSet):
             value.file = request.FILES.get('file')
 
             # check if the project is reached
-            if value.file and value.file.size + value.project.file_size > human2bytes(settings.PROJECT_FILE_QUOTA):
+            file_quota = human2bytes(settings.PROJECT_FILE_QUOTA)
+            if value.file and get_file_size(value.file, default=0) + value.project.file_size > file_quota:
                 raise serializers.ValidationError({
                     'value': [_('You reached the file quota for this project.')]
                 })

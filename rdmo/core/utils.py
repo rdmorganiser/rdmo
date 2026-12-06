@@ -204,6 +204,15 @@ def import_class(string):
     return getattr(importlib.import_module(module_name), class_name)
 
 
+def get_file_size(file, default=None):
+    if file:
+        try:
+            return file.size
+        except OSError:
+            pass
+    return default
+
+
 def human2bytes(string):
     if not string or string == '0':
         return 0
