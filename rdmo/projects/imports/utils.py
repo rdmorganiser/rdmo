@@ -102,7 +102,7 @@ def get_import_token(tmp_file_name):
     return hashlib.sha256(str(tmp_file_name).encode()).hexdigest()
 
 
-def fetch_catalog(project):
+def fetch_questions(project):
     if project.catalog is None:
         return
 

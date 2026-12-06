@@ -15,7 +15,7 @@ from rdmo.core.xml import get_ns_map, get_uri, read_xml_file
 
 from ...models import Project, Snapshot, Value
 from ...serializers.imports import ProjectSerializer
-from ..utils import fetch_catalog, fetch_current_project, get_import_token, save_project, validate_project
+from ..utils import fetch_current_project, fetch_questions, get_import_token, save_project, validate_project
 from . import Import
 
 
@@ -243,7 +243,7 @@ class XMLImport(XMLImportMixin, Import):
             raise ValidationError({'uploaded_file': [_('The file is not a valid RDMO XML file.')]}) from e
 
         fetch_current_project(self.project, self.current_project)
-        fetch_catalog(self.project)
+        fetch_questions(self.project)
 
         serializer = ProjectSerializer(self.project)
         return self.response.json({
@@ -277,7 +277,7 @@ class XMLImport(XMLImportMixin, Import):
         fields = self.request.POST.getlist('fields')
 
         if not validate_project(self.project, self.current_project, include=fields):
-            fetch_catalog(self.project)
+            fetch_questions(self.project)
 
             serializer = ProjectSerializer(self.project)
             return self.response.json({

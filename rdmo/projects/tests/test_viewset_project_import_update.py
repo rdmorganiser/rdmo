@@ -175,7 +175,7 @@ def test_import_get_preview(db, client, files, login, tmp_path):
     # project.xml contains the two snapshots of project 1 (newest first), they are reversed by the import
     assert [snapshot['current']['id'] for snapshot in data['snapshots']] == [1, 7]
 
-    # the first question of the catalog for each attribute, like in fetch_catalog
+    # the first question of the catalog for each attribute, like in fetch_questions
     catalog = Catalog.objects.get(uri=data['catalog']['uri'])
     catalog.prefetch_elements()
     questions = {}
