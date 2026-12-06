@@ -1,4 +1,4 @@
-from django.core.checks import Error, register
+from django.core.checks import Error, Warning, register
 from django.utils.functional import cached_property
 
 from rdmo.core.plugins import get_plugins
@@ -86,12 +86,12 @@ def check_project_import_plugins(app_configs, **kwargs):
 
         if not plugin.implements('upload') and accept:
             errors.append(
-                Error(
+                Warning(
                     f'Import plugin "{key}" ({type(plugin).__name__}) has no "upload" '
                     f'method but "accept" is set, the "accept" attribute is only used '
                     f'for uploaded files.',
                     hint='Either add an "upload" method or remove the "accept" attribute.',
-                    id='projects.E007',
+                    id='projects.W007',
                 )
             )
 
@@ -118,34 +118,32 @@ def check_project_issue_providers(app_configs, **kwargs):
         send_label = getattr(plugin, 'send_label', None)
         fields = getattr(plugin, 'fields', None)
 
-        is_fields_list = isinstance(fields, list)
-
         if not add_label:
             errors.append(
-                Error(
+                Warning(
                     f'Issue provider "{key}" ({type(plugin).__name__}) is missing '
                     f'an "add_label" attribute, which is needed for the UI.',
                     hint='Set "add_label" to a translated string on the provider.',
-                    id='projects.E202',
+                    id='projects.W202',
                 )
             )
 
         if not send_label:
             errors.append(
-                Error(
+                Warning(
                     f'Issue provider "{key}" ({type(plugin).__name__}) is missing '
                     f'a "send_label" attribute, which is needed for the UI.',
                     hint='Set "send_label" to a translated string on the provider.',
-                    id='projects.E203',
+                    id='projects.W203',
                 )
             )
 
-        if not is_fields_list:
+        if not isinstance(fields, (list, tuple)):
             errors.append(
                 Error(
                     f'Issue provider "{key}" ({type(plugin).__name__}) has no "fields" '
-                    f'attribute or it is not a list, which is needed for the UI.',
-                    hint='Set "fields" to a list of field definitions on the provider.',
+                    f'attribute or it is not a list or tuple, which is needed for the UI.',
+                    hint='Set "fields" to a list or tuple of field definitions on the provider.',
                     id='projects.E204',
                 )
             )
@@ -162,11 +160,11 @@ def check_project_issue_providers(app_configs, **kwargs):
 
         if not plugin.implements('webhook'):
             errors.append(
-                Error(
+                Warning(
                     f'Issue provider "{key}" ({type(plugin).__name__}) is missing a '
-                    f'"webhook" method, which is needed to handle incoming webhooks.',
-                    hint='Override the "webhook" method on the provider.',
-                    id='projects.E206',
+                    f'"webhook" method, so incoming webhooks are not handled.',
+                    hint='Override the "webhook" method on the provider, if the service sends webhooks.',
+                    id='projects.W206',
                 )
             )
 
