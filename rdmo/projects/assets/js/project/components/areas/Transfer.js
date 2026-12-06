@@ -25,9 +25,7 @@ const Transfer = () => {
 
   const handleUpload = (file) => {
     dispatch(uploadImport(file)).then((response) => {
-      if (response?.redirect_url) {
-        window.location.href = response.redirect_url
-      } else if (response?.location) {
+      if (response?.location) {
         dispatch(navigateDashboard(response.location))
       } else if (response?.key) {
         dispatch(navigateDashboard({ area: 'transfer', importKey: response.key }))

@@ -1,5 +1,6 @@
 import * as errorActions from 'rdmo/core/assets/js/actions/errorsActions'
 import { addToPending, removeFromPending } from 'rdmo/core/assets/js/actions/pendingActions'
+import { handleRedirect } from 'rdmo/core/assets/js/utils/api'
 import { serializeError } from 'rdmo/core/assets/js/utils/errors'
 
 import { actions } from '../reducers/importSlice'
@@ -70,9 +71,7 @@ export function fetchImport(key) {
 
     return ProjectsApi.fetchImport(key)
       .then(response => {
-        if (response?.redirect_url) {
-          window.location.href = response.redirect_url
-        }
+        handleRedirect(response?.redirect_url)
 
         dispatch(actions.fetchImportSuccess({ key, ...response }))
       })
@@ -89,9 +88,7 @@ export function submitImport(key, formData) {
 
     return ProjectsApi.submitImport(key, formData)
       .then(response => {
-        if (response?.redirect_url) {
-          window.location.href = response.redirect_url
-        }
+        handleRedirect(response?.redirect_url)
 
         dispatch(actions.submitImportSuccess({ key, ...response }))
         return response

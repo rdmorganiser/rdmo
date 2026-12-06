@@ -1,5 +1,6 @@
 import * as errorActions from 'rdmo/core/assets/js/actions/errorsActions'
 import { addToPending, removeFromPending } from 'rdmo/core/assets/js/actions/pendingActions'
+import { handleRedirect } from 'rdmo/core/assets/js/utils/api'
 
 import { actions } from '../reducers/exportSlice'
 import { projectId } from '../utils/meta'
@@ -27,9 +28,7 @@ export function fetchExport(key) {
 
     return ProjectApi.fetchProjectExport(projectId, key)
       .then(response => {
-        if (response?.redirect_url) {
-          window.location.href = response.redirect_url
-        }
+        handleRedirect(response?.redirect_url)
 
         dispatch(actions.fetchExportSuccess({ key, ...response }))
         return response
@@ -60,9 +59,7 @@ export function submitExport(key, formData) {
 
     return ProjectApi.submitProjectExport(projectId, key, formData)
       .then(response => {
-        if (response?.redirect_url) {
-          window.location.href = response.redirect_url
-        }
+        handleRedirect(response?.redirect_url)
 
         dispatch(actions.submitExportSuccess({ key, ...response }))
         return response

@@ -30,4 +30,14 @@ const getFilename = (contentDisposition) => {
   return contentDisposition?.match(/filename=([^;]+)/)?.[1]?.trim() ?? 'download'
 }
 
-export { encodeParams, getFilename }
+// follow the redirect_url from the response of an api call, e.g. when a plugin needs to redirect to an
+// external service for an OAuth authorization, returns true if the browser is redirected
+const handleRedirect = (redirectUrl) => {
+  if (redirectUrl) {
+    window.location.href = redirectUrl
+    return true
+  }
+  return false
+}
+
+export { encodeParams, getFilename, handleRedirect }
