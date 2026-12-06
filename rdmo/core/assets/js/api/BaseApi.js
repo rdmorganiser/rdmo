@@ -1,6 +1,7 @@
 import Cookies from 'js-cookie'
 import isUndefined from 'lodash/isUndefined'
 
+import { getFilename } from '../utils/api'
 import { baseUrl } from '../utils/meta'
 
 // Explicit error types remain stable when constructor names are minified.
@@ -205,7 +206,7 @@ class BaseApi {
     }).then(response => {
       if (response.ok) {
         const contentDisposition = response.headers.get('Content-Disposition')
-        filename = contentDisposition?.match(/filename="?([^"]+)"?/)?.[1] ?? 'download'
+        filename = getFilename(contentDisposition)
         attachment = /^\s*attachment/i.test(contentDisposition ?? '')
         return response.blob()
       } else if (response.status === 400) {

@@ -3,6 +3,7 @@ from pathlib import Path
 from django.conf import settings
 from django.http import HttpResponse
 from django.template.loader import render_to_string
+from django.utils.http import content_disposition_header
 
 from rest_framework.exceptions import ValidationError
 from rest_framework.response import Response
@@ -118,11 +119,12 @@ class PluginResponse:
         # returns the content directly, e.g. for exports
         response = HttpResponse(content, content_type=content_type)
         if filename:
-            filename = filename.replace('/', '_').replace('"', '')
-            if settings.EXPORT_CONTENT_DISPOSITION == 'attachment':
-                response['Content-Disposition'] = f'attachment; filename="{filename}"'
-            else:
-                response['Content-Disposition'] = f'filename="{filename}"'
+            # quotes and non-ascii characters are handled by content_disposition_header, slashes are replaced,
+            # since the name might be used as a path, e.g. by the export_projects management command
+            response['Content-Disposition'] = content_disposition_header(
+                settings.EXPORT_CONTENT_DISPOSITION == 'attachment',
+                filename.replace('/', '_')
+            )
         return response
 
 
