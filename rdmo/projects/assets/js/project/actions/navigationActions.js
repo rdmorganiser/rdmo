@@ -6,7 +6,6 @@ import { selectConfig } from 'rdmo/core/assets/js/reducers/configSlice'
 
 import * as rolesActions from '../../common/actions/rolesActions'
 import { selectPermissions } from '../../common/selectors/permissions'
-import { areaLabels } from '../utils/translations'
 
 import { clearCurrentView, fetchAnswers, fetchProjectViews, fetchView } from './documentActions'
 import { fetchContinue, fetchPage, storeDefaultValues } from './interviewActions'
@@ -32,12 +31,6 @@ export function navigateDashboard(location, back = null) {
     )
 
     return storeDefaults().then(() => {
-      const projectTitle = getState().project.project?.title
-      if (projectTitle) {
-        const areaLabel = areaLabels[location.area]
-        document.title = typeof areaLabel === 'string' ? `${areaLabel} · ${projectTitle}` : projectTitle
-      }
-
       // for the interview, the location and store are updated after the page is fetched, since pages might be skipped
       if (location.area == 'interview') {
         // /interview/

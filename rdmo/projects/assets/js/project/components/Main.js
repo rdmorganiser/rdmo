@@ -1,8 +1,10 @@
-import React from 'react'
+import React, { useEffect } from 'react'
 import { useSelector } from 'react-redux'
 import { isNil } from 'lodash'
 
 import Errors from 'rdmo/core/assets/js/components/Errors'
+
+import { areaLabels } from '../utils/translations'
 
 import Dashboard from './areas/Dashboard'
 import Documents from './areas/Documents'
@@ -17,6 +19,14 @@ const Main = () => {
   const { area, snapshotId, viewId, detail } = useSelector((state) => state.location)
   const { project } = useSelector((state) => state.project)
   const showDocument = !isNil(viewId) || ['questions', 'answers'].includes(detail)
+  const projectTitle = project?.title
+  const areaLabel = areaLabels[area]
+
+  useEffect(() => {
+    if (projectTitle) {
+      document.title = typeof areaLabel === 'string' ? `${areaLabel} · ${projectTitle}` : projectTitle
+    }
+  }, [areaLabel, projectTitle])
 
   const renderArea = () => {
     switch (area) {
