@@ -2,7 +2,9 @@ import isNil from 'lodash/isNil'
 
 import { baseUrl } from 'rdmo/core/assets/js/utils/meta'
 
-import { elementTypes } from '../constants/elements'
+import { elementLabels, elementTypes } from '../constants/elements'
+
+const managementTitle = document.title
 
 const parseLocation = () => {
   const pathname = window.location.pathname
@@ -22,6 +24,11 @@ const updateLocation = (elementType, elementId, elementAction) => {
   const pathname = buildPath(elementType, elementId, elementAction)
   if (pathname != window.location.pathname) {
     history.pushState(null, null, pathname)
+  }
+
+  const label = elementLabels[elementType]
+  if (typeof label === 'string') {
+    document.title = `${label} · ${managementTitle}`
   }
 }
 
