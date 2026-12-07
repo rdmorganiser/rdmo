@@ -11,23 +11,9 @@ import Select from 'rdmo/core/assets/js/components/Select'
 
 import { fetchElements } from '../../actions/elementActions'
 import { uploadFile } from '../../actions/importActions'
-import { elementModules, elementTypes } from '../../constants/elements'
+import { elementLabels, elementModules, elementTypes } from '../../constants/elements'
 import { getExportParams } from '../../utils/filter'
 import { buildApiPath, buildPath } from '../../utils/location'
-
-const navigation = {
-  catalogs: gettext('Catalogs'),
-  sections: gettext('Sections'),
-  pages: gettext('Pages'),
-  questionsets: gettext('Question sets'),
-  questions: gettext('Questions'),
-  attributes: gettext('Attributes'),
-  optionsets: gettext('Option sets'),
-  options: gettext('Options'),
-  conditions: gettext('Conditions'),
-  tasks: gettext('Tasks'),
-  views: gettext('Views'),
-}
 
 const icons = {
   catalogs: 'book',
@@ -113,7 +99,7 @@ const ElementsSidebar = () => {
 
       <nav className="nav nav-pills nav-fill flex-column mb-4">
         {
-          Object.entries(navigation).map(([et, label]) => (
+          Object.entries(elementLabels).map(([et, label]) => (
             <Link
               key={et}
               href={buildPath(et)}
