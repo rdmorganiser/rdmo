@@ -2,7 +2,14 @@ import Cookies from 'js-cookie'
 import isUndefined from 'lodash/isUndefined'
 
 import { getFilename } from '../utils/api'
-import { baseUrl, csrfCookieName, csrfHeaderName } from '../utils/meta'
+import { baseUrl, csrfCookieName, csrfHeaderName, csrfTokenFromPage } from '../utils/meta'
+
+export function getCsrfToken() {
+  if (csrfCookieName) {
+    return Cookies.get(csrfCookieName) ?? csrfTokenFromPage
+  }
+  return csrfTokenFromPage
+}
 
 // Explicit error types remain stable when constructor names are minified.
 function ApiError(statusText, status) {
@@ -60,7 +67,7 @@ class BaseApi {
       method: 'POST',
       headers: {
         'Content-Type': 'application/json',
-        [csrfHeaderName]: Cookies.get(csrfCookieName)
+        [csrfHeaderName]: getCsrfToken()
       },
       body: JSON.stringify(data)
     }).catch(error => {
@@ -86,7 +93,7 @@ class BaseApi {
     return fetch(baseUrl + url, {
       method: 'POST',
       headers: {
-        [csrfHeaderName]: Cookies.get(csrfCookieName)
+        [csrfHeaderName]: getCsrfToken()
       },
       body: formData
     }).catch(error => {
@@ -109,7 +116,7 @@ class BaseApi {
       method: 'PUT',
       headers: {
         'Content-Type': 'application/json',
-        [csrfHeaderName]: Cookies.get(csrfCookieName)
+        [csrfHeaderName]: getCsrfToken()
       },
       body: JSON.stringify(data)
     }).catch(error => {
@@ -132,7 +139,7 @@ class BaseApi {
       method: 'PATCH',
       headers: {
         'Content-Type': 'application/json',
-        [csrfHeaderName]: Cookies.get(csrfCookieName)
+        [csrfHeaderName]: getCsrfToken()
       },
       body: JSON.stringify(data)
     }).catch(error => {
@@ -155,7 +162,7 @@ class BaseApi {
       method: 'DELETE',
       headers: {
         'Content-Type': 'application/json',
-        [csrfHeaderName]: Cookies.get(csrfCookieName)
+        [csrfHeaderName]: getCsrfToken()
       }
     }).catch(error => {
       throw new ApiError(error.message)
@@ -179,7 +186,7 @@ class BaseApi {
     return fetch(baseUrl + url, {
       method: 'POST',
       headers: {
-        [csrfHeaderName]: Cookies.get(csrfCookieName)
+        [csrfHeaderName]: getCsrfToken()
       },
       body: formData
     }).catch(error => {
