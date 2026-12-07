@@ -53,19 +53,14 @@ class ProjectValues:
         return self.filter_values(path, set_prefix=set_prefix, set_index=set_index)
 
     def get_value(self, path, set_prefix='', set_index=0, collection_index=0):
-        try:
-            return self.get_values(path, set_prefix=set_prefix, set_index=set_index)[collection_index]
-        except IndexError:
-            return None
+        values = self.filter_values(path, set_prefix=set_prefix, set_index=set_index, collection_index=collection_index)
+        return values[0] if values else None
 
     def get_text(self, path, set_prefix='', set_index=0, collection_index=0):
-        try:
-            return self.get_values(path, set_prefix=set_prefix, set_index=set_index)[collection_index].text
-        except IndexError:
-            return None
+        value = self.get_value(path, set_prefix=set_prefix, set_index=set_index, collection_index=collection_index)
+        return value.text if value else None
 
     def get_date(self, path, set_prefix='', set_index=0, collection_index=0):
-        # parse the text of the value directly, since value.value depends on the value_type
         value = self.get_value(path, set_prefix=set_prefix, set_index=set_index, collection_index=collection_index)
         if value and value.text:
             try:
