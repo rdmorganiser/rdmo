@@ -12,6 +12,7 @@ from django.utils.translation import gettext_lazy as _
 
 from rest_framework.exceptions import ValidationError
 
+from rdmo.core.constants import VALUE_TYPE_CHOICES, VALUE_TYPE_TEXT
 from rdmo.core.imports import handle_uploaded_file
 from rdmo.core.plugins import get_plugin, get_plugins
 from rdmo.core.utils import get_file_size, human2bytes
@@ -113,6 +114,16 @@ def get_datetime(text):
         value = make_aware(value)
 
     return value
+
+
+def get_value_type(text):
+    if not text:
+        return VALUE_TYPE_TEXT
+
+    if text not in dict(VALUE_TYPE_CHOICES):
+        raise ValueError(f'"{text}" is not a valid value type.')
+
+    return text
 
 
 def fetch_questions(project):
