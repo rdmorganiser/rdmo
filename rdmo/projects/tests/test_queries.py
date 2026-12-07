@@ -17,6 +17,7 @@ urlnames = {
     'page_detail': 'v1-projects:project-page-detail',
     'progress': 'v1-projects:project-progress',
     'resolve': 'v1-projects:project-resolve',
+    'hierarchy': 'v1-projects:project-hierarchy',
 }
 
 max_queries = [
@@ -28,6 +29,8 @@ max_queries = [
     ('page_detail', 41, {'parent_lookup_project': 1, 'pk': 42}),
     ('page_detail', 50, {'parent_lookup_project': 1, 'pk': 87}),
     ('progress', 37, {'pk': 1}),
+    ('hierarchy', 13, {'pk': 2}),
+    ('hierarchy', 13, {'pk': 3}),
 ]
 
 use_post = {'progress'}

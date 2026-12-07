@@ -556,11 +556,25 @@ class ProjectViewSet(ModelViewSet):
 
     @action(detail=True, methods=['get'], permission_classes=(HasModelPermission | HasProjectPermission, ))
     def hierarchy(self, request, pk):
-        # get the cached family of this project
         project = self.get_object()
-        cached_trees = project.get_family().get_cached_trees()
+
+        if settings.PROJECT_HIERARCHY_FULL:
+            queryset = Project.objects.filter(tree_id=project.tree_id)
+        else:
+            queryset = project.get_family()
+
+        # prefetch the memberships (and select the visibility) for all projects in the hierarchy
+        queryset = queryset.select_related('visibility').prefetch_related(
+            Prefetch(
+                'memberships',
+                queryset=Membership.objects.select_related('user'),
+                to_attr='prefetched_memberships'
+            )
+        )
+
+        cached_trees = queryset.get_cached_trees()
         serializer_context = self.get_serializer_context()
-        serializer_context['project'] = self.get_object()
+        serializer_context['project'] = project
         serializer = ProjectHierarchySerializer(cached_trees[0], context=serializer_context)
         return Response(serializer.data)
 
