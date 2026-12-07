@@ -2,7 +2,10 @@
 <html>
 <head>
     {% include 'core/base_head.html' %}
-    <title>{% block title %}RDMO{% endblock %}</title>
+    {% with default_title='RDMO' %}
+    <title>{% block title %}{{ default_title }}{% endblock %}</title>
+    <meta name="default-page-title" content="{{ default_title }}" />
+    {% endwith %}
 
     {% block css %}
     <link rel="stylesheet" href="{% static 'core/css/bootstrap.css' %}" />
