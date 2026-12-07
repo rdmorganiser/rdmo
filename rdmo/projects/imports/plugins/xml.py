@@ -15,7 +15,14 @@ from rdmo.core.xml import get_ns_map, get_uri, read_xml_file
 
 from ...models import Project, Snapshot, Value
 from ...serializers.imports import ProjectSerializer
-from ..utils import fetch_current_project, fetch_questions, get_import_token, save_project, validate_project
+from ..utils import (
+    fetch_current_project,
+    fetch_questions,
+    get_datetime,
+    get_import_token,
+    save_project,
+    validate_project,
+)
 from . import Import
 
 
@@ -65,7 +72,7 @@ class XMLImportMixin:
         return self.root.find('description').text or ''
 
     def get_created(self):
-        return self.root.find('created').text or self.now
+        return get_datetime(self.root.findtext('created'))
 
     def get_updated(self):
         return self.now
@@ -115,7 +122,7 @@ class XMLImportMixin:
         return snapshot_node.find('description').text or ''
 
     def get_snapshot_created(self, snapshot_node):
-        return snapshot_node.find('created').text or self.now
+        return get_datetime(snapshot_node.findtext('created'))
 
     def get_snapshot_updated(self, snapshot_node):
         return self.now
@@ -203,10 +210,10 @@ class XMLImportMixin:
         return value_node.findtext('unit') or ''
 
     def get_value_created(self, value_node):
-        return value_node.find('created').text or self.now
+        return get_datetime(value_node.findtext('created'))
 
     def get_value_updated(self, value_node):
-        return value_node.find('updated').text or self.now
+        return get_datetime(value_node.findtext('updated'))
 
 
 class XMLImport(XMLImportMixin, Import):

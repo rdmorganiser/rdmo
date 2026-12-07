@@ -6,6 +6,8 @@ from django.contrib.sites.models import Site
 from django.core.exceptions import ValidationError as DjangoValidationError
 from django.db import transaction
 from django.http import Http404
+from django.utils.dateparse import parse_datetime
+from django.utils.timezone import is_naive, make_aware
 from django.utils.translation import gettext_lazy as _
 
 from rest_framework.exceptions import ValidationError
@@ -100,6 +102,17 @@ def get_imports(request=None, current_project=None):
 def get_import_token(tmp_file_name):
     # identifies an uploaded file, without exposing its path, since the name of the file is unique
     return hashlib.sha256(str(tmp_file_name).encode()).hexdigest()
+
+
+def get_datetime(text):
+    value = parse_datetime(text) if text else None  # raises a ValueError for well formatted, but invalid dates
+    if value is None:
+        raise ValueError(f'"{text}" is not a valid datetime.')
+
+    if settings.USE_TZ and is_naive(value):
+        value = make_aware(value)
+
+    return value
 
 
 def fetch_questions(project):
