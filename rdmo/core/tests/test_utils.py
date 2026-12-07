@@ -1,8 +1,9 @@
 import datetime
+import io
 
 import pytest
 
-from django.core.files.base import ContentFile
+from django.core.files.base import File
 from django.utils import translation
 
 from rdmo.core.utils import (
@@ -104,7 +105,7 @@ def test_get_file_size_no_file(db):
     assert get_file_size(value.file, default=0) == 0
 
 
-@pytest.mark.parametrize('file', [None, ContentFile(b'Lorem ipsum')])  # a file without a name is falsy
+@pytest.mark.parametrize('file', [None, File(io.BytesIO(b'Lorem ipsum'))])  # a file without a name is falsy
 def test_get_file_size_none(file):
     assert get_file_size(file) is None
     assert get_file_size(file, default=0) == 0
