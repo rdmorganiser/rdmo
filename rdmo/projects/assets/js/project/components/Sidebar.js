@@ -7,6 +7,7 @@ import { baseUrl } from 'rdmo/core/assets/js/utils/meta'
 
 import { navigateDashboard } from '../actions/navigationActions'
 import { buildPath } from '../utils/location'
+import { areaLabels } from '../utils/translations'
 
 const Sidebar = () => {
   const dispatch = useDispatch()
@@ -25,17 +26,17 @@ const Sidebar = () => {
     {
       title: gettext('Data management plan'),
       items: [
-        { area: 'interview', name: gettext('Interview'), icon: 'bi-clipboard-check' },
-        { area: 'documents', name: gettext('Documents'), icon: 'bi-file-text' },
-        { area: 'snapshots', name: gettext('Snapshots'), icon: 'bi-stack' },
+        { area: 'interview', name: areaLabels.interview, icon: 'bi-clipboard-check' },
+        { area: 'documents', name: areaLabels.documents, icon: 'bi-file-text' },
+        { area: 'snapshots', name: areaLabels.snapshots, icon: 'bi-stack' },
       ],
     },
     {
       title: gettext('Settings'),
       items: [
-        { area: 'information', name: gettext('Project information'), icon: 'bi-info-square' },
-        { area: 'memberships', name: gettext('Membership'), icon: 'bi-people' },
-        { area: 'integrations', name: gettext('Integrations'), icon: 'bi-wrench' },
+        { area: 'information', name: areaLabels.information, icon: 'bi-info-square' },
+        { area: 'memberships', name: areaLabels.memberships, icon: 'bi-people' },
+        { area: 'integrations', name: areaLabels.integrations, icon: 'bi-wrench' },
       ],
     },
   ]
