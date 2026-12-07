@@ -559,9 +559,18 @@ class ProjectViewSet(ModelViewSet):
         project = self.get_object()
 
         if settings.PROJECT_HIERARCHY_FULL:
-            queryset = project.get_root().get_descendants(include_self=True)
+            queryset = Project.objects.filter(tree_id=project.tree_id)
         else:
             queryset = project.get_family()
+
+        # prefetch the memberships (and select the visibility) for all projects in the hierarchy
+        queryset = queryset.select_related('visibility').prefetch_related(
+            Prefetch(
+                'memberships',
+                queryset=Membership.objects.select_related('user'),
+                to_attr='prefetched_memberships'
+            )
+        )
 
         cached_trees = queryset.get_cached_trees()
         serializer_context = self.get_serializer_context()
