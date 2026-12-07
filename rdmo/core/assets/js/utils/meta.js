@@ -7,3 +7,7 @@ export const staticUrl = document.querySelector('meta[name="staticurl"]').conten
 export const siteId = Number(document.querySelector('meta[name="site_id"]').content)
 
 export const language = document.querySelector('meta[name="language"]').content
+
+export const csrfCookieName = document.querySelector('meta[name="csrf-cookie-name"]').content
+
+export const csrfHeaderName = document.querySelector('meta[name="csrf-header-name"]').content
