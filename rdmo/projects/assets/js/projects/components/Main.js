@@ -1,4 +1,4 @@
-import React, { useState } from 'react'
+import React, { useEffect, useState } from 'react'
 import { useDispatch, useSelector } from 'react-redux'
 import { isEmpty } from 'lodash'
 
@@ -44,6 +44,12 @@ const Main = () => {
   const [searchString, setSearchString] = useConfig('params.search', '')
   const [ordering, setOrdering] = useConfig('params.ordering')
   const [page, setPage] = useConfig('params.page', 1)
+
+  const headline = myProjects ? gettext('My projects') : gettext('All projects')
+
+  useEffect(() => {
+    document.title = headline
+  }, [headline])
 
   if (!projectsObject.ready) return <Errors />
   const { allowedTypes, catalogs, importUrls, invites, projects, projectsCount, hasNext } = projectsObject
@@ -130,7 +136,6 @@ const Main = () => {
   }
 
   const viewLinkText = myProjects ? gettext('View all projects') : gettext('View my projects')
-  const headline = myProjects ? gettext('My projects') : gettext('All projects')
 
   // inlining the title attributes caused problems with django's translation system
   const labels = {
