@@ -1,6 +1,8 @@
 {% extends 'core/base.html' %}
 {% load static %}
 
+{% block title %}{{ project.title }}{% endblock %}
+
 {% block head %}
     <meta name='project' content="{{ project.id }}" />
 {% endblock %}
