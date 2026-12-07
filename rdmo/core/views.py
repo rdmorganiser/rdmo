@@ -112,6 +112,12 @@ class CSRFViewMixin(View):
     def get(self, request, *args, **kwargs):
         return super().get(self, request, *args, **kwargs)
 
+    def get_context_data(self, **kwargs):
+        context = super().get_context_data(**kwargs)
+        context['csrf_cookie_name'] = settings.CSRF_COOKIE_NAME
+        context['csrf_header_name'] = settings.CSRF_HEADER_NAME.removeprefix('HTTP_').replace('_', '-')
+        return context
+
 
 class StoreIdViewMixin(View):
 

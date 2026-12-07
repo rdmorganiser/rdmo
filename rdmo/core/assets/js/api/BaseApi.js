@@ -2,7 +2,7 @@ import Cookies from 'js-cookie'
 import isUndefined from 'lodash/isUndefined'
 
 import { getFilename } from '../utils/api'
-import { baseUrl } from '../utils/meta'
+import { baseUrl, csrfCookieName, csrfHeaderName } from '../utils/meta'
 
 // Explicit error types remain stable when constructor names are minified.
 function ApiError(statusText, status) {
@@ -60,7 +60,7 @@ class BaseApi {
       method: 'POST',
       headers: {
         'Content-Type': 'application/json',
-        'X-CSRFToken': Cookies.get('csrftoken')
+        [csrfHeaderName]: Cookies.get(csrfCookieName)
       },
       body: JSON.stringify(data)
     }).catch(error => {
@@ -86,7 +86,7 @@ class BaseApi {
     return fetch(baseUrl + url, {
       method: 'POST',
       headers: {
-        'X-CSRFToken': Cookies.get('csrftoken')
+        [csrfHeaderName]: Cookies.get(csrfCookieName)
       },
       body: formData
     }).catch(error => {
@@ -109,7 +109,7 @@ class BaseApi {
       method: 'PUT',
       headers: {
         'Content-Type': 'application/json',
-        'X-CSRFToken': Cookies.get('csrftoken')
+        [csrfHeaderName]: Cookies.get(csrfCookieName)
       },
       body: JSON.stringify(data)
     }).catch(error => {
@@ -132,7 +132,7 @@ class BaseApi {
       method: 'PATCH',
       headers: {
         'Content-Type': 'application/json',
-        'X-CSRFToken': Cookies.get('csrftoken')
+        [csrfHeaderName]: Cookies.get(csrfCookieName)
       },
       body: JSON.stringify(data)
     }).catch(error => {
@@ -155,7 +155,7 @@ class BaseApi {
       method: 'DELETE',
       headers: {
         'Content-Type': 'application/json',
-        'X-CSRFToken': Cookies.get('csrftoken')
+        [csrfHeaderName]: Cookies.get(csrfCookieName)
       }
     }).catch(error => {
       throw new ApiError(error.message)
@@ -179,7 +179,7 @@ class BaseApi {
     return fetch(baseUrl + url, {
       method: 'POST',
       headers: {
-        'X-CSRFToken': Cookies.get('csrftoken')
+        [csrfHeaderName]: Cookies.get(csrfCookieName)
       },
       body: formData
     }).catch(error => {
