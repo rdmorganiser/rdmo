@@ -35,7 +35,7 @@ export function navigateDashboard(location, back = null) {
       const projectTitle = getState().project.project?.title
       if (projectTitle) {
         const areaLabel = areaLabels[location.area]
-        document.title = typeof areaLabel === 'string' ? `${areaLabel} | ${projectTitle}` : projectTitle
+        document.title = typeof areaLabel === 'string' ? `${areaLabel} · ${projectTitle}` : projectTitle
       }
 
       // for the interview, the location and store are updated after the page is fetched, since pages might be skipped
