@@ -429,10 +429,12 @@ def save_project(
     for index, import_snapshot in enumerate(snapshots):
         save_snapshot(import_snapshot, f'snapshots.{index}', project, include)
 
-    # update the progress, since the values (or the catalog) might have changed
-    project.catalog.prefetch_elements()
-    project.progress_count, project.progress_total = compute_progress(project)
-    project.save()
+    # update the progress, since the values (or the catalog) might have changed, a copied project
+    # might not have a catalog (e.g. if the catalog was deleted), then there is no progress to compute
+    if project.catalog is not None:
+        project.catalog.prefetch_elements()
+        project.progress_count, project.progress_total = compute_progress(project)
+        project.save()
 
     return project
 

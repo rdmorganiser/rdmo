@@ -102,3 +102,22 @@ def test_copy_project(db, files):
                        compute_checksum(value.file.open('rb').read())
             else:
                 assert not value.file
+
+
+def test_copy_project_without_catalog(db, files):
+    project = Project.objects.get(id=project_id)
+    project.catalog = None
+    project.save()
+
+    site = Site.objects.get(id=site_id)
+    user = User.objects.get(id=user_id)
+    project_copy = copy_project(project, site, [user])
+
+    # the project is copied, but there is no progress without a catalog
+    assert project_copy.catalog is None
+    assert (project_copy.progress_count, project_copy.progress_total) == (None, None)
+
+    # the values and snapshots are still copied
+    assert project_copy.values.filter(snapshot=None).count() == \
+        project.values.filter(snapshot=None).exclude(attribute=None).count()
+    assert project_copy.snapshots.count() == project.snapshots.count()
