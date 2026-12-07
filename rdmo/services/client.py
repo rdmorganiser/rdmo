@@ -87,9 +87,14 @@ class OauthClient:
     def redirect_uri(self):
         return self.request.build_absolute_uri(reverse('oauth_callback', args=[self.plugin.key]))
 
-    def is_pending(self):
-        # an authorization was started for this plugin, but the callback did not happen yet
-        return self.session.get('oauth_state') is not None
+    def is_pending(self, state=None):
+        # an authorization was started for this plugin, but the callback did not happen yet,
+        # if a state is given (e.g. from the callback), it also has to match the stored state
+        pending_state = self.session.get('oauth_state')
+        if pending_state is None:
+            return False
+
+        return state is None or pending_state == state
 
     def get(self, url, **kwargs):
         return self.send('get', url, **kwargs)

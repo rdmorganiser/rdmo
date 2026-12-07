@@ -351,6 +351,19 @@ def test_authorize(plugin, oauth_client, scoped_session):
 
     assert scoped_session.get('oauth_next_url') == '/next/'
     assert oauth_client.is_pending()
+    assert oauth_client.is_pending(scoped_session.get('oauth_state'))
+    assert not oauth_client.is_pending('other')
+
+
+def test_is_pending(plugin, oauth_client, scoped_session):
+    assert not oauth_client.is_pending()
+    assert not oauth_client.is_pending('state')
+
+    scoped_session.set('oauth_state', 'state')
+
+    assert oauth_client.is_pending()
+    assert oauth_client.is_pending('state')
+    assert not oauth_client.is_pending('other')
 
 
 def test_redirect(plugin, oauth_client, scoped_session):

@@ -11,6 +11,10 @@ PROVIDER_TYPES = (
 
 
 def oauth_callback(request, provider_key):
+    # several plugins of different types can use the same key, and therefore the same callback url,
+    # the callback is handled by the plugin whose pending authorization matches the state parameter
+    state = request.GET.get('state')
+
     found = False
     for provider_type in PROVIDER_TYPES:
         provider = get_plugin(provider_type, provider_key, request=request)
@@ -19,7 +23,7 @@ def oauth_callback(request, provider_key):
 
         found = True
 
-        if hasattr(provider, 'client') and provider.client.is_pending():
+        if state and hasattr(provider, 'client') and provider.client.is_pending(state):
             return provider.client.callback()
 
     if not found:
