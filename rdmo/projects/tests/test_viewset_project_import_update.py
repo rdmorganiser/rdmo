@@ -117,7 +117,7 @@ def test_upload_post(db, client, login, username, project_id):
     elif project_id in import_project_permission_map.get(username, []):
         assert response.status_code == 200
         assert response.json().get('key') == 'xml'
-        assert client.session.get('project_imports.xml.tmp_file_name')
+        assert client.session.get(f'project_imports.xml[{project_id}].tmp_file_name')
     elif project_id in view_project_permission_map.get(username, []):
         # the user can view the project (and list the imports), but cannot upload
         assert response.status_code == 403
@@ -133,7 +133,7 @@ def test_import_post_submit(db, client, files, login, username, project_id, tmp_
     file_name = shutil.copy(xml_file, tmp_path)
 
     session = client.session
-    session['project_imports.xml.tmp_file_name'] = str(file_name)
+    session[f'project_imports.xml[{project_id}].tmp_file_name'] = str(file_name)
     session.save()
 
     url = reverse(urlnames['import'], args=[project_id, 'xml'])
@@ -154,8 +154,8 @@ def test_import_get_preview(db, client, files, login, tmp_path):
     tmp_file_name = shutil.copy(xml_file, tmp_path)
 
     session = client.session
-    session['project_imports.xml.file_name'] = 'project.xml'
-    session['project_imports.xml.tmp_file_name'] = str(tmp_file_name)
+    session[f'project_imports.xml[{project_id}].file_name'] = 'project.xml'
+    session[f'project_imports.xml[{project_id}].tmp_file_name'] = str(tmp_file_name)
     session.save()
 
     url = reverse(urlnames['import'], args=[project.id, 'xml'])
@@ -257,8 +257,8 @@ def test_import_get_preview_file(db, client, files, login, tmp_path):
     tmp_file_name = shutil.copy(xml_file_with_file, tmp_path)
 
     session = client.session
-    session['project_imports.xml.file_name'] = 'file.xml'
-    session['project_imports.xml.tmp_file_name'] = str(tmp_file_name)
+    session[f'project_imports.xml[{project_id}].file_name'] = 'file.xml'
+    session[f'project_imports.xml[{project_id}].tmp_file_name'] = str(tmp_file_name)
     session.save()
 
     url = reverse(urlnames['import'], args=[1, 'xml'])
@@ -286,7 +286,7 @@ def test_import_post_submit_file(db, client, files, login, tmp_path):
     tmp_file_name = shutil.copy(xml_file_with_file, tmp_path)
 
     session = client.session
-    session['project_imports.xml.tmp_file_name'] = str(tmp_file_name)
+    session[f'project_imports.xml[{project_id}].tmp_file_name'] = str(tmp_file_name)
     session.save()
 
     url = reverse(urlnames['import'], args=[project_id, 'xml'])
@@ -316,7 +316,7 @@ def test_import_post_submit_outdated_token(db, client, files, login, tmp_path):
     tmp_file_name = shutil.copy(xml_file, tmp_path)
 
     session = client.session
-    session['project_imports.xml.tmp_file_name'] = str(tmp_file_name)
+    session[f'project_imports.xml[{project_id}].tmp_file_name'] = str(tmp_file_name)
     session.save()
 
     project = Project.objects.get(id=project_id)
@@ -338,7 +338,7 @@ def test_import_post_submit_outdated_token(db, client, files, login, tmp_path):
 
     # the newer upload is kept
     assert Path(tmp_file_name).exists()
-    assert client.session.get('project_imports.xml.tmp_file_name') == str(tmp_file_name)
+    assert client.session.get(f'project_imports.xml[{project_id}].tmp_file_name') == str(tmp_file_name)
 
 
 def test_import_post_cancel_outdated_token(db, client, files, login, tmp_path):
@@ -349,7 +349,7 @@ def test_import_post_cancel_outdated_token(db, client, files, login, tmp_path):
     tmp_file_name = shutil.copy(xml_file, tmp_path)
 
     session = client.session
-    session['project_imports.xml.tmp_file_name'] = str(tmp_file_name)
+    session[f'project_imports.xml[{project_id}].tmp_file_name'] = str(tmp_file_name)
     session.save()
 
     url = reverse(urlnames['import'], args=[project_id, 'xml'])
@@ -359,7 +359,7 @@ def test_import_post_cancel_outdated_token(db, client, files, login, tmp_path):
     assert response.status_code == 400
     assert 'uploaded_file' in response.json()
     assert Path(tmp_file_name).exists()
-    assert client.session.get('project_imports.xml.tmp_file_name') == str(tmp_file_name)
+    assert client.session.get(f'project_imports.xml[{project_id}].tmp_file_name') == str(tmp_file_name)
 
 
 def test_upload_post_removes_previous_upload(db, client, files, login, monkeypatch, tmp_path):
@@ -368,10 +368,10 @@ def test_upload_post_removes_previous_upload(db, client, files, login, monkeypat
 
     previous_tmp_file_name = shutil.copy(xml_file, tmp_path / 'previous.xml')
 
-    # a previous upload (here for a new project), which was neither imported nor cancelled
+    # a previous upload for the same project, which was neither imported nor cancelled
     session = client.session
-    session['project_imports.xml.file_name'] = 'previous.xml'
-    session['project_imports.xml.tmp_file_name'] = str(previous_tmp_file_name)
+    session[f'project_imports.xml[{project_id}].file_name'] = 'previous.xml'
+    session[f'project_imports.xml[{project_id}].tmp_file_name'] = str(previous_tmp_file_name)
     session.save()
 
     url = reverse(urlnames['upload'], args=[project_id])
@@ -382,8 +382,52 @@ def test_upload_post_removes_previous_upload(db, client, files, login, monkeypat
     assert response.json() == {'key': 'xml'}
 
     # the file of the previous upload is removed, and the new upload is stored instead
-    tmp_file_name = client.session.get('project_imports.xml.tmp_file_name')
+    tmp_file_name = client.session.get(f'project_imports.xml[{project_id}].tmp_file_name')
     assert not Path(previous_tmp_file_name).exists()
     assert Path(tmp_file_name).exists()
     assert tmp_file_name != str(previous_tmp_file_name)
-    assert client.session.get('project_imports.xml.file_name') == 'project.xml'
+    assert client.session.get(f'project_imports.xml[{project_id}].file_name') == 'project.xml'
+
+
+def test_upload_post_keeps_upload_of_other_project(db, client, files, login, monkeypatch, tmp_path):
+    monkeypatch.setattr(tempfile, 'tempdir', str(tmp_path))
+    login('owner')
+
+    other_project_id = 2
+    other_tmp_file_name = shutil.copy(xml_file, tmp_path / 'other.xml')
+    create_tmp_file_name = shutil.copy(xml_file, tmp_path / 'create.xml')
+
+    # pending uploads for another project and for a new project (e.g. in other browser tabs)
+    session = client.session
+    session[f'project_imports.xml[{other_project_id}].file_name'] = 'other.xml'
+    session[f'project_imports.xml[{other_project_id}].tmp_file_name'] = str(other_tmp_file_name)
+    session['project_imports.xml.file_name'] = 'create.xml'
+    session['project_imports.xml.tmp_file_name'] = str(create_tmp_file_name)
+    session.save()
+
+    url = reverse(urlnames['upload'], args=[project_id])
+    with open(xml_file, 'rb') as fp:
+        response = client.post(url, {'uploaded_file': fp})
+
+    assert response.status_code == 200
+
+    # the upload is stored for this project
+    tmp_file_name = client.session.get(f'project_imports.xml[{project_id}].tmp_file_name')
+    assert Path(tmp_file_name).exists()
+
+    # cancelling the import for this project
+    url = reverse(urlnames['import'], args=[project_id, 'xml'])
+    response = client.post(url, {'cancel': '', 'token': get_import_token(tmp_file_name)})
+
+    assert response.status_code == 200
+    assert response.json() == {'cancel': True}
+    assert not Path(tmp_file_name).exists()
+    assert client.session.get(f'project_imports.xml[{project_id}].tmp_file_name') is None
+
+    # the uploads for the other project and for the new project are not affected
+    assert Path(other_tmp_file_name).exists()
+    assert client.session.get(f'project_imports.xml[{other_project_id}].file_name') == 'other.xml'
+    assert client.session.get(f'project_imports.xml[{other_project_id}].tmp_file_name') == str(other_tmp_file_name)
+    assert Path(create_tmp_file_name).exists()
+    assert client.session.get('project_imports.xml.file_name') == 'create.xml'
+    assert client.session.get('project_imports.xml.tmp_file_name') == str(create_tmp_file_name)

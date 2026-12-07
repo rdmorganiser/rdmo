@@ -44,11 +44,24 @@ class PluginSession:
             @property
             def session(self):
                 return PluginSession(self)
+
+    An optional scope (e.g. the id of the current project) is added to the prefix, e.g.
+    project_imports.xml[1], so that the same plugin used in different contexts (e.g. in two
+    browser tabs for different projects) does not interfere either:
+
+        class ExamplePlugin(Plugin):
+            @property
+            def session(self):
+                return PluginSession(self, scope=self.current_project.id)
     '''
 
-    def __init__(self, plugin, prefix=None):
+    def __init__(self, plugin, prefix=None, scope=None):
         self.plugin = plugin
         self.prefix = prefix or f'{plugin.plugin_type.lower()}.{plugin.key}'
+        self.scope = scope
+
+        if self.scope is not None:
+            self.prefix = f'{self.prefix}[{self.scope}]'
 
     @property
     def session(self):
@@ -75,7 +88,6 @@ class PluginSession:
         prefix = self.get_session_key('')
         for session_key in [session_key for session_key in self.session.keys() if session_key.startswith(prefix)]:
             del self.session[session_key]
-
 
 
 class PluginResponse:

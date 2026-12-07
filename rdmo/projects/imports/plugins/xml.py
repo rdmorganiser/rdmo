@@ -220,7 +220,7 @@ class XMLImport(XMLImportMixin, Import):
 
     @property
     def session(self):
-        return PluginSession(self)
+        return PluginSession(self, scope=self.current_project.id if self.current_project else None)
 
     @property
     def response(self):
