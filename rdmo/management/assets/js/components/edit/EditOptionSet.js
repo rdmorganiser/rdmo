@@ -48,7 +48,7 @@ const EditOptionSet = ({ optionset }) => {
       <div className="card-header">
         <div className="d-flex flex-column flex-sm-row align-items-sm-center gap-2">
           <strong className="flex-grow-1 text-center text-sm-start">
-            {optionset.id ? gettext('Edit optionset') : gettext('Create optionset')}
+            {optionset.id ? gettext('Edit option set') : gettext('Create option set')}
           </strong>
           <ReadOnlyIcon title={gettext('This option set is read-only')} show={optionset.read_only} />
           <BackButton />

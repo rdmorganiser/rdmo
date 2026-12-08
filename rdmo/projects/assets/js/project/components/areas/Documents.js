@@ -58,7 +58,7 @@ const Documents = () => {
         <div className="col-lg-6">
           <DocumentTile
             title={gettext('List all questions')}
-            help={gettext('Overview of all questions. Optionally with help texts.')}
+            help={gettext('Overview of all questions, optionally with help texts.')}
             onClick={() => dispatch(navigateDashboard({ area, snapshotId, detail: 'questions' }))}
             onExport={(format) => dispatch(downloadAnswers(snapshotId, format, {'hide_answers': 'true'}))}
           />
@@ -66,7 +66,7 @@ const Documents = () => {
         <div className="col-lg-6">
           <DocumentTile
             title={gettext('List all answers')}
-            help={gettext('Overview of all questions and answers. Optionally with help texts.')}
+            help={gettext('Overview of all questions and answers, optionally with help texts.')}
             onClick={() => dispatch(navigateDashboard({ area, snapshotId, detail: 'answers' }))}
             onExport={(format) => dispatch(downloadAnswers(snapshotId, format, {'hide_answers': 'false'}))}
           />

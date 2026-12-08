@@ -87,7 +87,7 @@ const EditQuestionSet = ({ questionset }) => {
       <div className="card-header">
         <div className="d-flex flex-column flex-sm-row align-items-sm-center gap-2">
           <strong className="flex-grow-1 text-center text-sm-start">
-            {questionset.id ? gettext('Edit questionset') : gettext('Create questionset')}
+            {questionset.id ? gettext('Edit question set') : gettext('Create question set')}
           </strong>
           <ReadOnlyIcon title={gettext('This question set is read-only')} show={questionset.read_only} />
           <BackButton />

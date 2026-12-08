@@ -143,7 +143,7 @@ class ValueTypeValidator:
                 try:
                     datetime.fromisoformat(text)
                 except ValueError as e:
-                    raise ValidationError(_('Enter a valid datetime.')) from e
+                    raise ValidationError(_('Enter a valid date and time.')) from e
 
             elif value_type == VALUE_TYPE_EMAIL and settings.PROJECT_VALUES_VALIDATION_EMAIL:
                 EmailValidator()(text)

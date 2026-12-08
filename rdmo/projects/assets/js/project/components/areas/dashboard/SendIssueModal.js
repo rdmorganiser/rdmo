@@ -94,7 +94,7 @@ const SendIssueModal = ({
         role="status"
         aria-hidden="true"
       />
-      {gettext('Sending...')}
+      {gettext('Sending ...')}
     </>
   ) : (
     sendMethod === 'mail' ? (

@@ -41,4 +41,4 @@ def get_current_provider_ids(context=None):
 
 @register.simple_tag()
 def sign_in_text(provider_name):
-    return _('Sign in with %s') % provider_name
+    return _('Log in with %s') % provider_name

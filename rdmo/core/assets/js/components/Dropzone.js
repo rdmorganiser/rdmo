@@ -16,7 +16,7 @@ const Dropzone = ({ label, activeLabel, acceptedTypes, disabled = false, inputPr
         // but we reject the whole drop if more than one file was dropped
         setErrorMessage(gettext('Please select only one file.'))
       } else if (rejectedFiles.length > 0) {
-        setErrorMessage(interpolate(gettext('%s has unsupported file type'), [rejectedFiles[0].file.path]))
+        setErrorMessage(interpolate(gettext('%s has an unsupported file type.'), [rejectedFiles[0].file.path]))
       } else if (acceptedFiles.length > 0) {
         onDrop(acceptedFiles[0])
         setErrorMessage('')

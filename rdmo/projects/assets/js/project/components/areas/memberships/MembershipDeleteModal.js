@@ -49,8 +49,8 @@ const MembershipDeleteModal = ({
       <Html
         html={
           isCurrentUser ? interpolate(
-            gettext('You are about to leave the project <b>%s</b>. If you want to access this project again, ' +
-              'somebody will need to invite you!'),
+            gettext('You are about to leave the project <b>%s</b>.' +
+                    ' To access this project again, you will need to be invited.'),
             [project?.title ?? '']
           ) : (
             (type == 'memberships') ? interpolate(

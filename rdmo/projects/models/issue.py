@@ -17,9 +17,9 @@ class Issue(models.Model):
     ISSUE_STATUS_IN_PROGRESS = 'in_progress'
     ISSUE_STATUS_CLOSED = 'closed'
     ISSUE_STATUS_CHOICES = (
-        (ISSUE_STATUS_OPEN, _('open')),
-        (ISSUE_STATUS_IN_PROGRESS, _('in progress')),
-        (ISSUE_STATUS_CLOSED, _('closed'))
+        (ISSUE_STATUS_OPEN, _('Open')),
+        (ISSUE_STATUS_IN_PROGRESS, _('In progress')),
+        (ISSUE_STATUS_CLOSED, _('Closed'))
     )
 
     project = models.ForeignKey(

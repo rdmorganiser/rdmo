@@ -21,12 +21,12 @@ class Invite(models.Model):
     user = models.ForeignKey(
         settings.AUTH_USER_MODEL, on_delete=models.SET_NULL, null=True,
         verbose_name=_('User'),
-        help_text=_('The user for this membership.')
+        help_text=_('The user for this invite.')
     )
     email = models.EmailField(
         blank=True,
         verbose_name=_('Email'),
-        help_text=_('The email address for this membership.')
+        help_text=_('The email address for this invite.')
     )
     role = models.CharField(
         max_length=12, choices=ROLE_CHOICES,

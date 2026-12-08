@@ -32,7 +32,7 @@ const SnapshotDeleteModal = ({ show, onClose, snapshot }) => {
       <Html
         html={
           `<p>${interpolate(
-            gettext('You are about to delete snapshot <b>%s</b>.'),
+            gettext('You are about to permanently delete the snapshot <b>%s</b>.'),
             [snapshot?.title]
           )
           }</p>`

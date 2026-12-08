@@ -24,12 +24,12 @@ class Page(Model, TranslationMixin):
     )
     uri_prefix = models.URLField(
         max_length=256,
-        verbose_name=_('URI Prefix'),
+        verbose_name=_('URI prefix'),
         help_text=_('The prefix for the URI of this page.')
     )
     uri_path = models.CharField(
         max_length=512, blank=True,
-        verbose_name=_('URI Path'),
+        verbose_name=_('URI path'),
         help_text=_('The path for the URI of this page.')
     )
     comment = models.TextField(
@@ -50,7 +50,7 @@ class Page(Model, TranslationMixin):
     )
     is_collection = models.BooleanField(
         default=False,
-        verbose_name=_('is collection'),
+        verbose_name=_('Is collection'),
         help_text=_('Determines whether this page is a collection.')
     )
     questionsets = models.ManyToManyField(
@@ -66,7 +66,7 @@ class Page(Model, TranslationMixin):
     editors = models.ManyToManyField(
         Site, related_name='pages_as_editor', blank=True,
         verbose_name=_('Editors'),
-        help_text=_('The sites that can edit this page (in a multi site setup).')
+        help_text=_('The sites that can edit this page (in a multi-site setup).')
     )
     title_lang1 = models.CharField(
         max_length=256, blank=True,

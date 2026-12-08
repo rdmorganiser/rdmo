@@ -24,12 +24,12 @@ class View(models.Model, TranslationMixin):
     )
     uri_prefix = models.URLField(
         max_length=256,
-        verbose_name=_('URI Prefix'),
+        verbose_name=_('URI prefix'),
         help_text=_('The prefix for the URI of this view.')
     )
     uri_path = models.CharField(
         max_length=512, blank=True, default="",
-        verbose_name=_('URI Path'),
+        verbose_name=_('URI path'),
         help_text=_('The path for the URI of this view.')
     )
     comment = models.TextField(
@@ -56,12 +56,12 @@ class View(models.Model, TranslationMixin):
     sites = models.ManyToManyField(
         Site, blank=True,
         verbose_name=_('Sites'),
-        help_text=_('The sites this view belongs to (in a multi site setup).')
+        help_text=_('The sites this view belongs to (in a multi-site setup).')
     )
     editors = models.ManyToManyField(
         Site, related_name='views_as_editor', blank=True,
         verbose_name=_('Editors'),
-        help_text=_('The sites that can edit this view (in a multi site setup).')
+        help_text=_('The sites that can edit this view (in a multi-site setup).')
     )
     groups = models.ManyToManyField(
         Group, blank=True,
@@ -71,7 +71,7 @@ class View(models.Model, TranslationMixin):
     template = models.TextField(
         blank=True,
         verbose_name=_('Template'),
-        help_text=_('The template for this view, written in Django template language.')
+        help_text=_('The template for this view, written in the Django template language.')
     )
     title_lang1 = models.CharField(
         max_length=256, blank=True,

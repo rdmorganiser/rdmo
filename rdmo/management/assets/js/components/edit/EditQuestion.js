@@ -49,8 +49,8 @@ const EditQuestion = ({ question }) => {
   const info = <QuestionInfo question={question} />
 
   // for reasons unknown, the strings are not picked up by makemessages from the props
-  const addOptionText = gettext('Add existing optionset')
-  const createOptionText = gettext('Create new optionset')
+  const addOptionText = gettext('Add existing option set')
+  const createOptionText = gettext('Create new option set')
 
   return (
     <div className="card card-tile">

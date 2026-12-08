@@ -23,7 +23,7 @@ def resolve_file(file_name: str) -> tuple[Path | None, str | None]:
     file = Path(file_name).resolve()
     if file.exists():
         return file, None
-    return  None, _('This file does not exists.')
+    return  None, _('This file does not exist.')
 
 
 def read_xml(file: Path) -> tuple[xmlElement | None, str | None]:
@@ -39,7 +39,7 @@ def validate_root(root: xmlElement | None) -> tuple[bool, str | None]:
     if root is None:
         return False, _('The content of the XML file does not consist of correctly formatted data or markup.')
     if root.tag != 'rdmo':
-        return False, _('This XML does not contain RDMO content.')
+        return False, _('This XML file does not contain RDMO content.')
     return True, None
 
 

@@ -21,12 +21,12 @@ class OptionSet(models.Model):
     )
     uri_prefix = models.URLField(
         max_length=256,
-        verbose_name=_('URI Prefix'),
+        verbose_name=_('URI prefix'),
         help_text=_('The prefix for the URI of this option set.')
     )
     uri_path = models.CharField(
         max_length=512, blank=True,
-        verbose_name=_('URI Path'),
+        verbose_name=_('URI path'),
         help_text=_('The path for the URI of this option set.')
     )
     comment = models.TextField(
@@ -47,12 +47,12 @@ class OptionSet(models.Model):
     editors = models.ManyToManyField(
         Site, related_name='optionsets_as_editor', blank=True,
         verbose_name=_('Editors'),
-        help_text=_('The sites that can edit this option set (in a multi site setup).')
+        help_text=_('The sites that can edit this option set (in a multi-site setup).')
     )
     provider_key = models.SlugField(
         max_length=128, blank=True,
         verbose_name=_('Provider'),
-        help_text=_('The provider for this optionset. If set, it will create dynamic options for this optionset.')
+        help_text=_('The provider for this option set. If set, it will create dynamic options for this option set.')
     )
     options = models.ManyToManyField(
         'Option', through='OptionSetOption', blank=True, related_name='optionsets',
@@ -160,12 +160,12 @@ class Option(models.Model, TranslationMixin):
     )
     uri_prefix = models.URLField(
         max_length=256,
-        verbose_name=_('URI Prefix'),
+        verbose_name=_('URI prefix'),
         help_text=_('The prefix for the URI of this option.')
     )
     uri_path = models.CharField(
         max_length=512, blank=True,
-        verbose_name=_('URI Path'),
+        verbose_name=_('URI path'),
         help_text=_('The path for the URI of this option.')
     )
     comment = models.TextField(
@@ -181,7 +181,7 @@ class Option(models.Model, TranslationMixin):
     editors = models.ManyToManyField(
         Site, related_name='options_as_editor', blank=True,
         verbose_name=_('Editors'),
-        help_text=_('The sites that can edit this option (in a multi site setup).')
+        help_text=_('The sites that can edit this option (in a multi-site setup).')
     )
     text_lang1 = models.CharField(
         max_length=256, blank=True,

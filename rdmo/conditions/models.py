@@ -18,12 +18,12 @@ class Condition(models.Model):
     )
     uri_prefix = models.URLField(
         max_length=256,
-        verbose_name=_('URI Prefix'),
+        verbose_name=_('URI prefix'),
         help_text=_('The prefix for the URI of this condition.')
     )
     uri_path = models.CharField(
         max_length=512, blank=True, default="",
-        verbose_name=_('URI Path'),
+        verbose_name=_('URI path'),
         help_text=_('The path for the URI of this condition.')
     )
     comment = models.TextField(
@@ -39,7 +39,7 @@ class Condition(models.Model):
     editors = models.ManyToManyField(
         Site, related_name='conditions_as_editor', blank=True,
         verbose_name=_('Editors'),
-        help_text=_('The sites that can edit this condition (in a multi site setup).')
+        help_text=_('The sites that can edit this condition (in a multi-site setup).')
     )
     source = models.ForeignKey(
         Attribute, blank=True, null=True, on_delete=models.SET_NULL, related_name='conditions',
@@ -54,14 +54,14 @@ class Condition(models.Model):
     )
     target_text = models.CharField(
         max_length=256, blank=True,
-        verbose_name=_('Target (Text)'),
+        verbose_name=_('Target (text)'),
         help_text=_('If a regular value is used, the text against which this condition is evaluated '
                     '(for boolean values use 1 and 0).')
     )
     target_option = models.ForeignKey(
         'options.Option', blank=True, null=True, on_delete=models.SET_NULL, related_name='conditions',
         db_constraint=False,
-        verbose_name=_('Target (Option)'),
+        verbose_name=_('Target (option)'),
         help_text=_('If an option value is used, the option against which this condition is evaluated.')
     )
 

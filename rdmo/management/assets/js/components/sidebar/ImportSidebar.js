@@ -140,8 +140,8 @@ const ImportSidebar = () => {
 
             <button
               type="button" className="btn btn-light border"
-              title={gettext('Insert default URI Prefix')}
-              aria-label={gettext('Insert default URI Prefix')}
+              title={gettext('Insert default URI prefix')}
+              aria-label={gettext('Insert default URI prefix')}
               onClick={() => setUriPrefix(settings.default_uri_prefix)}>
               <span className="bi bi-magic"></span>
             </button>

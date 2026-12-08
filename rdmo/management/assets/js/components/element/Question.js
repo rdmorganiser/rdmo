@@ -141,7 +141,7 @@ const Question = ({ question, display = 'list', indent = 0, filter = false, filt
             {
               question.warning.missing_languages && (
                 <li className="text-warning">
-                  {gettext('Warning: Some of the language specific fields are not set properly.')}
+                  {gettext('Warning: Some of the language-specific fields are not set properly.')}
                 </li>
               )
             }

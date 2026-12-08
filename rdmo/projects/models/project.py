@@ -37,7 +37,7 @@ class Project(MPTTModel, Model):
     site = models.ForeignKey(
         Site, on_delete=models.SET_NULL, null=True,
         verbose_name=_('Site'),
-        help_text=_('The site this project belongs to (in a multi site setup).')
+        help_text=_('The site this project belongs to (in a multi-site setup).')
     )
     title = models.CharField(
         max_length=256,

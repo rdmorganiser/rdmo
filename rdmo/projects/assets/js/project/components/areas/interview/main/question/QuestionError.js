@@ -23,7 +23,7 @@ const getMessage = (error) => {
       return error.errors.api
     }
   } else {
-    return gettext('An unknown error has occurred, please contact support')
+    return gettext('An unknown error has occurred. Please contact support.')
   }
 }
 

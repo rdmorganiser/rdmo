@@ -168,12 +168,12 @@ const ExportLink = ({ exportUrl, title, exportFormats, csv = false, full = false
             <>
               <li>
                 <a className="dropdown-item" href={`${exportUrl}csvcomma/`}>
-                  {gettext('CSV comma separated')}
+                  {gettext('CSV (comma separated)')}
                 </a>
               </li>
               <li>
                 <a className="dropdown-item" href={`${exportUrl}csvsemicolon/`}>
-                  {gettext('CSV semicolon separated')}
+                  {gettext('CSV (semicolon separated)')}
                 </a>
               </li>
               <li><hr className="dropdown-divider" /></li>

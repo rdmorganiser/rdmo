@@ -338,7 +338,7 @@ const ProjectForm = ({
           classNamePrefix="react-select"
           className="react-select"
           placeholder={gettext('Search projects ...')}
-          noOptionsMessage={() => gettext('No projects matching your search.')}
+          noOptionsMessage={() => gettext('No projects match your search.')}
           loadingMessage={() => gettext('Loading ...')}
           defaultOptions={parentOptions}
           value={parentOptions.find(p => p.value === formData.parent) || null}

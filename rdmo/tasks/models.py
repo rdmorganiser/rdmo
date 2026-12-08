@@ -23,12 +23,12 @@ class Task(TranslationMixin, models.Model):
     )
     uri_prefix = models.URLField(
         max_length=256,
-        verbose_name=_('URI Prefix'),
+        verbose_name=_('URI prefix'),
         help_text=_('The prefix for the URI of this task.')
     )
     uri_path = models.CharField(
         max_length=512, blank=True, default="",
-        verbose_name=_('URI Path'),
+        verbose_name=_('URI path'),
         help_text=_('The path for the URI of this task.')
     )
     comment = models.TextField(
@@ -49,18 +49,18 @@ class Task(TranslationMixin, models.Model):
     catalogs = models.ManyToManyField(
         Catalog, blank=True,
         verbose_name=_('Catalogs'),
-        help_text=_('The catalogs this task can be used with. '
-                    'An empty list implies that this task can be used with every catalog.')
+        help_text=_('The catalogs with which this task can be used. An empty list means that this '
+                    'task can be used with any catalog.')
     )
     sites = models.ManyToManyField(
         Site, blank=True,
         verbose_name=_('Sites'),
-        help_text=_('The sites this task belongs to (in a multi site setup).')
+        help_text=_('The sites this task belongs to (in a multi-site setup).')
     )
     editors = models.ManyToManyField(
         Site, related_name='tasks_as_editor', blank=True,
         verbose_name=_('Editors'),
-        help_text=_('The sites that can edit this task (in a multi site setup).')
+        help_text=_('The sites that can edit this task (in a multi-site setup).')
     )
     groups = models.ManyToManyField(
         Group, blank=True,

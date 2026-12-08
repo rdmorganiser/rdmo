@@ -24,12 +24,12 @@ class Catalog(Model, TranslationMixin):
     )
     uri_prefix = models.URLField(
         max_length=256,
-        verbose_name=_('URI Prefix'),
+        verbose_name=_('URI prefix'),
         help_text=_('The prefix for the URI of this catalog.')
     )
     uri_path = models.CharField(
         max_length=512, blank=True,
-        verbose_name=_('URI Path'),
+        verbose_name=_('URI path'),
         help_text=_('The path for the URI of this catalog.')
     )
     comment = models.TextField(
@@ -55,12 +55,12 @@ class Catalog(Model, TranslationMixin):
     sites = models.ManyToManyField(
         Site, blank=True,
         verbose_name=_('Sites'),
-        help_text=_('The sites this catalog belongs to (in a multi site setup).')
+        help_text=_('The sites this catalog belongs to (in a multi-site setup).')
     )
     editors = models.ManyToManyField(
         Site, related_name='catalogs_as_editor', blank=True,
         verbose_name=_('Editors'),
-        help_text=_('The sites that can edit this catalog (in a multi site setup).')
+        help_text=_('The sites that can edit this catalog (in a multi-site setup).')
     )
     groups = models.ManyToManyField(
         Group, blank=True,

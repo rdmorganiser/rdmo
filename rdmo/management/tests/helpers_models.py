@@ -16,7 +16,7 @@ class ModelHelper:
     """Helper class to bundle information about models for test cases."""
 
     model: Model
-    form_field: str = "URI Path"
+    form_field: str = "URI path"
     db_field: str = "uri_path"
     has_nested: bool = False
 

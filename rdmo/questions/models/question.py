@@ -25,12 +25,12 @@ class Question(Model, TranslationMixin):
     )
     uri_prefix = models.URLField(
         max_length=256,
-        verbose_name=_('URI Prefix'),
+        verbose_name=_('URI prefix'),
         help_text=_('The prefix for the URI of this question.')
     )
     uri_path = models.CharField(
         max_length=512, blank=True, default="",
-        verbose_name=_('URI Path'),
+        verbose_name=_('URI path'),
         help_text=_('The path for the URI of this question.')
     )
     comment = models.TextField(
@@ -50,18 +50,18 @@ class Question(Model, TranslationMixin):
     )
     is_collection = models.BooleanField(
         default=False,
-        verbose_name=_('is collection'),
+        verbose_name=_('Is collection'),
         help_text=_('Determines whether this question is a collection.')
     )
     is_optional = models.BooleanField(
         default=False,
-        verbose_name=_('is optional'),
+        verbose_name=_('Is optional'),
         help_text=_('Determines whether this question is optional.')
     )
     editors = models.ManyToManyField(
         Site, related_name='questions_as_editor', blank=True,
         verbose_name=_('Editors'),
-        help_text=_('The sites that can edit this question (in a multi site setup).')
+        help_text=_('The sites that can edit this question (in a multi-site setup).')
     )
     help_lang1 = models.TextField(
         blank=True, default="",
@@ -141,12 +141,12 @@ class Question(Model, TranslationMixin):
     default_option = models.ForeignKey(
         Option, blank=True, null=True, on_delete=models.SET_NULL,
         verbose_name=_('Default option'),
-        help_text=_('The default option for this question. To be used with regular optionsets.')
+        help_text=_('The default option for this question. To be used with regular option sets.')
     )
     default_external_id = models.CharField(
         max_length=256, blank=True,
         verbose_name=_('Default external ID'),
-        help_text=_('The default external ID for this question. To be used with dynamic optionsets.')
+        help_text=_('The default external ID for this question. To be used with dynamic option sets.')
     )
     verbose_name_lang1 = models.CharField(
         max_length=256, blank=True,

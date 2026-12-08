@@ -61,7 +61,7 @@ const PageHeadReuseModal = ({ show, attribute, onClose, onSubmit }) => {
             gettext(
               'You can populate this tab with answers from a similar tab in any ' +
               'project you have access to. This only affects questions that ' +
-              'don\'t already have an answer.'
+              'do not already have an answer.'
             )
           }
         </p>

@@ -22,12 +22,12 @@ class Section(Model, TranslationMixin):
     )
     uri_prefix = models.URLField(
         max_length=256,
-        verbose_name=_('URI Prefix'),
+        verbose_name=_('URI prefix'),
         help_text=_('The prefix for the URI of this section.')
     )
     uri_path = models.CharField(
         max_length=512, blank=True,
-        verbose_name=_('URI Path'),
+        verbose_name=_('URI path'),
         help_text=_('The path for the URI of this section.')
     )
     comment = models.TextField(
@@ -48,7 +48,7 @@ class Section(Model, TranslationMixin):
     editors = models.ManyToManyField(
         Site, related_name='sections_as_editor', blank=True,
         verbose_name=_('Editors'),
-        help_text=_('The sites that can edit this section (in a multi site setup).')
+        help_text=_('The sites that can edit this section (in a multi-site setup).')
     )
     title_lang1 = models.CharField(
         max_length=256, blank=True,

@@ -317,7 +317,7 @@ EXPORT_FORMATS = (
     ('docx', _('Microsoft Office')),
     ('html', _('HTML')),
     ('markdown', _('Markdown')),
-    ('mediawiki', _('mediawiki')),
+    ('mediawiki', _('MediaWiki')),
     ('tex', _('LaTeX'))
 )
 

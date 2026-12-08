@@ -97,7 +97,7 @@ const Transfer = () => {
                     title={gettext('Upload')}
                   >
                     <p className="text-secondary">
-                      {gettext('Import from a file, which is uploaded from your computer.')}
+                      {gettext('Import from a file uploaded from your computer.')}
                     </p>
                     <Dropzone
                       label={gettext('Drop or select a file')}

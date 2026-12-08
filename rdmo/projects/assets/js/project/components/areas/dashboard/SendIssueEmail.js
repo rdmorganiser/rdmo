@@ -43,7 +43,7 @@ const SendIssueEmail = ({
           <Textarea
             className="mb-3"
             rows="3"
-            placeholder={gettext('Enter recipients line by line')}
+            placeholder={gettext('Enter one recipient per line')}
             value={formData.recipients_input}
             onChange={(value) => setField('recipients_input', value)}
             errors={errors.recipientsInput}

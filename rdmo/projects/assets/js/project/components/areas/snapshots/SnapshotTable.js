@@ -98,8 +98,8 @@ const SnapshotTable = ({ snapshots, onCreate}) => {
                             <button
                               type="button"
                               className="link"
-                              aria-label={gettext('Rollback to snapshot')}
-                              title={gettext('Rollback to snapshot')}
+                              aria-label={gettext('Roll back to snapshot')}
+                              title={gettext('Roll back to snapshot')}
                               onClick={() => openRollbackModal(snapshot)}
                             >
                               <i className={'bi bi-reply-fill'} aria-hidden="true" />

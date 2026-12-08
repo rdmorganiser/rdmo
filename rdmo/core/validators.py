@@ -66,7 +66,7 @@ class UniqueURIValidator(InstanceValidator):
             except ObjectDoesNotExist:
                 continue
 
-            message = _('%(model)s with the uri "%(uri)s" already exists.') % {
+            message = _('%(model)s with the URI "%(uri)s" already exists.') % {
                 'model': model._meta.verbose_name.title(),
                 'uri': uri
             }

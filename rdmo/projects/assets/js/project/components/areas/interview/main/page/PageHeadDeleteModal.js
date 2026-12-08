@@ -17,7 +17,7 @@ const PageHeadDeleteModal = ({ name, show, onClose, onSubmit }) => {
       {
         name ? (
           <Html html={
-            interpolate(gettext('You are about to permanently delete the tab named: <strong>%s</strong>'), [name])
+            interpolate(gettext('You are about to permanently delete the tab <strong>%s</strong>.'), [name])
           } />
         ) : (
           <p>{gettext('You are about to permanently delete this tab.')}</p>

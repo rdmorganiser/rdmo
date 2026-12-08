@@ -561,7 +561,7 @@ class ProjectInviteCreateSerializer(UserLookupSerializer, serializers.ModelSeria
         if lookup:
             if data.get('user') or data.get('email'):
                 raise serializers.ValidationError(
-                    _('lookup must not be combined with user or email.'),
+                    _('`lookup` must not be combined with `user` or `email`.'),
                 )
             user, email = self.resolve_lookup(lookup)
             if user:
