@@ -1304,7 +1304,7 @@ class ProjectValueViewSet(ProjectNestedViewSetMixin, ModelViewSet):
         copy_value = get_object_or_404(Value.objects.filter_user(request.user), id=copy_value_id)
         source_catalog = copy_value.project.catalog
         if source_catalog is None:
-            raise CatalogMissingConflict(_('The source project has no catalog.'))
+            raise CatalogMissingConflict(_('The original project has no catalog.'))
 
         # when the user can see this value, collect all values for this set and its descendants
         copy_values = Value.objects.filter_user(request.user).filter_set(copy_value, source_catalog)

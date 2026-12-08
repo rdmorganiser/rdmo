@@ -548,7 +548,7 @@ def test_copy_set_from_project_without_catalog(db, client):
         'copy_set_value': value.pk,
     })
     assert response.status_code == 409
-    assert response.json() == {'detail': 'The source project has no catalog.'}
+    assert response.json() == {'detail': 'The original project has no catalog.'}
     assert set(target.values.values_list('id', flat=True)) == original_ids
 
 

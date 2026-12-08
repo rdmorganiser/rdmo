@@ -2249,7 +2249,9 @@ msgid "This project can be accessed by all users."
 msgstr "Dieses Projekt ist für alle Benutzer zugänglich."
 
 #: projects/serializers/v1/__init__.py:212
-msgid "Editing views is disabled."
+#, fuzzy
+#| msgid "Editing views is disabled."
+msgid "Selecting views is disabled."
 msgstr "Das Auswählen von Ansichten ist deaktiviert."
 
 #: projects/serializers/v1/__init__.py:367
@@ -2683,8 +2685,10 @@ msgid "The integration could not send this task."
 msgstr "Die Integration konnte diese Aufgabe nicht senden."
 
 #: projects/viewsets.py:1307
-msgid "The source project has no catalog."
-msgstr "Das Quellprojekt hat keinen Katalog."
+#, fuzzy
+#| msgid "The source project has no catalog."
+msgid "The original project has no catalog."
+msgstr "Das ursprüngliche Projekt hat keinen Katalog."
 
 #: projects/viewsets.py:1491
 msgid "This catalog has no sections."

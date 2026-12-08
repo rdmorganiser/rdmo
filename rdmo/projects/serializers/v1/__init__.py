@@ -209,7 +209,7 @@ class ProjectSerializer(MarkdownSerializerMixin, serializers.ModelSerializer):
     def validate_views(self, value):
         """Block updates to views if syncing is enabled."""
         if settings.PROJECT_VIEWS_SYNC and value:
-            raise serializers.ValidationError(_('Editing views is disabled.'))
+            raise serializers.ValidationError(_('Selecting views is disabled.'))
         return value
 
     def get_permissions(self, obj) -> dict[str, bool]:

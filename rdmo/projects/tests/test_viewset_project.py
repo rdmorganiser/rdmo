@@ -786,7 +786,7 @@ def test_update_project_views_not_allowed(db, client, settings):
     response = client.put(url, data, content_type='application/json')
 
     assert response.status_code == 400
-    assert 'Editing views is disabled' in ' '.join(response.json()['views'])
+    assert 'Selecting views is disabled' in ' '.join(response.json()['views'])
 
 
 @pytest.mark.parametrize('username,password', users)
