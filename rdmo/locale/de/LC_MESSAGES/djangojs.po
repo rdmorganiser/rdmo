@@ -2,239 +2,292 @@ msgid ""
 msgstr ""
 "Project-Id-Version: RDMO\n"
 "Report-Msgid-Bugs-To: \n"
-"POT-Creation-Date: 2025-12-12 13:02+0100\n"
-"PO-Revision-Date: 2025-12-09 07:12+0100\n"
-"Last-Translator: Giacomo Lanza <giacomo.lanza@ptb.de>\n"
+"POT-Creation-Date: 2026-12-08 17:22+0100\n"
+"PO-Revision-Date: 2026-12-08 17:49+0100\n"
+"Last-Translator: Jochen Klar <mail@jochenklar.de>\n"
 "Language-Team: RDMO <rdmo-team@listserv.dfn.de>\n"
 "Language: de\n"
 "MIME-Version: 1.0\n"
 "Content-Type: text/plain; charset=UTF-8\n"
 "Content-Transfer-Encoding: 8bit\n"
 "Plural-Forms: nplurals=2; plural=(n != 1);\n"
-"X-Generator: Poedit 3.8\n"
+"X-Generator: Poedit 3.10\n"
 
-#: core/assets/js/components/Modal.js:20
-#: management/assets/js/components/common/Modals.js:16
-#: management/static/management/js/management.js:2
-#: projects/static/projects/js/interview.js:2
-#: projects/static/projects/js/projects.js:2
-msgid "Close"
-msgstr "Schließen"
+#: core/assets/js/actions/groupsActions.js:16
+#: projects/assets/js/project/components/areas/information/ProjectVisibilityForm.js:129
+msgid "Groups"
+msgstr "Gruppen"
 
-#: core/assets/js/components/Modal.js:26
-#: management/assets/js/components/common/Buttons.js:19
-#: management/static/management/js/management.js:2
-#: projects/static/projects/js/interview.js:2
-#: projects/static/projects/js/projects.js:2
-msgid "Save"
-msgstr "Speichern"
+#: core/assets/js/actions/settingsActions.js:26
+#: projects/assets/js/project/components/Sidebar.js:52
+msgid "Settings"
+msgstr "Einstellungen"
 
-#: core/assets/js/components/SearchField.js:35
-#: core/assets/js/components/SearchField.js:43
-#: projects/assets/js/projects/utils/translations.js:15
-#: projects/static/projects/js/projects.js:2
-msgid "Search"
-msgstr "Suchen"
+#: core/assets/js/actions/sitesActions.js:16
+#: projects/assets/js/project/components/areas/information/ProjectVisibilityForm.js:114
+msgid "Sites"
+msgstr "Seiten"
 
-#: core/assets/js/components/SearchField.js:39
-#: management/assets/js/components/common/Filter.js:12
-#: management/static/management/js/management.js:2
-#: projects/static/projects/js/projects.js:2
-msgid "Reset"
-msgstr "Zurücksetzen"
+#: core/assets/js/actions/templateActions.js:26
+msgid "Templates"
+msgstr "Vorlagen"
 
-#: core/assets/js/components/UploadDropZone.js:17
-#: projects/static/projects/js/projects.js:2
+#: core/assets/js/actions/userActions.js:26
+msgid "Current user"
+msgstr "Aktueller Benutzer"
+
+#: core/assets/js/components/Dropzone.js:17
+msgid "Please select only one file."
+msgstr "Bitte wählen Sie nur eine Datei aus."
+
+#: core/assets/js/components/Dropzone.js:19
 #, javascript-format
 msgid "%s has unsupported file type"
 msgstr "%s hat einen nicht unterstützten Dateityp"
 
-#: core/assets/js/components/UploadDropZone.js:28
-#: projects/static/projects/js/projects.js:2
+#: core/assets/js/components/Dropzone.js:34
 msgid "Drop the file here ..."
 msgstr "Legen Sie die Datei hier ab ..."
 
-#: core/assets/js/components/UploadDropZone.js:32
-#: projects/static/projects/js/projects.js:2
+#: core/assets/js/components/Dropzone.js:38
 msgid "Drag and drop a file here or click to select a file"
 msgstr "Datei hierher ziehen oder klicken um Datei auszuwählen"
 
-#: management/assets/js/components/common/Buttons.js:6
-#: management/assets/js/components/sidebar/ImportSidebar.js:34
-#: management/assets/js/components/sidebar/ImportSidebar.js:48
-#: management/static/management/js/management.js:2
-#: projects/assets/js/interview/components/main/page/PageButtons.js:11
-#: projects/assets/js/interview/components/sidebar/Buttons.js:22
-#: projects/static/projects/js/interview.js:2
+#: core/assets/js/components/Errors.js:24
+msgid "Error!"
+msgstr "Fehler!"
+
+#: core/assets/js/components/Errors.js:28
+msgid "Reload page"
+msgstr "Seite neu laden"
+
+#: core/assets/js/components/Modal.js:63 core/assets/js/components/Modal.js:78
+msgid "Close"
+msgstr "Schließen"
+
+#: core/assets/js/components/Modal.js:83 core/assets/js/components/Modal.js:90
+msgid "Submit"
+msgstr "Absenden"
+
+#: core/assets/js/utils/errors.js:41
+#: projects/assets/js/project/components/areas/interview/main/question/QuestionError.js:25
+msgid "An unknown error occurred, please contact support"
+msgstr ""
+"Ein unbekannter Fehler ist aufgetreten, bitte kontaktieren Sie den Support"
+
+#: management/assets/js/actions/constantsActions.js:20
+msgid "Relations"
+msgstr "Verknüpfungen"
+
+#: management/assets/js/actions/constantsActions.js:24
+msgid "Metadata"
+msgstr "Metadaten"
+
+#: management/assets/js/actions/constantsActions.js:28
+msgid "Additional inputs"
+msgstr "Zusätzliche Eingaben"
+
+#: management/assets/js/actions/constantsActions.js:32
+msgid "Option providers"
+msgstr "Optionen-Provider"
+
+#: management/assets/js/actions/constantsActions.js:36
+msgid "Value types"
+msgstr "Wert-Typen"
+
+#: management/assets/js/actions/constantsActions.js:40
+msgid "Widget types"
+msgstr "Widget-Typen"
+
+#: management/assets/js/actions/constantsActions.js:44
+msgid "Task types"
+msgstr "Aufgabentypen"
+
+#: management/assets/js/actions/constantsActions.js:48
+msgid "Task areas"
+msgstr "Aufgabenbereiche"
+
+#: management/assets/js/actions/elementActions.js:111
+msgid "Elements"
+msgstr "Elemente"
+
+#: management/assets/js/actions/elementActions.js:382
+#: management/assets/js/actions/elementActions.js:467
+#: management/assets/js/actions/elementActions.js:546
+#: management/assets/js/actions/elementActions.js:593
+#: management/assets/js/actions/elementActions.js:745
+#: management/assets/js/actions/elementActions.js:824
+msgid "Element"
+msgstr "Element"
+
+#: management/assets/js/actions/importActions.js:39
+#: management/assets/js/actions/importActions.js:70
+#: management/assets/js/components/sidebar/ElementsSidebar.js:148
+#: projects/assets/js/common/components/ImportPreview.js:65
+#: projects/assets/js/common/components/ImportPreview.js:88
+#: projects/assets/js/project/actions/importActions.js:54
+#: projects/assets/js/project/actions/importActions.js:72
+#: projects/assets/js/project/components/Sidebar.js:22
+#: projects/assets/js/project/components/areas/Transfer.js:43
+#: projects/assets/js/project/components/areas/Transfer.js:76
+#: projects/assets/js/project/components/areas/Transfer.js:84
+#: projects/assets/js/projects/actions/importActions.js:80
+#: projects/assets/js/projects/actions/importActions.js:98
+#: projects/assets/js/projects/components/Imports.js:59
+msgid "Import"
+msgstr "Import"
+
+#: management/assets/js/components/common/Buttons.js:9
+#: management/assets/js/components/sidebar/ImportSidebar.js:40
+#: management/assets/js/components/sidebar/ImportSidebar.js:58
+#: projects/assets/js/project/components/areas/documents/Document.js:63
+#: projects/assets/js/project/components/areas/interview/main/page/PageButtons.js:22
 msgid "Back"
 msgstr "Zurück"
 
-#: management/assets/js/components/common/Buttons.js:13
-#: management/static/management/js/management.js:2
-#: projects/assets/js/interview/components/main/page/PageHead.js:166
-#: projects/static/projects/js/interview.js:2
+#: management/assets/js/components/common/Buttons.js:22
+#: projects/assets/js/project/components/areas/interview/main/page/PageHead.js:143
 msgid "Create"
 msgstr "Erstellen"
 
-#: management/assets/js/components/common/Buttons.js:13
-#: management/static/management/js/management.js:2
+#: management/assets/js/components/common/Buttons.js:22
 msgid "Create and continue editing"
 msgstr "Erstellen und weiter bearbeiten"
 
-#: management/assets/js/components/common/Buttons.js:16
-#: management/static/management/js/management.js:2
-#: projects/assets/js/interview/components/main/page/PageHead.js:176
-#: projects/assets/js/interview/components/main/questionset/QuestionSetCopySet.js:31
-#: projects/static/projects/js/interview.js:2
+#: management/assets/js/components/common/Buttons.js:28
+#: projects/assets/js/project/components/areas/interview/main/page/PageHead.js:153
+#: projects/assets/js/project/components/areas/interview/main/questionset/QuestionSetCopySet.js:41
 msgid "Copy"
 msgstr "Kopieren"
 
-#: management/assets/js/components/common/Buttons.js:16
-#: management/static/management/js/management.js:2
+#: management/assets/js/components/common/Buttons.js:28
 msgid "Copy and continue editing"
 msgstr "Kopieren und weiter bearbeiten"
 
-#: management/assets/js/components/common/Buttons.js:19
-#: management/static/management/js/management.js:2
+#: management/assets/js/components/common/Buttons.js:34
+msgid "Save"
+msgstr "Speichern"
+
+#: management/assets/js/components/common/Buttons.js:34
 msgid "Save and continue editing"
 msgstr "Speichern und weiter bearbeiten"
 
-#: management/assets/js/components/common/Buttons.js:39
-#: management/assets/js/components/import/common/ImportSelectCheckbox.js:9
-#: management/static/management/js/management.js:2
+#: management/assets/js/components/common/Buttons.js:57
+#: management/assets/js/components/import/common/ImportSelectCheckbox.js:12
 msgid "New"
 msgstr "Neu"
 
-#: management/assets/js/components/common/Buttons.js:49
-#: management/assets/js/components/common/Modals.js:19
-#: management/static/management/js/management.js:2
-#: projects/assets/js/interview/components/main/page/PageHeadDeleteModal.js:8
-#: projects/static/projects/js/interview.js:2
+#: management/assets/js/components/common/Buttons.js:67
+#: management/assets/js/components/modals/DeleteAttributeModal.js:12
+#: management/assets/js/components/modals/DeleteCatalogModal.js:12
+#: management/assets/js/components/modals/DeleteConditionModal.js:12
+#: management/assets/js/components/modals/DeleteOptionModal.js:12
+#: management/assets/js/components/modals/DeleteOptionSetModal.js:12
+#: management/assets/js/components/modals/DeletePageModal.js:12
+#: management/assets/js/components/modals/DeleteQuestionModal.js:12
+#: management/assets/js/components/modals/DeleteQuestionSetModal.js:12
+#: management/assets/js/components/modals/DeleteSectionModal.js:12
+#: management/assets/js/components/modals/DeleteTaskModal.js:12
+#: management/assets/js/components/modals/DeleteViewModal.js:12
+#: projects/assets/js/project/components/areas/interview/main/page/PageHeadDeleteModal.js:12
+#: projects/assets/js/project/components/areas/snapshots/SnapshotDeleteModal.js:29
 msgid "Delete"
 msgstr "Entfernen"
 
-#: management/assets/js/components/common/Errors.js:11
-#: management/static/management/js/management.js:2
-msgid "One or more errors occurred:"
-msgstr "Ein oder mehrere Fehler sind aufgetreten:"
+#: management/assets/js/components/common/Filter.js:12
+#: projects/assets/js/projects/components/helper/SearchField.js:42
+msgid "Reset"
+msgstr "Zurücksetzen"
 
-#: management/assets/js/components/common/Filter.js:30
-#: management/static/management/js/management.js:2
+#: management/assets/js/components/common/Filter.js:29
 msgid "Filter URI prefix"
 msgstr "Nach URI-Präfix filtern"
 
-#: management/assets/js/components/common/Filter.js:32
-#: management/static/management/js/management.js:2
+#: management/assets/js/components/common/Filter.js:31
 msgid "All URI prefixes"
 msgstr "Alle URI Prefixe"
 
-#: management/assets/js/components/common/Forms.js:16
-#: management/static/management/js/management.js:2
-msgid "Upload file"
-msgstr "Datei hochladen"
-
-#: management/assets/js/components/common/Forms.js:18
-#: management/static/management/js/management.js:2
-msgid "Select file"
-msgstr "Datei wählen"
-
-#: management/assets/js/components/common/Forms.js:23
-#: management/static/management/js/management.js:2
-msgid "Upload"
-msgstr "Hochladen"
-
-#: management/assets/js/components/common/Links.js:79
-#: management/assets/js/components/import/ImportElement.js:48
-#: management/static/management/js/management.js:2
+#: management/assets/js/components/common/Links.js:82
+#: management/assets/js/components/import/ImportElement.js:54
 msgid "Locked"
 msgstr "Gesperrt"
 
-#: management/assets/js/components/common/Links.js:114
-#: management/static/management/js/management.js:2
+#: management/assets/js/components/common/Links.js:118
 msgid "Remove your site"
 msgstr "Entfernen Sie Ihre Website"
 
-#: management/assets/js/components/common/Links.js:114
-#: management/static/management/js/management.js:2
+#: management/assets/js/components/common/Links.js:118
 msgid "Add your site"
 msgstr "Ihre Seite hinzufügen"
 
-#: management/assets/js/components/common/Links.js:133
-#: management/static/management/js/management.js:2
+#: management/assets/js/components/common/Links.js:137
 msgid "Hide elements"
 msgstr "Elemente ausblenden"
 
-#: management/assets/js/components/common/Links.js:133
-#: management/static/management/js/management.js:2
+#: management/assets/js/components/common/Links.js:137
 msgid "Show elements"
 msgstr "Elemente anzeigen"
 
-#: management/assets/js/components/common/Links.js:150
-#: management/assets/js/components/sidebar/ElementsSidebar.js:82
-#: management/static/management/js/management.js:2
+#: management/assets/js/components/common/Links.js:156
+#: management/assets/js/components/sidebar/ElementsSidebar.js:84
 msgid "XML"
 msgstr "XML"
 
-#: management/assets/js/components/common/Links.js:152
-#: management/assets/js/components/sidebar/ElementsSidebar.js:96
-#: management/static/management/js/management.js:2
+#: management/assets/js/components/common/Links.js:161
+#: management/assets/js/components/sidebar/ElementsSidebar.js:91
 msgid "XML (full)"
 msgstr "XML (komplett)"
 
-#: management/assets/js/components/common/Links.js:158
-#: management/assets/js/components/sidebar/ElementsSidebar.js:107
-#: management/static/management/js/management.js:2
+#: management/assets/js/components/common/Links.js:171
+#: management/assets/js/components/sidebar/ElementsSidebar.js:97
 msgid "CSV comma separated"
 msgstr "CSV durch Komma getrennt"
 
-#: management/assets/js/components/common/Links.js:161
-#: management/assets/js/components/sidebar/ElementsSidebar.js:112
-#: management/static/management/js/management.js:2
+#: management/assets/js/components/common/Links.js:176
+#: management/assets/js/components/sidebar/ElementsSidebar.js:98
 msgid "CSV semicolon separated"
 msgstr "CSV durch Semikolon getrennt"
 
-#: management/assets/js/components/common/Links.js:193
-#: management/static/management/js/management.js:2
+#: management/assets/js/components/common/Links.js:213
 msgid "Show less"
 msgstr "Weniger anzeigen"
 
-#: management/assets/js/components/common/Links.js:194
-#: management/static/management/js/management.js:2
+#: management/assets/js/components/common/Links.js:213
 msgid "Show more"
 msgstr "Mehr anzeigen"
 
-#: management/assets/js/components/common/Links.js:242
-#: management/static/management/js/management.js:2
+#: management/assets/js/components/common/Links.js:253
+msgid "Show errors"
+msgstr "Fehler anzeigen"
+
+#: management/assets/js/components/common/Links.js:267
+msgid "Show warnings"
+msgstr "Warnungen anzeigen"
+
+#: management/assets/js/components/common/Links.js:278
 msgid "Hide"
 msgstr "Ausblenden"
 
-#: management/assets/js/components/common/Links.js:242
-#: management/assets/js/components/sidebar/ImportSidebar.js:81
-#: management/static/management/js/management.js:2
+#: management/assets/js/components/common/Links.js:278
+#: management/assets/js/components/sidebar/ImportSidebar.js:98
 msgid "Show"
 msgstr "Anzeigen"
 
-#: management/assets/js/components/edit/EditAttribute.js:37
-#: management/assets/js/components/element/Attribute.js:31
-#: management/static/management/js/management.js:2
-msgid "This attribute is read only"
-msgstr "Dieses Attribut ist schreibgeschützt"
+#: management/assets/js/components/edit/EditAttribute.js:42
+#: management/assets/js/components/element/Attribute.js:45
+msgid "Edit attribute"
+msgstr "Attribut bearbeiten"
 
-#: management/assets/js/components/edit/EditAttribute.js:44
-#: management/assets/js/components/element/Attribute.js:44
-#: management/assets/js/constants/elements.js:49
-#: management/static/management/js/management.js:2
-#: projects/static/projects/js/interview.js:2
-msgid "Attribute"
-msgstr "Attribut"
-
-#: management/assets/js/components/edit/EditAttribute.js:46
-#: management/static/management/js/management.js:2
+#: management/assets/js/components/edit/EditAttribute.js:42
 msgid "Create attribute"
 msgstr "Neues Attribut erstellen"
 
-#: management/assets/js/components/edit/EditAttribute.js:53
-#: management/static/management/js/management.js:2
+#: management/assets/js/components/edit/EditAttribute.js:44
+#: management/assets/js/components/element/Attribute.js:41
+msgid "This attribute is read only"
+msgstr "Dieses Attribut ist schreibgeschützt"
+
+#: management/assets/js/components/edit/EditAttribute.js:61
 #, javascript-format
 msgid ""
 "This attribute will be added to the attribute <code class=\"code-"
@@ -243,8 +296,7 @@ msgstr ""
 "Dieses Attribut wird dem Attribut <code class=\"code-domain\">%s</code> "
 "hinzugefügt."
 
-#: management/assets/js/components/edit/EditAttribute.js:61
-#: management/static/management/js/management.js:2
+#: management/assets/js/components/edit/EditAttribute.js:73
 #, javascript-format
 msgid ""
 "This attribute will be added to the page <code class=\"code-questions\">%s</"
@@ -253,8 +305,7 @@ msgstr ""
 "Dieses Attribut wird der Seite <code class=\"code-questions\">%s</code> "
 "hinzugefügt."
 
-#: management/assets/js/components/edit/EditAttribute.js:68
-#: management/static/management/js/management.js:2
+#: management/assets/js/components/edit/EditAttribute.js:84
 #, javascript-format
 msgid ""
 "This attribute will be added to the question set <code class=\"code-"
@@ -263,8 +314,7 @@ msgstr ""
 "Dieses Attribut wird dem Fragenset <code class=\"code-questions\">%s</code> "
 "hinzugefügt."
 
-#: management/assets/js/components/edit/EditAttribute.js:75
-#: management/static/management/js/management.js:2
+#: management/assets/js/components/edit/EditAttribute.js:95
 #, javascript-format
 msgid ""
 "This attribute will be added to the question <code class=\"code-"
@@ -273,8 +323,7 @@ msgstr ""
 "Dieses Attribut wird der Frage <code class=\"code-questions\">%s</code> "
 "hinzugefügt."
 
-#: management/assets/js/components/edit/EditAttribute.js:82
-#: management/static/management/js/management.js:2
+#: management/assets/js/components/edit/EditAttribute.js:106
 #, javascript-format
 msgid ""
 "This attribute will be added to the condition <code class=\"code-"
@@ -283,57 +332,43 @@ msgstr ""
 "Dieses Attribut wird der Bedingung <code class=\"code-conditions\">%s</code> "
 "hinzugefügt."
 
-#: management/assets/js/components/edit/EditCatalog.js:39
-#: management/static/management/js/management.js:2
+#: management/assets/js/components/edit/EditCatalog.js:42
 msgid "Add existing section"
 msgstr "Existierenden Abschnitt hinzufügen"
 
-#: management/assets/js/components/edit/EditCatalog.js:40
-#: management/static/management/js/management.js:2
+#: management/assets/js/components/edit/EditCatalog.js:43
 msgid "Create new section"
 msgstr "Neuen Abschnitt erstellen"
 
-#: management/assets/js/components/edit/EditCatalog.js:46
-#: management/assets/js/components/element/Catalog.js:39
-#: management/static/management/js/management.js:2
-msgid "This catalog is read only"
-msgstr "Dieser Katalog ist schreibgeschützt"
+#: management/assets/js/components/edit/EditCatalog.js:50
+#: management/assets/js/components/element/Catalog.js:60
+msgid "Edit catalog"
+msgstr "Katalog bearbeiten"
 
-#: management/assets/js/components/edit/EditCatalog.js:53
-#: management/assets/js/components/element/Catalog.js:58
-#: management/assets/js/constants/elements.js:44
-#: management/static/management/js/management.js:2
-#: projects/assets/js/interview/components/sidebar/Overview.js:35
-#: projects/static/projects/js/interview.js:2
-msgid "Catalog"
-msgstr "Katalog"
-
-#: management/assets/js/components/edit/EditCatalog.js:55
-#: management/static/management/js/management.js:2
+#: management/assets/js/components/edit/EditCatalog.js:50
 msgid "Create catalog"
 msgstr "Neuen Katalog erstellen"
 
-#: management/assets/js/components/edit/EditCondition.js:41
-#: management/assets/js/components/element/Condition.js:27
-#: management/static/management/js/management.js:2
-msgid "This condition is read only"
-msgstr "Diese Bedingung ist schreibgeschützt"
+#: management/assets/js/components/edit/EditCatalog.js:52
+#: management/assets/js/components/element/Catalog.js:58
+msgid "This catalog is read only"
+msgstr "Dieser Katalog ist schreibgeschützt"
 
-#: management/assets/js/components/edit/EditCondition.js:48
-#: management/assets/js/components/element/Condition.js:37
-#: management/assets/js/constants/elements.js:52
-#: management/static/management/js/management.js:2
-#: projects/static/projects/js/interview.js:2
-msgid "Condition"
-msgstr "Bedingung"
+#: management/assets/js/components/edit/EditCondition.js:47
+#: management/assets/js/components/element/Condition.js:39
+msgid "Edit condition"
+msgstr "Bedingung bearbeiten"
 
-#: management/assets/js/components/edit/EditCondition.js:50
-#: management/static/management/js/management.js:2
+#: management/assets/js/components/edit/EditCondition.js:47
 msgid "Create condition"
 msgstr "Neue Bedingung erstellen"
 
-#: management/assets/js/components/edit/EditCondition.js:57
-#: management/static/management/js/management.js:2
+#: management/assets/js/components/edit/EditCondition.js:49
+#: management/assets/js/components/element/Condition.js:38
+msgid "This condition is read only"
+msgstr "Diese Bedingung ist schreibgeschützt"
+
+#: management/assets/js/components/edit/EditCondition.js:66
 #, javascript-format
 msgid ""
 "This condition will be added to the option set <code class=\"code-"
@@ -342,8 +377,7 @@ msgstr ""
 "Diese Bedingung wird dem Optionenset <code class=\"code-options\">%s</code> "
 "hinzugefügt."
 
-#: management/assets/js/components/edit/EditCondition.js:64
-#: management/static/management/js/management.js:2
+#: management/assets/js/components/edit/EditCondition.js:77
 #, javascript-format
 msgid ""
 "This condition will be added to the page <code class=\"code-questions\">%s</"
@@ -352,8 +386,7 @@ msgstr ""
 "Diese Bedingung wird der Seite <code class=\"code-questions\">%s</code> "
 "hinzugefügt."
 
-#: management/assets/js/components/edit/EditCondition.js:71
-#: management/static/management/js/management.js:2
+#: management/assets/js/components/edit/EditCondition.js:88
 #, javascript-format
 msgid ""
 "This condition will be added to the question set <code class=\"code-"
@@ -362,8 +395,7 @@ msgstr ""
 "Diese Bedingung wird dem Fragenset <code class=\"code-questions\">%s</code> "
 "hinzugefügt."
 
-#: management/assets/js/components/edit/EditCondition.js:78
-#: management/static/management/js/management.js:2
+#: management/assets/js/components/edit/EditCondition.js:99
 #, javascript-format
 msgid ""
 "This condition will be added to the question <code class=\"code-"
@@ -372,8 +404,7 @@ msgstr ""
 "Diese Bedingung wird der Frage <code class=\"code-questions\">%s</code> "
 "hinzugefügt."
 
-#: management/assets/js/components/edit/EditCondition.js:85
-#: management/static/management/js/management.js:2
+#: management/assets/js/components/edit/EditCondition.js:110
 #, javascript-format
 msgid ""
 "This condition will be added to the task <code class=\"code-tasks\">%s</"
@@ -382,35 +413,28 @@ msgstr ""
 "Diese Bedingung wird der Aufgabe <code class=\"code-tasks\">%s</code> "
 "hinzugefügt."
 
-#: management/assets/js/components/edit/EditCondition.js:114
+#: management/assets/js/components/edit/EditCondition.js:140
 #: management/assets/js/components/edit/EditPage.js:152
-#: management/assets/js/components/edit/EditQuestion.js:130
-#: management/assets/js/components/edit/EditQuestionSet.js:155
-#: management/static/management/js/management.js:2
+#: management/assets/js/components/edit/EditQuestion.js:135
+#: management/assets/js/components/edit/EditQuestionSet.js:167
 msgid "Create new attribute"
 msgstr "Neues Attribut erstellen"
 
-#: management/assets/js/components/edit/EditOption.js:38
-#: management/assets/js/components/element/Option.js:27
-#: management/static/management/js/management.js:2
-msgid "This option is read only"
-msgstr "Die Option ist schreibgeschützt"
+#: management/assets/js/components/edit/EditOption.js:44
+#: management/assets/js/components/element/Option.js:44
+msgid "Edit option"
+msgstr "Option bearbeiten"
 
-#: management/assets/js/components/edit/EditOption.js:45
-#: management/assets/js/components/element/Option.js:37
-#: management/assets/js/constants/elements.js:51
-#: management/static/management/js/management.js:2
-#: projects/static/projects/js/interview.js:2
-msgid "Option"
-msgstr "Option"
-
-#: management/assets/js/components/edit/EditOption.js:47
-#: management/static/management/js/management.js:2
+#: management/assets/js/components/edit/EditOption.js:44
 msgid "Create option"
 msgstr "Neue Option erstellen"
 
-#: management/assets/js/components/edit/EditOption.js:54
-#: management/static/management/js/management.js:2
+#: management/assets/js/components/edit/EditOption.js:46
+#: management/assets/js/components/element/Option.js:43
+msgid "This option is read only"
+msgstr "Die Option ist schreibgeschützt"
+
+#: management/assets/js/components/edit/EditOption.js:58
 #, javascript-format
 msgid ""
 "This option will be added to the option set <code class=\"code-options\">%s</"
@@ -419,27 +443,20 @@ msgstr ""
 "Diese Option wird dem Optionenset <code class=\"code-options\">%s</code> "
 "hinzugefügt."
 
-#: management/assets/js/components/edit/EditOptionSet.js:45
-#: management/assets/js/components/element/OptionSet.js:35
-#: management/static/management/js/management.js:2
+#: management/assets/js/components/edit/EditOptionSet.js:51
+msgid "Edit optionset"
+msgstr "Optionenset bearbeiten"
+
+#: management/assets/js/components/edit/EditOptionSet.js:51
+msgid "Create optionset"
+msgstr "Neues Optionenset erstellen"
+
+#: management/assets/js/components/edit/EditOptionSet.js:53
+#: management/assets/js/components/element/OptionSet.js:48
 msgid "This option set is read only"
 msgstr "Dieses Optionenset ist schreibgeschützt"
 
-#: management/assets/js/components/edit/EditOptionSet.js:52
-#: management/assets/js/components/element/OptionSet.js:47
-#: management/assets/js/constants/elements.js:50
-#: management/static/management/js/management.js:2
-#: projects/static/projects/js/interview.js:2
-msgid "Option set"
-msgstr "Optionenset"
-
-#: management/assets/js/components/edit/EditOptionSet.js:54
-#: management/static/management/js/management.js:2
-msgid "Create option set"
-msgstr "Neues Optionenset erstellen"
-
-#: management/assets/js/components/edit/EditOptionSet.js:61
-#: management/static/management/js/management.js:2
+#: management/assets/js/components/edit/EditOptionSet.js:70
 #, javascript-format
 msgid ""
 "This option set will be added to the question <code class=\"code-"
@@ -448,87 +465,72 @@ msgstr ""
 "Dieser Optionenset wird der Frage <code class=\"code-questions\">%s</code> "
 "hinzugefügt."
 
-#: management/assets/js/components/edit/EditOptionSet.js:99
-#: management/static/management/js/management.js:2
+#: management/assets/js/components/edit/EditOptionSet.js:108
 msgid "Add existing option"
 msgstr "Existierende Option hinzufügen"
 
-#: management/assets/js/components/edit/EditOptionSet.js:99
-#: management/static/management/js/management.js:2
+#: management/assets/js/components/edit/EditOptionSet.js:108
 msgid "Create new option"
 msgstr "Neue Option erstellen"
 
-#: management/assets/js/components/edit/EditOptionSet.js:103
-#: management/assets/js/components/edit/EditPage.js:163
-#: management/assets/js/components/edit/EditQuestion.js:155
-#: management/assets/js/components/edit/EditQuestionSet.js:166
-#: management/assets/js/components/edit/EditTask.js:107
-#: management/static/management/js/management.js:2
+#: management/assets/js/components/edit/EditOptionSet.js:113
+#: management/assets/js/components/edit/EditPage.js:165
+#: management/assets/js/components/edit/EditQuestion.js:168
+#: management/assets/js/components/edit/EditQuestionSet.js:180
+#: management/assets/js/components/edit/EditTask.js:110
 msgid "Add existing condition"
 msgstr "Existierende Bedingung hinzufügen"
 
-#: management/assets/js/components/edit/EditOptionSet.js:103
-#: management/assets/js/components/edit/EditPage.js:163
-#: management/assets/js/components/edit/EditQuestion.js:155
-#: management/assets/js/components/edit/EditQuestionSet.js:166
-#: management/assets/js/components/edit/EditTask.js:107
-#: management/static/management/js/management.js:2
+#: management/assets/js/components/edit/EditOptionSet.js:113
+#: management/assets/js/components/edit/EditPage.js:165
+#: management/assets/js/components/edit/EditQuestion.js:168
+#: management/assets/js/components/edit/EditQuestionSet.js:180
+#: management/assets/js/components/edit/EditTask.js:110
 msgid "Create new condition"
 msgstr "Neue Bedingung erstellen"
 
-#: management/assets/js/components/edit/EditPage.js:32
-#: management/assets/js/components/edit/EditQuestionSet.js:32
-#: management/static/management/js/management.js:2
+#: management/assets/js/components/edit/EditPage.js:37
+#: management/assets/js/components/edit/EditQuestionSet.js:37
 #, javascript-format
 msgid "Question: %s"
 msgstr "Frage: %s"
 
-#: management/assets/js/components/edit/EditPage.js:35
-#: management/assets/js/components/edit/EditQuestionSet.js:35
-#: management/static/management/js/management.js:2
+#: management/assets/js/components/edit/EditPage.js:42
+#: management/assets/js/components/edit/EditQuestionSet.js:42
 #, javascript-format
 msgid "Question set: %s"
 msgstr "Fragenset: %s"
 
-#: management/assets/js/components/edit/EditPage.js:72
-#: management/assets/js/components/edit/EditQuestionSet.js:72
-#: management/static/management/js/management.js:2
+#: management/assets/js/components/edit/EditPage.js:81
+#: management/assets/js/components/edit/EditQuestionSet.js:81
 msgid "Add existing element"
 msgstr "Existierendes Element hinzufügen"
 
-#: management/assets/js/components/edit/EditPage.js:73
-#: management/assets/js/components/edit/EditQuestionSet.js:73
-#: management/static/management/js/management.js:2
+#: management/assets/js/components/edit/EditPage.js:82
+#: management/assets/js/components/edit/EditQuestionSet.js:82
 msgid "Create new question"
 msgstr "Neue Frage erstellen"
 
-#: management/assets/js/components/edit/EditPage.js:74
-#: management/assets/js/components/edit/EditQuestionSet.js:74
-#: management/static/management/js/management.js:2
+#: management/assets/js/components/edit/EditPage.js:83
+#: management/assets/js/components/edit/EditQuestionSet.js:83
 msgid "Create new question set"
 msgstr "Neues Fragenset erstellen"
 
-#: management/assets/js/components/edit/EditPage.js:80
-#: management/assets/js/components/element/Page.js:45
-#: management/static/management/js/management.js:2
-msgid "This page is read only"
-msgstr "Diese Seite ist schreibgeschützt"
+#: management/assets/js/components/edit/EditPage.js:90
+#: management/assets/js/components/element/Page.js:74
+msgid "Edit page"
+msgstr "Seite bearbeiten"
 
-#: management/assets/js/components/edit/EditPage.js:87
-#: management/assets/js/components/element/Page.js:60
-#: management/assets/js/constants/elements.js:46
-#: management/static/management/js/management.js:2
-#: projects/static/projects/js/interview.js:2
-msgid "Page"
-msgstr "Seite"
-
-#: management/assets/js/components/edit/EditPage.js:89
-#: management/static/management/js/management.js:2
+#: management/assets/js/components/edit/EditPage.js:90
 msgid "Create page"
 msgstr "Seite erstellen"
 
-#: management/assets/js/components/edit/EditPage.js:96
-#: management/static/management/js/management.js:2
+#: management/assets/js/components/edit/EditPage.js:92
+#: management/assets/js/components/element/Page.js:66
+msgid "This page is read only"
+msgstr "Diese Seite ist schreibgeschützt"
+
+#: management/assets/js/components/edit/EditPage.js:104
 #, javascript-format
 msgid ""
 "This page will be added to the section <code class=\"code-questions\">%s</"
@@ -537,37 +539,29 @@ msgstr ""
 "Diese Seite wird dem Abschnitt <code class=\"code-questions\">%s</code> "
 "hinzugefügt."
 
-#: management/assets/js/components/edit/EditQuestion.js:44
-#: management/static/management/js/management.js:2
+#: management/assets/js/components/edit/EditQuestion.js:52
 msgid "Add existing optionset"
 msgstr "Existierendes Optionenset hinzufügen"
 
-#: management/assets/js/components/edit/EditQuestion.js:45
-#: management/static/management/js/management.js:2
+#: management/assets/js/components/edit/EditQuestion.js:53
 msgid "Create new optionset"
 msgstr "Neues Optionenset erstellen"
 
-#: management/assets/js/components/edit/EditQuestion.js:51
-#: management/assets/js/components/element/Question.js:37
-#: management/static/management/js/management.js:2
-msgid "This question is read only"
-msgstr "Diese Frage ist schreibgschützt"
-
-#: management/assets/js/components/edit/EditQuestion.js:58
-#: management/assets/js/components/element/Question.js:48
-#: management/assets/js/constants/elements.js:48
-#: management/static/management/js/management.js:2
-#: projects/static/projects/js/interview.js:2
-msgid "Question"
-msgstr "Frage"
+#: management/assets/js/components/edit/EditQuestion.js:60
+#: management/assets/js/components/element/Question.js:74
+msgid "Edit question"
+msgstr "Frage bearbeiten"
 
 #: management/assets/js/components/edit/EditQuestion.js:60
-#: management/static/management/js/management.js:2
 msgid "Create question"
 msgstr "Neue Frage erstellen"
 
-#: management/assets/js/components/edit/EditQuestion.js:67
-#: management/static/management/js/management.js:2
+#: management/assets/js/components/edit/EditQuestion.js:62
+#: management/assets/js/components/element/Question.js:73
+msgid "This question is read only"
+msgstr "Diese Frage ist schreibgschützt"
+
+#: management/assets/js/components/edit/EditQuestion.js:74
 #, javascript-format
 msgid ""
 "This question will be added to the page <code class=\"code-questions\">%s</"
@@ -576,8 +570,7 @@ msgstr ""
 "Diese Frage wird der Seite <code class=\"code-questions\">%s</code> "
 "hinzugefügt."
 
-#: management/assets/js/components/edit/EditQuestion.js:74
-#: management/static/management/js/management.js:2
+#: management/assets/js/components/edit/EditQuestion.js:85
 #, javascript-format
 msgid ""
 "This question will be added to the question set <code class=\"code-"
@@ -586,71 +579,59 @@ msgstr ""
 "Diese Frage wird dem Fragenset <code class=\"code-questions\">%s</code> "
 "hinzugefügt."
 
-#: management/assets/js/components/edit/EditQuestion.js:153
-#: management/assets/js/components/elements/Conditions.js:27
-#: management/assets/js/components/elements/Pages.js:58
-#: management/assets/js/components/elements/QuestionSets.js:58
-#: management/assets/js/components/elements/Questions.js:59
-#: management/assets/js/components/elements/Tasks.js:62
-#: management/assets/js/components/nested/NestedCatalog.js:77
+#: management/assets/js/components/edit/EditQuestion.js:156
+#: management/assets/js/components/elements/Conditions.js:31
+#: management/assets/js/components/elements/Pages.js:78
+#: management/assets/js/components/elements/QuestionSets.js:78
+#: management/assets/js/components/elements/Questions.js:79
+#: management/assets/js/components/elements/Tasks.js:82
+#: management/assets/js/components/nested/NestedCatalog.js:82
 #: management/assets/js/components/nested/NestedPage.js:69
-#: management/assets/js/components/nested/NestedQuestionSet.js:65
-#: management/assets/js/components/nested/NestedSection.js:73
-#: management/assets/js/components/sidebar/ElementsSidebar.js:62
-#: management/static/management/js/management.js:2
+#: management/assets/js/components/nested/NestedQuestionSet.js:66
+#: management/assets/js/components/nested/NestedSection.js:77
+#: management/assets/js/components/sidebar/ElementsSidebar.js:27
+#: projects/assets/js/project/actions/interviewActions.js:209
 msgid "Conditions"
 msgstr "Bedingungen"
 
-#: management/assets/js/components/edit/EditQuestion.js:158
-#: management/assets/js/components/elements/OptionSets.js:27
-#: management/assets/js/components/elements/Questions.js:61
-#: management/assets/js/components/nested/NestedCatalog.js:79
-#: management/assets/js/components/nested/NestedPage.js:71
-#: management/assets/js/components/nested/NestedQuestionSet.js:67
-#: management/assets/js/components/nested/NestedSection.js:75
-#: management/assets/js/components/sidebar/ElementsSidebar.js:54
-#: management/static/management/js/management.js:2
+#: management/assets/js/components/edit/EditQuestion.js:157
+#: management/assets/js/components/elements/OptionSets.js:31
+#: management/assets/js/components/elements/Questions.js:82
+#: management/assets/js/components/nested/NestedCatalog.js:85
+#: management/assets/js/components/nested/NestedPage.js:72
+#: management/assets/js/components/nested/NestedQuestionSet.js:69
+#: management/assets/js/components/nested/NestedSection.js:80
+#: management/assets/js/components/sidebar/ElementsSidebar.js:25
 msgid "Option sets"
 msgstr "Optionensets"
 
-#: management/assets/js/components/edit/EditQuestion.js:163
-#: management/static/management/js/management.js:2
+#: management/assets/js/components/edit/EditQuestion.js:158
 msgid "Range"
 msgstr "Bereich"
 
-#: management/assets/js/components/edit/EditQuestion.js:179
-#: management/static/management/js/management.js:2
-#: projects/assets/js/interview/components/main/question/QuestionDefault.js:9
-#: projects/static/projects/js/interview.js:2
+#: management/assets/js/components/edit/EditQuestion.js:159
+#: projects/assets/js/project/components/areas/interview/main/question/QuestionDefault.js:9
 msgid "Default"
 msgstr "Standardantwort"
 
-#: management/assets/js/components/edit/EditQuestion.js:199
-#: management/static/management/js/management.js:2
+#: management/assets/js/components/edit/EditQuestion.js:160
 msgid "Editors"
 msgstr "Editoren"
 
-#: management/assets/js/components/edit/EditQuestionSet.js:80
-#: management/assets/js/components/element/QuestionSet.js:44
-#: management/static/management/js/management.js:2
+#: management/assets/js/components/edit/EditQuestionSet.js:90
+msgid "Edit questionset"
+msgstr "Fragenset bearbeiten"
+
+#: management/assets/js/components/edit/EditQuestionSet.js:90
+msgid "Create questionset"
+msgstr "Fragenset erstellen"
+
+#: management/assets/js/components/edit/EditQuestionSet.js:92
+#: management/assets/js/components/element/QuestionSet.js:65
 msgid "This question set is read only"
 msgstr "Dieses Fragenset ist schreibgeschützt"
 
-#: management/assets/js/components/edit/EditQuestionSet.js:87
-#: management/assets/js/components/element/QuestionSet.js:59
-#: management/assets/js/constants/elements.js:47
-#: management/static/management/js/management.js:2
-#: projects/static/projects/js/interview.js:2
-msgid "Question set"
-msgstr "Fragenset"
-
-#: management/assets/js/components/edit/EditQuestionSet.js:89
-#: management/static/management/js/management.js:2
-msgid "Create question set"
-msgstr "Fragenset erstellen"
-
-#: management/assets/js/components/edit/EditQuestionSet.js:96
-#: management/static/management/js/management.js:2
+#: management/assets/js/components/edit/EditQuestionSet.js:109
 #, javascript-format
 msgid ""
 "This question set will be added to the page <code class=\"code-"
@@ -659,8 +640,7 @@ msgstr ""
 "Dieses Fragenset wird der Seite <code class=\"code-questions\">%s</code> "
 "hinzugefügt."
 
-#: management/assets/js/components/edit/EditQuestionSet.js:103
-#: management/static/management/js/management.js:2
+#: management/assets/js/components/edit/EditQuestionSet.js:120
 #, javascript-format
 msgid ""
 "This question set will be added to the question set <code class=\"code-"
@@ -669,37 +649,29 @@ msgstr ""
 "Dieses Fragenset wird dem Fragenset <code class=\"code-questions\">%s</code> "
 "hinzugefügt."
 
-#: management/assets/js/components/edit/EditSection.js:38
-#: management/static/management/js/management.js:2
+#: management/assets/js/components/edit/EditSection.js:42
 msgid "Add existing page"
 msgstr "Existierende Seite hinzufügen"
 
-#: management/assets/js/components/edit/EditSection.js:39
-#: management/static/management/js/management.js:2
+#: management/assets/js/components/edit/EditSection.js:43
 msgid "Create new page"
 msgstr "Neues Seite erstellen"
 
-#: management/assets/js/components/edit/EditSection.js:45
-#: management/assets/js/components/element/Section.js:39
-#: management/static/management/js/management.js:2
-msgid "This section is read only"
-msgstr "Dieser Abschnitt ist schreibgeschützt"
+#: management/assets/js/components/edit/EditSection.js:50
+#: management/assets/js/components/element/Section.js:64
+msgid "Edit section"
+msgstr "Abschnitt bearbeiten"
 
-#: management/assets/js/components/edit/EditSection.js:52
-#: management/assets/js/components/element/Section.js:54
-#: management/assets/js/constants/elements.js:45
-#: management/static/management/js/management.js:2
-#: projects/static/projects/js/interview.js:2
-msgid "Section"
-msgstr "Abschnitt"
-
-#: management/assets/js/components/edit/EditSection.js:54
-#: management/static/management/js/management.js:2
+#: management/assets/js/components/edit/EditSection.js:50
 msgid "Create section"
 msgstr "Neuen Abschnitt erstellen"
 
-#: management/assets/js/components/edit/EditSection.js:61
-#: management/static/management/js/management.js:2
+#: management/assets/js/components/edit/EditSection.js:52
+#: management/assets/js/components/element/Section.js:57
+msgid "This section is read only"
+msgstr "Dieser Abschnitt ist schreibgeschützt"
+
+#: management/assets/js/components/edit/EditSection.js:64
 #, javascript-format
 msgid ""
 "This section will be added to the catalog <code class=\"code-questions\">%s</"
@@ -708,336 +680,292 @@ msgstr ""
 "Dieser Abschnitt wird dem Katalog <code class=\"code-questions\">%s</code> "
 "hinzugefügt."
 
-#: management/assets/js/components/edit/EditTask.js:44
-#: management/assets/js/components/element/Task.js:36
-#: management/static/management/js/management.js:2
-msgid "This task is read only"
-msgstr "Diese Aufgabe ist schreibgeschützt"
+#: management/assets/js/components/edit/EditTask.js:49
+#: management/assets/js/components/element/Task.js:61
+msgid "Edit task"
+msgstr "Aufgabe bearbeiten"
 
-#: management/assets/js/components/edit/EditTask.js:51
-#: management/assets/js/components/element/Task.js:53
-#: management/assets/js/constants/elements.js:53
-#: management/static/management/js/management.js:2
-#: projects/static/projects/js/interview.js:2
-msgid "Task"
-msgstr "Aufgabe"
-
-#: management/assets/js/components/edit/EditTask.js:53
-#: management/static/management/js/management.js:2
+#: management/assets/js/components/edit/EditTask.js:49
 msgid "Create task"
 msgstr "Neue Aufgabe erstellen"
 
-#: management/assets/js/components/edit/EditView.js:39
-#: management/assets/js/components/element/View.js:31
-#: management/static/management/js/management.js:2
-msgid "This view is read only"
-msgstr "Diese Ansicht ist schreibgeschützt"
+#: management/assets/js/components/edit/EditTask.js:51
+#: management/assets/js/components/element/Task.js:60
+msgid "This task is read only"
+msgstr "Diese Aufgabe ist schreibgeschützt"
 
-#: management/assets/js/components/edit/EditView.js:46
-#: management/assets/js/components/element/View.js:48
-#: management/assets/js/constants/elements.js:54
-#: management/static/management/js/management.js:2
-#: projects/static/projects/js/interview.js:2
-msgid "View"
-msgstr "Ansicht"
+#: management/assets/js/components/edit/EditView.js:43
+#: management/assets/js/components/element/View.js:56
+msgid "Edit view"
+msgstr "Ansicht bearbeiten"
 
-#: management/assets/js/components/edit/EditView.js:48
-#: management/static/management/js/management.js:2
+#: management/assets/js/components/edit/EditView.js:43
 msgid "Create view"
 msgstr "Neue Ansicht erstellen"
 
-#: management/assets/js/components/edit/common/MultiSelect.js:71
-#: management/assets/js/components/edit/common/OrderedMultiSelect.js:63
-#: management/assets/js/components/edit/common/Select.js:58
-#: management/static/management/js/management.js:2
+#: management/assets/js/components/edit/EditView.js:45
+#: management/assets/js/components/element/View.js:55
+msgid "This view is read only"
+msgstr "Diese Ansicht ist schreibgeschützt"
+
+#: management/assets/js/components/edit/common/CopyUriButton.js:24
+msgid "URI copied"
+msgstr "URI kopiert"
+
+#: management/assets/js/components/edit/common/CopyUriButton.js:24
+msgid "Copy URI"
+msgstr "URI kopieren"
+
+#: management/assets/js/components/edit/common/MultiSelect.js:99
+#: management/assets/js/components/edit/common/OrderedMultiSelect.js:131
+#: management/assets/js/components/edit/common/Select.js:88
 msgid "Edit"
 msgstr "Bearbeiten"
 
-#: management/assets/js/components/edit/common/MultiSelect.js:72
-#: management/assets/js/components/edit/common/OrderedMultiSelect.js:65
-#: management/static/management/js/management.js:2
-#: projects/assets/js/interview/components/main/questionset/QuestionSetRemoveSet.js:25
-#: projects/static/projects/js/interview.js:2
+#: management/assets/js/components/edit/common/MultiSelect.js:102
+#: management/assets/js/components/edit/common/OrderedMultiSelect.js:134
+#: projects/assets/js/project/components/areas/interview/main/questionset/QuestionSetRemoveSet.js:36
+#: projects/assets/js/project/components/areas/memberships/MembershipTable.js:113
+#: projects/assets/js/project/components/areas/memberships/MembershipTable.js:114
 msgid "Remove"
 msgstr "Entfernen"
 
-#: management/assets/js/components/edit/common/MultiSelect.js:94
-#: management/assets/js/components/edit/common/OrderedMultiSelect.js:251
-#: management/assets/js/components/edit/common/OrderedMultiSelect.js:259
-#: management/assets/js/components/edit/common/Select.js:72
-#: management/static/management/js/management.js:2
+#: management/assets/js/components/edit/common/MultiSelect.js:125
+#: management/assets/js/components/edit/common/OrderedMultiSelect.js:291
+#: management/assets/js/components/edit/common/OrderedMultiSelect.js:301
+#: management/assets/js/components/edit/common/Select.js:100
 msgid "For this action, the element must first be created."
 msgstr "Für diese Aktion muss das Element zunächst erstellt werden."
 
-#: management/assets/js/components/edit/common/UriPrefix.js:35
-#: management/assets/js/components/import/common/UriPrefix.js:21
-#: management/assets/js/components/sidebar/ImportSidebar.js:119
-#: management/assets/js/components/sidebar/ImportSidebar.js:120
-#: management/static/management/js/management.js:2
+#: management/assets/js/components/edit/common/UriPrefix.js:40
+#: management/assets/js/components/import/common/UriPrefix.js:25
+#: management/assets/js/components/sidebar/ImportSidebar.js:143
+#: management/assets/js/components/sidebar/ImportSidebar.js:144
 msgid "Insert default URI Prefix"
 msgstr "Standard URI Prefix einsetzen"
 
-#: management/assets/js/components/element/Attribute.js:32
-#: management/static/management/js/management.js:2
+#: management/assets/js/components/element/Attribute.js:35
+#: management/assets/js/constants/elements.js:49
+msgid "Attribute"
+msgstr "Attribut"
+
+#: management/assets/js/components/element/Attribute.js:43
 msgid "View attribute nested"
 msgstr "Attribut verschachtelt anzeigen"
 
-#: management/assets/js/components/element/Attribute.js:34
-#: management/static/management/js/management.js:2
-msgid "Edit attribute"
-msgstr "Attribut bearbeiten"
-
-#: management/assets/js/components/element/Attribute.js:35
-#: management/static/management/js/management.js:2
+#: management/assets/js/components/element/Attribute.js:46
 msgid "Copy attribute"
 msgstr "Attribut kopieren"
 
-#: management/assets/js/components/element/Attribute.js:36
-#: management/static/management/js/management.js:2
+#: management/assets/js/components/element/Attribute.js:47
 msgid "Add attribute"
 msgstr "Attribut hinzufügen"
 
-#: management/assets/js/components/element/Attribute.js:37
-#: management/static/management/js/management.js:2
+#: management/assets/js/components/element/Attribute.js:49
 msgid "Unlock attribute"
 msgstr "Attribut entsperren"
 
-#: management/assets/js/components/element/Attribute.js:37
-#: management/static/management/js/management.js:2
+#: management/assets/js/components/element/Attribute.js:49
 msgid "Lock attribute"
 msgstr "Attribut sperren"
 
-#: management/assets/js/components/element/Attribute.js:39
-#: management/static/management/js/management.js:2
+#: management/assets/js/components/element/Attribute.js:52
 msgid "Export attribute"
 msgstr "Attribut exportieren"
 
-#: management/assets/js/components/element/Catalog.js:40
-#: management/static/management/js/management.js:2
+#: management/assets/js/components/element/Catalog.js:52
+#: management/assets/js/constants/elements.js:44
+#: projects/assets/js/common/components/ImportPreview.js:136
+#: projects/assets/js/project/components/areas/information/ProjectForm.js:251
+msgid "Catalog"
+msgstr "Katalog"
+
+#: management/assets/js/components/element/Catalog.js:59
 msgid "View catalog nested"
 msgstr "Katalog verschachtelt anzeigen"
 
-#: management/assets/js/components/element/Catalog.js:41
-#: management/static/management/js/management.js:2
-msgid "Edit catalog"
-msgstr "Katalog bearbeiten"
-
-#: management/assets/js/components/element/Catalog.js:42
-#: management/static/management/js/management.js:2
+#: management/assets/js/components/element/Catalog.js:61
 msgid "Copy catalog"
 msgstr "Katalog kopieren"
 
-#: management/assets/js/components/element/Catalog.js:43
-#: management/static/management/js/management.js:2
+#: management/assets/js/components/element/Catalog.js:62
 msgid "Add section"
 msgstr "Abschnitt hinzufügen"
 
-#: management/assets/js/components/element/Catalog.js:44
-#: management/static/management/js/management.js:2
+#: management/assets/js/components/element/Catalog.js:65
 msgid "Make catalog unavailable"
 msgstr "Katalog unverfügbar machen"
 
-#: management/assets/js/components/element/Catalog.js:45
-#: management/static/management/js/management.js:2
+#: management/assets/js/components/element/Catalog.js:65
 msgid "Make catalog available"
 msgstr "Katalog verfügbar machen"
 
-#: management/assets/js/components/element/Catalog.js:51
-#: management/static/management/js/management.js:2
+#: management/assets/js/components/element/Catalog.js:74
 msgid "Unlock catalog"
 msgstr "Katalog entsperren"
 
-#: management/assets/js/components/element/Catalog.js:51
-#: management/static/management/js/management.js:2
+#: management/assets/js/components/element/Catalog.js:74
 msgid "Lock catalog"
 msgstr "Katalog sperren"
 
-#: management/assets/js/components/element/Catalog.js:53
-#: management/static/management/js/management.js:2
+#: management/assets/js/components/element/Catalog.js:77
 msgid "Export catalog"
 msgstr "Katalog exportieren"
 
-#: management/assets/js/components/element/Condition.js:28
-#: management/static/management/js/management.js:2
-msgid "Edit condition"
-msgstr "Bedingung bearbeiten"
+#: management/assets/js/components/element/Condition.js:32
+#: management/assets/js/constants/elements.js:52
+msgid "Condition"
+msgstr "Bedingung"
 
-#: management/assets/js/components/element/Condition.js:29
-#: management/static/management/js/management.js:2
+#: management/assets/js/components/element/Condition.js:40
 msgid "Copy condition"
 msgstr "Bedingung kopieren"
 
-#: management/assets/js/components/element/Condition.js:30
-#: management/static/management/js/management.js:2
+#: management/assets/js/components/element/Condition.js:42
 msgid "Unlock condition"
 msgstr "Bedingung entsperren"
 
-#: management/assets/js/components/element/Condition.js:30
-#: management/static/management/js/management.js:2
+#: management/assets/js/components/element/Condition.js:42
 msgid "Lock condition"
 msgstr "Bedingung sperren"
 
-#: management/assets/js/components/element/Condition.js:32
-#: management/static/management/js/management.js:2
+#: management/assets/js/components/element/Condition.js:45
 msgid "Export condition"
 msgstr "Bedingung exportieren"
 
-#: management/assets/js/components/element/Option.js:28
-#: management/static/management/js/management.js:2
-msgid "Edit option"
-msgstr "Option bearbeiten"
+#: management/assets/js/components/element/Option.js:37
+#: management/assets/js/constants/elements.js:51
+msgid "Option"
+msgstr "Option"
 
-#: management/assets/js/components/element/Option.js:29
-#: management/static/management/js/management.js:2
+#: management/assets/js/components/element/Option.js:45
 msgid "Copy option"
 msgstr "Option kopieren"
 
-#: management/assets/js/components/element/Option.js:30
-#: management/static/management/js/management.js:2
+#: management/assets/js/components/element/Option.js:47
 msgid "Unlock option"
 msgstr "Option entsperren"
 
-#: management/assets/js/components/element/Option.js:30
-#: management/static/management/js/management.js:2
+#: management/assets/js/components/element/Option.js:47
 msgid "Lock option"
 msgstr "Option sperren"
 
-#: management/assets/js/components/element/Option.js:32
-#: management/static/management/js/management.js:2
+#: management/assets/js/components/element/Option.js:50
 msgid "Export option"
 msgstr "Option exportieren"
 
-#: management/assets/js/components/element/OptionSet.js:36
-#: management/static/management/js/management.js:2
+#: management/assets/js/components/element/OptionSet.js:42
+#: management/assets/js/constants/elements.js:50
+msgid "Option set"
+msgstr "Optionenset"
+
+#: management/assets/js/components/element/OptionSet.js:49
 msgid "View option set nested"
 msgstr "Optionenset verschachtelt anzeigen"
 
-#: management/assets/js/components/element/OptionSet.js:37
-#: management/static/management/js/management.js:2
+#: management/assets/js/components/element/OptionSet.js:50
 msgid "Edit option set"
 msgstr "Optionenset bearbeiten"
 
-#: management/assets/js/components/element/OptionSet.js:38
-#: management/static/management/js/management.js:2
+#: management/assets/js/components/element/OptionSet.js:51
 msgid "Copy option set"
 msgstr "Optionenset kopieren"
 
-#: management/assets/js/components/element/OptionSet.js:39
-#: management/static/management/js/management.js:2
+#: management/assets/js/components/element/OptionSet.js:52
 msgid "Add option"
 msgstr "Option hinzufügen"
 
-#: management/assets/js/components/element/OptionSet.js:40
-#: management/static/management/js/management.js:2
+#: management/assets/js/components/element/OptionSet.js:54
 msgid "Unlock option set"
 msgstr "Optionenset entsperren"
 
-#: management/assets/js/components/element/OptionSet.js:40
-#: management/static/management/js/management.js:2
+#: management/assets/js/components/element/OptionSet.js:54
 msgid "Lock option set"
 msgstr "Optionenset sperren"
 
-#: management/assets/js/components/element/OptionSet.js:42
-#: management/static/management/js/management.js:2
+#: management/assets/js/components/element/OptionSet.js:57
 msgid "Export option set"
 msgstr "Optionenset exportieren"
 
-#: management/assets/js/components/element/Page.js:46
-#: management/static/management/js/management.js:2
+#: management/assets/js/components/element/Page.js:60
+#: management/assets/js/constants/elements.js:46
+#: projects/assets/js/project/actions/interviewActions.js:56
+msgid "Page"
+msgstr "Seite"
+
+#: management/assets/js/components/element/Page.js:68
 msgid "View page nested"
 msgstr "Seite verschachtelt anzeigen"
 
-#: management/assets/js/components/element/Page.js:48
-#: management/static/management/js/management.js:2
-msgid "Edit page"
-msgstr "Seite bearbeiten"
-
-#: management/assets/js/components/element/Page.js:49
-#: management/static/management/js/management.js:2
+#: management/assets/js/components/element/Page.js:75
 msgid "Copy page"
 msgstr "Seite kopieren"
 
-#: management/assets/js/components/element/Page.js:50
-#: management/assets/js/components/element/QuestionSet.js:49
-#: management/static/management/js/management.js:2
+#: management/assets/js/components/element/Page.js:77
+#: management/assets/js/components/element/QuestionSet.js:76
 msgid "Add question"
 msgstr "Frage hinzufügen"
 
-#: management/assets/js/components/element/Page.js:50
-#: management/assets/js/components/element/QuestionSet.js:49
-#: management/static/management/js/management.js:2
+#: management/assets/js/components/element/Page.js:77
+#: management/assets/js/components/element/QuestionSet.js:76
 msgid "Add question set"
 msgstr "Fragenset hinzufügen"
 
-#: management/assets/js/components/element/Page.js:52
-#: management/static/management/js/management.js:2
+#: management/assets/js/components/element/Page.js:80
 msgid "Unlock page"
 msgstr "Seite entsperren"
 
-#: management/assets/js/components/element/Page.js:52
-#: management/static/management/js/management.js:2
+#: management/assets/js/components/element/Page.js:80
 msgid "Lock page"
 msgstr "Seite sperren"
 
-#: management/assets/js/components/element/Page.js:54
-#: management/static/management/js/management.js:2
+#: management/assets/js/components/element/Page.js:83
 msgid "Export page"
 msgstr "Seite exportieren"
 
-#: management/assets/js/components/element/Question.js:38
-#: management/static/management/js/management.js:2
-msgid "Edit question"
-msgstr "Frage bearbeiten"
+#: management/assets/js/components/element/Question.js:50
+#: management/assets/js/constants/elements.js:48
+msgid "Question"
+msgstr "Frage"
 
-#: management/assets/js/components/element/Question.js:39
-#: management/static/management/js/management.js:2
-msgid "Copy question"
-msgstr "Frage kopieren"
-
-#: management/assets/js/components/element/Question.js:40
-#: management/static/management/js/management.js:2
-msgid "Unlock question"
-msgstr "Frage entsperren"
-
-#: management/assets/js/components/element/Question.js:40
-#: management/static/management/js/management.js:2
-msgid "Lock question"
-msgstr "Frage sperren"
-
-#: management/assets/js/components/element/Question.js:42
-#: management/static/management/js/management.js:2
-msgid "Export question"
-msgstr "Frage exportieren"
-
-#: management/assets/js/components/element/Question.js:53
-#: management/static/management/js/management.js:2
-#: projects/assets/js/interview/components/main/question/QuestionOptional.js:6
-#: projects/static/projects/js/interview.js:2
+#: management/assets/js/components/element/Question.js:57
+#: projects/assets/js/project/components/areas/interview/main/question/QuestionOptional.js:6
 msgid "This is an optional question."
 msgstr "Diese Frage ist optional."
 
-#: management/assets/js/components/element/Question.js:53
-#: management/static/management/js/management.js:2
+#: management/assets/js/components/element/Question.js:58
 msgid "optional"
 msgstr "Optional"
 
-#: management/assets/js/components/element/Question.js:58
-#: management/static/management/js/management.js:2
+#: management/assets/js/components/element/Question.js:66
 msgid "This question has a default answer."
 msgstr "Für diese Frage gibt es eine Standardantwort."
 
-#: management/assets/js/components/element/Question.js:58
-#: management/static/management/js/management.js:2
+#: management/assets/js/components/element/Question.js:67
 msgid "default"
 msgstr "Standardantwort"
 
-#: management/assets/js/components/element/Question.js:108
-#: management/static/management/js/management.js:2
+#: management/assets/js/components/element/Question.js:75
+msgid "Copy question"
+msgstr "Frage kopieren"
+
+#: management/assets/js/components/element/Question.js:77
+msgid "Unlock question"
+msgstr "Frage entsperren"
+
+#: management/assets/js/components/element/Question.js:77
+msgid "Lock question"
+msgstr "Frage sperren"
+
+#: management/assets/js/components/element/Question.js:80
+msgid "Export question"
+msgstr "Frage exportieren"
+
+#: management/assets/js/components/element/Question.js:130
 msgid "Error: No attribute is set for this question!"
 msgstr "Fehler: Für diese Frage ist kein Attribut gesetzt!"
 
-#: management/assets/js/components/element/Question.js:115
-#: management/static/management/js/management.js:2
+#: management/assets/js/components/element/Question.js:137
 msgid ""
 "Error: The attribute for this question is used several times (in this "
 "catalog)."
@@ -1045,430 +973,379 @@ msgstr ""
 "Fehler: Das Attribut für diese Frage wird mehrfach verwendet (in diesem "
 "Katalog)."
 
-#: management/assets/js/components/element/Question.js:122
-#: management/static/management/js/management.js:2
+#: management/assets/js/components/element/Question.js:144
 msgid "Warning: Some of the language specific fields are not set properly."
 msgstr ""
 "Warnung: Einige der sprachspezifischen Felder sind nicht richtig gesetzt."
 
-#: management/assets/js/components/element/QuestionSet.js:45
-#: management/static/management/js/management.js:2
+#: management/assets/js/components/element/QuestionSet.js:59
+#: management/assets/js/constants/elements.js:47
+msgid "Question set"
+msgstr "Fragenset"
+
+#: management/assets/js/components/element/QuestionSet.js:67
 msgid "View question set nested"
 msgstr "Fragenset verschachtelt anzeigen"
 
-#: management/assets/js/components/element/QuestionSet.js:47
-#: management/static/management/js/management.js:2
+#: management/assets/js/components/element/QuestionSet.js:73
 msgid "Edit question set"
 msgstr "Fragenset bearbeiten"
 
-#: management/assets/js/components/element/QuestionSet.js:48
-#: management/static/management/js/management.js:2
+#: management/assets/js/components/element/QuestionSet.js:74
 msgid "Copy question set"
 msgstr "Fragenset kopieren"
 
-#: management/assets/js/components/element/QuestionSet.js:51
-#: management/static/management/js/management.js:2
+#: management/assets/js/components/element/QuestionSet.js:79
 msgid "Unlock question set"
 msgstr "Fragenset entsperren"
 
-#: management/assets/js/components/element/QuestionSet.js:51
-#: management/static/management/js/management.js:2
+#: management/assets/js/components/element/QuestionSet.js:79
 msgid "Lock question set"
 msgstr "Fragenset sperren"
 
-#: management/assets/js/components/element/QuestionSet.js:53
-#: management/static/management/js/management.js:2
+#: management/assets/js/components/element/QuestionSet.js:82
 msgid "Export question set"
 msgstr "Fragenset exportieren"
 
-#: management/assets/js/components/element/Section.js:40
-#: management/static/management/js/management.js:2
+#: management/assets/js/components/element/Section.js:51
+#: management/assets/js/constants/elements.js:45
+msgid "Section"
+msgstr "Abschnitt"
+
+#: management/assets/js/components/element/Section.js:59
 msgid "View section nested"
 msgstr "Abschnitt verschachtelt anzeigen"
 
-#: management/assets/js/components/element/Section.js:42
-#: management/static/management/js/management.js:2
-msgid "Edit section"
-msgstr "Abschnitt bearbeiten"
-
-#: management/assets/js/components/element/Section.js:43
-#: management/static/management/js/management.js:2
+#: management/assets/js/components/element/Section.js:65
 msgid "Copy section"
 msgstr "Abschnitt kopieren"
 
-#: management/assets/js/components/element/Section.js:44
-#: management/static/management/js/management.js:2
+#: management/assets/js/components/element/Section.js:66
 msgid "Add page"
 msgstr "Seite hinzufügen"
 
-#: management/assets/js/components/element/Section.js:45
-#: management/static/management/js/management.js:2
+#: management/assets/js/components/element/Section.js:69
 msgid "Unlock section"
 msgstr "Abschnitt entsperren"
 
-#: management/assets/js/components/element/Section.js:46
-#: management/static/management/js/management.js:2
+#: management/assets/js/components/element/Section.js:69
 msgid "Lock section"
 msgstr "Abschnitt sperren"
 
-#: management/assets/js/components/element/Section.js:48
-#: management/static/management/js/management.js:2
+#: management/assets/js/components/element/Section.js:74
 msgid "Export section"
 msgstr "Abschnitt exportieren"
 
-#: management/assets/js/components/element/Task.js:37
-#: management/static/management/js/management.js:2
-msgid "Edit task"
-msgstr "Aufgabe bearbeiten"
-
-#: management/assets/js/components/element/Task.js:38
-#: management/static/management/js/management.js:2
+#: management/assets/js/components/element/Task.js:62
 msgid "Copy task"
 msgstr "Aufgabe kopieren"
 
-#: management/assets/js/components/element/Task.js:39
-#: management/static/management/js/management.js:2
+#: management/assets/js/components/element/Task.js:65
 msgid "Make task unavailable"
 msgstr "Aufgabe unverfügbar machen"
 
-#: management/assets/js/components/element/Task.js:40
-#: management/static/management/js/management.js:2
+#: management/assets/js/components/element/Task.js:65
 msgid "Make task available"
 msgstr "Aufgabe verfügbar machen"
 
-#: management/assets/js/components/element/Task.js:46
-#: management/static/management/js/management.js:2
+#: management/assets/js/components/element/Task.js:74
 msgid "Unlock task"
 msgstr "Aufgabe entsperren"
 
-#: management/assets/js/components/element/Task.js:46
-#: management/static/management/js/management.js:2
+#: management/assets/js/components/element/Task.js:74
 msgid "Lock task"
 msgstr "Aufgabe sperren"
 
-#: management/assets/js/components/element/Task.js:48
-#: management/static/management/js/management.js:2
+#: management/assets/js/components/element/Task.js:77
 msgid "Export task"
 msgstr "Aufgabe exportieren"
 
-#: management/assets/js/components/element/View.js:32
-#: management/static/management/js/management.js:2
-msgid "Edit view"
-msgstr "Ansicht bearbeiten"
+#: management/assets/js/components/element/View.js:49
+#: management/assets/js/constants/elements.js:54
+msgid "View"
+msgstr "Ansicht"
 
-#: management/assets/js/components/element/View.js:33
-#: management/static/management/js/management.js:2
+#: management/assets/js/components/element/View.js:57
 msgid "Copy view"
 msgstr "Ansicht kopieren"
 
-#: management/assets/js/components/element/View.js:34
-#: management/static/management/js/management.js:2
+#: management/assets/js/components/element/View.js:60
 msgid "Make view unavailable"
 msgstr "Ansicht unverfügbar machen"
 
-#: management/assets/js/components/element/View.js:35
-#: management/static/management/js/management.js:2
+#: management/assets/js/components/element/View.js:60
 msgid "Make view available"
 msgstr "Ansicht verfügbar machen"
 
-#: management/assets/js/components/element/View.js:41
-#: management/static/management/js/management.js:2
+#: management/assets/js/components/element/View.js:69
 msgid "Unlock view"
 msgstr "Ansicht entsperren"
 
-#: management/assets/js/components/element/View.js:41
-#: management/static/management/js/management.js:2
+#: management/assets/js/components/element/View.js:69
 msgid "Lock view"
 msgstr "Ansicht sperren"
 
-#: management/assets/js/components/element/View.js:43
-#: management/static/management/js/management.js:2
+#: management/assets/js/components/element/View.js:72
 msgid "Export view"
 msgstr "Ansicht exportieren"
 
-#: management/assets/js/components/elements/Attributes.js:26
-#: management/assets/js/components/elements/Pages.js:56
-#: management/assets/js/components/elements/QuestionSets.js:56
-#: management/assets/js/components/elements/Questions.js:57
-#: management/assets/js/components/nested/NestedCatalog.js:75
-#: management/assets/js/components/nested/NestedPage.js:67
+#: management/assets/js/components/elements/Attributes.js:31
+#: management/assets/js/components/elements/Pages.js:75
+#: management/assets/js/components/elements/QuestionSets.js:75
+#: management/assets/js/components/elements/Questions.js:76
+#: management/assets/js/components/nested/NestedCatalog.js:79
+#: management/assets/js/components/nested/NestedPage.js:66
 #: management/assets/js/components/nested/NestedQuestionSet.js:63
-#: management/assets/js/components/nested/NestedSection.js:71
-#: management/assets/js/components/sidebar/ElementsSidebar.js:50
-#: management/static/management/js/management.js:2
+#: management/assets/js/components/nested/NestedSection.js:74
+#: management/assets/js/components/sidebar/ElementsSidebar.js:24
 msgid "Attributes"
 msgstr "Attribute"
 
-#: management/assets/js/components/elements/Attributes.js:33
-#: management/assets/js/components/nested/NestedAttribute.js:32
-#: management/static/management/js/management.js:2
+#: management/assets/js/components/elements/Attributes.js:43
+#: management/assets/js/components/nested/NestedAttribute.js:29
 msgid "Filter attributes"
 msgstr "Attribut filtern"
 
-#: management/assets/js/components/elements/Attributes.js:42
-#: management/assets/js/components/elements/Catalogs.js:51
-#: management/assets/js/components/elements/Conditions.js:43
-#: management/assets/js/components/elements/OptionSets.js:43
-#: management/assets/js/components/elements/Options.js:46
-#: management/assets/js/components/elements/Pages.js:48
-#: management/assets/js/components/elements/QuestionSets.js:48
-#: management/assets/js/components/elements/Questions.js:49
-#: management/assets/js/components/elements/Sections.js:46
-#: management/assets/js/components/elements/Tasks.js:53
-#: management/assets/js/components/elements/Views.js:49
-#: management/static/management/js/management.js:2
+#: management/assets/js/components/elements/Attributes.js:55
+#: management/assets/js/components/elements/Catalogs.js:68
+#: management/assets/js/components/elements/Conditions.js:54
+#: management/assets/js/components/elements/OptionSets.js:54
+#: management/assets/js/components/elements/Options.js:61
+#: management/assets/js/components/elements/Pages.js:63
+#: management/assets/js/components/elements/QuestionSets.js:63
+#: management/assets/js/components/elements/Questions.js:64
+#: management/assets/js/components/elements/Sections.js:61
+#: management/assets/js/components/elements/Tasks.js:69
+#: management/assets/js/components/elements/Views.js:68
 msgid "Filter editors"
 msgstr "Nach Editoren filtern"
 
-#: management/assets/js/components/elements/Attributes.js:42
-#: management/assets/js/components/elements/Catalogs.js:51
-#: management/assets/js/components/elements/Conditions.js:43
-#: management/assets/js/components/elements/OptionSets.js:43
-#: management/assets/js/components/elements/Options.js:46
-#: management/assets/js/components/elements/Pages.js:48
-#: management/assets/js/components/elements/QuestionSets.js:48
-#: management/assets/js/components/elements/Questions.js:49
-#: management/assets/js/components/elements/Sections.js:46
-#: management/assets/js/components/elements/Tasks.js:53
-#: management/assets/js/components/elements/Views.js:49
-#: management/static/management/js/management.js:2
+#: management/assets/js/components/elements/Attributes.js:55
+#: management/assets/js/components/elements/Catalogs.js:68
+#: management/assets/js/components/elements/Conditions.js:54
+#: management/assets/js/components/elements/OptionSets.js:54
+#: management/assets/js/components/elements/Options.js:61
+#: management/assets/js/components/elements/Pages.js:63
+#: management/assets/js/components/elements/QuestionSets.js:63
+#: management/assets/js/components/elements/Questions.js:64
+#: management/assets/js/components/elements/Sections.js:61
+#: management/assets/js/components/elements/Tasks.js:69
+#: management/assets/js/components/elements/Views.js:68
 msgid "All editors"
 msgstr "Alle Editoren"
 
-#: management/assets/js/components/elements/Catalogs.js:30
-#: management/assets/js/components/elements/Catalogs.js:58
-#: management/assets/js/components/nested/NestedCatalog.js:65
-#: management/assets/js/components/sidebar/ElementsSidebar.js:30
-#: management/static/management/js/management.js:2
+#: management/assets/js/components/elements/Catalogs.js:38
+#: management/assets/js/components/elements/Catalogs.js:78
+#: management/assets/js/components/nested/NestedCatalog.js:64
+#: management/assets/js/components/sidebar/ElementsSidebar.js:19
 msgid "Catalogs"
 msgstr "Kataloge"
 
-#: management/assets/js/components/elements/Catalogs.js:37
-#: management/assets/js/components/nested/NestedCatalog.js:50
-#: management/static/management/js/management.js:2
+#: management/assets/js/components/elements/Catalogs.js:50
+#: management/assets/js/components/nested/NestedCatalog.js:52
 msgid "Filter catalogs"
 msgstr "Kataloge filtern"
 
-#: management/assets/js/components/elements/Catalogs.js:57
-#: management/assets/js/components/elements/Options.js:51
-#: management/assets/js/components/elements/Pages.js:53
-#: management/assets/js/components/elements/QuestionSets.js:53
-#: management/assets/js/components/elements/Questions.js:54
-#: management/assets/js/components/elements/Sections.js:51
-#: management/assets/js/components/elements/Tasks.js:59
-#: management/assets/js/components/nested/NestedCatalog.js:64
-#: management/assets/js/components/nested/NestedOptionSet.js:44
-#: management/assets/js/components/nested/NestedPage.js:60
-#: management/assets/js/components/nested/NestedQuestionSet.js:58
-#: management/assets/js/components/nested/NestedSection.js:62
-#: management/static/management/js/management.js:2
-msgid "Show URIs:"
-msgstr "URIs anzeigen:"
+#: management/assets/js/components/elements/Catalogs.js:76
+#: management/assets/js/components/elements/Options.js:68
+#: management/assets/js/components/elements/Pages.js:70
+#: management/assets/js/components/elements/QuestionSets.js:70
+#: management/assets/js/components/elements/Sections.js:68
+#: management/assets/js/components/elements/Tasks.js:77
+#: management/assets/js/components/elements/Views.js:76
+#: management/assets/js/components/nested/NestedCatalog.js:62
+#: management/assets/js/components/nested/NestedOptionSet.js:45
+#: management/assets/js/components/nested/NestedPage.js:58
+#: management/assets/js/components/nested/NestedQuestionSet.js:55
+#: management/assets/js/components/nested/NestedSection.js:60
+msgid "Show URIs"
+msgstr "URIs anzeigen"
 
-#: management/assets/js/components/elements/Conditions.js:34
-#: management/static/management/js/management.js:2
+#: management/assets/js/components/elements/Conditions.js:42
 msgid "Filter conditions"
 msgstr "Bedingungen filtern"
 
-#: management/assets/js/components/elements/OptionSets.js:34
-#: management/assets/js/components/nested/NestedOptionSet.js:36
-#: management/static/management/js/management.js:2
+#: management/assets/js/components/elements/OptionSets.js:42
+#: management/assets/js/components/nested/NestedOptionSet.js:35
 msgid "Filter option sets"
 msgstr "Optionensets filtern"
 
-#: management/assets/js/components/elements/Options.js:30
-#: management/assets/js/components/elements/Options.js:52
-#: management/assets/js/components/nested/NestedOptionSet.js:45
-#: management/assets/js/components/sidebar/ElementsSidebar.js:58
-#: management/static/management/js/management.js:2
+#: management/assets/js/components/elements/Options.js:37
+#: management/assets/js/components/elements/Options.js:70
+#: management/assets/js/components/nested/NestedOptionSet.js:47
+#: management/assets/js/components/sidebar/ElementsSidebar.js:26
+#: projects/assets/js/project/actions/interviewActions.js:123
+#: projects/assets/js/project/components/areas/integrations/IntegrationTable.js:22
 msgid "Options"
 msgstr "Optionen"
 
-#: management/assets/js/components/elements/Options.js:37
-#: management/static/management/js/management.js:2
+#: management/assets/js/components/elements/Options.js:49
 msgid "Filter options"
 msgstr "Option filtern"
 
-#: management/assets/js/components/elements/Pages.js:32
-#: management/assets/js/components/elements/Pages.js:54
-#: management/assets/js/components/nested/NestedCatalog.js:60
-#: management/assets/js/components/nested/NestedCatalog.js:69
-#: management/assets/js/components/nested/NestedPage.js:61
-#: management/assets/js/components/nested/NestedSection.js:58
+#: management/assets/js/components/elements/Pages.js:39
+#: management/assets/js/components/elements/Pages.js:72
+#: management/assets/js/components/nested/NestedCatalog.js:70
+#: management/assets/js/components/nested/NestedCatalog.js:94
 #: management/assets/js/components/nested/NestedSection.js:65
-#: management/assets/js/components/sidebar/ElementsSidebar.js:38
-#: management/static/management/js/management.js:2
+#: management/assets/js/components/nested/NestedSection.js:86
+#: management/assets/js/components/sidebar/ElementsSidebar.js:21
 msgid "Pages"
 msgstr "Seiten"
 
-#: management/assets/js/components/elements/Pages.js:39
+#: management/assets/js/components/elements/Pages.js:51
 #: management/assets/js/components/nested/NestedPage.js:48
-#: management/static/management/js/management.js:2
 msgid "Filter pages"
 msgstr "Seiten filtern"
 
-#: management/assets/js/components/elements/QuestionSets.js:32
-#: management/assets/js/components/elements/QuestionSets.js:54
-#: management/assets/js/components/nested/NestedCatalog.js:61
-#: management/assets/js/components/nested/NestedCatalog.js:71
-#: management/assets/js/components/nested/NestedPage.js:57
-#: management/assets/js/components/nested/NestedPage.js:63
-#: management/assets/js/components/nested/NestedQuestionSet.js:55
-#: management/assets/js/components/nested/NestedQuestionSet.js:59
-#: management/assets/js/components/nested/NestedSection.js:59
-#: management/assets/js/components/nested/NestedSection.js:67
-#: management/assets/js/components/sidebar/ElementsSidebar.js:42
-#: management/static/management/js/management.js:2
+#: management/assets/js/components/elements/QuestionSets.js:39
+#: management/assets/js/components/elements/QuestionSets.js:72
+#: management/assets/js/components/nested/NestedCatalog.js:73
+#: management/assets/js/components/nested/NestedCatalog.js:97
+#: management/assets/js/components/nested/NestedPage.js:60
+#: management/assets/js/components/nested/NestedPage.js:78
+#: management/assets/js/components/nested/NestedQuestionSet.js:57
+#: management/assets/js/components/nested/NestedQuestionSet.js:75
+#: management/assets/js/components/nested/NestedSection.js:68
+#: management/assets/js/components/nested/NestedSection.js:89
+#: management/assets/js/components/sidebar/ElementsSidebar.js:22
 msgid "Question sets"
 msgstr "Fragensets"
 
-#: management/assets/js/components/elements/QuestionSets.js:39
+#: management/assets/js/components/elements/QuestionSets.js:51
 #: management/assets/js/components/nested/NestedQuestionSet.js:46
-#: management/static/management/js/management.js:2
 msgid "Filter question sets"
 msgstr "Fragensets filtern"
 
-#: management/assets/js/components/elements/Questions.js:33
-#: management/assets/js/components/elements/Questions.js:55
-#: management/assets/js/components/nested/NestedCatalog.js:73
-#: management/assets/js/components/nested/NestedPage.js:65
-#: management/assets/js/components/nested/NestedQuestionSet.js:61
-#: management/assets/js/components/nested/NestedSection.js:69
-#: management/assets/js/components/sidebar/ElementsSidebar.js:46
-#: management/static/management/js/management.js:2
+#: management/assets/js/components/elements/Questions.js:40
+#: management/assets/js/components/elements/Questions.js:73
+#: management/assets/js/components/nested/NestedCatalog.js:76
+#: management/assets/js/components/nested/NestedPage.js:63
+#: management/assets/js/components/nested/NestedQuestionSet.js:60
+#: management/assets/js/components/nested/NestedSection.js:71
+#: management/assets/js/components/sidebar/ElementsSidebar.js:23
+#: projects/assets/js/project/components/areas/interview/InterviewOverview.js:139
 msgid "Questions"
 msgstr "Fragen"
 
-#: management/assets/js/components/elements/Questions.js:40
-#: management/static/management/js/management.js:2
+#: management/assets/js/components/elements/Questions.js:52
 msgid "Filter questions"
 msgstr "Fragen filtern"
 
-#: management/assets/js/components/elements/Sections.js:30
-#: management/assets/js/components/elements/Sections.js:52
-#: management/assets/js/components/nested/NestedCatalog.js:59
+#: management/assets/js/components/elements/Questions.js:71
+msgid "Show URIs:"
+msgstr "URIs anzeigen:"
+
+#: management/assets/js/components/elements/Sections.js:37
+#: management/assets/js/components/elements/Sections.js:70
 #: management/assets/js/components/nested/NestedCatalog.js:67
-#: management/assets/js/components/nested/NestedSection.js:63
-#: management/assets/js/components/sidebar/ElementsSidebar.js:34
-#: management/static/management/js/management.js:2
+#: management/assets/js/components/nested/NestedCatalog.js:91
+#: management/assets/js/components/nested/NestedSection.js:62
+#: management/assets/js/components/sidebar/ElementsSidebar.js:20
 msgid "Sections"
 msgstr "Abschnitte"
 
-#: management/assets/js/components/elements/Sections.js:37
-#: management/assets/js/components/nested/NestedSection.js:49
-#: management/static/management/js/management.js:2
+#: management/assets/js/components/elements/Sections.js:49
+#: management/assets/js/components/nested/NestedSection.js:50
 msgid "Filter sections"
 msgstr "Abschnitte filtern"
 
-#: management/assets/js/components/elements/Tasks.js:32
-#: management/assets/js/components/elements/Tasks.js:60
-#: management/assets/js/components/sidebar/ElementsSidebar.js:66
-#: management/static/management/js/management.js:2
+#: management/assets/js/components/elements/Tasks.js:39
+#: management/assets/js/components/elements/Tasks.js:79
+#: management/assets/js/components/sidebar/ElementsSidebar.js:28
+#: projects/assets/js/project/components/areas/Dashboard.js:203
 msgid "Tasks"
 msgstr "Aufgaben"
 
-#: management/assets/js/components/elements/Tasks.js:39
-#: management/static/management/js/management.js:2
+#: management/assets/js/components/elements/Tasks.js:51
 msgid "Filter tasks"
 msgstr "Aufgaben filtern"
 
-#: management/assets/js/components/elements/Views.js:28
-#: management/assets/js/components/sidebar/ElementsSidebar.js:70
-#: management/static/management/js/management.js:2
+#: management/assets/js/components/elements/Views.js:38
+#: management/assets/js/components/elements/Views.js:78
+#: management/assets/js/components/sidebar/ElementsSidebar.js:29
+#: projects/assets/js/project/components/areas/dashboard/SendIssueDropdowns.js:76
 msgid "Views"
 msgstr "Ansichten"
 
-#: management/assets/js/components/elements/Views.js:35
-#: management/static/management/js/management.js:2
+#: management/assets/js/components/elements/Views.js:50
 msgid "Filter views"
 msgstr "Ansichten filtern"
 
-#: management/assets/js/components/import/ImportAggregatedErrorsPanel.js:32
-#: management/assets/js/components/import/common/Errors.js:9
-#: management/static/management/js/management.js:2
-msgid "Errors"
-msgstr "Fehler"
+#: management/assets/js/components/import/Import.js:40
+msgid "Import from"
+msgstr "Importieren aus"
 
-#: management/assets/js/components/import/ImportAggregatedWarningsPanel.js:30
-#: management/assets/js/components/import/common/Warnings.js:8
-#: management/static/management/js/management.js:2
-msgid "Warnings"
-msgstr "Warnungen"
-
-#: management/assets/js/components/import/ImportElement.js:35
-#: management/static/management/js/management.js:2
+#: management/assets/js/components/import/ImportElement.js:40
 msgid "Make unavailable"
 msgstr "Unverfügbar machen"
 
-#: management/assets/js/components/import/ImportElement.js:36
-#: management/static/management/js/management.js:2
+#: management/assets/js/components/import/ImportElement.js:40
 msgid "Make available"
 msgstr "Verfügbar machen"
 
-#: management/assets/js/components/import/ImportSuccessElement.js:15
-#: management/assets/js/components/import/common/ImportSelectCheckbox.js:8
-#: management/static/management/js/management.js:2
+#: management/assets/js/components/import/ImportSuccessElement.js:17
+#: management/assets/js/components/import/common/ImportSelectCheckbox.js:11
 msgid "Changed"
 msgstr "Geändert"
 
-#: management/assets/js/components/import/ImportSuccessElement.js:16
-#: management/static/management/js/management.js:2
+#: management/assets/js/components/import/ImportSuccessElement.js:18
+#: projects/assets/js/project/components/areas/snapshots/SnapshotTable.js:50
 #: projects/assets/js/projects/utils/constants.js:8
-#: projects/static/projects/js/projects.js:2
 msgid "Created"
 msgstr "Erstellt"
 
-#: management/assets/js/components/import/ImportSuccessElement.js:31
-#: management/static/management/js/management.js:2
+#: management/assets/js/components/import/ImportSuccessElement.js:45
 msgid "could not be imported"
 msgstr "konnte nicht importiert werden"
 
-#: management/assets/js/components/import/ImportSuccessElement.js:32
-#: management/static/management/js/management.js:2
+#: management/assets/js/components/import/ImportSuccessElement.js:46
 msgid "but could not be added to parent element"
 msgstr "konnte aber dem übergeordneten Element nicht hinzugefügt werden"
 
-#: management/assets/js/components/import/common/ImportFilters.js:17
-#: management/static/management/js/management.js:2
+#: management/assets/js/components/import/common/Errors.js:9
+#: management/assets/js/components/import/common/ErrorsAggregated.js:28
+msgid "Errors"
+msgstr "Fehler"
+
+#: management/assets/js/components/import/common/ImportFilters.js:19
 #, javascript-format
 msgid "Show only created and changed elements (%s)"
 msgstr "Nur erstellte und geänderte Elemente (%s) anzeigen"
 
-#: management/assets/js/components/import/common/ImportFilters.js:18
-#: management/static/management/js/management.js:2
+#: management/assets/js/components/import/common/ImportFilters.js:20
 #, javascript-format
 msgid "Show only new and changed elements (%s)"
 msgstr "Nur neue und geänderte Elemente anzeigen (%s)"
 
-#: management/assets/js/components/import/common/ImportFilters.js:26
-#: management/static/management/js/management.js:2
+#: management/assets/js/components/import/common/ImportFilters.js:30
 msgid "Filter URI"
 msgstr "Filter URI"
 
-#: management/assets/js/components/import/common/ImportFilters.js:41
-#: management/static/management/js/management.js:2
+#: management/assets/js/components/import/common/ImportFilters.js:51
 msgid "Shown"
 msgstr "Angezeigt"
 
 #: management/assets/js/components/import/common/Key.js:12
-#: management/static/management/js/management.js:2
 msgid "Key"
 msgstr "Schlüssel"
 
 #: management/assets/js/components/import/common/UriPath.js:12
-#: management/static/management/js/management.js:2
 msgid "URI path"
 msgstr "URI Pfad"
 
-#: management/assets/js/components/import/common/UriPrefix.js:12
-#: management/assets/js/components/sidebar/ImportSidebar.js:109
-#: management/assets/js/components/sidebar/ImportSidebar.js:114
-#: management/static/management/js/management.js:2
+#: management/assets/js/components/import/common/UriPrefix.js:15
+#: management/assets/js/components/sidebar/ImportSidebar.js:133
+#: management/assets/js/components/sidebar/ImportSidebar.js:138
 msgid "URI prefix"
 msgstr "URI Prefix"
 
-#: management/assets/js/components/info/AttributeInfo.js:36
-#: management/static/management/js/management.js:2
+#: management/assets/js/components/import/common/Warnings.js:9
+#: management/assets/js/components/import/common/WarningsAggregated.js:26
+msgid "Warnings"
+msgstr "Warnungen"
+
+#: management/assets/js/components/info/AttributeInfo.js:44
 #, javascript-format
 msgid "This attribute is used for <b>%s values</b> in <b>one project</b>."
 msgid_plural ""
@@ -1478,104 +1355,91 @@ msgstr[0] ""
 msgstr[1] ""
 "Dieses Attribut wird für <b>%s Werte</b> in <b>%s Projekten</b> verwendet."
 
-#: management/assets/js/components/info/AttributeInfo.js:43
-#: management/static/management/js/management.js:2
+#: management/assets/js/components/info/AttributeInfo.js:52
 #, javascript-format
 msgid "This attribute has <b>one descendant</b>."
 msgid_plural "This attribute has <b>%s descendants</b>."
 msgstr[0] "Dieses Attribut hat <b>ein untergeordnetes Attribute</b>."
 msgstr[1] "Dieses Attribut hat <b>%s untergeordnete Attribute</b>."
 
-#: management/assets/js/components/info/AttributeInfo.js:59
-#: management/static/management/js/management.js:2
+#: management/assets/js/components/info/AttributeInfo.js:71
 #, javascript-format
 msgid "This attribute is used in <b>one condition</b>."
 msgid_plural "This attribute is used in <b>%s conditions</b>."
 msgstr[0] "Dieses Attribut wird in <b>einer Bedingung</b> verwendet."
 msgstr[1] "Dieses Attribut wird in <b>%s Bedingungen</b> verwendet."
 
-#: management/assets/js/components/info/AttributeInfo.js:74
-#: management/static/management/js/management.js:2
+#: management/assets/js/components/info/AttributeInfo.js:89
 #, javascript-format
 msgid "This attribute is used in <b>one page</b>."
 msgid_plural "This attribute is used in <b>%s pages</b>."
 msgstr[0] "Dieses Attribut wird in <b>einer Seite</b> verwendet."
 msgstr[1] "Dieses Attribut wird in <b>%s Seiten</b> verwendet."
 
-#: management/assets/js/components/info/AttributeInfo.js:89
-#: management/static/management/js/management.js:2
+#: management/assets/js/components/info/AttributeInfo.js:107
 #, javascript-format
 msgid "This attribute is used in <b>one questionset</b>."
 msgid_plural "This attribute is used in <b>%s questionsets</b>."
 msgstr[0] "Dieses Attribut wird in <b>einem Fragenset</b> verwendet."
 msgstr[1] "Dieses Attribut wird in <b>%s Fragensets</b> verwendet."
 
-#: management/assets/js/components/info/AttributeInfo.js:104
-#: management/static/management/js/management.js:2
+#: management/assets/js/components/info/AttributeInfo.js:125
 #, javascript-format
 msgid "This attribute is used in <b>one question</b>."
 msgid_plural "This attribute is used in <b>%s questions</b>."
 msgstr[0] "Dieses Attribut wird in <b>einer Frage</b> verwendet."
 msgstr[1] "Dieses Attribut wird in <b>%s Fragen</b> verwendet."
 
-#: management/assets/js/components/info/AttributeInfo.js:119
-#: management/static/management/js/management.js:2
+#: management/assets/js/components/info/AttributeInfo.js:143
 #, javascript-format
 msgid "This attribute is used in <b>one task</b>."
 msgid_plural "This attribute is used in <b>%s tasks</b>."
 msgstr[0] "Dieses Attribut wird in <b>einer Aufgabe</b> verwendet."
 msgstr[1] "Dieses Attribut wird in <b>%s Aufgaben</b> verwendet."
 
-#: management/assets/js/components/info/CatalogInfo.js:9
-#: management/static/management/js/management.js:2
+#: management/assets/js/components/info/CatalogInfo.js:11
 #, javascript-format
 msgid "This catalog is used in <b>one project</b>."
 msgid_plural "This catalog is used in <b>%s projects</b>."
 msgstr[0] "Dieser Katalog wird in <b>einem Projekt</b> verwendet."
 msgstr[1] "Dieser Katalog wird in <b>%s Projekten</b> verwendet."
 
-#: management/assets/js/components/info/ConditionInfo.js:33
-#: management/static/management/js/management.js:2
+#: management/assets/js/components/info/ConditionInfo.js:41
 #, javascript-format
 msgid "This condition is used for <b>one optionset</b>."
 msgid_plural "This condition is used for <b>%s optionsets</b>."
 msgstr[0] "Diese Bedingung wird für <b>ein Optionenset</b> verwendet."
 msgstr[1] "Diese Bedingung wird für <b>%s Optionensets</b> verwendet."
 
-#: management/assets/js/components/info/ConditionInfo.js:48
-#: management/static/management/js/management.js:2
+#: management/assets/js/components/info/ConditionInfo.js:59
 #, javascript-format
 msgid "This condition is used for <b>one page</b>."
 msgid_plural "This condition is used for <b>%s pages</b>."
 msgstr[0] "Diese Bedingung wird für <b>eine Seite</b> verwendet."
 msgstr[1] "Diese Bedingung wird für <b>%s Seiten</b> verwendet."
 
-#: management/assets/js/components/info/ConditionInfo.js:63
-#: management/static/management/js/management.js:2
+#: management/assets/js/components/info/ConditionInfo.js:77
 #, javascript-format
 msgid "This condition is used for <b>one questionset</b>."
 msgid_plural "This condition is used for <b>%s questionsets</b>."
 msgstr[0] "Diese Bedingung wird für <b>ein Fragenset</b> verwendet."
 msgstr[1] "Diese Bedingung wird für <b>%s Fragensets</b> verwendet."
 
-#: management/assets/js/components/info/ConditionInfo.js:78
-#: management/static/management/js/management.js:2
+#: management/assets/js/components/info/ConditionInfo.js:95
 #, javascript-format
 msgid "This condition is used for <b>one question</b>."
 msgid_plural "This condition is used for <b>%s questions</b>."
 msgstr[0] "Diese Bedingung wird für <b>eine Frage</b> verwendet."
 msgstr[1] "Diese Bedingung wird für <b>%s Fragen</b> verwendet."
 
-#: management/assets/js/components/info/ConditionInfo.js:93
-#: management/static/management/js/management.js:2
+#: management/assets/js/components/info/ConditionInfo.js:113
 #, javascript-format
 msgid "This condition is used for <b>one task</b>."
 msgid_plural "This condition is used for <b>%s tasks</b>."
 msgstr[0] "Diese Bedingung wird für <b>eine Aufgabe</b> verwendet."
 msgstr[1] "Diese Bedingung wird für <b>%s Aufgaben</b> verwendet."
 
-#: management/assets/js/components/info/OptionInfo.js:20
-#: management/static/management/js/management.js:2
+#: management/assets/js/components/info/OptionInfo.js:29
 #, javascript-format
 msgid "This option is used for <b>%s values</b> in <b>one project</b>."
 msgid_plural "This option is used for <b>%s values</b> in <b>%s projects</b>."
@@ -1584,493 +1448,1046 @@ msgstr[0] ""
 msgstr[1] ""
 "Diese Option wird in <b>%s Werten</b> in <b>%s Projekten</b> verwendet."
 
-#: management/assets/js/components/info/OptionInfo.js:26
-#: management/static/management/js/management.js:2
+#: management/assets/js/components/info/OptionInfo.js:37
 #, javascript-format
 msgid "This option is used in <b>one condition</b>."
 msgid_plural "This option is used in <b>%s conditions</b>."
 msgstr[0] "Diese Option wird in <b>einer Bedingung</b> verwendet."
 msgstr[1] "Diese Option wird in <b>%s Bedingungen</b> verwendet."
 
-#: management/assets/js/components/info/OptionSetInfo.js:21
-#: management/static/management/js/management.js:2
+#: management/assets/js/components/info/OptionSetInfo.js:29
 #, javascript-format
 msgid "This option set is used in <b>one question</b>."
 msgid_plural "This option set is used in <b>%s questions</b>."
 msgstr[0] "Dieses Optionset wird in <b>einer Frage</b> verwendet."
 msgstr[1] "Dieses Optionset wird in <b>%s Fragen</b> verwendet."
 
-#: management/assets/js/components/info/PageInfo.js:21
-#: management/static/management/js/management.js:2
+#: management/assets/js/components/info/PageInfo.js:29
 #, javascript-format
 msgid "This page is used in <b>one section</b>."
 msgid_plural "This page is used in <b>%s sections</b>."
 msgstr[0] "Diese Seite wird in <b>einem Abschnitt</b> verwendet."
 msgstr[1] "Diese Seite wird in <b>%s Abschnitten</b> verwendet."
 
-#: management/assets/js/components/info/QuestionInfo.js:24
-#: management/static/management/js/management.js:2
+#: management/assets/js/components/info/QuestionInfo.js:32
 #, javascript-format
 msgid "This question is used in <b>one page</b>."
 msgid_plural "This question is used in <b>%s pages</b>."
 msgstr[0] "Diese Frage wird auf <b>einer Seite</b> verwendet."
 msgstr[1] "Diese Frage wird auf <b>%s Seiten</b> verwendet."
 
-#: management/assets/js/components/info/QuestionInfo.js:39
-#: management/assets/js/components/info/QuestionSetInfo.js:39
-#: management/static/management/js/management.js:2
+#: management/assets/js/components/info/QuestionInfo.js:50
+#: management/assets/js/components/info/QuestionSetInfo.js:50
 #, javascript-format
 msgid "This question set is used in <b>one question set</b>."
 msgid_plural "This question set is used in <b>%s question sets</b>."
 msgstr[0] "Dieses Fragenset wird in <b>einem Fragenset</b> verwendet."
 msgstr[1] "Dieses Fragenset wird in <b>%s Fragensets</b> verwendet."
 
-#: management/assets/js/components/info/QuestionSetInfo.js:24
-#: management/static/management/js/management.js:2
+#: management/assets/js/components/info/QuestionSetInfo.js:32
 #, javascript-format
 msgid "This question set is used in <b>one page</b>."
 msgid_plural "This question set is used in <b>%s pages</b>."
 msgstr[0] "Dieses Fragenset wird auf <b>einer Seite</b> verwendet."
 msgstr[1] "Dieses Fragenset wird auf <b>%s Seiten</b> verwendet."
 
-#: management/assets/js/components/info/SectionInfo.js:21
-#: management/static/management/js/management.js:2
+#: management/assets/js/components/info/SectionInfo.js:29
 #, javascript-format
 msgid "This section is used in <b>one catalog</b>."
 msgid_plural "This section is used in <b>%s catalogs</b>."
 msgstr[0] "Dieser Abschnitt wird in <b>einem Katalog</b> verwendet."
 msgstr[1] "Dieser Abschnitt wird in <b>%s Katalogen</b> verwendet."
 
-#: management/assets/js/components/info/TaskInfo.js:9
-#: management/static/management/js/management.js:2
+#: management/assets/js/components/info/TaskInfo.js:11
 #, javascript-format
 msgid "This task is used in <b>one project</b>."
 msgid_plural "This task is used in <b>%s projects</b>."
 msgstr[0] "Diese Aufgabe wird in <b>einem Projekt</b> verwendet."
 msgstr[1] "Diese Aufgabe wird in <b>%s Projekten</b> verwendet."
 
-#: management/assets/js/components/info/ViewInfo.js:9
-#: management/static/management/js/management.js:2
+#: management/assets/js/components/info/ViewInfo.js:11
 #, javascript-format
 msgid "This view is used in <b>one project</b>."
 msgid_plural "This view is used in <b>%s projects</b>."
 msgstr[0] "Diese Ansicht wird in <b>einem Projekt</b> verwendet."
 msgstr[1] "Diese Ansicht wird in <b>%s Projekten</b> verwendet."
 
-#: management/assets/js/components/main/Import.js:35
-#: management/static/management/js/management.js:2
-msgid "Import"
-msgstr "Import"
-
-#: management/assets/js/components/modals/DeleteAttributeModal.js:7
-#: management/static/management/js/management.js:2
+#: management/assets/js/components/modals/DeleteAttributeModal.js:8
 msgid "Delete attribute"
 msgstr "Attribut entfernen"
 
-#: management/assets/js/components/modals/DeleteAttributeModal.js:9
-#: management/static/management/js/management.js:2
+#: management/assets/js/components/modals/DeleteAttributeModal.js:16
 msgid "You are about to permanently delete the attribute:"
 msgstr "Sie sind dabei dieses Attribut permanent zu entfernen:"
 
-#: management/assets/js/components/modals/DeleteAttributeModal.js:16
-#: management/assets/js/components/modals/DeleteCatalogModal.js:16
-#: management/assets/js/components/modals/DeleteConditionModal.js:16
-#: management/assets/js/components/modals/DeleteOptionModal.js:16
-#: management/assets/js/components/modals/DeleteOptionSetModal.js:16
-#: management/assets/js/components/modals/DeletePageModal.js:16
-#: management/assets/js/components/modals/DeleteQuestionModal.js:16
-#: management/assets/js/components/modals/DeleteQuestionSetModal.js:16
-#: management/assets/js/components/modals/DeleteSectionModal.js:16
-#: management/assets/js/components/modals/DeleteTaskModal.js:16
-#: management/assets/js/components/modals/DeleteViewModal.js:16
-#: management/static/management/js/management.js:2
-#: projects/assets/js/interview/components/main/page/PageHeadDeleteModal.js:21
-#: projects/assets/js/interview/components/main/questionset/QuestionSetRemoveSet.js:29
-#: projects/static/projects/js/interview.js:2
+#: management/assets/js/components/modals/DeleteAttributeModal.js:23
+#: management/assets/js/components/modals/DeleteCatalogModal.js:23
+#: management/assets/js/components/modals/DeleteConditionModal.js:23
+#: management/assets/js/components/modals/DeleteOptionModal.js:23
+#: management/assets/js/components/modals/DeleteOptionSetModal.js:23
+#: management/assets/js/components/modals/DeletePageModal.js:23
+#: management/assets/js/components/modals/DeleteQuestionModal.js:23
+#: management/assets/js/components/modals/DeleteQuestionSetModal.js:23
+#: management/assets/js/components/modals/DeleteSectionModal.js:23
+#: management/assets/js/components/modals/DeleteTaskModal.js:23
+#: management/assets/js/components/modals/DeleteViewModal.js:23
+#: projects/assets/js/project/components/areas/integrations/IntegrationDeleteModal.js:50
+#: projects/assets/js/project/components/areas/interview/main/page/PageHeadDeleteModal.js:27
+#: projects/assets/js/project/components/areas/interview/main/questionset/QuestionSetRemoveSet.js:40
+#: projects/assets/js/project/components/areas/snapshots/SnapshotRollbackModal.js:40
 msgid "This action cannot be undone!"
 msgstr "Diese Aktion kann nicht rückgängig gemacht werden!"
 
-#: management/assets/js/components/modals/DeleteCatalogModal.js:7
-#: management/assets/js/components/modals/DeleteTaskModal.js:7
-#: management/assets/js/components/modals/DeleteViewModal.js:7
-#: management/static/management/js/management.js:2
+#: management/assets/js/components/modals/DeleteCatalogModal.js:8
 msgid "Delete catalog"
 msgstr "Katalog entfernen"
 
-#: management/assets/js/components/modals/DeleteCatalogModal.js:9
-#: management/static/management/js/management.js:2
+#: management/assets/js/components/modals/DeleteCatalogModal.js:16
 msgid "You are about to permanently delete the catalog:"
 msgstr "Sie sind dabei diesen Katalog permanent zu entfernen:"
 
-#: management/assets/js/components/modals/DeleteCatalogModal.js:16
-#: management/static/management/js/management.js:2
+#: management/assets/js/components/modals/DeleteCatalogModal.js:23
 msgid "Those projects will not be usable afterwards."
 msgstr "Diese Projekte werden danach nicht mehr nutzbar sein."
 
-#: management/assets/js/components/modals/DeleteConditionModal.js:7
-#: management/static/management/js/management.js:2
+#: management/assets/js/components/modals/DeleteConditionModal.js:8
 msgid "Delete condition"
 msgstr "Bedingung entfernen"
 
-#: management/assets/js/components/modals/DeleteConditionModal.js:9
-#: management/static/management/js/management.js:2
+#: management/assets/js/components/modals/DeleteConditionModal.js:16
 msgid "You are about to permanently delete the condition:"
 msgstr "Sie sind dabei diese Bedingung permanent zu entfernen:"
 
-#: management/assets/js/components/modals/DeleteOptionModal.js:7
-#: management/static/management/js/management.js:2
+#: management/assets/js/components/modals/DeleteOptionModal.js:8
 msgid "Delete option"
 msgstr "Option entfernen"
 
-#: management/assets/js/components/modals/DeleteOptionModal.js:9
-#: management/static/management/js/management.js:2
+#: management/assets/js/components/modals/DeleteOptionModal.js:16
 msgid "You are about to permanently delete the option:"
 msgstr "Sie sind dabei diese Option permanent zu entfernen:"
 
-#: management/assets/js/components/modals/DeleteOptionSetModal.js:7
-#: management/static/management/js/management.js:2
-msgid "Delete option set"
+#: management/assets/js/components/modals/DeleteOptionSetModal.js:8
+msgid "Delete optionset"
 msgstr "Optionenset entfernen"
 
-#: management/assets/js/components/modals/DeleteOptionSetModal.js:9
-#: management/static/management/js/management.js:2
+#: management/assets/js/components/modals/DeleteOptionSetModal.js:16
 msgid "You are about to permanently delete the option set:"
 msgstr "Sie sind dabei dieses Optionenset permanent zu entfernen:"
 
-#: management/assets/js/components/modals/DeletePageModal.js:7
-#: management/static/management/js/management.js:2
+#: management/assets/js/components/modals/DeletePageModal.js:8
 msgid "Delete page"
 msgstr "Seite entfernen"
 
-#: management/assets/js/components/modals/DeletePageModal.js:9
-#: management/static/management/js/management.js:2
+#: management/assets/js/components/modals/DeletePageModal.js:16
 msgid "You are about to permanently delete the page:"
 msgstr "Sie sind dabei diese Seite permanent zu entfernen:"
 
-#: management/assets/js/components/modals/DeleteQuestionModal.js:7
-#: management/static/management/js/management.js:2
+#: management/assets/js/components/modals/DeleteQuestionModal.js:8
 msgid "Delete question"
 msgstr "Frage entfernen"
 
-#: management/assets/js/components/modals/DeleteQuestionModal.js:9
-#: management/static/management/js/management.js:2
+#: management/assets/js/components/modals/DeleteQuestionModal.js:16
 msgid "You are about to permanently delete the question:"
 msgstr "Sie sind dabei diese Frage permanent zu entfernen:"
 
-#: management/assets/js/components/modals/DeleteQuestionSetModal.js:7
-#: management/static/management/js/management.js:2
-msgid "Delete question set"
+#: management/assets/js/components/modals/DeleteQuestionSetModal.js:8
+msgid "Delete questionset"
 msgstr "Fragenset entfernen"
 
-#: management/assets/js/components/modals/DeleteQuestionSetModal.js:9
-#: management/static/management/js/management.js:2
+#: management/assets/js/components/modals/DeleteQuestionSetModal.js:16
 msgid "You are about to permanently delete the question set:"
 msgstr "Sie sind dabei dieses Fragenset permanent zu entfernen:"
 
-#: management/assets/js/components/modals/DeleteSectionModal.js:7
-#: management/static/management/js/management.js:2
+#: management/assets/js/components/modals/DeleteSectionModal.js:8
 msgid "Delete section"
 msgstr "Abschnitt entfernen"
 
-#: management/assets/js/components/modals/DeleteSectionModal.js:9
-#: management/static/management/js/management.js:2
+#: management/assets/js/components/modals/DeleteSectionModal.js:16
 msgid "You are about to permanently delete the section:"
 msgstr "Sie sind dabei diesen Abschnitt permanent zu entfernen:"
 
-#: management/assets/js/components/modals/DeleteTaskModal.js:9
-#: management/static/management/js/management.js:2
+#: management/assets/js/components/modals/DeleteTaskModal.js:8
+msgid "Delete task"
+msgstr "Aufgabe entfernen"
+
+#: management/assets/js/components/modals/DeleteTaskModal.js:16
 msgid "You are about to permanently delete the task:"
 msgstr "Sie sind dabei diese Aufgabe permanent zu entfernen:"
 
-#: management/assets/js/components/modals/DeleteTaskModal.js:16
-#: management/static/management/js/management.js:2
+#: management/assets/js/components/modals/DeleteTaskModal.js:23
 msgid "The task will be removed from these projects."
 msgstr "Die Aufgabe wird aus diesen Projekten entfernt."
 
-#: management/assets/js/components/modals/DeleteViewModal.js:9
-#: management/static/management/js/management.js:2
+#: management/assets/js/components/modals/DeleteViewModal.js:8
+msgid "Delete view"
+msgstr "Ansicht entfernen"
+
+#: management/assets/js/components/modals/DeleteViewModal.js:16
 msgid "You are about to permanently delete the view:"
 msgstr "Sie sind dabei diese Ansicht permanent zu entfernen:"
 
-#: management/assets/js/components/modals/DeleteViewModal.js:16
-#: management/static/management/js/management.js:2
+#: management/assets/js/components/modals/DeleteViewModal.js:23
 msgid "The view will be removed from these projects."
 msgstr "Die Ansicht wird von diesen Projekten entfernt."
 
-#: management/assets/js/components/nested/NestedCatalog.js:58
-#: management/static/management/js/management.js:2
-msgid "Toggle elements:"
-msgstr "Element ein/ausblenden:"
+#: management/assets/js/components/nested/NestedCatalog.js:89
+#: management/assets/js/components/nested/NestedPage.js:76
+#: management/assets/js/components/nested/NestedQuestionSet.js:73
+#: management/assets/js/components/nested/NestedSection.js:84
+msgid "Toggle elements"
+msgstr "Elemente ein-/ausblenden"
 
-#: management/assets/js/components/nested/NestedPage.js:56
-#: management/assets/js/components/nested/NestedQuestionSet.js:54
-#: management/assets/js/components/nested/NestedSection.js:57
-#: management/static/management/js/management.js:2
-msgid "Show elements:"
-msgstr "Elemente anzeigen:"
+#: management/assets/js/components/sidebar/ElementsSidebar.js:111
+msgid "Management"
+msgstr "Management"
 
-#: management/assets/js/components/sidebar/ElementsSidebar.js:77
-#: management/static/management/js/management.js:2
+#: management/assets/js/components/sidebar/ElementsSidebar.js:136
+#: projects/assets/js/project/actions/exportActions.js:36
+#: projects/assets/js/project/actions/exportActions.js:49
+#: projects/assets/js/project/actions/exportActions.js:67
+#: projects/assets/js/project/components/Sidebar.js:22
+#: projects/assets/js/project/components/areas/Transfer.js:43
+#: projects/assets/js/project/components/areas/Transfer.js:51
+#: projects/assets/js/project/components/areas/Transfer.js:59
+msgid "Export"
+msgstr "Export"
+
+#: management/assets/js/components/sidebar/ElementsSidebar.js:140
 msgid "Export all visible elements."
 msgstr "Exportiert alle sichtbaren Elemente."
 
-#: management/assets/js/components/sidebar/ElementsSidebar.js:130
-#: management/static/management/js/management.js:2
+#: management/assets/js/components/sidebar/ElementsSidebar.js:144
+msgid "Select format ..."
+msgstr "Format auswählen ..."
+
+#: management/assets/js/components/sidebar/ElementsSidebar.js:152
 msgid "Import an RDMO XML file."
 msgstr "Eine RDMO-XML Datei importieren."
 
-#: management/assets/js/components/sidebar/ImportSidebar.js:30
-#: management/static/management/js/management.js:2
+#: management/assets/js/components/sidebar/ElementsSidebar.js:157
+msgid "Choose a file ..."
+msgstr "Datei auswählen ..."
+
+#: management/assets/js/components/sidebar/ImportSidebar.js:36
 msgid "Import successful"
 msgstr "Import erfolgreich"
 
-#: management/assets/js/components/sidebar/ImportSidebar.js:42
-#: management/static/management/js/management.js:2
+#: management/assets/js/components/sidebar/ImportSidebar.js:50
 msgid "Import elements"
 msgstr "Elemente importieren"
 
-#: management/assets/js/components/sidebar/ImportSidebar.js:45
-#: management/static/management/js/management.js:2
+#: management/assets/js/components/sidebar/ImportSidebar.js:55
 #, javascript-format
 msgid "Import one element"
 msgid_plural "Import %s elements"
 msgstr[0] "Ein Element importieren"
 msgstr[1] "%s Elemente importieren"
 
-#: management/assets/js/components/sidebar/ImportSidebar.js:52
-#: management/static/management/js/management.js:2
+#: management/assets/js/components/sidebar/ImportSidebar.js:63
 msgid "Selection"
 msgstr "Auswahl"
 
-#: management/assets/js/components/sidebar/ImportSidebar.js:57
-#: management/static/management/js/management.js:2
+#: management/assets/js/components/sidebar/ImportSidebar.js:70
+#: projects/assets/js/common/components/ImportPreview.js:74
 msgid "Select all"
 msgstr "Alle auswählen"
 
-#: management/assets/js/components/sidebar/ImportSidebar.js:63
-#: management/static/management/js/management.js:2
+#: management/assets/js/components/sidebar/ImportSidebar.js:77
 msgid "Select changed"
 msgstr "Geänderte auswählen"
 
-#: management/assets/js/components/sidebar/ImportSidebar.js:69
-#: management/static/management/js/management.js:2
+#: management/assets/js/components/sidebar/ImportSidebar.js:84
+#: projects/assets/js/common/components/ImportPreview.js:82
 msgid "Deselect all"
 msgstr "Alle abwählen"
 
-#: management/assets/js/components/sidebar/ImportSidebar.js:75
-#: management/static/management/js/management.js:2
+#: management/assets/js/components/sidebar/ImportSidebar.js:91
 msgid "Deselect changed"
 msgstr "Geänderte abwählen"
 
-#: management/assets/js/components/sidebar/ImportSidebar.js:85
-#: management/static/management/js/management.js:2
+#: management/assets/js/components/sidebar/ImportSidebar.js:105
 msgid "Show all"
 msgstr "Alle einblenden"
 
-#: management/assets/js/components/sidebar/ImportSidebar.js:91
-#: management/static/management/js/management.js:2
+#: management/assets/js/components/sidebar/ImportSidebar.js:112
 msgid "Show changes"
 msgstr "Änderungen anzeigen"
 
-#: management/assets/js/components/sidebar/ImportSidebar.js:97
-#: management/static/management/js/management.js:2
+#: management/assets/js/components/sidebar/ImportSidebar.js:119
 msgid "Hide all"
 msgstr "Alle ausblenden"
 
-#: management/assets/js/components/sidebar/ImportSidebar.js:103
-#: management/static/management/js/management.js:2
+#: management/assets/js/components/sidebar/ImportSidebar.js:126
 msgid "Hide changes"
 msgstr "Änderungen ausblenden"
 
-#: management/assets/js/components/sidebar/ImportSidebar.js:125
-#: management/assets/js/components/sidebar/ImportSidebar.js:126
-#: management/static/management/js/management.js:2
+#: management/assets/js/components/sidebar/ImportSidebar.js:151
+#: management/assets/js/components/sidebar/ImportSidebar.js:152
 msgid "Set URI prefix for all elements"
 msgstr "URI-Präfix für alle Elemente festlegen"
 
-#: projects/assets/js/interview/components/main/Breadcrumb.js:17
-#: projects/static/projects/js/interview.js:2
-msgid "My Projects"
-msgstr "Meine Projekte"
+#: management/assets/js/constants/elements.js:53
+msgid "Task"
+msgstr "Aufgabe"
 
-#: projects/assets/js/interview/components/main/Contact.js:26
-#: projects/assets/js/interview/components/main/question/QuestionContact.js:7
-#: projects/static/projects/js/interview.js:2
-msgid "Contact support"
-msgstr "Support kontaktieren"
+#: projects/assets/js/common/actions/rolesActions.js:32
+msgid "Roles"
+msgstr "Rollen"
 
-#: projects/assets/js/interview/components/main/Contact.js:27
-#: projects/static/projects/js/interview.js:2
-msgid "Send message"
-msgstr "Nachricht senden"
+#: projects/assets/js/common/components/CopyProjectModal.js:15
+#: projects/assets/js/common/components/CopyProjectModal.js:18
+#: projects/assets/js/project/components/areas/information/CopyProject.js:17
+#: projects/assets/js/projects/components/Main.js:136
+msgid "Copy project"
+msgstr "Projekt kopieren"
 
-#: projects/assets/js/interview/components/main/Done.js:20
-#: projects/static/projects/js/interview.js:2
-msgid "View answers"
-msgstr "Antworten anzeigen"
+#: projects/assets/js/common/components/ImportPreview.js:16
+msgid "Title of a set."
+msgstr "Der Titel für dieses Set."
 
-#: projects/assets/js/interview/components/main/Done.js:24
-#: projects/assets/js/interview/components/main/Errors.js:33
-#: projects/static/projects/js/interview.js:2
-msgid "Back to project overview"
-msgstr "Zurück zur Projektübersicht"
+#: projects/assets/js/common/components/ImportPreview.js:21
+msgid "Not available in this catalog."
+msgstr "Nicht verfügbar für diesen Katalog."
 
-#: projects/assets/js/interview/components/main/Errors.js:30
-#: projects/assets/js/interview/components/sidebar/Overview.js:63
-#: projects/static/projects/js/interview.js:2
-msgid "Reload page"
-msgstr "Seite neu laden"
+#: projects/assets/js/common/components/ImportPreview.js:65
+#, javascript-format
+msgid "Import from %s"
+msgstr "Importieren aus %s"
 
-#: projects/assets/js/interview/components/main/Search.js:67
-#: projects/static/projects/js/interview.js:2
-msgid "Search for project or snapshot title, or answer text ..."
-msgstr "Suche nach Projekt- oder Snapshot-Titel oder Antworttext ..."
+#: projects/assets/js/common/components/ImportPreview.js:85
+msgid "Cancel"
+msgstr "Abbrechen"
 
-#: projects/assets/js/interview/components/main/Search.js:69
-#: projects/static/projects/js/interview.js:2
-msgid "No answers match your search."
-msgstr "Keine Antworten zu Ihrer Suche."
-
-#: projects/assets/js/interview/components/main/Search.js:71
-#: projects/assets/js/interview/components/main/Search.js:115
-#: projects/assets/js/interview/components/main/widget/SelectInput.js:94
-#: projects/static/projects/js/interview.js:2
-msgid "Loading ..."
-msgstr "Laden ..."
-
-#: projects/assets/js/interview/components/main/Search.js:82
-#: projects/assets/js/interview/components/sidebar/Overview.js:32
-#: projects/static/projects/js/interview.js:2
+#: projects/assets/js/common/components/ImportPreview.js:112
+#: projects/assets/js/project/components/areas/interview/main/Search.js:96
 msgid "Project"
 msgstr "Projekt"
 
-#: projects/assets/js/interview/components/main/Search.js:86
-#: projects/static/projects/js/interview.js:2
+#: projects/assets/js/common/components/ImportPreview.js:118
+#: projects/assets/js/common/components/ImportPreview.js:183
+#: projects/assets/js/project/components/areas/information/ProjectForm.js:211
+#: projects/assets/js/project/components/areas/integrations/IntegrationModal.js:115
+#: projects/assets/js/project/components/areas/snapshots/SnapshotModal.js:68
+msgid "Title"
+msgstr "Titel"
+
+#: projects/assets/js/common/components/ImportPreview.js:127
+#: projects/assets/js/common/components/ImportPreview.js:192
+#: projects/assets/js/project/components/areas/information/ProjectForm.js:221
+#: projects/assets/js/project/components/areas/integrations/IntegrationTable.js:21
+#: projects/assets/js/project/components/areas/snapshots/SnapshotModal.js:77
+#: projects/assets/js/project/components/areas/snapshots/SnapshotTable.js:49
+msgid "Description"
+msgstr "Beschreibung"
+
+#: projects/assets/js/common/components/ImportPreview.js:145
+msgid "There is no project information to import."
+msgstr "Es gibt keine Projektinformationen zum Importieren."
+
+#: projects/assets/js/common/components/ImportPreview.js:153
+#: projects/assets/js/common/components/ImportPreview.js:199
+#: projects/assets/js/project/actions/interviewActions.js:161
+msgid "Values"
+msgstr "Werte"
+
+#: projects/assets/js/common/components/ImportPreview.js:156
+#: projects/assets/js/common/components/ImportPreview.js:202
+msgid "There are no values to import."
+msgstr "Es gibt keine Werte zum Importieren."
+
+#: projects/assets/js/common/components/ImportPreview.js:180
+#, javascript-format
+msgid "Snapshot %s"
+msgstr "Snapshot %s"
+
+#: projects/assets/js/common/components/IssueDate.js:13
+msgid "Start date"
+msgstr "Startdatum"
+
+#: projects/assets/js/common/components/IssueDate.js:14
+msgid "End date"
+msgstr "Enddatum"
+
+#: projects/assets/js/project/actions/exportActions.js:18
+#: projects/assets/js/project/components/areas/Documents.js:79
+msgid "Exports"
+msgstr "Exporte"
+
+#: projects/assets/js/project/actions/importActions.js:19
+#: projects/assets/js/projects/actions/importActions.js:46
+msgid "Imports"
+msgstr "Importe"
+
+#: projects/assets/js/project/actions/integrationActions.js:22
+msgid "Integration providers"
+msgstr "Integrationsanbieter"
+
+#: projects/assets/js/project/actions/interviewActions.js:97
+msgid "Continue"
+msgstr "Fortsetzen"
+
+#: projects/assets/js/project/actions/interviewActions.js:539
+#: projects/assets/js/project/actions/interviewActions.js:561
+msgid "Delete set"
+msgstr "Set entfernen"
+
+#: projects/assets/js/project/actions/interviewActions.js:662
+msgid "Copy set"
+msgstr "Set kopieren"
+
+#: projects/assets/js/project/components/Sidebar.js:21
+#: projects/assets/js/project/components/areas/Transfer.js:42
+msgid "Export / Import"
+msgstr "Export / Import"
+
+#: projects/assets/js/project/components/Sidebar.js:40
+#: projects/assets/js/project/components/areas/Dashboard.js:158
+msgid "Dashboard"
+msgstr "Dashboard"
+
+#: projects/assets/js/project/components/Sidebar.js:44
+msgid "Data management plan"
+msgstr "Datenmanagementplan"
+
+#: projects/assets/js/project/components/Sidebar.js:46
+#: projects/assets/js/project/components/areas/interview/InterviewOverview.js:23
+msgid "Interview"
+msgstr "Interview"
+
+#: projects/assets/js/project/components/Sidebar.js:47
+#: projects/assets/js/project/components/areas/Documents.js:36
+msgid "Documents"
+msgstr "Dokumente"
+
+#: projects/assets/js/project/components/Sidebar.js:48
+#: projects/assets/js/project/components/areas/Snapshots.js:19
+#: projects/assets/js/project/components/areas/documents/SnapshotsDropdown.js:35
+msgid "Snapshots"
+msgstr "Snapshots"
+
+#: projects/assets/js/project/components/Sidebar.js:54
+#: projects/assets/js/project/components/areas/Information.js:19
+msgid "Project information"
+msgstr "Projektinformationen"
+
+#: projects/assets/js/project/components/Sidebar.js:55
+msgid "Membership"
+msgstr "Mitgliedschaft"
+
+#: projects/assets/js/project/components/Sidebar.js:57
+#: projects/assets/js/project/components/areas/Integrations.js:52
+msgid "Integrations"
+msgstr "Integrationen"
+
+#: projects/assets/js/project/components/Sidebar.js:115
+msgid "Back to projects overview"
+msgstr "Zurück zur Projektübersicht"
+
+#: projects/assets/js/project/components/areas/Dashboard.js:97
+msgid "Mark task as not done"
+msgstr "Aufgabe als nicht erledigt markieren"
+
+#: projects/assets/js/project/components/areas/Dashboard.js:97
+msgid "Mark task as done"
+msgstr "Aufgabe als erledigt markieren"
+
+#: projects/assets/js/project/components/areas/Dashboard.js:119
+#: projects/assets/js/project/components/areas/dashboard/IssueModal.js:36
+#: projects/assets/js/project/components/areas/dashboard/SendIssueModal.js:193
+msgid "Send task"
+msgstr "Aufgabe senden"
+
+#: projects/assets/js/project/components/areas/Dashboard.js:135
+#, javascript-format
+msgid "%s external resource"
+msgid_plural "%s external resources"
+msgstr[0] "%s externe Ressource"
+msgstr[1] "%s externe Ressourcen"
+
+#: projects/assets/js/project/components/areas/Dashboard.js:166
+msgid "Create your data management plan"
+msgstr "Erstellen Sie Ihren Datenmanagementplan"
+
+#: projects/assets/js/project/components/areas/Dashboard.js:176
+msgid "Step"
+msgstr "Schritt"
+
+#: projects/assets/js/project/components/areas/Dashboard.js:206
+msgid "Show closed tasks"
+msgstr "Geschlossene Aufgaben anzeigen"
+
+#: projects/assets/js/project/components/areas/Dashboard.js:229
+msgid "Recommendations"
+msgstr "Empfehlungen"
+
+#: projects/assets/js/project/components/areas/Dashboard.js:232
+msgid "Show closed recommendations"
+msgstr "Geschlossene Empfehlungen anzeigen"
+
+#: projects/assets/js/project/components/areas/Dashboard.js:255
+msgid "More actions"
+msgstr "Weitere Aktionen"
+
+#: projects/assets/js/project/components/areas/Documents.js:40
+msgid "Data management plans"
+msgstr "Datenmanagementpläne"
+
+#: projects/assets/js/project/components/areas/Documents.js:56
+msgid "Additional documents"
+msgstr "Weitere Dokumente"
+
+#: projects/assets/js/project/components/areas/Documents.js:60
+msgid "List all questions"
+msgstr "Alle Fragen auflisten"
+
+#: projects/assets/js/project/components/areas/Documents.js:61
+msgid "Overview of all questions. Optionally with help texts."
+msgstr "Übersicht über alle Fragen. Optional mit Hilfetexten."
+
+#: projects/assets/js/project/components/areas/Documents.js:68
+msgid "List all answers"
+msgstr "Alle Antworten auflisten"
+
+#: projects/assets/js/project/components/areas/Documents.js:69
+msgid "Overview of all questions and answers. Optionally with help texts."
+msgstr "Übersicht über alle Fragen und Antworten. Optional mit Hilfetexten."
+
+#: projects/assets/js/project/components/areas/Information.js:32
+msgid "Project hierarchy"
+msgstr "Projekthierarchie"
+
+#: projects/assets/js/project/components/areas/Integrations.js:66
+msgid ""
+"Integrations can be used to send tasks to various external tools. Please "
+"follow the descriptions of the integrations to use them."
+msgstr ""
+"Integrationen können verwendet werden, um Aufgaben an verschiedene externe "
+"Tools zu senden. Bitte folgen Sie den Beschreibungen der Integrationen, um "
+"diese zu nutzen."
+
+#: projects/assets/js/project/components/areas/Memberships.js:20
+msgid "Memberships"
+msgstr "Mitgliedschaften"
+
+#: projects/assets/js/project/components/areas/Memberships.js:24
+#: projects/assets/js/project/components/areas/memberships/MembershipInviteModal.js:55
+msgid "Add member"
+msgstr "Mitglied hinzufügen"
+
+#: projects/assets/js/project/components/areas/Memberships.js:38
+msgid "Invites"
+msgstr "Einladungen"
+
+#: projects/assets/js/project/components/areas/Snapshots.js:23
+#: projects/assets/js/project/components/areas/snapshots/SnapshotModal.js:62
+msgid "Create snapshot"
+msgstr "Snapshot erstellen"
+
+#: projects/assets/js/project/components/areas/Transfer.js:97
+#: projects/assets/js/projects/components/Imports.js:72
+msgid "Upload"
+msgstr "Hochladen"
+
+#: projects/assets/js/project/components/areas/Transfer.js:100
+#: projects/assets/js/projects/components/Imports.js:75
+msgid "Import from a file, which is uploaded from your computer."
+msgstr "Aus einer Datei importieren, die von Ihrem Computer hochgeladen wird."
+
+#: projects/assets/js/project/components/areas/Transfer.js:103
+#: projects/assets/js/projects/components/Imports.js:78
+msgid "Drop or select a file"
+msgstr "Datei hierher ziehen oder auswählen"
+
+#: projects/assets/js/project/components/areas/dashboard/IssueModal.js:23
+msgid "Open"
+msgstr "Offen"
+
+#: projects/assets/js/project/components/areas/dashboard/IssueModal.js:24
+msgid "Closed"
+msgstr "Geschlossen"
+
+#: projects/assets/js/project/components/areas/dashboard/IssueModal.js:25
+msgid "In progress"
+msgstr "In Bearbeitung"
+
+#: projects/assets/js/project/components/areas/dashboard/IssueModal.js:44
+msgid "Status"
+msgstr "Status"
+
+#: projects/assets/js/project/components/areas/dashboard/IssueModal.js:52
+msgid "External resources for this task"
+msgstr "Externe Ressourcen für diese Aufgabe"
+
+#: projects/assets/js/project/components/areas/dashboard/IssueModal.js:71
+msgid "Why is this task shown?"
+msgstr "Warum wird diese Aufgabe angezeigt?"
+
+#: projects/assets/js/project/components/areas/dashboard/IssueModal.js:72
+msgid "This task is shown based on your answers:"
+msgstr "Diese Aufgabe wird aufgrund Ihrer Antworten angezeigt:"
+
+#: projects/assets/js/project/components/areas/dashboard/IssueModal.js:82
+msgid "QUESTION:"
+msgstr "FRAGE:"
+
+#: projects/assets/js/project/components/areas/dashboard/IssueModal.js:94
+msgid "YOUR ANSWER:"
+msgstr "IHRE ANTWORT:"
+
+#: projects/assets/js/project/components/areas/dashboard/IssueModal.js:111
+msgid "Dates"
+msgstr "Daten"
+
+#: projects/assets/js/project/components/areas/dashboard/SendIssueDropdowns.js:18
+msgid "Current"
+msgstr "Aktuell"
+
+#: projects/assets/js/project/components/areas/dashboard/SendIssueDropdowns.js:33
+#: projects/assets/js/project/components/areas/dashboard/SendIssueDropdowns.js:35
+msgid "Attachments"
+msgstr "Anhänge"
+
+#: projects/assets/js/project/components/areas/dashboard/SendIssueDropdowns.js:43
+#: projects/assets/js/project/components/areas/interview/InterviewOverview.js:129
+#: projects/assets/js/project/components/areas/interview/main/page/PageHeadReuseModal.js:52
+msgid "Answers"
+msgstr "Antworten"
+
+#: projects/assets/js/project/components/areas/dashboard/SendIssueDropdowns.js:67
+msgid "Attach the output of \"View answers\"."
+msgstr "Die Ausgabe von \"Antworten anzeigen\" anhängen."
+
+#: projects/assets/js/project/components/areas/dashboard/SendIssueDropdowns.js:106
+msgid "Files"
+msgstr "Dateien"
+
+#: projects/assets/js/project/components/areas/dashboard/SendIssueDropdowns.js:132
+#: projects/assets/js/project/components/areas/interview/main/Search.js:101
+#: projects/assets/js/project/components/areas/snapshots/SnapshotTable.js:48
 msgid "Snapshot"
 msgstr "Snapshot"
 
-#: projects/assets/js/interview/components/main/Search.js:92
-#: projects/assets/js/interview/components/main/Search.js:97
-#: projects/static/projects/js/interview.js:2
-msgid "Tab"
-msgstr "Registerkarte"
+#: projects/assets/js/project/components/areas/dashboard/SendIssueDropdowns.js:165
+#: projects/assets/js/project/components/areas/dashboard/SendIssueDropdowns.js:167
+msgid "Format"
+msgstr "Format"
 
-#: projects/assets/js/interview/components/main/Search.js:111
-#: projects/static/projects/js/interview.js:2
-msgid "Restrict the search to a particular project ..."
-msgstr "Beschränken Sie die Suche auf ein bestimmtes Projekt ..."
+#: projects/assets/js/project/components/areas/dashboard/SendIssueEmail.js:16
+msgid "Recipients"
+msgstr "Empfänger"
 
-#: projects/assets/js/interview/components/main/Search.js:113
-#: projects/static/projects/js/interview.js:2
+#: projects/assets/js/project/components/areas/dashboard/SendIssueEmail.js:46
+msgid "Enter recipients line by line"
+msgstr "Empfänger Zeile für Zeile eingeben"
+
+#: projects/assets/js/project/components/areas/dashboard/SendIssueIntegration.js:49
+#: projects/assets/js/project/components/areas/dashboard/SendIssueIntegration.js:102
+msgid "This task has already been sent using this integration."
+msgstr "Diese Aufgabe wurde bereits über diese Integration gesendet."
+
+#: projects/assets/js/project/components/areas/dashboard/SendIssueIntegration.js:74
+#: projects/assets/js/project/components/areas/integrations/IntegrationTable.js:20
+msgid "Integration"
+msgstr "Integration"
+
+#: projects/assets/js/project/components/areas/dashboard/SendIssueIntegration.js:75
+msgid "Select an integration..."
+msgstr "Integration auswählen ..."
+
+#: projects/assets/js/project/components/areas/dashboard/SendIssueModal.js:83
+msgid "Could not load the subject and message."
+msgstr "Betreff und Nachricht konnten nicht geladen werden."
+
+#: projects/assets/js/project/components/areas/dashboard/SendIssueModal.js:97
+msgid "Sending..."
+msgstr "Senden ..."
+
+#: projects/assets/js/project/components/areas/dashboard/SendIssueModal.js:101
+#: projects/assets/js/project/components/areas/dashboard/SendIssueModal.js:103
+msgid "Send"
+msgstr "Senden"
+
+#: projects/assets/js/project/components/areas/dashboard/SendIssueModal.js:227
+msgid "Subject"
+msgstr "Betreff"
+
+#: projects/assets/js/project/components/areas/dashboard/SendIssueModal.js:237
+msgid "Message"
+msgstr "Nachricht"
+
+#: projects/assets/js/project/components/areas/dashboard/SendIssueModal.js:262
+msgid "Send by mail"
+msgstr "Als E-Mail senden"
+
+#: projects/assets/js/project/components/areas/dashboard/SendIssueModal.js:276
+msgid "Send by integration"
+msgstr "Über Integration senden"
+
+#: projects/assets/js/project/components/areas/documents/DocumentTile.js:14
+msgid "Document image"
+msgstr "Dokumentbild"
+
+#: projects/assets/js/project/components/areas/documents/DownloadButton.js:6
+#: projects/assets/js/project/components/areas/documents/DownloadDropdown.js:7
+msgid "Download"
+msgstr "Herunterladen"
+
+#: projects/assets/js/project/components/areas/documents/HelpTextToggle.js:20
+msgid "Hide help texts"
+msgstr "Hilfetexte ausblenden"
+
+#: projects/assets/js/project/components/areas/documents/HelpTextToggle.js:20
+msgid "Show help texts"
+msgstr "Hilfetexte anzeigen"
+
+#: projects/assets/js/project/components/areas/documents/SnapshotsDropdown.js:12
+msgid "Current data"
+msgstr "Aktuelle Daten"
+
+#: projects/assets/js/project/components/areas/information/ProjectDeleteForm.js:16
+#: projects/assets/js/project/components/areas/information/ProjectDeleteForm.js:23
+#: projects/assets/js/project/components/areas/information/ProjectDeleteModal.js:31
+#: projects/assets/js/project/components/areas/information/ProjectDeleteModal.js:35
+#: projects/assets/js/projects/components/Main.js:138
+msgid "Delete project"
+msgstr "Projekt entfernen"
+
+#: projects/assets/js/project/components/areas/information/ProjectDeleteForm.js:19
+msgid "This action cannot be undone. The project will be permanently removed!"
+msgstr ""
+"Diese Aktion kann nicht rückgängig gemacht werden. Das Projekt wird "
+"dauerhaft gelöscht!"
+
+#: projects/assets/js/project/components/areas/information/ProjectDeleteModal.js:41
+#, javascript-format
+msgid "Are you sure you want to delete the project <b>%s</b>?"
+msgstr "Sind Sie sicher, dass Sie das Projekt <b>%s</b> löschen möchten?"
+
+#: projects/assets/js/project/components/areas/information/ProjectDeleteModal.js:46
+msgid "This action cannot be undone."
+msgstr "Diese Aktion kann nicht rückgängig gemacht werden."
+
+#: projects/assets/js/project/components/areas/information/ProjectForm.js:65
+#, javascript-format
+msgid "You do not have permission to use the original parent project \"%s\"."
+msgstr ""
+"Sie haben keine Berechtigung, das ursprüngliche übergeordnete Projekt \"%s\" "
+"zu verwenden."
+
+#: projects/assets/js/project/components/areas/information/ProjectForm.js:106
+msgid "Catalog help"
+msgstr "Hilfe zum Katalog"
+
+#: projects/assets/js/project/components/areas/information/ProjectForm.js:256
+#: projects/assets/js/projects/components/helper/ProjectFilters.js:108
+msgid "Select catalog"
+msgstr "Katalog auswählen"
+
+#: projects/assets/js/project/components/areas/information/ProjectForm.js:321
+#: projects/assets/js/project/components/areas/information/ProjectForm.js:329
+msgid "Select parent project"
+msgstr "Übergeordnetes Projekt auswählen"
+
+#: projects/assets/js/project/components/areas/information/ProjectForm.js:340
+msgid "Search projects ..."
+msgstr "Projekte durchsuchen ..."
+
+#: projects/assets/js/project/components/areas/information/ProjectForm.js:341
+#: projects/assets/js/project/components/areas/interview/main/Search.js:133
 msgid "No projects matching your search."
 msgstr "Keine Projekte, die Ihrer Suche entsprechen."
 
-#: projects/assets/js/interview/components/main/Search.js:141
-#: projects/static/projects/js/interview.js:2
+#: projects/assets/js/project/components/areas/information/ProjectForm.js:342
+#: projects/assets/js/project/components/areas/interview/main/Search.js:84
+#: projects/assets/js/project/components/areas/interview/main/Search.js:136
+#: projects/assets/js/project/components/areas/interview/main/widget/SelectInput.js:122
+msgid "Loading ..."
+msgstr "Laden ..."
+
+#: projects/assets/js/project/components/areas/information/ProjectVisibilityForm.js:63
+msgid "current"
+msgstr "aktuell"
+
+#: projects/assets/js/project/components/areas/information/ProjectVisibilityForm.js:95
+msgid "Project visibility"
+msgstr "Projektsichtbarkeit"
+
+#: projects/assets/js/project/components/areas/information/ProjectVisibilityForm.js:98
+msgid "Not set"
+msgstr "Nicht gesetzt"
+
+#: projects/assets/js/project/components/areas/information/ProjectVisibilityForm.js:115
+msgid "Select sites"
+msgstr "Seiten auswählen"
+
+#: projects/assets/js/project/components/areas/information/ProjectVisibilityForm.js:130
+msgid "Select groups"
+msgstr "Gruppen auswählen"
+
+#: projects/assets/js/project/components/areas/information/ProjectVisibilityForm.js:150
+msgid "Update visibility"
+msgstr "Sichtbarkeit bearbeiten"
+
+#: projects/assets/js/project/components/areas/information/ProjectVisibilityForm.js:150
+msgid "Make visible"
+msgstr "Sichtbar machen"
+
+#: projects/assets/js/project/components/areas/information/ProjectVisibilityForm.js:164
+msgid "Remove visibility"
+msgstr "Sichtbarkeit entfernen"
+
+#: projects/assets/js/project/components/areas/information/ProjectVisibilityForm.js:181
+#, javascript-format
+msgid "Remove %s"
+msgstr "%s entfernen"
+
+#: projects/assets/js/project/components/areas/information/ProjectVisibilityForm.js:192
+#, javascript-format
+msgid "Make %s visible"
+msgstr "%s sichtbar machen"
+
+#: projects/assets/js/project/components/areas/integrations/IntegrationDeleteModal.js:35
+#: projects/assets/js/project/components/areas/integrations/IntegrationDeleteModal.js:39
+#: projects/assets/js/project/components/areas/integrations/IntegrationTable.js:93
+#: projects/assets/js/project/components/areas/integrations/IntegrationTable.js:94
+msgid "Delete integration"
+msgstr "Integration entfernen"
+
+#: projects/assets/js/project/components/areas/integrations/IntegrationDeleteModal.js:45
+#, javascript-format
+msgid "You are about to permanently delete the <b>%s</b> integration."
+msgstr "Sie sind dabei, die Integration <b>%s</b> permanent zu entfernen."
+
+#: projects/assets/js/project/components/areas/integrations/IntegrationDetailsModal.js:23
+msgid "Configured"
+msgstr "Konfiguriert"
+
+#: projects/assets/js/project/components/areas/integrations/IntegrationDetailsModal.js:23
+msgid "Not configured"
+msgstr "Nicht konfiguriert"
+
+#: projects/assets/js/project/components/areas/integrations/IntegrationDetailsModal.js:35
+msgid "Webhook information"
+msgstr "Webhook-Informationen"
+
+#: projects/assets/js/project/components/areas/integrations/IntegrationDetailsModal.js:40
+msgid "Payload URL"
+msgstr "Payload-URL"
+
+#: projects/assets/js/project/components/areas/integrations/IntegrationModal.js:103
+#: projects/assets/js/project/components/areas/integrations/IntegrationModal.js:106
+#: projects/assets/js/project/components/areas/integrations/IntegrationTable.js:80
+#: projects/assets/js/project/components/areas/integrations/IntegrationTable.js:81
+msgid "Update integration"
+msgstr "Integration bearbeiten"
+
+#: projects/assets/js/project/components/areas/integrations/IntegrationModal.js:103
+#: projects/assets/js/project/components/areas/integrations/IntegrationModal.js:106
+#: projects/assets/js/project/components/areas/integrations/IntegrationsDropdown.js:25
+#: projects/assets/js/project/components/areas/integrations/IntegrationsDropdown.js:28
+msgid "Add integration"
+msgstr "Integration hinzufügen"
+
+#: projects/assets/js/project/components/areas/integrations/IntegrationModal.js:119
+msgid "A title for the integration."
+msgstr "Ein Titel für die Integration."
+
+#: projects/assets/js/project/components/areas/integrations/IntegrationSecretField.js:45
+#: projects/assets/js/project/components/areas/integrations/IntegrationSecretField.js:138
+msgid "Secret is configured"
+msgstr "Geheimnis ist konfiguriert"
+
+#: projects/assets/js/project/components/areas/integrations/IntegrationSecretField.js:51
+#: projects/assets/js/project/components/areas/integrations/IntegrationSecretField.js:52
+msgid "Replace current secret"
+msgstr "Aktuelles Geheimnis ersetzen"
+
+#: projects/assets/js/project/components/areas/integrations/IntegrationSecretField.js:62
+#: projects/assets/js/project/components/areas/integrations/IntegrationSecretField.js:63
+msgid "Remove current secret"
+msgstr "Aktuelles Geheimnis entfernen"
+
+#: projects/assets/js/project/components/areas/integrations/IntegrationSecretField.js:79
+#, javascript-format
+msgid "New %s"
+msgstr "Neues %s"
+
+#: projects/assets/js/project/components/areas/integrations/IntegrationSecretField.js:94
+#: projects/assets/js/project/components/areas/integrations/IntegrationSecretField.js:95
+msgid "Hide secret"
+msgstr "Geheimnis verbergen"
+
+#: projects/assets/js/project/components/areas/integrations/IntegrationSecretField.js:94
+#: projects/assets/js/project/components/areas/integrations/IntegrationSecretField.js:95
+msgid "Show secret"
+msgstr "Geheimnis anzeigen"
+
+#: projects/assets/js/project/components/areas/integrations/IntegrationSecretField.js:104
+#: projects/assets/js/project/components/areas/integrations/IntegrationSecretField.js:105
+#: projects/assets/js/project/components/areas/integrations/IntegrationSecretField.js:144
+#: projects/assets/js/project/components/areas/integrations/IntegrationSecretField.js:145
+msgid "Keep current secret"
+msgstr "Aktuelles Geheimnis beibehalten"
+
+#: projects/assets/js/project/components/areas/integrations/IntegrationSecretField.js:104
+#: projects/assets/js/project/components/areas/integrations/IntegrationSecretField.js:105
+msgid "Clear secret"
+msgstr "Geheimnis leeren"
+
+#: projects/assets/js/project/components/areas/integrations/IntegrationSecretField.js:149
+msgid "Keep secret"
+msgstr "Geheimnis beibehalten"
+
+#: projects/assets/js/project/components/areas/integrations/IntegrationSecretField.js:153
+msgid "The current secret will be removed when the integration is updated."
+msgstr ""
+"Das aktuelle Geheimnis wird entfernt, wenn die Integration aktualisiert wird."
+
+#: projects/assets/js/project/components/areas/integrations/IntegrationTable.js:24
+#: projects/assets/js/projects/utils/constants.js:10
+msgid "Actions"
+msgstr "Aktionen"
+
+#: projects/assets/js/project/components/areas/integrations/IntegrationTable.js:69
+#: projects/assets/js/project/components/areas/integrations/IntegrationTable.js:70
+msgid "View integration"
+msgstr "Integration anzeigen"
+
+#: projects/assets/js/project/components/areas/interview/InterviewDone.js:23
+msgid "To Documents"
+msgstr "Zu den Dokumenten"
+
+#: projects/assets/js/project/components/areas/interview/InterviewDone.js:29
+msgid "Done"
+msgstr "Erledigt"
+
+#: projects/assets/js/project/components/areas/interview/InterviewOverview.js:26
+#: projects/assets/js/project/components/areas/interview/InterviewOverview.js:30
+msgid "Import from parent project"
+msgstr "Aus übergeordnetem Projekt importieren"
+
+#: projects/assets/js/project/components/areas/interview/InterviewOverview.js:33
+#: projects/assets/js/project/components/areas/interview/InterviewOverview.js:37
+msgid "Import from uploaded file"
+msgstr "Aus hochgeladener Datei importieren"
+
+#: projects/assets/js/project/components/areas/interview/InterviewOverview.js:82
+msgid "This section has no pages."
+msgstr "Dieser Abschnitt hat keine Seiten."
+
+#: projects/assets/js/project/components/areas/interview/main/Contact.js:29
+#: projects/assets/js/project/components/areas/interview/main/question/QuestionContact.js:17
+#: projects/assets/js/project/components/areas/interview/main/question/QuestionContact.js:18
+msgid "Contact support"
+msgstr "Support kontaktieren"
+
+#: projects/assets/js/project/components/areas/interview/main/Contact.js:30
+msgid "Send message"
+msgstr "Nachricht senden"
+
+#: projects/assets/js/project/components/areas/interview/main/Search.js:78
+msgid "Search for project or snapshot title, or answer ..."
+msgstr "Suche nach Projekt- oder Snapshot-Titel oder Antwort ..."
+
+#: projects/assets/js/project/components/areas/interview/main/Search.js:81
+msgid "No answers match your search."
+msgstr "Keine Antworten zu Ihrer Suche."
+
+#: projects/assets/js/project/components/areas/interview/main/Search.js:109
+#: projects/assets/js/project/components/areas/interview/main/Search.js:115
+msgid "Tab"
+msgstr "Registerkarte"
+
+#: projects/assets/js/project/components/areas/interview/main/Search.js:130
+msgid "Restrict the search to a particular project ..."
+msgstr "Beschränken Sie die Suche auf ein bestimmtes Projekt ..."
+
+#: projects/assets/js/project/components/areas/interview/main/Search.js:170
 msgid "Include snapshots in the search"
 msgstr "Snapshots in die Suche einbeziehen"
 
-#: projects/assets/js/interview/components/main/page/PageButtons.js:18
-#: projects/assets/js/interview/components/sidebar/Buttons.js:15
-#: projects/static/projects/js/interview.js:2
+#: projects/assets/js/project/components/areas/interview/main/page/PageButtons.js:33
 msgid "Proceed"
 msgstr "Fortfahren"
 
-#: projects/assets/js/interview/components/main/page/PageButtons.js:23
-#: projects/static/projects/js/interview.js:2
+#: projects/assets/js/project/components/areas/interview/main/page/PageButtons.js:41
 msgid "Complete questionnaire"
 msgstr "Fragebogen abschließen"
 
-#: projects/assets/js/interview/components/main/page/PageHead.js:33
-#: projects/assets/js/interview/components/main/page/PageHead.js:175
-#: projects/static/projects/js/interview.js:2
+#: projects/assets/js/project/components/areas/interview/main/page/PageHead.js:40
+#: projects/assets/js/project/components/areas/interview/main/page/PageHead.js:152
 msgid "Copy tab"
 msgstr "Registerkarte kopieren"
 
-#: projects/assets/js/interview/components/main/page/PageHead.js:34
-#: projects/static/projects/js/interview.js:2
+#: projects/assets/js/project/components/areas/interview/main/page/PageHead.js:41
 msgid "Add tab"
 msgstr "Registerkarte hinzufügen"
 
-#: projects/assets/js/interview/components/main/page/PageHead.js:35
-#: projects/static/projects/js/interview.js:2
+#: projects/assets/js/project/components/areas/interview/main/page/PageHead.js:42
 msgid "Edit tab"
 msgstr "Registerkarte bearbeiten"
 
-#: projects/assets/js/interview/components/main/page/PageHead.js:36
-#: projects/assets/js/interview/components/main/page/PageHeadFormModal.js:87
-#: projects/assets/js/interview/components/main/question/QuestionReuseValues.js:80
-#: projects/static/projects/js/interview.js:2
+#: projects/assets/js/project/components/areas/interview/main/page/PageHead.js:43
+#: projects/assets/js/project/components/areas/interview/main/page/PageHeadFormModal.js:82
+#: projects/assets/js/project/components/areas/interview/main/question/QuestionReuseValues.js:14
 msgid "Reuse answers"
 msgstr "Antworten wiederverwenden"
 
-#: projects/assets/js/interview/components/main/page/PageHead.js:37
-#: projects/static/projects/js/interview.js:2
+#: projects/assets/js/project/components/areas/interview/main/page/PageHead.js:44
 msgid "Remove tab"
 msgstr "Registerkarte entfernen"
 
-#: projects/assets/js/interview/components/main/page/PageHead.js:165
-#: projects/static/projects/js/interview.js:2
+#: projects/assets/js/project/components/areas/interview/main/page/PageHead.js:142
 msgid "Create tab"
 msgstr "Registerkarte erstellen"
 
-#: projects/assets/js/interview/components/main/page/PageHead.js:186
-#: projects/static/projects/js/interview.js:2
+#: projects/assets/js/project/components/areas/interview/main/page/PageHead.js:163
 msgid "Update tab"
 msgstr "Registerkarte aktualisieren"
 
-#: projects/assets/js/interview/components/main/page/PageHead.js:187
-#: projects/static/projects/js/interview.js:2
+#: projects/assets/js/project/components/areas/interview/main/page/PageHead.js:164
 msgid "Update"
 msgstr "Aktualisieren"
 
-#: projects/assets/js/interview/components/main/page/PageHeadDeleteModal.js:8
-#: projects/static/projects/js/interview.js:2
+#: projects/assets/js/project/components/areas/interview/main/page/PageHeadDeleteModal.js:10
 msgid "Delete tab"
 msgstr "Registerkarte entfernen"
 
-#: projects/assets/js/interview/components/main/page/PageHeadDeleteModal.js:14
-#: projects/static/projects/js/interview.js:2
+#: projects/assets/js/project/components/areas/interview/main/page/PageHeadDeleteModal.js:20
 #, javascript-format
 msgid "You are about to permanently delete the tab named: <strong>%s</strong>"
 msgstr ""
 "Sie sind im Begriff, die Registerkarte <strong>%s</strong> dauerhaft zu "
 "löschen"
 
-#: projects/assets/js/interview/components/main/page/PageHeadDeleteModal.js:17
-#: projects/static/projects/js/interview.js:2
+#: projects/assets/js/project/components/areas/interview/main/page/PageHeadDeleteModal.js:23
 msgid "You are about to permanently delete this tab."
 msgstr "Sie sind dabei diese Registerkarte permanent zu entfernen."
 
-#: projects/assets/js/interview/components/main/page/PageHeadDeleteModal.js:20
-#: projects/static/projects/js/interview.js:2
+#: projects/assets/js/project/components/areas/interview/main/page/PageHeadDeleteModal.js:26
 msgid ""
 "This includes all given answers for this tab on all pages, not just this one."
 msgstr ""
 "Dies gilt für alle Antworten, die für diese Registerkarte auf allen Seiten "
 "gegeben werden, nicht nur auf dieser Seite."
 
-#: projects/assets/js/interview/components/main/page/PageHeadFormModal.js:59
-#: projects/static/projects/js/interview.js:2
+#: projects/assets/js/project/components/areas/interview/main/page/PageHeadFormModal.js:65
 msgid "You can add a new tab using the create button."
 msgstr ""
 "Sie können eine neue Registerkarte über die Schaltfläche „Erstellen“ "
 "hinzufügen."
 
-#: projects/assets/js/interview/components/main/page/PageHeadFormModal.js:65
+#: projects/assets/js/project/components/areas/interview/main/page/PageHeadFormModal.js:70
+#: projects/assets/js/project/components/areas/memberships/MembershipTable.js:44
 #: projects/assets/js/projects/utils/constants.js:4
-#: projects/static/projects/js/interview.js:2
-#: projects/static/projects/js/projects.js:2
 msgid "Name"
 msgstr "Name"
 
-#: projects/assets/js/interview/components/main/page/PageHeadFormModal.js:81
-#: projects/static/projects/js/interview.js:2
+#: projects/assets/js/project/components/areas/interview/main/page/PageHeadFormModal.js:71
 msgid "Please give the tab a meaningful name."
 msgstr "Bitte geben Sie der Registerkarte einen aussagekräftigen Namen."
 
-#: projects/assets/js/interview/components/main/page/PageHeadFormModal.js:93
-#: projects/static/projects/js/interview.js:2
+#: projects/assets/js/project/components/areas/interview/main/page/PageHeadFormModal.js:90
 msgid ""
 "You can populate this tab with answers from a similar tab in any project you "
 "are allowed to access."
@@ -2079,23 +2496,21 @@ msgstr ""
 "Registerkarte in einem beliebigen Projekt, auf das Sie Zugriff haben, "
 "auffüllen."
 
-#: projects/assets/js/interview/components/main/page/PageHeadReuseModal.js:43
-#: projects/static/projects/js/interview.js:2
+#: projects/assets/js/project/components/areas/interview/main/page/PageHeadReuseModal.js:23
+#: projects/assets/js/project/components/areas/interview/main/question/QuestionReuseValue.js:31
+#: projects/assets/js/project/components/areas/interview/main/question/QuestionReuseValues.js:44
+msgid "No answer to reuse selected."
+msgstr "Keine Antwort zur Wiederverwendung ausgewählt."
+
+#: projects/assets/js/project/components/areas/interview/main/page/PageHeadReuseModal.js:44
 msgid "Reuse tab"
 msgstr "Registerkarte wiederverwenden"
 
-#: projects/assets/js/interview/components/main/page/PageHeadReuseModal.js:43
-#: projects/static/projects/js/interview.js:2
+#: projects/assets/js/project/components/areas/interview/main/page/PageHeadReuseModal.js:46
 msgid "Reuse"
 msgstr "Wiederverwenden"
 
-#: projects/assets/js/interview/components/main/page/PageHeadReuseModal.js:48
-#: projects/static/projects/js/interview.js:2
-msgid "Answers"
-msgstr "Antworten"
-
-#: projects/assets/js/interview/components/main/page/PageHeadReuseModal.js:54
-#: projects/static/projects/js/interview.js:2
+#: projects/assets/js/project/components/areas/interview/main/page/PageHeadReuseModal.js:62
 msgid ""
 "You can populate this tab with answers from a similar tab in any project you "
 "have access to. This only affects questions that don't already have an "
@@ -2105,38 +2520,31 @@ msgstr ""
 "Registerkarte in einem beliebigen Projekt, auf das Sie Zugriff haben, "
 "auffüllen. Dies betrifft nur Fragen, für die es noch keine Antwort gibt."
 
-#: projects/assets/js/interview/components/main/question/QuestionAddValue.js:21
-#: projects/static/projects/js/interview.js:2
+#: projects/assets/js/project/components/areas/interview/main/question/QuestionAddValue.js:14
 msgid "Add answer"
 msgstr "Antwort hinzufügen"
 
-#: projects/assets/js/interview/components/main/question/QuestionCopyValue.js:13
-#: projects/assets/js/interview/components/main/question/QuestionCopyValue.js:14
-#: projects/assets/js/interview/components/main/question/QuestionCopyValues.js:10
-#: projects/assets/js/interview/components/main/question/QuestionCopyValues.js:11
-#: projects/static/projects/js/interview.js:2
+#: projects/assets/js/project/components/areas/interview/main/question/QuestionCopyValue.js:14
+#: projects/assets/js/project/components/areas/interview/main/question/QuestionCopyValues.js:18
+#: projects/assets/js/project/components/areas/interview/main/question/QuestionCopyValues.js:19
 msgid "Apply this answer to all tabs where this question is empty"
 msgstr ""
 "Wenden Sie diese Antwort auf alle Tabs an, bei denen diese Frage leer ist"
 
-#: projects/assets/js/interview/components/main/question/QuestionCopyValues.js:16
-#: projects/static/projects/js/interview.js:2
+#: projects/assets/js/project/components/areas/interview/main/question/QuestionCopyValues.js:32
 msgid "Apply to all"
 msgstr "Auf alle anwenden"
 
-#: projects/assets/js/interview/components/main/question/QuestionDefault.js:8
-#: projects/static/projects/js/interview.js:2
+#: projects/assets/js/project/components/areas/interview/main/question/QuestionDefault.js:8
 msgid "This is a default answer that can be customized."
 msgstr "Dies ist eine Standardantwort, die angepasst werden kann."
 
-#: projects/assets/js/interview/components/main/question/QuestionEraseValue.js:11
-#: projects/assets/js/interview/components/main/question/QuestionEraseValues.js:11
-#: projects/static/projects/js/interview.js:2
+#: projects/assets/js/project/components/areas/interview/main/question/QuestionEraseValue.js:14
+#: projects/assets/js/project/components/areas/interview/main/question/QuestionEraseValues.js:13
 msgid "Erase input"
 msgstr "Eingabe löschen"
 
-#: projects/assets/js/interview/components/main/question/QuestionError.js:8
-#: projects/static/projects/js/interview.js:2
+#: projects/assets/js/project/components/areas/interview/main/question/QuestionError.js:10
 msgid ""
 "This field could not be saved, since somebody else did so while you were "
 "editing. You will need to reload the page to make changes, but your input "
@@ -2146,13 +2554,11 @@ msgstr ""
 "hat, während Sie es bearbeitet haben. Sie müssen die Seite neu laden, um "
 "Änderungen vorzunehmen, aber Ihre Eingaben werden dabei überschrieben."
 
-#: projects/assets/js/interview/components/main/question/QuestionError.js:11
-#: projects/static/projects/js/interview.js:2
+#: projects/assets/js/project/components/areas/interview/main/question/QuestionError.js:13
 msgid "You reached the file quota for this project."
 msgstr "Sie haben das Upload-Limit für dieses Projekt erreicht."
 
-#: projects/assets/js/interview/components/main/question/QuestionError.js:17
-#: projects/static/projects/js/interview.js:2
+#: projects/assets/js/project/components/areas/interview/main/question/QuestionError.js:19
 msgid ""
 "This field could not be saved, since somebody else removed it while you were "
 "editing. You will need to reload the page to proceed, but your input will be "
@@ -2162,49 +2568,49 @@ msgstr ""
 "von jemand anderem entfernt wurde. Sie müssen die Seite neu laden, um "
 "fortzufahren, aber Ihre Eingaben gehen dabei verloren."
 
-#: projects/assets/js/interview/components/main/question/QuestionError.js:23
-#: projects/static/projects/js/interview.js:2
-msgid "An unknown error occurred, please contact support"
-msgstr ""
-"Ein unbekannter Fehler ist aufgetreten, bitte kontaktieren Sie den Support"
+#: projects/assets/js/project/components/areas/interview/main/question/QuestionHelpToggle.js:22
+msgid "Hide help"
+msgstr "Hilfe ausblenden"
 
-#: projects/assets/js/interview/components/main/question/QuestionOptional.js:7
-#: projects/static/projects/js/interview.js:2
+#: projects/assets/js/project/components/areas/interview/main/question/QuestionHelpToggle.js:22
+msgid "Show help"
+msgstr "Hilfe anzeigen"
+
+#: projects/assets/js/project/components/areas/interview/main/question/QuestionHelpToggle.js:27
+msgid "Help"
+msgstr "Hilfe"
+
+#: projects/assets/js/project/components/areas/interview/main/question/QuestionOptional.js:7
 msgid "Optional"
 msgstr "Optional"
 
-#: projects/assets/js/interview/components/main/question/QuestionRemoveValue.js:7
-#: projects/static/projects/js/interview.js:2
+#: projects/assets/js/project/components/areas/interview/main/question/QuestionRemoveValue.js:17
+#: projects/assets/js/project/components/areas/interview/main/question/QuestionRemoveValue.js:18
 msgid "Remove answer"
 msgstr "Antwort entfernen"
 
-#: projects/assets/js/interview/components/main/question/QuestionReuseValue.js:57
-#: projects/static/projects/js/interview.js:2
-msgid "Append"
-msgstr "Anfügen"
-
-#: projects/assets/js/interview/components/main/question/QuestionReuseValue.js:62
-#: projects/assets/js/interview/components/main/question/QuestionReuseValues.js:85
-#: projects/static/projects/js/interview.js:2
-msgid "Replace"
-msgstr "Ersetzen"
-
-#: projects/assets/js/interview/components/main/question/QuestionReuseValue.js:68
-#: projects/assets/js/interview/components/main/question/QuestionReuseValue.js:72
-#: projects/assets/js/interview/components/main/question/QuestionReuseValues.js:85
-#: projects/static/projects/js/interview.js:2
+#: projects/assets/js/project/components/areas/interview/main/question/QuestionReuseValue.js:58
+#: projects/assets/js/project/components/areas/interview/main/question/QuestionReuseValue.js:87
+#: projects/assets/js/project/components/areas/interview/main/question/QuestionReuseValues.js:98
 msgid "Reuse answer"
 msgstr "Antwort wiederverwenden"
 
-#: projects/assets/js/interview/components/main/question/QuestionReuseValue.js:76
-#: projects/assets/js/interview/components/main/question/QuestionReuseValues.js:90
-#: projects/static/projects/js/interview.js:2
+#: projects/assets/js/project/components/areas/interview/main/question/QuestionReuseValue.js:65
+msgid "Append"
+msgstr "Anfügen"
+
+#: projects/assets/js/project/components/areas/interview/main/question/QuestionReuseValue.js:70
+#: projects/assets/js/project/components/areas/interview/main/question/QuestionReuseValues.js:98
+msgid "Replace"
+msgstr "Ersetzen"
+
+#: projects/assets/js/project/components/areas/interview/main/question/QuestionReuseValue.js:94
+#: projects/assets/js/project/components/areas/interview/main/question/QuestionReuseValues.js:102
 msgid "Answer"
 msgstr "Antwort"
 
-#: projects/assets/js/interview/components/main/question/QuestionReuseValue.js:88
-#: projects/assets/js/interview/components/main/question/QuestionReuseValues.js:103
-#: projects/static/projects/js/interview.js:2
+#: projects/assets/js/project/components/areas/interview/main/question/QuestionReuseValue.js:111
+#: projects/assets/js/project/components/areas/interview/main/question/QuestionReuseValues.js:120
 msgid ""
 "You can reuse an answer from a similar question in any project you have "
 "access to."
@@ -2212,349 +2618,453 @@ msgstr ""
 "Sie können eine Antwort auf eine ähnliche Frage in jedem Projekt, zu dem Sie "
 "Zugang haben, wiederverwenden."
 
-#: projects/assets/js/interview/components/main/questionset/QuestionSetCopySet.js:31
-#: projects/static/projects/js/interview.js:2
+#: projects/assets/js/project/components/areas/interview/main/questionset/QuestionSetCopySet.js:16
+#: projects/assets/js/project/components/areas/interview/main/questionset/QuestionSetCopySet.js:41
 msgid "Copy block"
 msgstr "Block kopieren"
 
-#: projects/assets/js/interview/components/main/questionset/QuestionSetRemoveSet.js:25
-#: projects/static/projects/js/interview.js:2
+#: projects/assets/js/project/components/areas/interview/main/questionset/QuestionSetRemoveSet.js:15
+#: projects/assets/js/project/components/areas/interview/main/questionset/QuestionSetRemoveSet.js:36
 msgid "Remove block"
 msgstr "Block entfernen"
 
-#: projects/assets/js/interview/components/main/questionset/QuestionSetRemoveSet.js:28
-#: projects/static/projects/js/interview.js:2
+#: projects/assets/js/project/components/areas/interview/main/questionset/QuestionSetRemoveSet.js:39
 msgid "You are about to permanently remove this block."
 msgstr "Sie sind dabei diesen Block permanent zu entfernen."
 
-#: projects/assets/js/interview/components/main/widget/FileInput.js:29
-#: projects/static/projects/js/interview.js:2
+#: projects/assets/js/project/components/areas/interview/main/widget/FileInput.js:27
 msgid "Current file:"
 msgstr "Aktuelle Datei:"
 
-#: projects/assets/js/interview/components/main/widget/FileInput.js:35
-#: projects/static/projects/js/interview.js:2
+#: projects/assets/js/project/components/areas/interview/main/widget/FileInput.js:34
 msgid "No file stored."
 msgstr "Keine Datei gespeichert."
 
-#: projects/assets/js/interview/components/main/widget/FileInput.js:48
-#: projects/static/projects/js/interview.js:2
-msgid "Drop the files here ..."
-msgstr "Legen Sie die Datei hier ab ..."
-
-#: projects/assets/js/interview/components/main/widget/FileInput.js:50
-#: projects/static/projects/js/interview.js:2
-msgid "Drag 'n drop some files here, or click to select files."
-msgstr ""
-"Ziehen Sie einige Dateien hierher, oder klicken Sie, um Dateien auszuwählen."
-
-#: projects/assets/js/interview/components/main/widget/RadioInput.js:68
-#: projects/static/projects/js/interview.js:2
+#: projects/assets/js/project/components/areas/interview/main/widget/RadioInput.js:68
 msgid "No options are available."
 msgstr "Es sind keine Optionen verfügbar."
 
-#: projects/assets/js/interview/components/main/widget/SelectInput.js:90
-#: projects/static/projects/js/interview.js:2
+#: projects/assets/js/project/components/areas/interview/main/widget/SelectInput.js:119
 msgid "Select ..."
 msgstr "Auswählen ..."
 
-#: projects/assets/js/interview/components/main/widget/SelectInput.js:93
-#: projects/static/projects/js/interview.js:2
+#: projects/assets/js/project/components/areas/interview/main/widget/SelectInput.js:121
 msgid "No options found"
 msgstr "Keine Optionen gefunden"
 
-#: projects/assets/js/interview/components/main/widget/YesNoInput.js:40
-#: projects/static/projects/js/interview.js:2
+#: projects/assets/js/project/components/areas/interview/main/widget/SelectInput.js:148
+#, javascript-format
+msgid "Create \"%s\""
+msgstr "\"%s\" erstellen"
+
+#: projects/assets/js/project/components/areas/interview/main/widget/YesNoInput.js:50
 msgid "Yes"
 msgstr "Ja"
 
-#: projects/assets/js/interview/components/main/widget/YesNoInput.js:52
-#: projects/static/projects/js/interview.js:2
+#: projects/assets/js/project/components/areas/interview/main/widget/YesNoInput.js:69
 msgid "No"
 msgstr "Nein"
 
-#: projects/assets/js/interview/components/main/widget/common/AdditionalTextInput.js:11
-#: projects/assets/js/interview/components/main/widget/common/AdditionalTextareaInput.js:11
-#: projects/static/projects/js/interview.js:2
+#: projects/assets/js/project/components/areas/interview/main/widget/common/AdditionalTextInput.js:11
+#: projects/assets/js/project/components/areas/interview/main/widget/common/AdditionalTextareaInput.js:11
 msgid "Additional input"
 msgstr "Zusätzliche Eingabe"
 
-#: projects/assets/js/interview/components/main/widget/common/Unit.js:21
-#: projects/static/projects/js/interview.js:2
+#: projects/assets/js/project/components/areas/interview/main/widget/common/Unit.js:21
 msgid "The unit for this answer."
 msgstr "Die Einheit für diese Antwort."
 
-#: projects/assets/js/interview/components/sidebar/Navigation.js:12
-#: projects/static/projects/js/interview.js:2
+#: projects/assets/js/project/components/areas/interview/sidebar/BackLink.js:7
+msgid "Navigate to back to overview"
+msgstr "Zurück zur Übersicht navigieren"
+
+#: projects/assets/js/project/components/areas/interview/sidebar/BackLink.js:8
+msgid "Back to overview"
+msgstr "Zurück zur Übersicht"
+
+#: projects/assets/js/project/components/areas/interview/sidebar/ManagementButton.js:11
+msgid "Hide management panels"
+msgstr "Management-Panels ausblenden"
+
+#: projects/assets/js/project/components/areas/interview/sidebar/ManagementButton.js:11
+msgid "Show management panels"
+msgstr "Management-Panels anzeigen"
+
+#: projects/assets/js/project/components/areas/interview/sidebar/Navigation.js:15
 msgid "Navigation"
 msgstr "Navigation"
 
-#: projects/assets/js/interview/components/sidebar/NavigationLink.js:6
-#: projects/static/projects/js/interview.js:2
+#: projects/assets/js/project/components/areas/interview/sidebar/NavigationLink.js:10
 #, javascript-format
 msgid "(%s of %s)"
 msgstr "(%s von %s)"
 
-#: projects/assets/js/interview/components/sidebar/NavigationLink.js:18
-#: projects/static/projects/js/interview.js:2
+#: projects/assets/js/project/components/areas/interview/sidebar/NavigationLink.js:18
 msgid "Complete"
 msgstr "Vollständig"
 
-#: projects/assets/js/interview/components/sidebar/Overview.js:26
-#: projects/static/projects/js/interview.js:2
-msgid "Overview"
-msgstr "Übersicht"
-
-#: projects/assets/js/interview/components/sidebar/Overview.js:44
-#: projects/static/projects/js/interview.js:2
-msgid "Hide management panels"
-msgstr "Management-Panels ausblenden"
-
-#: projects/assets/js/interview/components/sidebar/Overview.js:44
-#: projects/static/projects/js/interview.js:2
-msgid "Show management panels"
-msgstr "Management-Panels anzeigen"
-
-#: projects/assets/js/interview/components/sidebar/Overview.js:54
-#: projects/static/projects/js/interview.js:2
-msgid "You don't have write access to this project."
-msgstr "Sie haben keinen Schreibzugriff auf dieses Projekt."
-
-#: projects/assets/js/interview/components/sidebar/Overview.js:55
-#: projects/static/projects/js/interview.js:2
-msgid "read only"
-msgstr "nur lesen"
-
-#: projects/assets/js/interview/components/sidebar/Overview.js:66
-#: projects/static/projects/js/interview.js:2
-msgid "Back to my projects"
-msgstr "Zurück zu meinen Projekten"
-
-#: projects/assets/js/interview/components/sidebar/Progress.js:10
-#: projects/assets/js/projects/components/main/Projects.js:39
-#: projects/static/projects/js/interview.js:2
-#: projects/static/projects/js/projects.js:2
+#: projects/assets/js/project/components/areas/interview/sidebar/Progress.js:14
+#: projects/assets/js/project/components/areas/memberships/MembershipTable.js:65
+#: projects/assets/js/projects/components/Main.js:122
 #, javascript-format
 msgid "%s of %s"
 msgstr "%s von %s"
 
-#: projects/assets/js/interview/components/sidebar/Progress.js:14
+#: projects/assets/js/project/components/areas/interview/sidebar/Progress.js:18
 #: projects/assets/js/projects/utils/constants.js:7
-#: projects/static/projects/js/interview.js:2
-#: projects/static/projects/js/projects.js:2
 msgid "Progress"
 msgstr "Fortschritt"
 
-#: projects/assets/js/interview/constants/management.js:2
-#: projects/static/projects/js/interview.js:2
+#: projects/assets/js/project/components/areas/memberships/MembershipDeleteModal.js:22
+msgid "Leave project"
+msgstr "Projekt verlassen"
+
+#: projects/assets/js/project/components/areas/memberships/MembershipDeleteModal.js:22
+msgid "Delete membership"
+msgstr "Mitgliedschaft entfernen"
+
+#: projects/assets/js/project/components/areas/memberships/MembershipDeleteModal.js:23
+msgid "Delete invite"
+msgstr "Einladung entfernen"
+
+#: projects/assets/js/project/components/areas/memberships/MembershipDeleteModal.js:52
+#, javascript-format
 msgid ""
-"These links take you directly to the elements in the management interface.  "
-"This part of the page is visible to you, because you are either an Admin,  "
-"Editor, or Reviewer. It is not displayed for regular users. It can be "
-"disabled in the sidebar."
+"You are about to leave the project <b>%s</b>. If you want to access this "
+"project again, somebody will need to invite you!"
 msgstr ""
-"Diese Links führen Sie direkt zu den Elementen im Management-Interface.  "
-"Dieser Teil der Seite ist für Sie sichtbar, weil Sie entweder Administrator, "
-"Editor oder Reviewer sind. Für normale Nutzende wird er nicht angezeigt. Er "
-"kann in der Seitenleiste deaktiviert werden."
+"Sie sind dabei, das Projekt <b>%s</b> zu verlassen. Wenn Sie wieder auf "
+"dieses Projekt zugreifen möchten, muss Sie jemand erneut einladen!"
 
-#: projects/assets/js/projects/components/helper/PendingInvitations.js:22
-#: projects/assets/js/projects/utils/translations.js:2
-#: projects/static/projects/js/projects.js:2
-msgid "Accept"
-msgstr "Akzeptieren"
+#: projects/assets/js/project/components/areas/memberships/MembershipDeleteModal.js:57
+#, javascript-format
+msgid "You are about to remove the user <b>%s</b> from the project <b>%s</b>."
+msgstr ""
+"Sie sind dabei, den Benutzer <b>%s</b> aus dem Projekt <b>%s</b> zu "
+"entfernen."
 
-#: projects/assets/js/projects/components/helper/PendingInvitations.js:26
-#: projects/assets/js/projects/utils/translations.js:4
-#: projects/static/projects/js/projects.js:2
-msgid "Decline"
-msgstr "Ablehnen"
+#: projects/assets/js/project/components/areas/memberships/MembershipDeleteModal.js:60
+#, javascript-format
+msgid ""
+"You are about to remove the invite of <b>%s</b> from the project <b>%s</b>."
+msgstr ""
+"Sie sind dabei, die Einladung von <b>%s</b> aus dem Projekt <b>%s</b> zu "
+"entfernen."
 
-#: projects/assets/js/projects/components/helper/ProjectFilters.js:81
-#: projects/static/projects/js/projects.js:2
-msgid "Filter by catalog"
-msgstr "Nach Katalog filtern"
+#: projects/assets/js/project/components/areas/memberships/MembershipInviteModal.js:52
+msgid "Invite member to project"
+msgstr "Mitglied zum Projekt einladen"
 
-#: projects/assets/js/projects/components/helper/ProjectFilters.js:87
-#: projects/static/projects/js/projects.js:2
-msgid "Select catalog"
-msgstr "Katalog auswählen"
+#: projects/assets/js/project/components/areas/memberships/MembershipInviteModal.js:55
+msgid "Invite member"
+msgstr "Mitglied einladen"
 
-#: projects/assets/js/projects/components/helper/ProjectFilters.js:94
-#: projects/static/projects/js/projects.js:2
-msgid "Filter by created date"
-msgstr "Nach Erstellungsdatum filtern"
+#: projects/assets/js/project/components/areas/memberships/MembershipInviteModal.js:63
+msgid "User"
+msgstr "Benutzer"
 
-#: projects/assets/js/projects/components/helper/ProjectFilters.js:106
-#: projects/assets/js/projects/components/helper/ProjectFilters.js:140
-#: projects/static/projects/js/projects.js:2
-msgid "Select start date"
-msgstr "Startdatum wählen"
+#: projects/assets/js/project/components/areas/memberships/MembershipInviteModal.js:70
+msgid "Username or e-mail"
+msgstr "Benutzername oder E-Mail"
 
-#: projects/assets/js/projects/components/helper/ProjectFilters.js:119
-#: projects/assets/js/projects/components/helper/ProjectFilters.js:153
-#: projects/static/projects/js/projects.js:2
-msgid "Select end date"
-msgstr "Enddatum wählen"
+#: projects/assets/js/project/components/areas/memberships/MembershipInviteModal.js:83
+#: projects/assets/js/project/components/areas/memberships/MembershipTable.js:46
+#: projects/assets/js/projects/utils/constants.js:5
+msgid "Role"
+msgstr "Rolle"
 
-#: projects/assets/js/projects/components/helper/ProjectFilters.js:128
-#: projects/static/projects/js/projects.js:2
-msgid "Filter by last changed date"
-msgstr "Nach Änderungsdatum filtern"
+#: projects/assets/js/project/components/areas/memberships/MembershipInviteModal.js:113
+msgid "Role information"
+msgstr "Informationen zu den Rollen"
 
-#: projects/assets/js/projects/components/helper/ProjectFilters.js:167
-#: projects/assets/js/projects/utils/translations.js:14
-#: projects/static/projects/js/projects.js:2
-msgid "Reset all filters"
-msgstr "Alle Filter zurücksetzen"
+#: projects/assets/js/project/components/areas/memberships/MembershipInviteModal.js:141
+msgid "Add member silently"
+msgstr "Mitglied stillschweigend hinzufügen"
 
-#: projects/assets/js/projects/components/helper/ProjectFilters.js:171
-#: projects/assets/js/projects/utils/translations.js:6
-#: projects/static/projects/js/projects.js:2
-msgid "Hide filters"
-msgstr "Filter ausblenden"
+#: projects/assets/js/project/components/areas/memberships/MembershipTable.js:45
+msgid "Email"
+msgstr "E-Mail"
 
-#: projects/assets/js/projects/components/helper/ProjectFilters.js:171
-#: projects/assets/js/projects/utils/translations.js:17
-#: projects/static/projects/js/projects.js:2
-msgid "Show filters"
-msgstr "Filter anzeigen"
+#: projects/assets/js/project/components/areas/memberships/MembershipTable.js:113
+#: projects/assets/js/project/components/areas/memberships/MembershipTable.js:114
+msgid "Leave"
+msgstr "Verlassen"
 
-#: projects/assets/js/projects/components/helper/ProjectImport.js:11
-#: projects/static/projects/js/projects.js:2
-msgid "Import directly"
-msgstr "Projekt direkt importieren"
+#: projects/assets/js/project/components/areas/snapshots/SnapshotDeleteModal.js:25
+#: projects/assets/js/project/components/areas/snapshots/SnapshotTable.js:114
+#: projects/assets/js/project/components/areas/snapshots/SnapshotTable.js:115
+msgid "Delete snapshot"
+msgstr "Snapshot entfernen"
 
-#: projects/assets/js/projects/components/helper/ProjectImport.js:27
-#: projects/assets/js/projects/utils/translations.js:8
-#: projects/static/projects/js/projects.js:2
-msgid "Import from file"
-msgstr "Importieren aus Datei"
+#: projects/assets/js/project/components/areas/snapshots/SnapshotDeleteModal.js:35
+#, javascript-format
+msgid "You are about to delete snapshot <b>%s</b>."
+msgstr "Sie sind dabei, den Snapshot <b>%s</b> zu entfernen."
 
-#: projects/assets/js/projects/components/main/Projects.js:25
-#: projects/assets/js/projects/components/main/Projects.js:204
-#: projects/assets/js/projects/utils/translations.js:13
-#: projects/static/projects/js/projects.js:2
-msgid "Pending invitations"
-msgstr "Ausstehende Einladungen"
+#: projects/assets/js/project/components/areas/snapshots/SnapshotModal.js:59
+#: projects/assets/js/project/components/areas/snapshots/SnapshotModal.js:62
+#: projects/assets/js/project/components/areas/snapshots/SnapshotTable.js:88
+#: projects/assets/js/project/components/areas/snapshots/SnapshotTable.js:89
+msgid "Update snapshot"
+msgstr "Snapshot bearbeiten"
 
-#: projects/assets/js/projects/components/main/Projects.js:31
-#: projects/assets/js/projects/components/main/Projects.js:216
+#: projects/assets/js/project/components/areas/snapshots/SnapshotModal.js:59
+#: projects/assets/js/project/components/areas/snapshots/SnapshotTable.js:129
+msgid "Create new snapshot"
+msgstr "Neuen Snapshot erstellen"
+
+#: projects/assets/js/project/components/areas/snapshots/SnapshotRollbackModal.js:25
+msgid "Roll back to snapshot"
+msgstr "Auf Snapshot zurücksetzen"
+
+#: projects/assets/js/project/components/areas/snapshots/SnapshotRollbackModal.js:29
+msgid "Roll back"
+msgstr "Zurücksetzen"
+
+#: projects/assets/js/project/components/areas/snapshots/SnapshotRollbackModal.js:35
+#, javascript-format
+msgid "You are about to roll back all values to the snapshot <b>%s</b>."
+msgstr "Sie sind dabei, alle Werte auf den Snapshot <b>%s</b> zurückzusetzen."
+
+#: projects/assets/js/project/components/areas/snapshots/SnapshotRollbackModal.js:39
+msgid "All newer changes will be permanently discarded."
+msgstr "Alle neueren Änderungen werden dauerhaft verworfen."
+
+#: projects/assets/js/project/components/areas/snapshots/SnapshotTable.js:75
+msgid "View documents"
+msgstr "Dokumente ansehen"
+
+#: projects/assets/js/project/components/areas/snapshots/SnapshotTable.js:101
+#: projects/assets/js/project/components/areas/snapshots/SnapshotTable.js:102
+msgid "Rollback to snapshot"
+msgstr "Auf Snapshot zurücksetzen"
+
+#: projects/assets/js/project/components/areas/snapshots/SnapshotTable.js:131
+msgid "There are currently no snapshots."
+msgstr "Zurzeit gibt es keine Snapshots."
+
+#: projects/assets/js/projects/components/Imports.js:41
+#: projects/assets/js/projects/components/Main.js:353
 #: projects/assets/js/projects/utils/translations.js:7
-#: projects/static/projects/js/projects.js:2
 msgid "Import project"
 msgstr "Projekt importieren"
 
-#: projects/assets/js/projects/components/main/Projects.js:36
-#: projects/static/projects/js/projects.js:2
+#: projects/assets/js/projects/components/Imports.js:43
+msgid "Back to projects"
+msgstr "Zurück zu den Projekten"
+
+#: projects/assets/js/projects/components/Imports.js:50
+msgid "There are currently no imports available."
+msgstr "Zurzeit sind keine Importe verfügbar."
+
+#: projects/assets/js/projects/components/Main.js:69
+msgid "No projects match the current filters."
+msgstr "Keine Projekte entsprechen den aktuellen Filtern."
+
+#: projects/assets/js/projects/components/Main.js:71
+msgid "There are currently no projects."
+msgstr "Zurzeit gibt es keine Projekte."
+
+#: projects/assets/js/projects/components/Main.js:72
+#: projects/assets/js/projects/components/Main.js:84
+msgid "Create new project"
+msgstr "Neues Projekt erstellen"
+
+#: projects/assets/js/projects/components/Main.js:78
+#: projects/assets/js/projects/components/Main.js:340
+#: projects/assets/js/projects/utils/translations.js:13
+msgid "Pending invitations"
+msgstr "Ausstehende Einladungen"
+
+#: projects/assets/js/projects/components/Main.js:87
+msgid "Create project"
+msgstr "Projekt erstellen"
+
+#: projects/assets/js/projects/components/Main.js:102
+#: projects/assets/js/projects/components/Main.js:105
+#: projects/assets/js/projects/components/Main.js:137
+msgid "Update project"
+msgstr "Projekt bearbeiten"
+
+#: projects/assets/js/projects/components/Main.js:115
 #, javascript-format
 msgid "%s of %s projects are displayed"
 msgstr "%s von %s Projekten werden angezeigt"
 
-#: projects/assets/js/projects/components/main/Projects.js:50
+#: projects/assets/js/projects/components/Main.js:131
 #: projects/assets/js/projects/utils/translations.js:18
-#: projects/static/projects/js/projects.js:2
 msgid "View all projects"
 msgstr "Alle Projekte ansehen"
 
-#: projects/assets/js/projects/components/main/Projects.js:50
+#: projects/assets/js/projects/components/Main.js:131
 #: projects/assets/js/projects/utils/translations.js:19
-#: projects/static/projects/js/projects.js:2
 msgid "View my projects"
 msgstr "Meine Projekte ansehen"
 
-#: projects/assets/js/projects/components/main/Projects.js:51
+#: projects/assets/js/projects/components/Main.js:132
 #: projects/assets/js/projects/utils/translations.js:11
-#: projects/static/projects/js/projects.js:2
 msgid "My projects"
 msgstr "Meine Projekte"
 
-#: projects/assets/js/projects/components/main/Projects.js:51
+#: projects/assets/js/projects/components/Main.js:132
 #: projects/assets/js/projects/utils/translations.js:3
-#: projects/static/projects/js/projects.js:2
 msgid "All projects"
 msgstr "Alle Projekte"
 
-#: projects/assets/js/projects/components/main/Projects.js:55
-#: projects/static/projects/js/projects.js:2
-msgid "Copy project"
-msgstr "Projekt kopieren"
-
-#: projects/assets/js/projects/components/main/Projects.js:56
-#: projects/static/projects/js/projects.js:2
-msgid "Update project"
-msgstr "Projekt bearbeiten"
-
-#: projects/assets/js/projects/components/main/Projects.js:57
-#: projects/static/projects/js/projects.js:2
-msgid "Delete project"
-msgstr "Projekt entfernen"
-
-#: projects/assets/js/projects/components/main/Projects.js:107
-#: projects/static/projects/js/projects.js:2
+#: projects/assets/js/projects/components/Main.js:191
 msgid "Scroll to top"
 msgstr "Zum Seitenanfang"
 
-#: projects/assets/js/projects/components/main/Projects.js:113
+#: projects/assets/js/projects/components/Main.js:201
 #: projects/assets/js/projects/utils/translations.js:10
-#: projects/static/projects/js/projects.js:2
 msgid "Load more"
 msgstr "Mehr laden"
 
-#: projects/assets/js/projects/components/main/Projects.js:219
+#: projects/assets/js/projects/components/Main.js:245
+#, javascript-format
+msgid "%s of "
+msgstr "%s von "
+
+#: projects/assets/js/projects/components/Main.js:356
 #: projects/assets/js/projects/utils/translations.js:12
-#: projects/static/projects/js/projects.js:2
 msgid "New project"
 msgstr "Neues Projekt"
 
-#: projects/assets/js/projects/components/main/Projects.js:232
+#: projects/assets/js/projects/components/Main.js:369
 #: projects/assets/js/projects/utils/translations.js:16
-#: projects/static/projects/js/projects.js:2
 msgid "Search projects"
 msgstr "Projekte durchsuchen"
 
-#: projects/assets/js/projects/utils/constants.js:5
-#: projects/static/projects/js/projects.js:2
-msgid "Role"
-msgstr "Rolle"
+#: projects/assets/js/projects/components/helper/PendingInvitations.js:23
+#, javascript-format
+msgid "Role: %s"
+msgstr "Rolle: %s"
+
+#: projects/assets/js/projects/components/helper/PendingInvitations.js:35
+#: projects/assets/js/projects/utils/translations.js:2
+msgid "Accept"
+msgstr "Akzeptieren"
+
+#: projects/assets/js/projects/components/helper/PendingInvitations.js:47
+#: projects/assets/js/projects/utils/translations.js:4
+msgid "Decline"
+msgstr "Ablehnen"
+
+#: projects/assets/js/projects/components/helper/ProjectFilters.js:104
+msgid "Filter by catalog"
+msgstr "Nach Katalog filtern"
+
+#: projects/assets/js/projects/components/helper/ProjectFilters.js:113
+msgid "Filter by role"
+msgstr "Nach Rolle filtern"
+
+#: projects/assets/js/projects/components/helper/ProjectFilters.js:117
+msgid "Select role"
+msgstr "Rolle auswählen"
+
+#: projects/assets/js/projects/components/helper/ProjectFilters.js:124
+msgid "Filter by created date"
+msgstr "Nach Erstellungsdatum filtern"
+
+#: projects/assets/js/projects/components/helper/ProjectFilters.js:137
+#: projects/assets/js/projects/components/helper/ProjectFilters.js:176
+msgid "Select start date"
+msgstr "Startdatum wählen"
+
+#: projects/assets/js/projects/components/helper/ProjectFilters.js:152
+#: projects/assets/js/projects/components/helper/ProjectFilters.js:191
+msgid "Select end date"
+msgstr "Enddatum wählen"
+
+#: projects/assets/js/projects/components/helper/ProjectFilters.js:163
+msgid "Filter by last changed date"
+msgstr "Nach Änderungsdatum filtern"
+
+#: projects/assets/js/projects/components/helper/ProjectFilters.js:206
+msgid "Hide additional filters"
+msgstr "Zusätzliche Filter ausblenden"
+
+#: projects/assets/js/projects/components/helper/ProjectFilters.js:206
+msgid "Show additional filters"
+msgstr "Zusätzliche Filter anzeigen"
+
+#: projects/assets/js/projects/components/helper/ProjectFilters.js:213
+#: projects/assets/js/projects/utils/translations.js:14
+msgid "Reset all filters"
+msgstr "Alle Filter zurücksetzen"
+
+#: projects/assets/js/projects/components/helper/SearchField.js:38
+#: projects/assets/js/projects/utils/translations.js:15
+msgid "Search"
+msgstr "Suchen"
 
 #: projects/assets/js/projects/utils/constants.js:6
-#: projects/assets/js/projects/utils/constants.js:17
-#: projects/static/projects/js/projects.js:2
 msgid "Owner"
 msgstr "Besitzer"
 
 #: projects/assets/js/projects/utils/constants.js:9
-#: projects/static/projects/js/projects.js:2
 msgid "Last changed"
 msgstr "Letzte Änderung"
 
-#: projects/assets/js/projects/utils/constants.js:10
-#: projects/static/projects/js/projects.js:2
-msgid "Actions"
-msgstr "Aktionen"
-
-#: projects/assets/js/projects/utils/constants.js:14
-#: projects/static/projects/js/projects.js:2
-msgid "Author"
-msgstr "Autor"
-
-#: projects/assets/js/projects/utils/constants.js:15
-#: projects/static/projects/js/projects.js:2
-msgid "Guest"
-msgstr "Gast"
-
-#: projects/assets/js/projects/utils/constants.js:16
-#: projects/static/projects/js/projects.js:2
-msgid "Manager"
-msgstr "Manager"
-
 #: projects/assets/js/projects/utils/translations.js:5
-#: projects/static/projects/js/projects.js:2
 msgid "Filter"
 msgstr "Filter"
 
+#: projects/assets/js/projects/utils/translations.js:6
+msgid "Hide filters"
+msgstr "Filter ausblenden"
+
+#: projects/assets/js/projects/utils/translations.js:8
+msgid "Import from file"
+msgstr "Importieren aus Datei"
+
 #: projects/assets/js/projects/utils/translations.js:9
-#: projects/static/projects/js/projects.js:2
 msgid "Load all"
 msgstr "Alles laden"
+
+#: projects/assets/js/projects/utils/translations.js:17
+msgid "Show filters"
+msgstr "Filter anzeigen"
+
+#~ msgid "One or more errors occurred:"
+#~ msgstr "Ein oder mehrere Fehler sind aufgetreten:"
+
+#~ msgid "Upload file"
+#~ msgstr "Datei hochladen"
+
+#~ msgid "Show elements:"
+#~ msgstr "Elemente anzeigen:"
+
+#~ msgid "My Projects"
+#~ msgstr "Meine Projekte"
+
+#~ msgid "Drop the files here ..."
+#~ msgstr "Legen Sie die Datei hier ab ..."
+
+#~ msgid "Drag 'n drop some files here, or click to select files."
+#~ msgstr ""
+#~ "Ziehen Sie einige Dateien hierher, oder klicken Sie, um Dateien "
+#~ "auszuwählen."
+
+#~ msgid "read only"
+#~ msgstr "nur lesen"
+
+#~ msgid ""
+#~ "These links take you directly to the elements in the management "
+#~ "interface.  This part of the page is visible to you, because you are "
+#~ "either an Admin,  Editor, or Reviewer. It is not displayed for regular "
+#~ "users. It can be disabled in the sidebar."
+#~ msgstr ""
+#~ "Diese Links führen Sie direkt zu den Elementen im Management-Interface.  "
+#~ "Dieser Teil der Seite ist für Sie sichtbar, weil Sie entweder "
+#~ "Administrator, Editor oder Reviewer sind. Für normale Nutzende wird er "
+#~ "nicht angezeigt. Er kann in der Seitenleiste deaktiviert werden."
+
+#~ msgid "Import directly"
+#~ msgstr "Projekt direkt importieren"
+
+#~ msgid "Author"
+#~ msgstr "Autor"
+
+#~ msgid "Guest"
+#~ msgstr "Gast"
