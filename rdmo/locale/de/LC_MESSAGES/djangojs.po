@@ -3,7 +3,7 @@ msgstr ""
 "Project-Id-Version: RDMO\n"
 "Report-Msgid-Bugs-To: \n"
 "POT-Creation-Date: 2026-12-08 17:22+0100\n"
-"PO-Revision-Date: 2026-12-08 18:38+0100\n"
+"PO-Revision-Date: 2026-12-08 19:22+0100\n"
 "Last-Translator: Jochen Klar <mail@jochenklar.de>\n"
 "Language-Team: RDMO <rdmo-team@listserv.dfn.de>\n"
 "Language: de\n"
@@ -34,7 +34,7 @@ msgstr "Vorlagen"
 
 #: core/assets/js/actions/userActions.js:26
 msgid "Current user"
-msgstr "Aktueller Benutzer"
+msgstr "Ihr Benutzerkonto"
 
 #: core/assets/js/components/Dropzone.js:17
 msgid "Please select only one file."
@@ -2074,11 +2074,11 @@ msgstr "Format"
 
 #: projects/assets/js/project/components/areas/dashboard/SendIssueEmail.js:16
 msgid "Recipients"
-msgstr "Empfänger"
+msgstr "Empfänger:innen"
 
 #: projects/assets/js/project/components/areas/dashboard/SendIssueEmail.js:46
 msgid "Enter one recipient per line"
-msgstr "Einen Empfänger pro Zeile eingeben"
+msgstr "Eine E-Mail-Adresse pro Zeile eingeben"
 
 #: projects/assets/js/project/components/areas/dashboard/SendIssueIntegration.js:49
 #: projects/assets/js/project/components/areas/dashboard/SendIssueIntegration.js:102
@@ -2736,8 +2736,7 @@ msgstr ""
 #, javascript-format
 msgid "You are about to remove the user <b>%s</b> from the project <b>%s</b>."
 msgstr ""
-"Sie sind dabei, den Benutzer <b>%s</b> aus dem Projekt <b>%s</b> zu "
-"entfernen."
+"Sie sind dabei, die Person <b>%s</b> aus dem Projekt <b>%s</b> zu entfernen."
 
 #: projects/assets/js/project/components/areas/memberships/MembershipDeleteModal.js:60
 #, javascript-format
@@ -2757,7 +2756,7 @@ msgstr "Mitglied einladen"
 
 #: projects/assets/js/project/components/areas/memberships/MembershipInviteModal.js:63
 msgid "User"
-msgstr "Benutzer"
+msgstr "Benutzer:in"
 
 #: projects/assets/js/project/components/areas/memberships/MembershipInviteModal.js:70
 msgid "Username or email address"
@@ -2993,7 +2992,7 @@ msgstr "Suchen"
 
 #: projects/assets/js/projects/utils/constants.js:6
 msgid "Owner"
-msgstr "Besitzer"
+msgstr "Besitzer:in"
 
 #: projects/assets/js/projects/utils/constants.js:9
 msgid "Last changed"

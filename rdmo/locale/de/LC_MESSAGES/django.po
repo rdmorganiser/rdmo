@@ -3,7 +3,7 @@ msgstr ""
 "Project-Id-Version: RDMO\n"
 "Report-Msgid-Bugs-To: \n"
 "POT-Creation-Date: 2026-12-08 17:22+0100\n"
-"PO-Revision-Date: 2026-12-08 18:39+0100\n"
+"PO-Revision-Date: 2026-12-08 19:22+0100\n"
 "Last-Translator: Jochen Klar <mail@jochenklar.de>\n"
 "Language-Team: RDMO <rdmo-team@listserv.dfn.de>\n"
 "Language: de\n"
@@ -61,32 +61,32 @@ msgstr "Mitglied"
 
 #: accounts/models.py:92
 msgid "The sites for which this user is a member."
-msgstr "Die Sites, bei denen dieser Benutzer Mitglied ist."
+msgstr "Die Sites, bei denen diese Person Mitglied ist."
 
 #: accounts/models.py:96 projects/constants.py:9
 #: projects/models/membership.py:13
 msgid "Manager"
-msgstr "Manager"
+msgstr "Manager:in"
 
 #: accounts/models.py:97
 msgid "The sites for which this user is a manager."
-msgstr "Die Sites, bei denen dieser Benutzer Manager ist."
+msgstr "Die Sites, bei denen diese Person Manager:in ist."
 
 #: accounts/models.py:101
 msgid "Editor"
-msgstr "Editor"
+msgstr "Editor:in"
 
 #: accounts/models.py:102
 msgid "The sites for which this user is an editor."
-msgstr "Die Sites, bei denen dieser Benutzer Editor ist."
+msgstr "Die Sites, bei denen diese Person Editor:in ist."
 
 #: accounts/models.py:106
 msgid "Reviewer"
-msgstr "Reviewer"
+msgstr "Reviewer:in"
 
 #: accounts/models.py:107
 msgid "The sites for which this user is a reviewer."
-msgstr "Die Sites, bei denen dieser Benutzer Reviewer ist."
+msgstr "Die Sites, bei denen diese Person Reviewer:in ist."
 
 #: accounts/models.py:112 projects/models/invite.py:33
 #: projects/models/membership.py:30
@@ -99,19 +99,19 @@ msgstr "Rollen"
 
 #: accounts/serializers/v1.py:153
 msgid "The username or email address of the user."
-msgstr "Der Benutzername oder die E-Mail-Adresse des Benutzers."
+msgstr "Der Benutzername oder die E-Mail-Adresse der Person."
 
 #: accounts/serializers/v1.py:183
 msgid "No user found."
-msgstr "Kein Benutzer gefunden."
+msgstr "Kein Benutzerkonto gefunden."
 
 #: accounts/serializers/v1.py:185
 msgid "Multiple users found with that email address."
-msgstr "Es wurden mehrere Benutzer mit dieser E-Mail-Adresse gefunden."
+msgstr "Es wurden mehrere Benutzerkonten mit dieser E-Mail-Adresse gefunden."
 
 #: accounts/serializers/v1.py:189
 msgid "Multiple users found with that username."
-msgstr "Es wurden mehrere Benutzer mit diesem Benutzernamen gefunden."
+msgstr "Es wurden mehrere Benutzerkonten mit diesem Benutzernamen gefunden."
 
 #: accounts/templates/account/account_token.html:6
 #: core/templates/core/base_navigation_user.html:45
@@ -195,7 +195,7 @@ msgstr "E-Mail hinzufügen"
 #: accounts/templates/account/email/password_reset_key_message.txt:1
 #: projects/templates/projects/email/project_invite_message.txt:1
 msgid "Dear"
-msgstr "Liebe(r)"
+msgstr "Hallo"
 
 #: accounts/templates/account/email/password_reset_key_message.txt:3
 #, python-format
@@ -237,8 +237,8 @@ msgid ""
 "email address for the user <strong>%(user_display)s</strong>."
 msgstr ""
 "Bitte bestätigen Sie, dass <a href=\"mailto:%(email)s\">%(email)s</a> eine "
-"gültige E-Mail-Adresse für den Benutzer <strong>%(user_display)s</strong> "
-"ist."
+"gültige E-Mail-Adresse für das Benutzerkonto <strong>%(user_display)s</"
+"strong> ist."
 
 #: accounts/templates/account/email_confirm.html:23
 msgid "Confirm"
@@ -1621,11 +1621,11 @@ msgstr "Projekte"
 
 #: projects/constants.py:8 projects/models/membership.py:12
 msgid "Owner"
-msgstr "Besitzer"
+msgstr "Besitzer:in"
 
 #: projects/constants.py:10 projects/models/membership.py:14
 msgid "Author"
-msgstr "Autor"
+msgstr "Autor:in"
 
 #: projects/constants.py:11 projects/models/membership.py:15
 msgid "Guest"
@@ -1786,11 +1786,11 @@ msgstr "Das Projekt für diese Fortsetzung."
 #: projects/models/continuation.py:18 projects/models/invite.py:23
 #: projects/models/membership.py:25 projects/models/project.py:34
 msgid "User"
-msgstr "Benutzer"
+msgstr "Benutzer:in"
 
 #: projects/models/continuation.py:19
 msgid "The user for this continuation."
-msgstr "Der Benutzer für diese Fortsetzung."
+msgstr "Das Benutzerkonto für diese Fortsetzung."
 
 #: projects/models/continuation.py:23 questions/models/page.py:179
 #: questions/templates/questions/export/page.html:3
@@ -1866,7 +1866,8 @@ msgstr "Geheimnis"
 msgid ""
 "Determines whether this integration option is hidden from regular users."
 msgstr ""
-"Legt fest, ob diese Integrationsoption für normale Benutzer verborgen ist."
+"Legt fest, ob diese Integrationsoption für normale Benutzer:innen verborgen "
+"ist."
 
 #: projects/models/integration.py:89
 msgid "Integration option"
@@ -1882,7 +1883,7 @@ msgstr "Das Projekt für diese Einladung."
 
 #: projects/models/invite.py:24 projects/models/membership.py:26
 msgid "The user for this invite."
-msgstr "Der Benutzer für diese Einladung."
+msgstr "Das Benutzerkonto für diese Einladung."
 
 #: projects/models/invite.py:29
 msgid "The email address for this invite."
@@ -1998,7 +1999,7 @@ msgstr "Das übergeordnete Projekt dieses Projekts."
 
 #: projects/models/project.py:35
 msgid "The list of users for this project."
-msgstr "Die Liste der Benutzer für dieses Projekt."
+msgstr "Die Liste der Mitglieder dieses Projekts."
 
 #: projects/models/project.py:39
 msgid "Site"
@@ -2226,38 +2227,38 @@ msgid_plural ""
 "This project can be accessed by all users on %(sites)s and in the groups "
 "%(groups)s."
 msgstr[0] ""
-"Dieses Projekt ist für alle Benutzer auf %(sites)s und in der Gruppe "
+"Dieses Projekt ist für alle Benutzer:innen auf %(sites)s und in der Gruppe "
 "%(groups)s zugänglich."
 msgstr[1] ""
-"Dieses Projekt ist für alle Benutzer auf %(sites)s und in den Gruppen "
+"Dieses Projekt ist für alle Benutzer:innen auf %(sites)s und in den Gruppen "
 "%(groups)s zugänglich."
 
 #: projects/models/visibility.py:58
 #, python-format
 msgid "This project can be accessed by all users on %s."
-msgstr "Dieses Projekt ist für alle Benutzer auf %s zugänglich."
+msgstr "Dieses Projekt ist für alle Benutzer:innen auf %s zugänglich."
 
 #: projects/models/visibility.py:61
 #, python-format
 msgid "This project can be accessed by all users in the group %s."
 msgid_plural "This project can be accessed by all users in the groups %s."
-msgstr[0] "Dieses Projekt ist für alle Benutzer der Gruppe %s zugänglich."
-msgstr[1] "Dieses Projekt ist für alle Benutzer der Gruppen %s zugänglich."
+msgstr[0] ""
+"Dieses Projekt ist für alle Benutzer:innen der Gruppe %s zugänglich."
+msgstr[1] ""
+"Dieses Projekt ist für alle Benutzer:innen der Gruppen %s zugänglich."
 
 #: projects/models/visibility.py:66
 msgid "This project can be accessed by all users."
-msgstr "Dieses Projekt ist für alle Benutzer zugänglich."
+msgstr "Dieses Projekt ist für alle Benutzer:innen zugänglich."
 
 #: projects/serializers/v1/__init__.py:212
-#, fuzzy
-#| msgid "Editing views is disabled."
 msgid "Selecting views is disabled."
 msgstr "Das Auswählen von Ansichten ist deaktiviert."
 
 #: projects/serializers/v1/__init__.py:367
 #: projects/serializers/v1/__init__.py:548
 msgid "The user is already a member of this project."
-msgstr "Der Benutzer ist bereits Mitglied dieses Projekts."
+msgstr "Diese Person ist bereits Mitglied dieses Projekts."
 
 #: projects/serializers/v1/__init__.py:374
 msgid "Cannot combine `lookup` and `user`."
@@ -2265,12 +2266,12 @@ msgstr "`lookup` und `user` können nicht kombiniert werden."
 
 #: projects/serializers/v1/__init__.py:381
 msgid "User must be provided via `user` or `lookup`."
-msgstr "Der Benutzer muss über `user` oder `lookup` angegeben werden."
+msgstr "Das Benutzerkonto muss über `user` oder `lookup` angegeben werden."
 
 #: projects/serializers/v1/__init__.py:553
 msgid "A user with that email address is already a member of this project."
 msgstr ""
-"Ein Benutzer mit dieser E-Mail-Adresse ist bereits Mitglied dieses Projekts."
+"Eine Person mit dieser E-Mail-Adresse ist bereits Mitglied dieses Projekts."
 
 #: projects/serializers/v1/__init__.py:564
 msgid "`lookup` must not be combined with `user` or `email`."
@@ -2279,12 +2280,12 @@ msgstr "`lookup` darf nicht mit `user` oder `email` kombiniert werden."
 #: projects/serializers/v1/__init__.py:577
 msgid "Either a user, an email address or a lookup must be provided."
 msgstr ""
-"Es muss entweder ein Benutzer, eine E-Mail-Adresse oder ein Lookup angegeben "
-"werden."
+"Es muss entweder ein Benutzerkonto, eine E-Mail-Adresse oder ein Lookup "
+"angegeben werden."
 
 #: projects/serializers/v1/__init__.py:579
 msgid "User and email address are mutually exclusive."
-msgstr "Benutzer und E-Mail-Adresse schließen einander aus."
+msgstr "Benutzerkonto und E-Mail-Adresse schließen einander aus."
 
 #: projects/serializers/v1/__init__.py:1020
 #: projects/serializers/v1/__init__.py:1074
@@ -2297,7 +2298,7 @@ msgstr "Dieses Feld ist nicht verfügbar."
 
 #: projects/serializers/v1/__init__.py:1056
 msgid "At least one recipient is required."
-msgstr "Mindestens ein Empfänger ist erforderlich."
+msgstr "Mindestens eine E-Mail-Adresse ist erforderlich."
 
 #: projects/serializers/v1/page.py:120
 msgid "entry"
@@ -2385,7 +2386,7 @@ msgstr ""
 
 #: projects/templates/projects/issue_send_message.txt:1
 msgid "To whom it may concern,"
-msgstr "Sehr geehrte Damen und Herren,"
+msgstr "Guten Tag,"
 
 #: projects/templates/projects/issue_send_message.txt:3
 #, python-format
@@ -2489,8 +2490,8 @@ msgid ""
 msgstr ""
 "Diese Links führen Sie direkt zu den entsprechenden Elementen in der "
 "Management-Oberfläche. Dieser Teil der Seite ist für Sie sichtbar, weil Sie "
-"Admin, Editor oder Reviewer sind. Für normale Benutzer wird er nicht "
-"angezeigt. Sie können ihn in der Seitenleiste deaktivieren."
+"Admin, Editor:in oder Reviewer:in sind. Für normale Benutzer:innen wird er "
+"nicht angezeigt. Sie können ihn in der Seitenleiste deaktivieren."
 
 #: projects/templates/projects/project_interview_multiple_values_warning.html:4
 msgid ""
@@ -2555,34 +2556,35 @@ msgid ""
 "Users can be invited either by their username, if they already have an "
 "account, or by their email address."
 msgstr ""
-"Benutzer können entweder über ihren Benutzernamen (sofern sie bereits ein "
-"Konto haben) oder über ihre E-Mail-Adresse eingeladen werden."
+"Benutzer:innen können entweder über ihren Benutzernamen (sofern sie bereits "
+"ein Konto haben) oder über ihre E-Mail-Adresse eingeladen werden."
 
 #: projects/templates/projects/project_view_invite_member.html:10
 msgid ""
 "Users will receive an email containing a link to join the project with their "
 "assigned role."
 msgstr ""
-"Die Benutzer erhalten eine E-Mail mit einem Link, um dem Projekt mit der "
-"zugewiesenen Rolle beizutreten."
+"Die Benutzer:innen erhalten eine E-Mail mit einem Link, um dem Projekt mit "
+"der zugewiesenen Rolle beizutreten."
 
 #: projects/templates/projects/project_view_invite_member_silently_help.html:4
 msgid ""
 "As a site manager or admin, you can add users directly without notifying "
 "them by email by checking the following checkbox."
 msgstr ""
-"Als Site-Manager oder Admin können Sie Benutzer direkt hinzufügen, ohne sie "
-"per E-Mail zu benachrichtigen, wenn Sie das folgende Kästchen aktivieren."
+"Als Site-Manager:in oder Admin können Sie Benutzer:innen direkt hinzufügen, "
+"ohne sie per E-Mail zu benachrichtigen, wenn Sie das folgende Kästchen "
+"aktivieren."
 
 #: projects/templates/projects/project_view_invite_member_user_help.html:4
 msgid "The username or email address of the new user."
-msgstr "Der Benutzername oder die E-Mail-Adresse des neuen Benutzers."
+msgstr "Der Benutzername oder die E-Mail-Adresse der neuen Person."
 
 #: projects/templates/projects/project_view_manager_info.html:3
 msgid "Like author, but can edit snapshots, project data and the project team"
 msgstr ""
-"Wie Autor, kann aber zusätzlich Snapshots, Projektdaten und das Projektteam "
-"bearbeiten"
+"Wie Autor:in, kann aber zusätzlich Snapshots, Projektdaten und das "
+"Projektteam bearbeiten"
 
 #: projects/templates/projects/project_view_missing_catalog_info.html:4
 msgid ""
@@ -2622,9 +2624,9 @@ msgid ""
 "templates, for example. Once a project has been made visible, users can "
 "access it as if they were in the guest role."
 msgstr ""
-"Projekte können für alle Benutzer sichtbar gemacht werden, beispielsweise um "
-"als Vorlage zu dienen. In diesem Fall können die Benutzer darauf zugreifen, "
-"als hätten sie die Gastrolle."
+"Projekte können für alle Benutzer:innen sichtbar gemacht werden, "
+"beispielsweise um als Vorlage zu dienen. In diesem Fall können die "
+"Benutzer:innen darauf zugreifen, als hätten sie die Gastrolle."
 
 #: projects/validators.py:34
 msgid ""
@@ -2660,7 +2662,7 @@ msgstr "Entschuldigung, Ihre Einladung ist abgelaufen."
 #: projects/views.py:38
 #, python-format
 msgid "Sorry, but this invitation is for the user \"%s\"."
-msgstr "Entschuldigung, aber diese Einladung ist für den Benutzer „%s“."
+msgstr "Entschuldigung, aber diese Einladung ist für das Benutzerkonto „%s“."
 
 #: projects/views.py:52
 msgid "Sorry, the invitation link is not valid."
@@ -2685,8 +2687,6 @@ msgid "The integration could not send this task."
 msgstr "Die Integration konnte diese Aufgabe nicht senden."
 
 #: projects/viewsets.py:1307
-#, fuzzy
-#| msgid "The source project has no catalog."
 msgid "The original project has no catalog."
 msgstr "Das ursprüngliche Projekt hat keinen Katalog."
 
