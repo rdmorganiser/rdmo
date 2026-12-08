@@ -3,7 +3,7 @@ msgstr ""
 "Project-Id-Version: RDMO\n"
 "Report-Msgid-Bugs-To: \n"
 "POT-Creation-Date: 2026-12-08 17:22+0100\n"
-"PO-Revision-Date: 2026-12-08 17:45+0100\n"
+"PO-Revision-Date: 2026-12-08 18:16+0100\n"
 "Last-Translator: Jochen Klar <mail@jochenklar.de>\n"
 "Language-Team: RDMO <rdmo-team@listserv.dfn.de>\n"
 "Language: de\n"
@@ -26,7 +26,7 @@ msgid "Last name"
 msgstr "Nachname"
 
 #: accounts/forms.py:41 core/constants.py:22 projects/models/invite.py:28
-msgid "E-mail"
+msgid "Email"
 msgstr "E-Mail"
 
 #: accounts/forms.py:44
@@ -35,16 +35,16 @@ msgstr "Passwort"
 
 #: accounts/forms.py:47
 msgid ""
-"I confirm that I want my profile to be completely removed. This can not be "
+"I confirm that I want my profile to be permanently deleted. This cannot be "
 "undone!"
 msgstr ""
-"Hiermit bestätige ich die Löschung meines Profils. Diese Aktion kann nicht "
-"rückgängig gemacht werden!"
+"Hiermit bestätige ich, dass mein Profil dauerhaft gelöscht werden soll. Dies "
+"kann nicht rückgängig gemacht werden!"
 
 #: accounts/forms.py:68
-msgid "Consent could not be saved. Please try again."
+msgid "Your consent could not be saved. Please try again."
 msgstr ""
-"Die Zustimmung konnte nicht gespeichert werden. Bitte versuchen Sie es "
+"Ihre Zustimmung konnte nicht gespeichert werden. Bitte versuchen Sie es "
 "erneut."
 
 #: accounts/models.py:27
@@ -98,15 +98,15 @@ msgid "Roles"
 msgstr "Rollen"
 
 #: accounts/serializers/v1.py:153
-msgid "The username or e-mail of the user."
-msgstr "Der Benutzername oder die E-Mail des Benutzers."
+msgid "The username or email address of the user."
+msgstr "Der Benutzername oder die E-Mail-Adresse des Benutzers."
 
 #: accounts/serializers/v1.py:183
 msgid "No user found."
 msgstr "Kein Benutzer gefunden."
 
 #: accounts/serializers/v1.py:185
-msgid "Multiple users found with that e-mail."
+msgid "Multiple users found with that email address."
 msgstr "Es wurden mehrere Benutzer mit dieser E-Mail-Adresse gefunden."
 
 #: accounts/serializers/v1.py:189
@@ -135,11 +135,11 @@ msgstr ""
 "<code>Authorization</code> Header setzen:"
 
 #: accounts/templates/account/email.html:6
-msgid "E-mail Addresses"
-msgstr "E-mail Adressen"
+msgid "Email addresses"
+msgstr "E-Mail-Adressen"
 
 #: accounts/templates/account/email.html:10
-msgid "The following e-mail addresses are associated with your account:"
+msgid "The following email addresses are associated with your account:"
 msgstr "Die folgenden E-Mail Adressen sind mit Ihrem Benutzerkonto verknüpft:"
 
 #: accounts/templates/account/email.html:34
@@ -155,12 +155,12 @@ msgid "Unverified"
 msgstr "Unbestätigt"
 
 #: accounts/templates/account/email.html:50
-msgid "Make Primary"
-msgstr "Zur primären Adresse machen"
+msgid "Make primary email address"
+msgstr "Zur primären E-Mail-Adresse machen"
 
 #: accounts/templates/account/email.html:53
-msgid "Re-send Verification"
-msgstr "Bestätigungsmail nochmal senden"
+msgid "Resend verification email"
+msgstr "Bestätigungs-E-Mail erneut senden"
 
 #: accounts/templates/account/email.html:56
 #: accounts/templates/account/email.html:72
@@ -168,8 +168,8 @@ msgid "Remove"
 msgstr "Entfernen"
 
 #: accounts/templates/account/email.html:68
-msgid "Do you really want to remove the selected e-mail address?"
-msgstr "Wollen sie wirklich die ausgewählte E-Mail Adresse entfernen?"
+msgid "Are you sure you want to remove the selected email address?"
+msgstr "Möchten Sie die ausgewählte E-Mail-Adresse wirklich entfernen?"
 
 #: accounts/templates/account/email.html:85
 msgid "Warning:"
@@ -177,19 +177,19 @@ msgstr "Warnung:"
 
 #: accounts/templates/account/email.html:86
 msgid ""
-"You currently do not have any e-mail address set up. You should really add "
-"an e-mail address so you can receive notifications, reset your password, etc."
+"Currently, you do not have an email address set up. You should add an email "
+"address so you can receive notifications, reset your password, etc."
 msgstr ""
-"Sie haben zur Zeit keine E-Mail Adresse angegeben. Sie sollten dies "
-"unbedingt tun, um Benachrichtigungen zu erhalten oder Ihr Password "
-"zurücksetzen zu lassen."
+"Sie haben zurzeit keine E-Mail-Adresse angegeben. Sie sollten eine E-Mail-"
+"Adresse hinzufügen, um Benachrichtigungen zu erhalten, Ihr Passwort "
+"zurücksetzen zu können usw."
 
 #: accounts/templates/account/email.html:94
-msgid "Add E-mail Address"
-msgstr "E-Mail Adresse hinzufügen"
+msgid "Add email address"
+msgstr "E-Mail-Adresse hinzufügen"
 
 #: accounts/templates/account/email.html:118
-msgid "Add E-mail"
+msgid "Add email"
 msgstr "E-Mail hinzufügen"
 
 #: accounts/templates/account/email/password_reset_key_message.txt:1
@@ -200,20 +200,19 @@ msgstr "Liebe(r)"
 #: accounts/templates/account/email/password_reset_key_message.txt:3
 #, python-format
 msgid ""
-"You are receiving this e-mail because you requested that your password on "
-"%(site_domain)s will be reset. It can be safely ignored if you did not "
+"You are receiving this email because you requested that your password on "
+"%(site_domain)s be reset. You can safely ignore this email if you did not "
 "request a password reset. Click the link below to reset your password."
 msgstr ""
-"Wir haben Ihnen dies E-Mail geschickt, weil sie Ihr Password auf "
+"Wir haben Ihnen diese E-Mail geschickt, weil Sie Ihr Passwort auf "
 "%(site_domain)s zurücksetzen möchten. Falls Sie das nicht getan haben, "
-"können Sie diese E-Mail einfach ignorieren. Bitte klicken sie auf den unten "
-"stehenden Link um Ihr Password zurückzusetzen."
+"können Sie diese E-Mail einfach ignorieren. Bitte klicken Sie auf den unten "
+"stehenden Link, um Ihr Passwort zurückzusetzen."
 
 #: accounts/templates/account/email/password_reset_key_message.txt:11
 #, python-format
-msgid "In case you forgot, your username is '%(username)s'."
-msgstr ""
-"Falls Sie Ihren Benutzernamen vergessen haben, er lautet \"%(username)s\"."
+msgid "Your username is '%(username)s'."
+msgstr "Ihr Benutzername lautet \"%(username)s\"."
 
 #: accounts/templates/account/email/password_reset_key_message.txt:15
 #: projects/templates/projects/email/project_contact_message.txt:34
@@ -224,21 +223,21 @@ msgstr "Mit freundlichen Grüßen"
 
 #: accounts/templates/account/email/password_reset_key_subject.txt:1
 #: accounts/templates/account/password_reset.html:7
-msgid "Password reset"
+msgid "Reset password"
 msgstr "Passwort zurücksetzen"
 
 #: accounts/templates/account/email_confirm.html:7
-msgid "Confirm E-mail Address"
-msgstr "E-Mail bestätigen"
+msgid "Confirm email address"
+msgstr "E-Mail-Adresse bestätigen"
 
 #: accounts/templates/account/email_confirm.html:14
 #, python-format
 msgid ""
-"Please confirm that <a href=\"mailto:%(email)s\">%(email)s</a> is an e-mail "
-"address for user <strong>%(user_display)s</strong>."
+"Please confirm that <a href=\"mailto:%(email)s\">%(email)s</a> is a valid "
+"email address for the user <strong>%(user_display)s</strong>."
 msgstr ""
 "Bitte bestätigen Sie, dass <a href=\"mailto:%(email)s\">%(email)s</a> eine "
-"gültige E-Mail Adresse für den Benutzer <strong>%(user_display)s</strong> "
+"gültige E-Mail-Adresse für den Benutzer <strong>%(user_display)s</strong> "
 "ist."
 
 #: accounts/templates/account/email_confirm.html:23
@@ -248,11 +247,11 @@ msgstr "Bestätigen"
 #: accounts/templates/account/email_confirm.html:32
 #, python-format
 msgid ""
-"This e-mail confirmation link expired or is invalid. Please <a "
-"href=\"%(email_url)s\">issue a new e-mail confirmation request</a>."
+"This confirmation link is either expired or invalid. Please <a "
+"href=\"%(email_url)s\">request a new one</a>."
 msgstr ""
 "Dieser Bestätigungs-Link ist abgelaufen oder ungültig. Bitte <a "
-"href=\"%(email_url)s\">fordern sie eine neue Bestätigungs-E-Mail an</a>."
+"href=\"%(email_url)s\">fordern Sie einen neuen an</a>."
 
 #: accounts/templates/account/login.html:6
 #: accounts/templates/account/login_form.html:19
@@ -262,7 +261,7 @@ msgstr "Anmelden"
 #: accounts/templates/account/login_form.html:32
 #, python-format
 msgid ""
-"If you forgot your password and want to reset it, click <a "
+"If you have forgotten your password and wish to reset it, please click <a "
 "href=\"%(reset_url)s\">here</a>."
 msgstr ""
 "Falls Sie Ihr Passwort vergessen haben und es zurücksetzen wollen, klicken "
@@ -271,7 +270,7 @@ msgstr ""
 #: accounts/templates/account/login_form.html:40
 #, python-format
 msgid ""
-"If you have not created an account yet, then please <a "
+"If you have not created an account yet, please <a "
 "href=\"%(signup_url)s\">sign up</a> first."
 msgstr ""
 "Falls Sie noch kein Benutzerkonto haben, <a "
@@ -302,8 +301,8 @@ msgid "Logout"
 msgstr "Abmelden"
 
 #: accounts/templates/account/logout.html:9
-msgid "Are you sure you want to sign out?"
-msgstr "Sind sie sicher, dass Sie sich abmelden wollen?"
+msgid "Are you sure you want to log out?"
+msgstr "Sind Sie sicher, dass Sie sich abmelden möchten?"
 
 #: accounts/templates/account/password_change.html:7
 #: accounts/templates/account/password_change.html:21
@@ -314,20 +313,21 @@ msgstr "Passwort ändern"
 
 #: accounts/templates/account/password_change.html:10
 msgid ""
-"Please enter your old password, and then enter your new password twice so we "
-"can verify you typed it in correctly."
+"Please enter your old password, followed by the new password you wish to "
+"use. For security reasons, you must enter the new password again."
 msgstr ""
 "Bitte geben Sie das alte Passwort und das gewünschte neue Passwort an. Das "
 "neue Passwort muss aus Sicherheitsgründen wiederholt werden."
 
 #: accounts/templates/account/password_reset.html:14
 msgid ""
-"Forgotten your password? Enter your e-mail address below, and we'll send you "
-"an e-mail allowing you to reset it."
+"Have you forgotten your password? Enter the email address you used to "
+"register with us, and we will send you an email with instructions on how to "
+"reset it."
 msgstr ""
 "Haben Sie Ihr Passwort vergessen? Bitte geben Sie die E-Mail-Adresse an, mit "
 "der Sie bei uns registriert sind, und wir senden Ihnen eine E-Mail mit "
-"Instruktionen, wie sie Ihr Password neu setzen können."
+"Anweisungen, wie Sie Ihr Passwort zurücksetzen können."
 
 #: accounts/templates/account/password_reset.html:25
 msgid "Reset my password"
@@ -339,20 +339,21 @@ msgstr "E-Mail gesendet"
 
 #: accounts/templates/account/password_reset_done.html:13
 msgid ""
-"We have sent you an e-mail. Please contact us if you do not receive it "
-"within a few minutes."
+"We have sent you an email. If you have not received it within the next few "
+"minutes, please contact us."
 msgstr ""
-"Wir haben Ihnen eine E-Mail geschickt. Bitte kontaktieren Sie uns, falls Sie "
-"die E-Mail nicht in den nächsten Minuten erhalten sollten."
+"Wir haben Ihnen eine E-Mail geschickt. Sollten Sie diese in den nächsten "
+"Minuten nicht erhalten, kontaktieren Sie uns bitte."
 
 #: accounts/templates/account/password_reset_done.html:19
 msgid ""
-"If you don't receive an e-mail, please make sure you've entered the address "
-"you registered with, and check your spam folder."
+"If you have not received an email from us, please check that you have "
+"provided the correct email address. You may also wish to check your spam "
+"folder."
 msgstr ""
-"Sollten Sie keine E-Mail erhalten haben, vergewissern Sie sich, dass Sie die "
-"E-Mail angegeben haben, mit der Sie bei uns registriert sind und sehen Sie "
-"ggf. in Ihrem Spam-Ordner nach."
+"Sollten Sie keine E-Mail von uns erhalten haben, vergewissern Sie sich "
+"bitte, dass Sie die richtige E-Mail-Adresse angegeben haben. Sehen Sie ggf. "
+"auch in Ihrem Spam-Ordner nach."
 
 #: accounts/templates/account/password_reset_from_key.html:9
 msgid "Bad token"
@@ -361,12 +362,11 @@ msgstr "Ungültiges Token"
 #: accounts/templates/account/password_reset_from_key.html:13
 #, python-format
 msgid ""
-"The password reset link was invalid, possibly because it has already been "
-"used. Please request a <a href=\"%(passwd_reset_url)s\">new password reset</"
-"a>."
+"The password reset link was invalid. It has probably already been used. "
+"Please request a <a href=\"%(passwd_reset_url)s\">new one</a>."
 msgstr ""
-"Der Password-Link was ungültig. Wahrscheinlich wurde er bereits verwendet. "
-"Bitte fordern Sie einen <a href=\"%(passwd_reset_url)s\">neuen Link an</a>."
+"Der Passwort-Link war ungültig. Wahrscheinlich wurde er bereits verwendet. "
+"Bitte fordern Sie einen <a href=\"%(passwd_reset_url)s\">neuen Link</a> an."
 
 #: accounts/templates/account/password_reset_from_key.html:19
 msgid "Enter new password"
@@ -377,8 +377,8 @@ msgid "Change my password"
 msgstr "Passwort ändern"
 
 #: accounts/templates/account/password_reset_from_key.html:38
-msgid "Your password is now changed."
-msgstr "Ihr Password wurde geändert."
+msgid "Your password has been changed."
+msgstr "Ihr Passwort wurde geändert."
 
 #: accounts/templates/account/password_reset_from_key_done.html:7
 msgid "Password reset complete"
@@ -390,7 +390,7 @@ msgstr "Ihr Passwort wurde geändert. Sie können sich jetzt einloggen."
 
 #: accounts/templates/account/password_set.html:6
 msgid "Set new password"
-msgstr "Neues Password setzen"
+msgstr "Neues Passwort setzen"
 
 #: accounts/templates/account/password_set.html:9
 msgid ""
@@ -457,46 +457,45 @@ msgstr "Ich stimme den Nutzungsbedingungen zu"
 
 #: accounts/templates/account/verification_sent.html:7
 #: accounts/templates/account/verified_email_required.html:6
-msgid "Verify your e-mail address"
-msgstr "Bestätigen Sie Ihre E-Mail Adresse"
+msgid "Verify your email address"
+msgstr "Bestätigen Sie Ihre E-Mail-Adresse"
 
 #: accounts/templates/account/verification_sent.html:11
 msgid ""
-"We have sent an e-mail to you for verification. Follow the link provided to "
-"finalize the signup process. Please contact us if you do not receive it "
-"within a few minutes."
+"We have sent you a confirmation email. Please follow the link in the email "
+"to complete your registration. If you do not receive the email within the "
+"next few minutes, please contact us."
 msgstr ""
-"Wir haben Ihnen eine E-Mail zur Bestätigung geschickt. Folgen sie dem Link "
-"in der E-Mail um die Registrierung abzuschließen. Bitte kontaktieren Sie "
-"uns, falls Sie die E-Mail nicht in den nächsten Minuten erhalten sollten."
+"Wir haben Ihnen eine E-Mail zur Bestätigung geschickt. Folgen Sie dem Link "
+"in der E-Mail, um die Registrierung abzuschließen. Sollten Sie die E-Mail in "
+"den nächsten Minuten nicht erhalten, kontaktieren Sie uns bitte."
 
 #: accounts/templates/account/verified_email_required.html:11
 msgid ""
-"This part of the site requires us to verify that you are who you claim to "
-"be. For this purpose, we require that you verify ownership of your e-mail "
-"address."
+"To access this area, you must confirm your email address. Please confirm it "
+"now."
 msgstr ""
-"Für diesen Bereich muss Ihre E-Mail Adresse bestätigt sein. Bitte bestätigen "
-"Sie Ihre E-Mail Adresse."
+"Für diesen Bereich muss Ihre E-Mail-Adresse bestätigt sein. Bitte bestätigen "
+"Sie deshalb Ihre E-Mail-Adresse."
 
 #: accounts/templates/account/verified_email_required.html:15
 msgid ""
-"We have sent an e-mail to you for verification. Please click on the link "
-"inside this e-mail. Please contact us if you do not receive it within a few "
-"minutes."
+"We have sent you an email to confirm your address. Please follow the "
+"instructions in the email. If you have not received the email within the "
+"next few minutes, please contact us."
 msgstr ""
-"Zur Bestätigung Ihrer E-Mail Adresse haben wir Ihnen eine E-Mail geschickt. "
-"Bitte folgen sie den Anweisungen in dieser E-Mail. Bitte kontaktieren Sie "
-"uns, falls Sie die E-Mail nicht in den nächsten Minuten erhalten sollten."
+"Zur Bestätigung Ihrer E-Mail-Adresse haben wir Ihnen eine E-Mail geschickt. "
+"Bitte folgen Sie den Anweisungen in dieser E-Mail. Sollten Sie die E-Mail "
+"nicht innerhalb der nächsten Minuten erhalten, kontaktieren Sie uns bitte."
 
 #: accounts/templates/account/verified_email_required.html:19
 #, python-format
 msgid ""
-"<strong>Note:</strong> you can still <a href=\"%(email_url)s\">change your e-"
-"mail address</a>."
+"<strong>Note:</strong> you can still <a href=\"%(email_url)s\">change your "
+"email address</a>."
 msgstr ""
-"<strong>Hinweis:</strong> Sie können immer noch Ihre <a "
-"href=\"%(email_url)s\">E-Mail Adresse ändern</a>."
+"<strong>Hinweis:</strong> Sie können Ihre <a href=\"%(email_url)s\">E-Mail-"
+"Adresse</a> immer noch ändern."
 
 #: accounts/templates/profile/profile_remove_closed.html:6
 #: accounts/templates/profile/profile_remove_failed.html:6
@@ -514,19 +513,18 @@ msgid "We are sorry, but you cannot remove your profile here."
 msgstr "Es tut uns Leid, aber sie können Ihr Profil hier nicht bearbeiten."
 
 #: accounts/templates/profile/profile_remove_failed.html:9
-msgid ""
-"Profile removal failed. Please make sure that you enter the correct data."
+msgid "The profile could not be removed. Please check the data you entered."
 msgstr ""
 "Das Profil konnte nicht entfernt werden. Bitte prüfen Sie die eingegebenen "
 "Daten."
 
 #: accounts/templates/profile/profile_remove_form.html:9
 msgid ""
-"If you are willing to remove all your account information please proceed by "
-"entering the necessary data below. Once completed this can not be undone."
+"If you want to delete your profile, please enter the required information in "
+"the form below."
 msgstr ""
-"Wenn Sie ihr Profil löschen möchten, fahren Sie bitte fort, indem Sie die "
-"nötigen Daten in das unten befindliche Formular eingeben."
+"Wenn Sie Ihr Profil löschen möchten, geben Sie bitte die erforderlichen "
+"Daten in das unten stehende Formular ein."
 
 #: accounts/templates/profile/profile_remove_success.html:9
 msgid "Your profile was successfully removed."
@@ -558,12 +556,10 @@ msgstr ""
 "ändern und ihre E-Mail Adresse <a href=\"%(email_url)s\">hier</a> verwalten."
 
 #: accounts/templates/profile/profile_update_form.html:37
-msgid ""
-"If you want to remove all your account information please proceed by "
-"clicking the button below."
+msgid "If you want to delete your profile, please click the button below."
 msgstr ""
-"Wenn Sie ihr Profil löschen möchten, fahren Sie bitte fort, indem sie die "
-"unten befindliche Schaltfläche anklicken."
+"Wenn Sie Ihr Profil löschen möchten, klicken Sie bitte auf die unten "
+"stehende Schaltfläche."
 
 #: accounts/templates/socialaccount/authentication_error.html:9
 msgid "Social Network Login Failure"
@@ -588,7 +584,7 @@ msgstr "Derzeitige Verbindungen zu externen Konten"
 
 #: accounts/templates/socialaccount/connections.html:15
 msgid ""
-"You can sign in to your account using any of the following third party "
+"You can log in to your account using any of the following third-party "
 "accounts:"
 msgstr "Sie können sich mit den folgenden externen Konten anmelden:"
 
@@ -678,10 +674,10 @@ msgstr ""
 #: accounts/templates/socialaccount/signup.html:9
 #, python-format
 msgid ""
-"You are about to use your <strong>%(provider_name)s</strong> account to "
-"login to %(site_name)s. As a final step, please complete the following form:"
+"You are about to use your <strong>%(provider_name)s</strong> account to log "
+"in to %(site_name)s. As a final step, please complete the following form:"
 msgstr ""
-"Sie sind dabei sich mit ihrem <strong>%(provider_name)s</strong> Konto auf "
+"Sie sind dabei, sich mit Ihrem <strong>%(provider_name)s</strong>-Konto auf "
 "%(site_name)s anzumelden. Es sind noch zusätzliche Angaben von Ihnen nötig:"
 
 #: accounts/templates/socialaccount/snippets/provider_button_openid_connect.html:14
@@ -768,7 +764,7 @@ msgstr ""
 #: questions/models/questionset.py:27 questions/models/section.py:25
 #: tasks/models.py:26 views/models.py:27
 msgid "URI Prefix"
-msgstr "URI Prefix"
+msgstr "URI-Präfix"
 
 #: conditions/models.py:22
 msgid "The prefix for the URI of this condition."
@@ -779,7 +775,7 @@ msgstr "Das Präfix für die URI dieser Bedingung."
 #: questions/models/question.py:33 questions/models/questionset.py:32
 #: questions/models/section.py:30 tasks/models.py:31 views/models.py:32
 msgid "URI Path"
-msgstr "URI Pfad"
+msgstr "URI-Pfad"
 
 #: conditions/models.py:27
 msgid "The path for the URI of this condition."
@@ -815,7 +811,7 @@ msgid "Locked"
 msgstr "Gesperrt"
 
 #: conditions/models.py:37
-msgid "Designates whether this condition can be changed."
+msgid "Determines whether this condition can be changed."
 msgstr "Legt fest, ob diese Bedingung geändert werden kann."
 
 #: conditions/models.py:41 domain/models.py:45 options/models.py:49
@@ -837,7 +833,7 @@ msgid "Source"
 msgstr "Quelle"
 
 #: conditions/models.py:48
-msgid "The attribute of the value for this condition."
+msgid "The attribute for the value of this condition."
 msgstr "Das Attribut für den Wert dieser Bedingung."
 
 #: conditions/models.py:52
@@ -846,7 +842,7 @@ msgid "Relation"
 msgstr "Verknüpfung"
 
 #: conditions/models.py:53
-msgid "The relation this condition is using."
+msgid "The relation used by this condition."
 msgstr "Die von dieser Bedingung verwendete Verknüpfung."
 
 #: conditions/models.py:57
@@ -855,11 +851,11 @@ msgstr "Ziel (Text)"
 
 #: conditions/models.py:58
 msgid ""
-"If using a regular value, the text value this condition is checking against "
-"(for boolean values use 1 and 0)."
+"If a regular value is used, the text against which this condition is "
+"evaluated (for boolean values use 1 and 0)."
 msgstr ""
-"Falls ein normaler Wert verwendet wird: Der Text gegen den diese Bedingung "
-"ausgewertet wird."
+"Falls ein normaler Wert verwendet wird, der Text, gegen den diese Bedingung "
+"ausgewertet wird (für boolesche Werte 1 und 0 verwenden)."
 
 #: conditions/models.py:64
 msgid "Target (Option)"
@@ -867,11 +863,11 @@ msgstr "Ziel (Option)"
 
 #: conditions/models.py:65
 msgid ""
-"If using a value pointing to an option, the option this condition is "
-"checking against."
+"If an option value is used, the option against which this condition is "
+"evaluated."
 msgstr ""
-"Falls ein Optionen-Wert verwendet wird, die Option gegen die diese Bedingung "
-"ausgewertet wird."
+"Falls ein Optionen-Wert verwendet wird, die Option, gegen die diese "
+"Bedingung ausgewertet wird."
 
 #: conditions/models.py:70
 msgid "Condition"
@@ -912,7 +908,7 @@ msgid "Date"
 msgstr "Datum"
 
 #: core/constants.py:21
-msgid "Datetime"
+msgid "Date and time"
 msgstr "Datum und Zeit"
 
 #: core/constants.py:23
@@ -928,7 +924,7 @@ msgid "File"
 msgstr "Datei"
 
 #: core/imports.py:602
-msgid "You have no permissions to import"
+msgid "You do not have permission to import"
 msgstr "Sie haben keine Berechtigung zum Importieren"
 
 #: core/models.py:16
@@ -1022,7 +1018,7 @@ msgid "Sorry, but you are not allowed to access this URL."
 msgstr "Es tut uns leid, aber Sie dürfen auf diese URL nicht zugreifen."
 
 #: core/templates/core/404.html:6
-msgid "Not found"
+msgid "Page not found"
 msgstr "Seite nicht gefunden"
 
 #: core/templates/core/404.html:8
@@ -1071,8 +1067,8 @@ msgstr "Admin"
 
 #: core/templates/core/base_navigation_account.html:5
 #: core/templates/core/base_navigation_user_account.html:5
-msgid "Update e-mail"
-msgstr "E-Mail bearbeiten"
+msgid "Update email address"
+msgstr "E-Mail-Adresse bearbeiten"
 
 #: core/templates/core/base_navigation_user.html:20
 msgid "About RDMO"
@@ -1092,11 +1088,11 @@ msgstr "Elemente"
 
 #: core/utils.py:102
 msgid "The questions and question sets for this page."
-msgstr "The questions and question sets for this page."
+msgstr "Die Fragen und Fragensets für diese Seite."
 
 #: core/utils.py:107
 msgid "The questions and question sets for this question set."
-msgstr "Das Fragen und Fragensets für dieses Fragenset."
+msgstr "Die Fragen und Fragensets für dieses Fragenset."
 
 #: core/utils.py:140
 msgid "This format is not supported."
@@ -1113,7 +1109,7 @@ msgstr "weniger anzeigen"
 #: core/validators.py:69
 #, python-format
 msgid "%(model)s with the uri \"%(uri)s\" already exists."
-msgstr "%(model)s mit der uri \"%(uri)s\" existiert bereits."
+msgstr "%(model)s mit der URI \"%(uri)s\" existiert bereits."
 
 #: core/validators.py:85 domain/validators.py:18
 #: projects/serializers/v1/__init__.py:1023 projects/viewsets.py:1301
@@ -1147,7 +1143,8 @@ msgstr "XML-Parsing-Fehler"
 
 #: core/xml.py:40
 msgid ""
-"The content of the XML file does not consist of well-formed data or markup."
+"The content of the XML file does not consist of correctly formatted data or "
+"markup."
 msgstr ""
 "Der Inhalt der XML-Datei besteht nicht aus korrekt formatierten Daten oder "
 "Markup."
@@ -1211,9 +1208,9 @@ msgid "Additional information about this attribute."
 msgstr "Zusätzliche Informationen zum Attribut."
 
 #: domain/models.py:41
-msgid "Designates whether this attribute (and its descendants) can be changed."
+msgid "Determines whether this attribute (and its descendants) can be changed."
 msgstr ""
-"Gibt an, ob dieses Attribut (und seine untergeordneten Attribute) geändert "
+"Legt fest, ob dieses Attribut (und seine untergeordneten Attribute) geändert "
 "werden kann."
 
 #: domain/models.py:46
@@ -1343,9 +1340,9 @@ msgid "Additional internal information about this option set."
 msgstr "Zusätzliche interne Informationen zum Optionenset."
 
 #: options/models.py:40
-msgid "Designates whether this option set (and its options) can be changed."
+msgid "Determines whether this option set (and its options) can be changed."
 msgstr ""
-"Gibt an, ob dieser Optionssatz (und seine Optionen) geändert werden kann."
+"Legt fest, ob dieses Optionenset (und seine Optionen) geändert werden kann."
 
 #: options/models.py:44 questions/models/catalog.py:47 tasks/models.py:46
 #: views/models.py:47
@@ -1354,7 +1351,7 @@ msgstr "Reihenfolge"
 
 #: options/models.py:45
 msgid "The position of this option set in lists."
-msgstr "Die Position von diesem Optionenset in Listen."
+msgstr "Die Position dieses Optionensets in den Listen."
 
 #: options/models.py:50
 msgid "The sites that can edit this option set (in a multi site setup)."
@@ -1412,7 +1409,7 @@ msgid "Additional internal information about this option."
 msgstr "Zusätzliche interne Informationen zur Option."
 
 #: options/models.py:179
-msgid "Designates whether this option can be changed."
+msgid "Determines whether this option can be changed."
 msgstr "Legt fest, ob diese Option geändert werden kann."
 
 #: options/models.py:184
@@ -1420,7 +1417,7 @@ msgid "The sites that can edit this option (in a multi site setup)."
 msgstr "Die Seiten, die diese Option bearbeiten können (im Multi-Site-Setup)."
 
 #: options/models.py:188 questions/models/question.py:93 tasks/models.py:112
-msgid "Text (primary)"
+msgid "Text (primary language)"
 msgstr "Text (erste Sprache)"
 
 #: options/models.py:189
@@ -1428,7 +1425,7 @@ msgid "The text for this option (in the primary language)."
 msgstr "Der Text für diese Option (erste Sprache)."
 
 #: options/models.py:193 questions/models/question.py:98 tasks/models.py:117
-msgid "Text (secondary)"
+msgid "Text (secondary language)"
 msgstr "Text (zweite Sprache)"
 
 #: options/models.py:194
@@ -1436,7 +1433,7 @@ msgid "The text for this option (in the secondary language)."
 msgstr "Der Text für diese Option (zweite Sprache)."
 
 #: options/models.py:198 questions/models/question.py:103 tasks/models.py:122
-msgid "Text (tertiary)"
+msgid "Text (tertiary language)"
 msgstr "Text (dritte Sprache)"
 
 #: options/models.py:199
@@ -1444,7 +1441,7 @@ msgid "The text for this option (in the tertiary language)."
 msgstr "Der Text für diese Option (dritte Sprache)."
 
 #: options/models.py:203 questions/models/question.py:108 tasks/models.py:127
-msgid "Text (quaternary)"
+msgid "Text (quaternary language)"
 msgstr "Text (vierte Sprache)"
 
 #: options/models.py:204
@@ -1452,7 +1449,7 @@ msgid "The text for this option (in the quaternary language)."
 msgstr "Der Text für diese Option (vierte Sprache)."
 
 #: options/models.py:208 questions/models/question.py:113 tasks/models.py:132
-msgid "Text (quinary)"
+msgid "Text (quinary language)"
 msgstr "Text (fünfte Sprache)"
 
 #: options/models.py:209
@@ -1462,7 +1459,7 @@ msgstr "Der Text für diese Option (fünfte Sprache)."
 #: options/models.py:213 questions/models/catalog.py:97
 #: questions/models/page.py:123 questions/models/question.py:68
 #: questions/models/questionset.py:98 views/models.py:103
-msgid "Help (primary)"
+msgid "Help (primary language)"
 msgstr "Hilfe (erste Sprache)"
 
 #: options/models.py:214
@@ -1472,7 +1469,7 @@ msgstr "Der Hilfetext für diese Option (erste Sprache)."
 #: options/models.py:218 questions/models/catalog.py:102
 #: questions/models/page.py:128 questions/models/question.py:73
 #: questions/models/questionset.py:103 views/models.py:108
-msgid "Help (secondary)"
+msgid "Help (secondary language)"
 msgstr "Hilfe (zweite Sprache)"
 
 #: options/models.py:219
@@ -1482,7 +1479,7 @@ msgstr "Der Hilfetext für diese Option (zweite Sprache)."
 #: options/models.py:223 questions/models/catalog.py:107
 #: questions/models/page.py:133 questions/models/question.py:78
 #: questions/models/questionset.py:108 views/models.py:113
-msgid "Help (tertiary)"
+msgid "Help (tertiary language)"
 msgstr "Hilfe (dritte Sprache)"
 
 #: options/models.py:224
@@ -1492,7 +1489,7 @@ msgstr "Der Hilfetext für diese Option (dritte Sprache)."
 #: options/models.py:228 questions/models/catalog.py:112
 #: questions/models/page.py:138 questions/models/question.py:83
 #: questions/models/questionset.py:113 views/models.py:118
-msgid "Help (quaternary)"
+msgid "Help (quaternary language)"
 msgstr "Hilfe (vierte Sprache)"
 
 #: options/models.py:229
@@ -1502,7 +1499,7 @@ msgstr "Der Hilfetext für diese Option (vierte Sprache)."
 #: options/models.py:233 questions/models/catalog.py:117
 #: questions/models/page.py:143 questions/models/question.py:88
 #: questions/models/questionset.py:118 views/models.py:123
-msgid "Help (quinary)"
+msgid "Help (quinary language)"
 msgstr "Hilfe (fünfte Sprache)"
 
 #: options/models.py:234
@@ -1510,7 +1507,7 @@ msgid "The help text for this option (in the quinary language)."
 msgstr "Der Hilfetext für diese Option (fünfte Sprache)."
 
 #: options/models.py:238 questions/models/question.py:118
-msgid "Default text value (primary)"
+msgid "Default text value (primary language)"
 msgstr "Standardmäßige Antwort (erste Sprache)"
 
 #: options/models.py:239
@@ -1522,7 +1519,7 @@ msgstr ""
 "Sprache)."
 
 #: options/models.py:243 questions/models/question.py:123
-msgid "Default text value (secondary)"
+msgid "Default text value (secondary language)"
 msgstr "Standardmäßige Antwort (zweite Sprache)"
 
 #: options/models.py:244
@@ -1534,7 +1531,7 @@ msgstr ""
 "Sprache)."
 
 #: options/models.py:248 questions/models/question.py:128
-msgid "Default text value (tertiary)"
+msgid "Default text value (tertiary language)"
 msgstr "Standardmäßige Antwort (dritte Sprache)"
 
 #: options/models.py:249
@@ -1546,7 +1543,7 @@ msgstr ""
 "Sprache)."
 
 #: options/models.py:253 questions/models/question.py:133
-msgid "Default text value (quaternary)"
+msgid "Default text value (quaternary language)"
 msgstr "Standardmäßige Antwort (vierte Sprache)"
 
 #: options/models.py:254
@@ -1558,7 +1555,7 @@ msgstr ""
 "Sprache)."
 
 #: options/models.py:258 questions/models/question.py:138
-msgid "Default text value (quinary)"
+msgid "Default text value (quinary language)"
 msgstr "Standardmäßige Antwort (fünfte Sprache)"
 
 #: options/models.py:259
@@ -1570,7 +1567,7 @@ msgstr ""
 "Sprache)."
 
 #: options/models.py:263
-msgid "View text (primary)"
+msgid "View text (primary language)"
 msgstr "Ansichtstext (erste Sprache)"
 
 #: options/models.py:264
@@ -1578,7 +1575,7 @@ msgid "The view text for this option (in the primary language)."
 msgstr "Der Ansichtstext für diese Option (erste Sprache)."
 
 #: options/models.py:268
-msgid "View text (secondary)"
+msgid "View text (secondary language)"
 msgstr "Ansichtstext (zweite Sprache)"
 
 #: options/models.py:269
@@ -1586,7 +1583,7 @@ msgid "The view text for this option (in the secondary language)."
 msgstr "Der Ansichtstext für diese Option (zweite Sprache)."
 
 #: options/models.py:273
-msgid "View text (tertiary)"
+msgid "View text (tertiary language)"
 msgstr "Ansichtstext (dritte Sprache)"
 
 #: options/models.py:274
@@ -1594,7 +1591,7 @@ msgid "The view text for this option (in the tertiary language)."
 msgstr "Der Ansichtstext für diese Option (dritte Sprache)."
 
 #: options/models.py:278
-msgid "View text (quaternary)"
+msgid "View text (quaternary language)"
 msgstr "Ansichtstext (vierte Sprache)"
 
 #: options/models.py:279
@@ -1602,7 +1599,7 @@ msgid "The view text for this option (in the quaternary language)."
 msgstr "Der Ansichtstext für diese Option (vierte Sprache)."
 
 #: options/models.py:283
-msgid "View text (quinary)"
+msgid "View text (quinary language)"
 msgstr "Ansichtstext (fünfte Sprache)"
 
 #: options/models.py:284
@@ -1614,8 +1611,8 @@ msgid "Additional input"
 msgstr "Zusätzliche Eingabe"
 
 #: options/models.py:289
-msgid "Designates whether an additional input is possible for this option."
-msgstr "Legt fest, ob eine zusätzliche Eingabe für diese Option möglich ist."
+msgid "Determines whether an additional input is possible for this option."
+msgstr "Legt fest, ob für diese Option eine zusätzliche Eingabe möglich ist."
 
 #: options/templates/options/export/option.html:11
 #: questions/templates/questions/export/page.html:20
@@ -1625,7 +1622,7 @@ msgid "Help"
 msgstr "Hilfe"
 
 #: options/templates/options/export/option.html:14
-msgid "View text"
+msgid "Display text"
 msgstr "Ansichtstext"
 
 #: options/templates/options/export/option.html:20
@@ -1897,8 +1894,9 @@ msgstr "Geheimnis"
 
 #: projects/models/integration.py:84
 msgid ""
-"Designates whether this integration option is hidden from regular users."
-msgstr "Gibt an, ob diese Integrationsoption für Benutzer verborgen ist."
+"Determines whether this integration option is hidden from regular users."
+msgstr ""
+"Legt fest, ob diese Integrationsoption für normale Benutzer verborgen ist."
 
 #: projects/models/integration.py:89
 msgid "Integration option"
@@ -1917,8 +1915,8 @@ msgid "The user for this membership."
 msgstr "Der Benutzer für diese Mitgliedschaft."
 
 #: projects/models/invite.py:29
-msgid "The e-mail for this membership."
-msgstr "Die E-Mail für diese Mitgliedschaft."
+msgid "The email address for this membership."
+msgstr "Die E-Mail-Adresse für diese Mitgliedschaft."
 
 #: projects/models/invite.py:34
 msgid "The role for this invite."
@@ -2009,7 +2007,7 @@ msgid "Issue resources"
 msgstr "Issue-Ressourcen"
 
 #: projects/models/membership.py:21
-msgid "The project for this membership."
+msgid "The project to which this membership belongs."
 msgstr "Das Projekt zu dem diese Mitgliedschaft gehört."
 
 #: projects/models/membership.py:31
@@ -2130,7 +2128,7 @@ msgstr "Das Attribut zu dem dieser Wert gehört."
 
 #: projects/models/value.py:49
 msgid "Set prefix"
-msgstr "Set-Prefix"
+msgstr "Set-Präfix"
 
 #: projects/models/value.py:50
 msgid ""
@@ -2205,11 +2203,11 @@ msgid "Unit for this value."
 msgstr "Maßeinheit für diesen Wert."
 
 #: projects/models/value.py:94
-msgid "External id"
+msgid "External ID"
 msgstr "Externe ID"
 
 #: projects/models/value.py:95
-msgid "External id for this value."
+msgid "External ID for this value."
 msgstr "Externe ID für diesen Wert."
 
 #: projects/models/value.py:101
@@ -2288,8 +2286,8 @@ msgstr "Das Auswählen von Ansichten ist deaktiviert."
 
 #: projects/serializers/v1/__init__.py:367
 #: projects/serializers/v1/__init__.py:548
-msgid "The user is already a member of the project."
-msgstr "Der Benutzer ist bereits ein Mitglied dieses Projektes."
+msgid "The user is already a member of this project."
+msgstr "Der Benutzer ist bereits Mitglied dieses Projekts."
 
 #: projects/serializers/v1/__init__.py:374
 msgid "Cannot combine `lookup` and `user`."
@@ -2300,22 +2298,23 @@ msgid "User must be provided via `user` or `lookup`."
 msgstr "Der Benutzer muss über `user` oder `lookup` angegeben werden."
 
 #: projects/serializers/v1/__init__.py:553
-msgid "A user with that e-mail is already a member of the project."
+msgid "A user with that email address is already a member of this project."
 msgstr ""
-"Ein Benutzer mit dieser E-Mail-Adresse ist bereits Mitglied des Projekts."
+"Ein Benutzer mit dieser E-Mail-Adresse ist bereits Mitglied dieses Projekts."
 
 #: projects/serializers/v1/__init__.py:564
 msgid "lookup must not be combined with user or email."
 msgstr "lookup darf nicht mit user oder email kombiniert werden."
 
 #: projects/serializers/v1/__init__.py:577
-msgid "Either user, e-mail or lookup needs to be provided."
+msgid "Either a user, an email address or a lookup must be provided."
 msgstr ""
-"Es muss entweder ein Benutzer, eine E-Mail oder ein Lookup angegeben werden."
+"Es muss entweder ein Benutzer, eine E-Mail-Adresse oder ein Lookup angegeben "
+"werden."
 
 #: projects/serializers/v1/__init__.py:579
-msgid "User and e-mail are mutually exclusive."
-msgstr "Benutzer und E-Mail schließen einander aus."
+msgid "User and email address are mutually exclusive."
+msgstr "Benutzer und E-Mail-Adresse schließen einander aus."
 
 #: projects/serializers/v1/__init__.py:1020
 #: projects/serializers/v1/__init__.py:1074
@@ -2383,8 +2382,8 @@ msgstr ""
 #: projects/templates/projects/email/project_invite_message.txt:3
 #, python-format
 msgid ""
-"You are receiving this e-mail because you have been invited to collaborate "
-"on the project \"%(project_title)s\" by %(user_full_name)s."
+"You are receiving this email because you have been invited to collaborate on "
+"the project \"%(project_title)s\" by %(user_full_name)s."
 msgstr ""
 "Sie erhalten diese E-Mail, weil Sie von %(user_full_name)s eingeladen "
 "wurden, an dem Projekt \"%(project_title)s\" mitzuarbeiten."
@@ -2403,7 +2402,7 @@ msgstr ""
 "Wenn Sie noch kein Konto haben, werden Sie entsprechend weitergeleitet."
 
 #: projects/templates/projects/email/project_invite_message.txt:14
-msgid "If you were not expecting this invitation, you can ignore this e-mail."
+msgid "If you did not expect this invitation, you can ignore this email."
 msgstr ""
 "Wenn Sie diese Einladung nicht erwartet haben, können Sie diese E-Mail "
 "ignorieren."
@@ -2446,11 +2445,11 @@ msgstr "Antworten für <em>%(title)s</em>"
 
 #: projects/templates/projects/project_answers.html:11
 msgid ""
-"In the following, we have summarized the information about the project as "
-"given by you and your collaborators."
+"The following is a summary of the project information provided by you and "
+"your collaborators."
 msgstr ""
-"Im Folgenden haben wir die von Ihnen eingegebenen Informationen über das "
-"Projekt noch einmal zusammengefasst."
+"Im Folgenden finden Sie eine Zusammenfassung der von Ihnen und Ihren "
+"Projektmitgliedern bereitgestellten Projektinformationen."
 
 #: projects/templates/projects/project_answers.html:13
 msgid ""
@@ -2478,16 +2477,17 @@ msgstr "Sie werden in Kürze weitergeleitet."
 
 #: projects/templates/projects/project_interview_add_set_help.html:4
 msgid ""
-"Please enter your entries block by block. You can add blocks using the green "
-"button and remove them using the blue cross (&times;)."
+"Please enter your entries in blocks. You can add blocks by clicking the "
+"green button and remove them by clicking the blue cross (&times;)."
 msgstr ""
 "Bitte geben Sie die Einträge blockweise ein. Sie können Blöcke über die "
 "grüne Schaltfläche hinzufügen und über das blaue Kreuz (&times;) entfernen."
 
 #: projects/templates/projects/project_interview_add_value_help.html:4
 msgid ""
-"Please enter your entries line by line. You can add lines using the green "
-"button and remove them using the blue cross (&times;)."
+"Please use a separate line for each entry. You can add more entries by "
+"clicking the green button and remove them by clicking the blue cross "
+"(&times;)."
 msgstr ""
 "Bitte nutzen Sie für die Einträge jeweils eine eigene Zeile. Sie können "
 "weitere Einträge mit dem grünen Button hinzufügen und mit dem blauen Kreuz "
@@ -2496,12 +2496,12 @@ msgstr ""
 #: projects/templates/projects/project_interview_contact_help.html:4
 #, python-format
 msgid ""
-"If you have a question or feedback please get in touch with us, you can use "
-"this form to send an email to the %(site_name)s support\""
+"If you have any questions or feedback, please contact us. You can use this "
+"form to send an email to the %(site_name)s support team."
 msgstr ""
-"Wenn Sie eine Frage oder Feedback haben, setzen Sie sich bitte mit uns in "
-"Verbindung. Sie können dieses Formular verwenden, um eine E-Mail an den "
-"%(site_name)s support“ zu senden."
+"Wenn Sie Fragen oder Feedback haben, setzen Sie sich bitte mit uns in "
+"Verbindung. Sie können dieses Formular verwenden, um eine E-Mail an das "
+"%(site_name)s-Support-Team zu senden."
 
 #: projects/templates/projects/project_interview_done.html:4
 msgid ""
@@ -2513,22 +2513,22 @@ msgstr ""
 
 #: projects/templates/projects/project_interview_management_help.html:3
 msgid ""
-"These links take you directly to the elements in the management interface. "
-"This part of the page is visible to you, because you are either an Admin, "
-"Editor, or Reviewer. It is not displayed for regular users. It can be "
-"disabled in the sidebar."
+"These links take you directly to the relevant elements in the management "
+"interface. You can see this part of the page because you are an Admin, "
+"Editor or Reviewer. It is not displayed for regular users. You can disable "
+"it in the sidebar."
 msgstr ""
-"Diese Links führen Sie direkt zu den Elementen in der Management-Oberfläche. "
-"Dieser Teil der Seite ist für Sie sichtbar, weil Sie Admin, Editor oder "
-"Reviewer sind. Für normale Benutzer wird er nicht angezeigt. Er kann in der "
-"Seitenleiste deaktiviert werden."
+"Diese Links führen Sie direkt zu den entsprechenden Elementen in der "
+"Management-Oberfläche. Dieser Teil der Seite ist für Sie sichtbar, weil Sie "
+"Admin, Editor oder Reviewer sind. Für normale Benutzer wird er nicht "
+"angezeigt. Sie können ihn in der Seitenleiste deaktivieren."
 
 #: projects/templates/projects/project_interview_multiple_values_warning.html:4
 msgid ""
-"Multiple answers exist in the database. This can happen due some technical "
-"problem in the past. You can remove unwanted answers using the \"Remove "
-"item\" field' (<i class=\"bi bi-x-circle\" aria-hidden=\"true\"></i>). "
-"Please contact support if the problem persists."
+"There are multiple answers in the database. This may be due to a technical "
+"problem that occurred in the past. You can remove unwanted answers using the "
+"\"Remove item\" field (<i class=\"bi bi-x-circle\" aria-hidden=\"true\"></"
+"i>). Please contact support if the problem persists."
 msgstr ""
 "In der Datenbank sind mehrere Antworten vorhanden. Dies kann aufgrund eines "
 "technischen Problems in der Vergangenheit geschehen. Sie können unerwünschte "
@@ -2537,7 +2537,7 @@ msgstr ""
 "falls das Problem weiterhin besteht."
 
 #: projects/templates/projects/project_interview_navigation_help.html:4
-msgid "Grey entries will be conditionally skipped based on your input."
+msgid "Grey entries will be skipped depending on your input."
 msgstr "Graue Einträge werden abhängig von Ihren Eingaben übersprungen."
 
 #: projects/templates/projects/project_interview_overview_count_tooltip.html:3
@@ -2550,20 +2550,19 @@ msgid ""
 "Before you can start filling out the questions, at least one tab must be "
 "created."
 msgstr ""
-"Bevor Sie mit dem Ausfüllen der Fragen beginnen können, muss mindestens eine "
-"Registerkarte angelegt werden."
+"Bevor Sie mit dem Ausfüllen der Fragen beginnen können, muss mindestens ein "
+"Tab angelegt werden."
 
 #: projects/templates/projects/project_interview_page_tabs_help.html:4
 msgid ""
-"Please fill in the form for each tab. The same tabs may be used later on "
-"other pages. You can add a new tab using the plus button. Once created, you "
-"can edit or delete tabs using the buttons next to the tabs."
+"Please complete the form for each tab. These tabs may be used on other pages "
+"later on. You can add a new tab by clicking the plus button. Once you have "
+"created a tab, you can edit or delete it using the buttons next to the tabs."
 msgstr ""
-"Bitte füllen Sie das Formular für jede Registerkarte aus. Die gleichen "
-"Registerkarten werden eventuell später auf anderen Seiten wieder verwendet. "
-"Sie können eine neue Registerkarte mit dem Plus-Button hinzufügen. Bereits "
-"angelegte Registerkarten können mit den Buttons neben den Registerkarten "
-"bearbeitet oder wieder entfernt werden."
+"Bitte füllen Sie das Formular für jeden Tab aus. Die verschiedenen Tabs "
+"werden eventuell später auf anderen Seiten erneut verwendet. Mit dem Plus-"
+"Button können Sie einen neuen Tab hinzufügen. Bereits angelegte Tabs können "
+"Sie mit den Buttons neben den Tabs bearbeiten oder wieder entfernen."
 
 #: projects/templates/projects/project_issue_config_info.html:4
 msgid "The send task functionality is not properly configured yet."
@@ -2585,31 +2584,31 @@ msgstr "Kann Datensätze, Fragebogen und Dokumente ansehen"
 
 #: projects/templates/projects/project_view_invite_member.html:4
 msgid ""
-"Users can be invited by their username (if they already have an account "
-"here), or by their e-mail address."
+"Users can be invited either by their username, if they already have an "
+"account, or by their email address."
 msgstr ""
-"Benutzer können über ihren Benutzernamen eingeladen werden (wenn sie bereits "
-"ein Konto hier haben), oder über ihre E-Mail-Adresse."
+"Benutzer können entweder über ihren Benutzernamen (sofern sie bereits ein "
+"Konto haben) oder über ihre E-Mail-Adresse eingeladen werden."
 
 #: projects/templates/projects/project_view_invite_member.html:10
 msgid ""
-"Users will receive an e-mail with a link to join the project with the "
+"Users will receive an email containing a link to join the project with their "
 "assigned role."
 msgstr ""
-"Die Benutzer erhalten eine E-Mail mit einem Link zum Beitritt zum Projekt "
-"mit der zugewiesenen Rolle."
+"Die Benutzer erhalten eine E-Mail mit einem Link, um dem Projekt mit der "
+"zugewiesenen Rolle beizutreten."
 
 #: projects/templates/projects/project_view_invite_member_silently_help.html:4
 msgid ""
 "As site manager or admin, you can directly add users without notifying them "
-"via e-mail, when you check the following checkbox."
+"via email, when you check the following checkbox."
 msgstr ""
 "Als Site-Manager oder Admin können Sie Benutzer direkt hinzufügen, ohne sie "
 "per E-Mail zu benachrichtigen, wenn Sie das folgende Kästchen aktivieren."
 
 #: projects/templates/projects/project_view_invite_member_user_help.html:4
-msgid "The username or e-mail of the new user."
-msgstr "Der Benutzername oder die E-Mail des neuen Benutzers."
+msgid "The username or email address of the new user."
+msgstr "Der Benutzername oder die E-Mail-Adresse des neuen Benutzers."
 
 #: projects/templates/projects/project_view_manager_info.html:3
 msgid "Like author, but can edit snapshots, project data, and the project team"
@@ -2651,13 +2650,13 @@ msgstr "Die Beschreibung für diesen Snapshot."
 
 #: projects/templates/projects/project_view_visibility_help.html:4
 msgid ""
-"Projects can be made visible to all users, for example to be used as a "
-"template. When a project is made visible, users can access it as if they "
-"were in the guest role."
+"Projects can be made visible to all users so that they can be used as "
+"templates, for example. Once a project has been made visible, users can "
+"access it as if they were in the guest role."
 msgstr ""
-"Projekte können für alle Benutzer sichtbar gemacht werden, z. B. um als "
-"Vorlage zu dienen. Wenn ein Projekt sichtbar gemacht wird, können die "
-"Benutzer darauf zugreifen, als ob sie die Gastrolle hätten."
+"Projekte können für alle Benutzer sichtbar gemacht werden, beispielsweise um "
+"als Vorlage zu dienen. In diesem Fall können die Benutzer darauf zugreifen, "
+"als hätten sie die Gastrolle."
 
 #: projects/validators.py:34
 msgid ""
@@ -2679,7 +2678,7 @@ msgstr ""
 "collection_index gefunden."
 
 #: projects/validators.py:96
-msgid "The file quota for this project has been reached."
+msgid "You have reached the file quota for this project."
 msgstr "Sie haben die Quota für dieses Projekt erreicht."
 
 #: projects/validators.py:146
@@ -2687,7 +2686,7 @@ msgid "Enter a valid datetime."
 msgstr "Geben Sie ein gültiges Datum ein."
 
 #: projects/views.py:35
-msgid "Sorry, your invitation has been expired."
+msgid "Sorry, your invitation has expired."
 msgstr "Entschuldigung, Ihre Einladung ist abgelaufen."
 
 #: projects/views.py:38
@@ -2705,7 +2704,7 @@ msgstr "Fehler"
 
 #: projects/viewsets.py:565 projects/viewsets.py:1115 projects/viewsets.py:1193
 #, python-format
-msgid "Could not send e-mail: %(reason)s"
+msgid "Could not send email: %(reason)s"
 msgstr "E-Mail konnte nicht gesendet werden: %(reason)s"
 
 #: projects/viewsets.py:1176 projects/viewsets.py:1230
@@ -2785,7 +2784,7 @@ msgstr "Zusätzliche interne Informationen zum Katalog."
 
 #: questions/models/catalog.py:43
 msgid ""
-"Designates whether this catalog (and its sections, question sets and "
+"Determines whether this catalog (and its sections, question sets and "
 "questions) can be changed."
 msgstr ""
 "Legt fest, ob dieser Katalog (und seine Abschnitte, Fragensets und Fragen) "
@@ -2819,7 +2818,7 @@ msgstr "Die Gruppen für die dieser Katalog aktiv ist."
 #: questions/models/catalog.py:72 questions/models/page.py:73
 #: questions/models/questionset.py:73 questions/models/section.py:55
 #: tasks/models.py:87 views/models.py:78
-msgid "Title (primary)"
+msgid "Title (primary language)"
 msgstr "Titel (erste Sprache)"
 
 #: questions/models/catalog.py:73
@@ -2829,7 +2828,7 @@ msgstr "Der Titel für diesen Katalog (erste Sprache)."
 #: questions/models/catalog.py:77 questions/models/page.py:78
 #: questions/models/questionset.py:78 questions/models/section.py:60
 #: tasks/models.py:92 views/models.py:83
-msgid "Title (secondary)"
+msgid "Title (secondary language)"
 msgstr "Titel (zweite Sprache)"
 
 #: questions/models/catalog.py:78
@@ -2839,7 +2838,7 @@ msgstr "Der Titel für diesen Katalog (zweite Sprache)."
 #: questions/models/catalog.py:82 questions/models/page.py:83
 #: questions/models/questionset.py:83 questions/models/section.py:65
 #: tasks/models.py:97 views/models.py:88
-msgid "Title (tertiary)"
+msgid "Title (tertiary language)"
 msgstr "Titel (dritte Sprache)"
 
 #: questions/models/catalog.py:83
@@ -2849,7 +2848,7 @@ msgstr "Der Titel für diesen Katalog (dritte Sprache)."
 #: questions/models/catalog.py:87 questions/models/page.py:88
 #: questions/models/questionset.py:88 questions/models/section.py:70
 #: tasks/models.py:102 views/models.py:93
-msgid "Title (quaternary)"
+msgid "Title (quaternary language)"
 msgstr "Titel (vierte Sprache)"
 
 #: questions/models/catalog.py:88
@@ -2859,7 +2858,7 @@ msgstr "Der Titel für diesen Katalog (vierte Sprache)."
 #: questions/models/catalog.py:92 questions/models/page.py:93
 #: questions/models/questionset.py:93 questions/models/section.py:75
 #: tasks/models.py:107 views/models.py:98
-msgid "Title (quinary)"
+msgid "Title (quinary language)"
 msgstr "Titel (fünfte Sprache)"
 
 #: questions/models/catalog.py:93
@@ -2891,7 +2890,7 @@ msgid "Available"
 msgstr "Verfügbar"
 
 #: questions/models/catalog.py:123
-msgid "Designates whether this catalog is generally available for projects."
+msgid "Determines whether this catalog is generally available for projects."
 msgstr "Legt fest, ob dieser Katalog für Projekte verfügbar ist."
 
 #: questions/models/catalog.py:129 tasks/models.py:51 views/models.py:52
@@ -2916,10 +2915,10 @@ msgstr "Zusätzliche interne Informationen zu dieser Seite."
 
 #: questions/models/page.py:43
 msgid ""
-"Designates whether this page (and its questionsets and questions) can be "
+"Determines whether this page (and its question sets and questions) can be "
 "changed."
 msgstr ""
-"Legt fest, ob diese Seite (und seine Fragensets und Fragen) geändert werden "
+"Legt fest, ob diese Seite (und ihre Fragensets und Fragen) geändert werden "
 "kann."
 
 #: questions/models/page.py:49
@@ -2932,7 +2931,7 @@ msgid "is collection"
 msgstr "Ist eine Sammlung"
 
 #: questions/models/page.py:54
-msgid "Designates whether this page is a collection."
+msgid "Determines whether this page is a collection."
 msgstr "Legt fest, ob diese Seite eine Sammlung ist."
 
 #: questions/models/page.py:58 questions/models/questionset.py:53
@@ -2973,7 +2972,7 @@ msgid "The title for this page (in the quinary language)."
 msgstr "Der Titel für diese Seite (fünfte Sprache)."
 
 #: questions/models/page.py:98 questions/models/section.py:80
-msgid "Short title (primary)"
+msgid "Short title (primary language)"
 msgstr "Kurzer Titel (erste Sprache)"
 
 #: questions/models/page.py:99
@@ -2983,7 +2982,7 @@ msgid ""
 msgstr "Der kurze Titel für diese Seite (erste Sprache)."
 
 #: questions/models/page.py:103 questions/models/section.py:85
-msgid "Short title (secondary)"
+msgid "Short title (secondary language)"
 msgstr "Kurzer Titel (zweite Sprache)"
 
 #: questions/models/page.py:104
@@ -2993,7 +2992,7 @@ msgid ""
 msgstr "Der kurze Titel für diese Seite (zweite Sprache)."
 
 #: questions/models/page.py:108 questions/models/section.py:90
-msgid "Short title (tertiary)"
+msgid "Short title (tertiary language)"
 msgstr "Kurzer Titel (dritte Sprache)"
 
 #: questions/models/page.py:109
@@ -3003,7 +3002,7 @@ msgid ""
 msgstr "Der kurze Titel für diese Seite (dritte Sprache)."
 
 #: questions/models/page.py:113 questions/models/section.py:95
-msgid "Short title (quaternary)"
+msgid "Short title (quaternary language)"
 msgstr "Kurzer Titel (vierte Sprache)"
 
 #: questions/models/page.py:114
@@ -3013,7 +3012,7 @@ msgid ""
 msgstr "Der kurze Titel für diese Seite (vierte Sprache)."
 
 #: questions/models/page.py:118 questions/models/section.py:100
-msgid "Short title (quinary)"
+msgid "Short title (quinary language)"
 msgstr "Kurzer Titel (fünfte Sprache)"
 
 #: questions/models/page.py:119
@@ -3044,7 +3043,7 @@ msgstr "Der Hilfetext für diese Seite (fünfte Sprache)."
 
 #: questions/models/page.py:148 questions/models/question.py:153
 #: questions/models/questionset.py:123
-msgid "Name (primary)"
+msgid "Name (primary language)"
 msgstr "Name (erste Sprache)"
 
 #: questions/models/page.py:149
@@ -3053,7 +3052,7 @@ msgstr "Der Name, der für diese Seite angezeigt wird (erste Sprache)."
 
 #: questions/models/page.py:153 questions/models/question.py:158
 #: questions/models/questionset.py:128
-msgid "Name (secondary)"
+msgid "Name (secondary language)"
 msgstr "Name (zweite Sprache)"
 
 #: questions/models/page.py:154
@@ -3062,7 +3061,7 @@ msgstr "Der Name, der für diese Seite angezeigt wird (zweite Sprache)."
 
 #: questions/models/page.py:158 questions/models/question.py:163
 #: questions/models/questionset.py:133
-msgid "Name (tertiary)"
+msgid "Name (tertiary language)"
 msgstr "Name (dritte Sprache)"
 
 #: questions/models/page.py:159
@@ -3071,7 +3070,7 @@ msgstr "Der Name, der für diese Seite angezeigt wird (dritte Sprache)."
 
 #: questions/models/page.py:163 questions/models/question.py:168
 #: questions/models/questionset.py:138
-msgid "Name (quaternary)"
+msgid "Name (quaternary language)"
 msgstr "Name (vierte Sprache)"
 
 #: questions/models/page.py:164
@@ -3080,7 +3079,7 @@ msgstr "Der Name, der für diese Seite angezeigt wird (vierte Sprache)."
 
 #: questions/models/page.py:168 questions/models/question.py:173
 #: questions/models/questionset.py:143
-msgid "Name (quinary)"
+msgid "Name (quinary language)"
 msgstr "Name (fünfte Sprache)"
 
 #: questions/models/page.py:169
@@ -3112,7 +3111,7 @@ msgid "Additional internal information about this question."
 msgstr "Zusätzliche interne Informationen zu dieser Frage."
 
 #: questions/models/question.py:44
-msgid "Designates whether this question can be changed."
+msgid "Determines whether this question can be changed."
 msgstr "Legt fest, ob diese Frage geändert werden kann."
 
 #: questions/models/question.py:49
@@ -3120,7 +3119,7 @@ msgid "The attribute this question belongs to."
 msgstr "Das Attribut zu dem diese Frage gehört."
 
 #: questions/models/question.py:54
-msgid "Designates whether this question is a collection."
+msgid "Determines whether this question is a collection."
 msgstr "Legt fest, ob diese Frage eine Sammlung ist."
 
 #: questions/models/question.py:58
@@ -3128,7 +3127,7 @@ msgid "is optional"
 msgstr "ist optional"
 
 #: questions/models/question.py:59
-msgid "Designates whether this question is optional."
+msgid "Determines whether this question is optional."
 msgstr "Legt fest, ob diese Frage optional ist."
 
 #: questions/models/question.py:64
@@ -3207,12 +3206,12 @@ msgstr ""
 "verwendet werden."
 
 #: questions/models/question.py:148
-msgid "Default external id"
+msgid "Default external ID"
 msgstr "Standardmäßige externe ID"
 
 #: questions/models/question.py:149
 msgid ""
-"The default external id for this question. To be used with dynamic "
+"The default external ID for this question. To be used with dynamic "
 "optionsets."
 msgstr ""
 "Die standardmäßige externe ID für diese Frage. Zur Verwendung mit "
@@ -3256,8 +3255,8 @@ msgid "Minimum"
 msgstr "Minimum"
 
 #: questions/models/question.py:189
-msgid "Minimal value for this question."
-msgstr "Minimaler Wert für diese Frage."
+msgid "Minimum value for this question."
+msgstr "Minimalwert für diese Frage."
 
 #: questions/models/question.py:193
 #: questions/templates/questions/export/question.html:61
@@ -3275,9 +3274,9 @@ msgstr "Schrittgröße"
 
 #: questions/models/question.py:199
 msgid ""
-"Step in which the value for this question can be incremented/decremented."
+"Step in which the value for this question can be incremented or decremented."
 msgstr ""
-"Schritte in denen der Wert dieser Frage erhöht oder verringert werden kann."
+"Schritte, in denen der Wert dieser Frage erhöht oder verringert werden kann."
 
 #: questions/models/question.py:204
 msgid "Unit for this question."
@@ -3323,9 +3322,9 @@ msgstr "Zusätzliche interne Informationen zum Fragenset."
 
 #: questions/models/questionset.py:43
 msgid ""
-"Designates whether this question set (and its questions) can be changed."
+"Determines whether this question set (and its questions) can be changed."
 msgstr ""
-"Gibt an, ob dieses Fragenset (und seine Fragen) geändert werden können."
+"Legt fest, ob dieses Fragenset (und seine Fragen) geändert werden kann."
 
 #: questions/models/questionset.py:49
 msgid "The attribute this question set belongs to."
@@ -3340,7 +3339,7 @@ msgid "The questions of this question set."
 msgstr "Die Fragen für dieses Fragenset."
 
 #: questions/models/questionset.py:64
-msgid "Designates whether this question set is a collection."
+msgid "Determines whether this question set is a collection."
 msgstr "Legt fest, ob dieses Fragenset eine Sammlung ist."
 
 #: questions/models/questionset.py:69
@@ -3436,7 +3435,7 @@ msgstr "Zusätzliche interne Informationen zum Abschnitt."
 
 #: questions/models/section.py:41
 msgid ""
-"Designates whether this section (and its question sets and questions) can be "
+"Determines whether this section (and its question sets and questions) can be "
 "changed."
 msgstr ""
 "Legt fest, ob dieser Abschnitt (und seine Fragensets und Fragen) geändert "
@@ -3515,7 +3514,8 @@ msgstr ""
 
 #: questions/serializers/v1/question.py:113
 msgid ""
-"If the \"Date picker\" widget is used, the value type must be \"Datetime\"."
+"If the \"Date picker\" widget is used, the value type must be \"Date and "
+"time\"."
 msgstr ""
 "Wenn das Widget \"Datumspicker\" verwendet wird, muss der Wertetyp \"Datum "
 "und Zeit\" sein."
@@ -3640,7 +3640,7 @@ msgid "Additional internal information about this task."
 msgstr "Zusätzliche interne Informationen zu dieser Aufgabe."
 
 #: tasks/models.py:42
-msgid "Designates whether this task can be changed."
+msgid "Determines whether this task can be changed."
 msgstr "Legt fest, ob diese Aufgabe geändert werden kann."
 
 #: tasks/models.py:47
@@ -3732,8 +3732,8 @@ msgid "Start date attribute"
 msgstr "Anfangsdatums-Attribut"
 
 #: tasks/models.py:138
-msgid "The attribute that is setting the start date for this task."
-msgstr "Das Attribut das des Anfangsdatum für die Aufgabe festlegt."
+msgid "The attribute that sets the start date for this task."
+msgstr "Das Attribut, das das Anfangsdatum für die Aufgabe festlegt."
 
 #: tasks/models.py:142 tasks/templates/tasks/export/tasks.html:52
 msgid "End date attribute"
@@ -3741,13 +3741,12 @@ msgstr "Enddatums-Attribute"
 
 #: tasks/models.py:143
 msgid ""
-"The attribute that is setting the end date for this task (optional, if no "
-"end date attribute is given, the start date attribute sets also the end "
-"date)."
+"The attribute that sets the end date for this task (optional). If no end "
+"date attribute is given, the start date attribute also sets the end date."
 msgstr ""
-"Das Attribut das des Enddatum für die Aufgabe festlegt (Optional, wenn kein "
-"Enddatums-Attribut angegeben wird, bestimmt das Anfangsdatums-Attribut auch "
-"das Enddatum)."
+"Das Attribut, das das Enddatum für die Aufgabe festlegt (optional). Wenn "
+"kein Enddatums-Attribut angegeben wird, bestimmt das Anfangsdatums-Attribut "
+"auch das Enddatum."
 
 #: tasks/models.py:148 tasks/templates/tasks/export/tasks.html:53
 msgid "Days before"
@@ -3770,7 +3769,7 @@ msgid "The list of conditions evaluated for this task."
 msgstr "Die Liste der Bedingungen die für diese Aufgabe ausgewertet werden."
 
 #: tasks/models.py:164
-msgid "Designates whether this task is generally available for projects."
+msgid "Determines whether this task is generally available for projects."
 msgstr "Legt fest, ob diese Aufgabe für Projekte verfügbar ist."
 
 #: tasks/templates/tasks/export/tasks.html:47
@@ -3794,8 +3793,8 @@ msgid "Additional internal information about this view."
 msgstr "Zusätzliche interne Informationen zu dieser Ansicht."
 
 #: views/models.py:43
-msgid "Designates whether this view can be changed."
-msgstr "Gibt an, ob diese Ansicht geändert werden kann."
+msgid "Determines whether this view can be changed."
+msgstr "Legt fest, ob diese Ansicht geändert werden kann."
 
 #: views/models.py:48
 msgid "The position of this view in lists."
@@ -3803,8 +3802,8 @@ msgstr "Die Position von dieser Ansicht in Listen."
 
 #: views/models.py:53
 msgid ""
-"The catalogs this view can be used with. An empty list implies that this "
-"view can be used with every catalog."
+"The catalogs with which this view can be used. An empty list means that this "
+"view can be used with any catalog."
 msgstr ""
 "Die Kataloge, mit denen diese Ansicht verwendet werden kann. Eine leere "
 "Liste bedeutet, dass diese Ansicht mit jedem Katalog verwendet werden kann."
@@ -3829,7 +3828,7 @@ msgstr "Vorlage"
 #: views/models.py:74
 msgid "The template for this view, written in Django template language."
 msgstr ""
-"Das Template für diese Ansicht, in der Django-Template-Language verfasst."
+"Die Vorlage für diese Ansicht, in der Django-Template-Language verfasst."
 
 #: views/models.py:79
 msgid "The title for this view (in the primary language)."
@@ -3872,7 +3871,7 @@ msgid "The help text for this view (in the quinary language)."
 msgstr "Der Hilfetext für diese Ansicht (fünfte Sprache)."
 
 #: views/models.py:129
-msgid "Designates whether this view is generally available for projects."
+msgid "Determines whether this view is generally available for projects."
 msgstr "Legt fest, ob diese Ansicht für Projekte verfügbar ist."
 
 #: views/models.py:136

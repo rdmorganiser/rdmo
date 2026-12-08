@@ -3,7 +3,7 @@ msgstr ""
 "Project-Id-Version: RDMO\n"
 "Report-Msgid-Bugs-To: \n"
 "POT-Creation-Date: 2026-12-08 17:22+0100\n"
-"PO-Revision-Date: 2026-12-08 17:49+0100\n"
+"PO-Revision-Date: 2026-12-08 18:17+0100\n"
 "Last-Translator: Jochen Klar <mail@jochenklar.de>\n"
 "Language-Team: RDMO <rdmo-team@listserv.dfn.de>\n"
 "Language: de\n"
@@ -50,7 +50,7 @@ msgid "Drop the file here ..."
 msgstr "Legen Sie die Datei hier ab ..."
 
 #: core/assets/js/components/Dropzone.js:38
-msgid "Drag and drop a file here or click to select a file"
+msgid "Drag and drop a file here or click to select one"
 msgstr "Datei hierher ziehen oder klicken um Datei auszuwählen"
 
 #: core/assets/js/components/Errors.js:24
@@ -71,7 +71,7 @@ msgstr "Absenden"
 
 #: core/assets/js/utils/errors.js:41
 #: projects/assets/js/project/components/areas/interview/main/question/QuestionError.js:25
-msgid "An unknown error occurred, please contact support"
+msgid "An unknown error has occurred, please contact support"
 msgstr ""
 "Ein unbekannter Fehler ist aufgetreten, bitte kontaktieren Sie den Support"
 
@@ -200,7 +200,7 @@ msgid "Reset"
 msgstr "Zurücksetzen"
 
 #: management/assets/js/components/common/Filter.js:29
-msgid "Filter URI prefix"
+msgid "Filter by URI prefix"
 msgstr "Nach URI-Präfix filtern"
 
 #: management/assets/js/components/common/Filter.js:31
@@ -284,7 +284,7 @@ msgstr "Neues Attribut erstellen"
 
 #: management/assets/js/components/edit/EditAttribute.js:44
 #: management/assets/js/components/element/Attribute.js:41
-msgid "This attribute is read only"
+msgid "This attribute is read-only"
 msgstr "Dieses Attribut ist schreibgeschützt"
 
 #: management/assets/js/components/edit/EditAttribute.js:61
@@ -351,7 +351,7 @@ msgstr "Neuen Katalog erstellen"
 
 #: management/assets/js/components/edit/EditCatalog.js:52
 #: management/assets/js/components/element/Catalog.js:58
-msgid "This catalog is read only"
+msgid "This catalog is read-only"
 msgstr "Dieser Katalog ist schreibgeschützt"
 
 #: management/assets/js/components/edit/EditCondition.js:47
@@ -365,7 +365,7 @@ msgstr "Neue Bedingung erstellen"
 
 #: management/assets/js/components/edit/EditCondition.js:49
 #: management/assets/js/components/element/Condition.js:38
-msgid "This condition is read only"
+msgid "This condition is read-only"
 msgstr "Diese Bedingung ist schreibgeschützt"
 
 #: management/assets/js/components/edit/EditCondition.js:66
@@ -431,7 +431,7 @@ msgstr "Neue Option erstellen"
 
 #: management/assets/js/components/edit/EditOption.js:46
 #: management/assets/js/components/element/Option.js:43
-msgid "This option is read only"
+msgid "This option is read-only"
 msgstr "Die Option ist schreibgeschützt"
 
 #: management/assets/js/components/edit/EditOption.js:58
@@ -453,7 +453,7 @@ msgstr "Neues Optionenset erstellen"
 
 #: management/assets/js/components/edit/EditOptionSet.js:53
 #: management/assets/js/components/element/OptionSet.js:48
-msgid "This option set is read only"
+msgid "This option set is read-only"
 msgstr "Dieses Optionenset ist schreibgeschützt"
 
 #: management/assets/js/components/edit/EditOptionSet.js:70
@@ -527,7 +527,7 @@ msgstr "Seite erstellen"
 
 #: management/assets/js/components/edit/EditPage.js:92
 #: management/assets/js/components/element/Page.js:66
-msgid "This page is read only"
+msgid "This page is read-only"
 msgstr "Diese Seite ist schreibgeschützt"
 
 #: management/assets/js/components/edit/EditPage.js:104
@@ -558,8 +558,8 @@ msgstr "Neue Frage erstellen"
 
 #: management/assets/js/components/edit/EditQuestion.js:62
 #: management/assets/js/components/element/Question.js:73
-msgid "This question is read only"
-msgstr "Diese Frage ist schreibgschützt"
+msgid "This question is read-only"
+msgstr "Diese Frage ist schreibgeschützt"
 
 #: management/assets/js/components/edit/EditQuestion.js:74
 #, javascript-format
@@ -611,7 +611,7 @@ msgstr "Bereich"
 
 #: management/assets/js/components/edit/EditQuestion.js:159
 #: projects/assets/js/project/components/areas/interview/main/question/QuestionDefault.js:9
-msgid "Default"
+msgid "Default answer"
 msgstr "Standardantwort"
 
 #: management/assets/js/components/edit/EditQuestion.js:160
@@ -628,7 +628,7 @@ msgstr "Fragenset erstellen"
 
 #: management/assets/js/components/edit/EditQuestionSet.js:92
 #: management/assets/js/components/element/QuestionSet.js:65
-msgid "This question set is read only"
+msgid "This question set is read-only"
 msgstr "Dieses Fragenset ist schreibgeschützt"
 
 #: management/assets/js/components/edit/EditQuestionSet.js:109
@@ -668,7 +668,7 @@ msgstr "Neuen Abschnitt erstellen"
 
 #: management/assets/js/components/edit/EditSection.js:52
 #: management/assets/js/components/element/Section.js:57
-msgid "This section is read only"
+msgid "This section is read-only"
 msgstr "Dieser Abschnitt ist schreibgeschützt"
 
 #: management/assets/js/components/edit/EditSection.js:64
@@ -691,7 +691,7 @@ msgstr "Neue Aufgabe erstellen"
 
 #: management/assets/js/components/edit/EditTask.js:51
 #: management/assets/js/components/element/Task.js:60
-msgid "This task is read only"
+msgid "This task is read-only"
 msgstr "Diese Aufgabe ist schreibgeschützt"
 
 #: management/assets/js/components/edit/EditView.js:43
@@ -705,7 +705,7 @@ msgstr "Neue Ansicht erstellen"
 
 #: management/assets/js/components/edit/EditView.js:45
 #: management/assets/js/components/element/View.js:55
-msgid "This view is read only"
+msgid "This view is read-only"
 msgstr "Diese Ansicht ist schreibgeschützt"
 
 #: management/assets/js/components/edit/common/CopyUriButton.js:24
@@ -750,7 +750,7 @@ msgid "Attribute"
 msgstr "Attribut"
 
 #: management/assets/js/components/element/Attribute.js:43
-msgid "View attribute nested"
+msgid "View nested attribute"
 msgstr "Attribut verschachtelt anzeigen"
 
 #: management/assets/js/components/element/Attribute.js:46
@@ -781,7 +781,7 @@ msgid "Catalog"
 msgstr "Katalog"
 
 #: management/assets/js/components/element/Catalog.js:59
-msgid "View catalog nested"
+msgid "View nested catalog"
 msgstr "Katalog verschachtelt anzeigen"
 
 #: management/assets/js/components/element/Catalog.js:61
@@ -860,7 +860,7 @@ msgid "Option set"
 msgstr "Optionenset"
 
 #: management/assets/js/components/element/OptionSet.js:49
-msgid "View option set nested"
+msgid "View nested option set"
 msgstr "Optionenset verschachtelt anzeigen"
 
 #: management/assets/js/components/element/OptionSet.js:50
@@ -894,7 +894,7 @@ msgid "Page"
 msgstr "Seite"
 
 #: management/assets/js/components/element/Page.js:68
-msgid "View page nested"
+msgid "View nested page"
 msgstr "Seite verschachtelt anzeigen"
 
 #: management/assets/js/components/element/Page.js:75
@@ -984,7 +984,7 @@ msgid "Question set"
 msgstr "Fragenset"
 
 #: management/assets/js/components/element/QuestionSet.js:67
-msgid "View question set nested"
+msgid "View nested question set"
 msgstr "Fragenset verschachtelt anzeigen"
 
 #: management/assets/js/components/element/QuestionSet.js:73
@@ -1013,7 +1013,7 @@ msgid "Section"
 msgstr "Abschnitt"
 
 #: management/assets/js/components/element/Section.js:59
-msgid "View section nested"
+msgid "View nested section"
 msgstr "Abschnitt verschachtelt anzeigen"
 
 #: management/assets/js/components/element/Section.js:65
@@ -1117,7 +1117,7 @@ msgstr "Attribut filtern"
 #: management/assets/js/components/elements/Sections.js:61
 #: management/assets/js/components/elements/Tasks.js:69
 #: management/assets/js/components/elements/Views.js:68
-msgid "Filter editors"
+msgid "Filter by editors"
 msgstr "Nach Editoren filtern"
 
 #: management/assets/js/components/elements/Attributes.js:55
@@ -1332,13 +1332,13 @@ msgstr "Schlüssel"
 
 #: management/assets/js/components/import/common/UriPath.js:12
 msgid "URI path"
-msgstr "URI Pfad"
+msgstr "URI-Pfad"
 
 #: management/assets/js/components/import/common/UriPrefix.js:15
 #: management/assets/js/components/sidebar/ImportSidebar.js:133
 #: management/assets/js/components/sidebar/ImportSidebar.js:138
 msgid "URI prefix"
-msgstr "URI Prefix"
+msgstr "URI-Präfix"
 
 #: management/assets/js/components/import/common/Warnings.js:9
 #: management/assets/js/components/import/common/WarningsAggregated.js:26
@@ -1514,11 +1514,11 @@ msgstr[1] "Diese Ansicht wird in <b>%s Projekten</b> verwendet."
 
 #: management/assets/js/components/modals/DeleteAttributeModal.js:8
 msgid "Delete attribute"
-msgstr "Attribut entfernen"
+msgstr "Attribut löschen"
 
 #: management/assets/js/components/modals/DeleteAttributeModal.js:16
 msgid "You are about to permanently delete the attribute:"
-msgstr "Sie sind dabei dieses Attribut permanent zu entfernen:"
+msgstr "Sie sind dabei, dieses Attribut dauerhaft zu löschen:"
 
 #: management/assets/js/components/modals/DeleteAttributeModal.js:23
 #: management/assets/js/components/modals/DeleteCatalogModal.js:23
@@ -1544,10 +1544,10 @@ msgstr "Katalog entfernen"
 
 #: management/assets/js/components/modals/DeleteCatalogModal.js:16
 msgid "You are about to permanently delete the catalog:"
-msgstr "Sie sind dabei diesen Katalog permanent zu entfernen:"
+msgstr "Sie sind dabei, diesen Katalog dauerhaft zu löschen:"
 
 #: management/assets/js/components/modals/DeleteCatalogModal.js:23
-msgid "Those projects will not be usable afterwards."
+msgid "These projects will then no longer be usable."
 msgstr "Diese Projekte werden danach nicht mehr nutzbar sein."
 
 #: management/assets/js/components/modals/DeleteConditionModal.js:8
@@ -1556,7 +1556,7 @@ msgstr "Bedingung entfernen"
 
 #: management/assets/js/components/modals/DeleteConditionModal.js:16
 msgid "You are about to permanently delete the condition:"
-msgstr "Sie sind dabei diese Bedingung permanent zu entfernen:"
+msgstr "Sie sind dabei, diese Bedingung dauerhaft zu löschen:"
 
 #: management/assets/js/components/modals/DeleteOptionModal.js:8
 msgid "Delete option"
@@ -1564,7 +1564,7 @@ msgstr "Option entfernen"
 
 #: management/assets/js/components/modals/DeleteOptionModal.js:16
 msgid "You are about to permanently delete the option:"
-msgstr "Sie sind dabei diese Option permanent zu entfernen:"
+msgstr "Sie sind dabei, diese Option dauerhaft zu löschen:"
 
 #: management/assets/js/components/modals/DeleteOptionSetModal.js:8
 msgid "Delete optionset"
@@ -1572,7 +1572,7 @@ msgstr "Optionenset entfernen"
 
 #: management/assets/js/components/modals/DeleteOptionSetModal.js:16
 msgid "You are about to permanently delete the option set:"
-msgstr "Sie sind dabei dieses Optionenset permanent zu entfernen:"
+msgstr "Sie sind dabei, dieses Optionenset dauerhaft zu löschen:"
 
 #: management/assets/js/components/modals/DeletePageModal.js:8
 msgid "Delete page"
@@ -1580,7 +1580,7 @@ msgstr "Seite entfernen"
 
 #: management/assets/js/components/modals/DeletePageModal.js:16
 msgid "You are about to permanently delete the page:"
-msgstr "Sie sind dabei diese Seite permanent zu entfernen:"
+msgstr "Sie sind dabei, diese Seite dauerhaft zu löschen:"
 
 #: management/assets/js/components/modals/DeleteQuestionModal.js:8
 msgid "Delete question"
@@ -1588,7 +1588,7 @@ msgstr "Frage entfernen"
 
 #: management/assets/js/components/modals/DeleteQuestionModal.js:16
 msgid "You are about to permanently delete the question:"
-msgstr "Sie sind dabei diese Frage permanent zu entfernen:"
+msgstr "Sie sind dabei, diese Frage dauerhaft zu löschen:"
 
 #: management/assets/js/components/modals/DeleteQuestionSetModal.js:8
 msgid "Delete questionset"
@@ -1596,7 +1596,7 @@ msgstr "Fragenset entfernen"
 
 #: management/assets/js/components/modals/DeleteQuestionSetModal.js:16
 msgid "You are about to permanently delete the question set:"
-msgstr "Sie sind dabei dieses Fragenset permanent zu entfernen:"
+msgstr "Sie sind dabei, dieses Fragenset dauerhaft zu löschen:"
 
 #: management/assets/js/components/modals/DeleteSectionModal.js:8
 msgid "Delete section"
@@ -1604,7 +1604,7 @@ msgstr "Abschnitt entfernen"
 
 #: management/assets/js/components/modals/DeleteSectionModal.js:16
 msgid "You are about to permanently delete the section:"
-msgstr "Sie sind dabei diesen Abschnitt permanent zu entfernen:"
+msgstr "Sie sind dabei, diesen Abschnitt dauerhaft zu löschen:"
 
 #: management/assets/js/components/modals/DeleteTaskModal.js:8
 msgid "Delete task"
@@ -1612,7 +1612,7 @@ msgstr "Aufgabe entfernen"
 
 #: management/assets/js/components/modals/DeleteTaskModal.js:16
 msgid "You are about to permanently delete the task:"
-msgstr "Sie sind dabei diese Aufgabe permanent zu entfernen:"
+msgstr "Sie sind dabei, diese Aufgabe dauerhaft zu löschen:"
 
 #: management/assets/js/components/modals/DeleteTaskModal.js:23
 msgid "The task will be removed from these projects."
@@ -1624,7 +1624,7 @@ msgstr "Ansicht entfernen"
 
 #: management/assets/js/components/modals/DeleteViewModal.js:16
 msgid "You are about to permanently delete the view:"
-msgstr "Sie sind dabei diese Ansicht permanent zu entfernen:"
+msgstr "Sie sind dabei, diese Ansicht dauerhaft zu löschen:"
 
 #: management/assets/js/components/modals/DeleteViewModal.js:23
 msgid "The view will be removed from these projects."
@@ -1742,7 +1742,7 @@ msgid "Copy project"
 msgstr "Projekt kopieren"
 
 #: projects/assets/js/common/components/ImportPreview.js:16
-msgid "Title of a set."
+msgid "The title for this set."
 msgstr "Der Titel für dieses Set."
 
 #: projects/assets/js/common/components/ImportPreview.js:21
@@ -2116,7 +2116,7 @@ msgid "Message"
 msgstr "Nachricht"
 
 #: projects/assets/js/project/components/areas/dashboard/SendIssueModal.js:262
-msgid "Send by mail"
+msgid "Send by email"
 msgstr "Als E-Mail senden"
 
 #: projects/assets/js/project/components/areas/dashboard/SendIssueModal.js:276
@@ -2150,7 +2150,7 @@ msgstr "Aktuelle Daten"
 #: projects/assets/js/project/components/areas/information/ProjectDeleteModal.js:35
 #: projects/assets/js/projects/components/Main.js:138
 msgid "Delete project"
-msgstr "Projekt entfernen"
+msgstr "Projekt löschen"
 
 #: projects/assets/js/project/components/areas/information/ProjectDeleteForm.js:19
 msgid "This action cannot be undone. The project will be permanently removed!"
@@ -2256,7 +2256,7 @@ msgstr "Integration entfernen"
 #: projects/assets/js/project/components/areas/integrations/IntegrationDeleteModal.js:45
 #, javascript-format
 msgid "You are about to permanently delete the <b>%s</b> integration."
-msgstr "Sie sind dabei, die Integration <b>%s</b> permanent zu entfernen."
+msgstr "Sie sind dabei, die Integration <b>%s</b> dauerhaft zu löschen."
 
 #: projects/assets/js/project/components/areas/integrations/IntegrationDetailsModal.js:23
 msgid "Configured"
@@ -2396,7 +2396,7 @@ msgstr "Keine Antworten zu Ihrer Suche."
 #: projects/assets/js/project/components/areas/interview/main/Search.js:109
 #: projects/assets/js/project/components/areas/interview/main/Search.js:115
 msgid "Tab"
-msgstr "Registerkarte"
+msgstr "Tab"
 
 #: projects/assets/js/project/components/areas/interview/main/Search.js:130
 msgid "Restrict the search to a particular project ..."
@@ -2417,15 +2417,15 @@ msgstr "Fragebogen abschließen"
 #: projects/assets/js/project/components/areas/interview/main/page/PageHead.js:40
 #: projects/assets/js/project/components/areas/interview/main/page/PageHead.js:152
 msgid "Copy tab"
-msgstr "Registerkarte kopieren"
+msgstr "Tab kopieren"
 
 #: projects/assets/js/project/components/areas/interview/main/page/PageHead.js:41
 msgid "Add tab"
-msgstr "Registerkarte hinzufügen"
+msgstr "Tab hinzufügen"
 
 #: projects/assets/js/project/components/areas/interview/main/page/PageHead.js:42
 msgid "Edit tab"
-msgstr "Registerkarte bearbeiten"
+msgstr "Tab bearbeiten"
 
 #: projects/assets/js/project/components/areas/interview/main/page/PageHead.js:43
 #: projects/assets/js/project/components/areas/interview/main/page/PageHeadFormModal.js:82
@@ -2435,15 +2435,15 @@ msgstr "Antworten wiederverwenden"
 
 #: projects/assets/js/project/components/areas/interview/main/page/PageHead.js:44
 msgid "Remove tab"
-msgstr "Registerkarte entfernen"
+msgstr "Tab entfernen"
 
 #: projects/assets/js/project/components/areas/interview/main/page/PageHead.js:142
 msgid "Create tab"
-msgstr "Registerkarte erstellen"
+msgstr "Tab erstellen"
 
 #: projects/assets/js/project/components/areas/interview/main/page/PageHead.js:163
 msgid "Update tab"
-msgstr "Registerkarte aktualisieren"
+msgstr "Tab aktualisieren"
 
 #: projects/assets/js/project/components/areas/interview/main/page/PageHead.js:164
 msgid "Update"
@@ -2451,31 +2451,28 @@ msgstr "Aktualisieren"
 
 #: projects/assets/js/project/components/areas/interview/main/page/PageHeadDeleteModal.js:10
 msgid "Delete tab"
-msgstr "Registerkarte entfernen"
+msgstr "Tab löschen"
 
 #: projects/assets/js/project/components/areas/interview/main/page/PageHeadDeleteModal.js:20
 #, javascript-format
 msgid "You are about to permanently delete the tab named: <strong>%s</strong>"
-msgstr ""
-"Sie sind im Begriff, die Registerkarte <strong>%s</strong> dauerhaft zu "
-"löschen"
+msgstr "Sie sind dabei, den Tab <strong>%s</strong> dauerhaft zu löschen."
 
 #: projects/assets/js/project/components/areas/interview/main/page/PageHeadDeleteModal.js:23
 msgid "You are about to permanently delete this tab."
-msgstr "Sie sind dabei diese Registerkarte permanent zu entfernen."
+msgstr "Sie sind dabei, diesen Tab dauerhaft zu löschen."
 
 #: projects/assets/js/project/components/areas/interview/main/page/PageHeadDeleteModal.js:26
 msgid ""
 "This includes all given answers for this tab on all pages, not just this one."
 msgstr ""
-"Dies gilt für alle Antworten, die für diese Registerkarte auf allen Seiten "
-"gegeben werden, nicht nur auf dieser Seite."
+"Dies gilt für alle Antworten, die auf dieser und allen anderen Seiten für "
+"diesen Tab gegeben werden."
 
 #: projects/assets/js/project/components/areas/interview/main/page/PageHeadFormModal.js:65
 msgid "You can add a new tab using the create button."
 msgstr ""
-"Sie können eine neue Registerkarte über die Schaltfläche „Erstellen“ "
-"hinzufügen."
+"Sie können einen neuen Tab über die Schaltfläche „Erstellen“ hinzufügen."
 
 #: projects/assets/js/project/components/areas/interview/main/page/PageHeadFormModal.js:70
 #: projects/assets/js/project/components/areas/memberships/MembershipTable.js:44
@@ -2485,16 +2482,15 @@ msgstr "Name"
 
 #: projects/assets/js/project/components/areas/interview/main/page/PageHeadFormModal.js:71
 msgid "Please give the tab a meaningful name."
-msgstr "Bitte geben Sie der Registerkarte einen aussagekräftigen Namen."
+msgstr "Bitte geben Sie dem Tab einen aussagekräftigen Namen."
 
 #: projects/assets/js/project/components/areas/interview/main/page/PageHeadFormModal.js:90
 msgid ""
-"You can populate this tab with answers from a similar tab in any project you "
-"are allowed to access."
+"You can populate this tab with answers from a similar tab in any other "
+"project that you have access to."
 msgstr ""
-"Sie können diese Registerkarte mit Antworten aus einer ähnlichen "
-"Registerkarte in einem beliebigen Projekt, auf das Sie Zugriff haben, "
-"auffüllen."
+"Sie können diesen Tab mit Antworten aus einem ähnlichen Tab in einem "
+"beliebigen anderen Projekt, auf das Sie Zugriff haben, befüllen."
 
 #: projects/assets/js/project/components/areas/interview/main/page/PageHeadReuseModal.js:23
 #: projects/assets/js/project/components/areas/interview/main/question/QuestionReuseValue.js:31
@@ -2504,7 +2500,7 @@ msgstr "Keine Antwort zur Wiederverwendung ausgewählt."
 
 #: projects/assets/js/project/components/areas/interview/main/page/PageHeadReuseModal.js:44
 msgid "Reuse tab"
-msgstr "Registerkarte wiederverwenden"
+msgstr "Tab wiederverwenden"
 
 #: projects/assets/js/project/components/areas/interview/main/page/PageHeadReuseModal.js:46
 msgid "Reuse"
@@ -2516,9 +2512,9 @@ msgid ""
 "have access to. This only affects questions that don't already have an "
 "answer."
 msgstr ""
-"Sie können diese Registerkarte mit Antworten aus einer ähnlichen "
-"Registerkarte in einem beliebigen Projekt, auf das Sie Zugriff haben, "
-"auffüllen. Dies betrifft nur Fragen, für die es noch keine Antwort gibt."
+"Sie können diesen Tab mit Antworten aus einem ähnlichen Tab in einem "
+"beliebigen Projekt, auf das Sie Zugriff haben, befüllen. Dies betrifft nur "
+"Fragen, für die es noch keine Antwort gibt."
 
 #: projects/assets/js/project/components/areas/interview/main/question/QuestionAddValue.js:14
 msgid "Add answer"
@@ -2546,23 +2542,23 @@ msgstr "Eingabe löschen"
 
 #: projects/assets/js/project/components/areas/interview/main/question/QuestionError.js:10
 msgid ""
-"This field could not be saved, since somebody else did so while you were "
-"editing. You will need to reload the page to make changes, but your input "
-"will be overwritten."
+"This field could not be saved because someone else saved it while you were "
+"editing it. You will need to reload the page to make changes, but be aware "
+"that your input will be overwritten."
 msgstr ""
 "Dieses Feld konnte nicht gespeichert werden, da jemand anderes dies getan "
 "hat, während Sie es bearbeitet haben. Sie müssen die Seite neu laden, um "
 "Änderungen vorzunehmen, aber Ihre Eingaben werden dabei überschrieben."
 
 #: projects/assets/js/project/components/areas/interview/main/question/QuestionError.js:13
-msgid "You reached the file quota for this project."
+msgid "You have reached the file quota for this project."
 msgstr "Sie haben das Upload-Limit für dieses Projekt erreicht."
 
 #: projects/assets/js/project/components/areas/interview/main/question/QuestionError.js:19
 msgid ""
-"This field could not be saved, since somebody else removed it while you were "
-"editing. You will need to reload the page to proceed, but your input will be "
-"lost."
+"This field could not be saved because someone else removed it while you were "
+"editing it. To continue, you must reload the page, but be aware that your "
+"input will be lost."
 msgstr ""
 "Dieses Feld konnte nicht gespeichert werden, da es während Ihrer Bearbeitung "
 "von jemand anderem entfernt wurde. Sie müssen die Seite neu laden, um "
@@ -2630,7 +2626,7 @@ msgstr "Block entfernen"
 
 #: projects/assets/js/project/components/areas/interview/main/questionset/QuestionSetRemoveSet.js:39
 msgid "You are about to permanently remove this block."
-msgstr "Sie sind dabei diesen Block permanent zu entfernen."
+msgstr "Sie sind dabei, diesen Block dauerhaft zu entfernen."
 
 #: projects/assets/js/project/components/areas/interview/main/widget/FileInput.js:27
 msgid "Current file:"
@@ -2733,8 +2729,9 @@ msgid ""
 "You are about to leave the project <b>%s</b>. If you want to access this "
 "project again, somebody will need to invite you!"
 msgstr ""
-"Sie sind dabei, das Projekt <b>%s</b> zu verlassen. Wenn Sie wieder auf "
-"dieses Projekt zugreifen möchten, muss Sie jemand erneut einladen!"
+"Sie sind dabei, das Projekt <b>%s</b> zu verlassen. Um wieder auf dieses "
+"Projekt zugreifen zu können, müssen Sie zunächst von jemandem eingeladen "
+"werden!"
 
 #: projects/assets/js/project/components/areas/memberships/MembershipDeleteModal.js:57
 #, javascript-format
@@ -2764,8 +2761,8 @@ msgid "User"
 msgstr "Benutzer"
 
 #: projects/assets/js/project/components/areas/memberships/MembershipInviteModal.js:70
-msgid "Username or e-mail"
-msgstr "Benutzername oder E-Mail"
+msgid "Username or email address"
+msgstr "Benutzername oder E-Mail-Adresse"
 
 #: projects/assets/js/project/components/areas/memberships/MembershipInviteModal.js:83
 #: projects/assets/js/project/components/areas/memberships/MembershipTable.js:46
