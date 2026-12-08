@@ -49,8 +49,8 @@ const EditQuestion = ({ question }) => {
   const info = <QuestionInfo question={question} />
 
   // for reasons unknown, the strings are not picked up by makemessages from the props
-  const addOptionText = gettext('Add existing optionset')
-  const createOptionText = gettext('Create new optionset')
+  const addOptionText = gettext('Add existing option set')
+  const createOptionText = gettext('Create new option set')
 
   return (
     <div className="card card-tile">
@@ -59,7 +59,7 @@ const EditQuestion = ({ question }) => {
           <strong className="flex-grow-1 text-center text-sm-start">
             {question.id ? gettext('Edit question') : gettext('Create question')}
           </strong>
-          <ReadOnlyIcon title={gettext('This question is read only')} show={question.read_only} />
+          <ReadOnlyIcon title={gettext('This question is read-only')} show={question.read_only} />
           <BackButton />
           <SaveButton elementAction={elementAction} onClick={storeQuestion} disabled={question.read_only} />
           <SaveButton elementAction={elementAction} onClick={storeQuestion} disabled={question.read_only} back={true} />
@@ -156,7 +156,7 @@ const EditQuestion = ({ question }) => {
               gettext('Conditions'),
               gettext('Option sets'),
               gettext('Range'),
-              gettext('Default'),
+              gettext('Default answer'),
               ...(settings.multisite ? [gettext('Editors')] : [])
             ]
           }

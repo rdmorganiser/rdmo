@@ -94,8 +94,8 @@ const ElementsSidebar = () => {
 
   if (elementType == 'attributes') {
     exportOptions.push(
-      { value: 'csvcomma', label: gettext('CSV comma separated') },
-      { value: 'csvsemicolon', label: gettext('CSV semicolon separated') }
+      { value: 'csvcomma', label: gettext('CSV (comma separated)') },
+      { value: 'csvsemicolon', label: gettext('CSV (semicolon separated)') }
     )
   }
 

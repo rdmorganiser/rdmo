@@ -209,7 +209,7 @@ class ProjectSerializer(MarkdownSerializerMixin, serializers.ModelSerializer):
     def validate_views(self, value):
         """Block updates to views if syncing is enabled."""
         if settings.PROJECT_VIEWS_SYNC and value:
-            raise serializers.ValidationError(_('Editing views is disabled.'))
+            raise serializers.ValidationError(_('Selecting views is disabled.'))
         return value
 
     def get_permissions(self, obj) -> dict[str, bool]:
@@ -364,7 +364,7 @@ class ProjectMembershipCreateSerializer(UserLookupSerializer, serializers.ModelS
 
     def validate_user(self, value):
         if self.context["view"].project.memberships.filter(user=value).exists():
-            raise serializers.ValidationError(_("The user is already a member of the project."))
+            raise serializers.ValidationError(_("The user is already a member of this project."))
         return value
 
     def validate(self, data):
@@ -545,12 +545,12 @@ class ProjectInviteCreateSerializer(UserLookupSerializer, serializers.ModelSeria
 
     def validate_user(self, value):
         if self.context['view'].project.memberships.filter(user=value).exists():
-            raise serializers.ValidationError(_('The user is already a member of the project.'))
+            raise serializers.ValidationError(_('The user is already a member of this project.'))
         return value
 
     def validate_email(self, value):
         if self.context['view'].project.memberships.filter(user__email=value).exists():
-            raise serializers.ValidationError(_('A user with that e-mail is already a member of the project.'))
+            raise serializers.ValidationError(_('A user with that email address is already a member of this project.'))
         return value
 
     def validate(self, data):
@@ -561,7 +561,7 @@ class ProjectInviteCreateSerializer(UserLookupSerializer, serializers.ModelSeria
         if lookup:
             if data.get('user') or data.get('email'):
                 raise serializers.ValidationError(
-                    _('lookup must not be combined with user or email.'),
+                    _('`lookup` must not be combined with `user` or `email`.'),
                 )
             user, email = self.resolve_lookup(lookup)
             if user:
@@ -574,9 +574,9 @@ class ProjectInviteCreateSerializer(UserLookupSerializer, serializers.ModelSeria
         email = data.get("email")
 
         if not user and not email and not lookup:
-            raise serializers.ValidationError(_('Either user, e-mail or lookup needs to be provided.'))
+            raise serializers.ValidationError(_('Either a user, an email address or a lookup must be provided.'))
         elif user and email and not lookup:
-            raise serializers.ValidationError(_('User and e-mail are mutually exclusive.'))
+            raise serializers.ValidationError(_('User and email address are mutually exclusive.'))
 
         if user:
             data['email'] = user.email

@@ -49,7 +49,7 @@ const EditCatalog = ({ catalog }) => {
           <strong className="flex-grow-1 text-center text-sm-start">
             {catalog.id ? gettext('Edit catalog') : gettext('Create catalog')}
           </strong>
-          <ReadOnlyIcon title={gettext('This catalog is read only')} show={catalog.read_only} />
+          <ReadOnlyIcon title={gettext('This catalog is read-only')} show={catalog.read_only} />
           <BackButton />
           <SaveButton elementAction={elementAction} onClick={storeCatalog} disabled={catalog.read_only} />
           <SaveButton elementAction={elementAction} onClick={storeCatalog} disabled={catalog.read_only} back={true}/>

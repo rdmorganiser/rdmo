@@ -41,7 +41,7 @@ const EditAttribute = ({ attribute }) => {
           <strong className="flex-grow-1 text-center text-sm-start">
             {attribute.id ? gettext('Edit attribute') : gettext('Create attribute')}
           </strong>
-          <ReadOnlyIcon title={gettext('This attribute is read only')} show={attribute.read_only} />
+          <ReadOnlyIcon title={gettext('This attribute is read-only')} show={attribute.read_only} />
           <BackButton />
           <SaveButton elementAction={elementAction} onClick={storeAttribute} disabled={attribute.read_only} />
           <SaveButton

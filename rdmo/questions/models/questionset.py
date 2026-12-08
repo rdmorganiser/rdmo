@@ -24,12 +24,12 @@ class QuestionSet(Model, TranslationMixin):
     )
     uri_prefix = models.URLField(
         max_length=256,
-        verbose_name=_('URI Prefix'),
+        verbose_name=_('URI prefix'),
         help_text=_('The prefix for the URI of this question set.')
     )
     uri_path = models.CharField(
         max_length=512, blank=True,
-        verbose_name=_('URI Path'),
+        verbose_name=_('URI path'),
         help_text=_('The path for the URI of this question set.')
     )
     comment = models.TextField(
@@ -40,7 +40,7 @@ class QuestionSet(Model, TranslationMixin):
     locked = models.BooleanField(
         default=False,
         verbose_name=_('Locked'),
-        help_text=_('Designates whether this question set (and its questions) can be changed.')
+        help_text=_('Determines whether this question set (and its questions) can be changed.')
     )
     attribute = models.ForeignKey(
         Attribute, blank=True, null=True, related_name='questionsets',
@@ -60,87 +60,87 @@ class QuestionSet(Model, TranslationMixin):
     )
     is_collection = models.BooleanField(
         default=False,
-        verbose_name=_('is collection'),
-        help_text=_('Designates whether this question set is a collection.')
+        verbose_name=_('Is collection'),
+        help_text=_('Determines whether this question set is a collection.')
     )
     editors = models.ManyToManyField(
         Site, related_name='questionsets_as_editor', blank=True,
         verbose_name=_('Editors'),
-        help_text=_('The sites that can edit this questionset (in a multi site setup).')
+        help_text=_('The sites that can edit this question set (in a multi-site setup).')
     )
     title_lang1 = models.CharField(
         max_length=256, blank=True,
-        verbose_name=_('Title (primary)'),
+        verbose_name=_('Title (primary language)'),
         help_text=_('The title for this question set (in the primary language).')
     )
     title_lang2 = models.CharField(
         max_length=256, blank=True,
-        verbose_name=_('Title (secondary)'),
+        verbose_name=_('Title (secondary language)'),
         help_text=_('The title for this question set (in the secondary language).')
     )
     title_lang3 = models.CharField(
         max_length=256, blank=True,
-        verbose_name=_('Title (tertiary)'),
+        verbose_name=_('Title (tertiary language)'),
         help_text=_('The title for this question set (in the tertiary language).')
     )
     title_lang4 = models.CharField(
         max_length=256, blank=True,
-        verbose_name=_('Title (quaternary)'),
+        verbose_name=_('Title (quaternary language)'),
         help_text=_('The title for this question set (in the quaternary language).')
     )
     title_lang5 = models.CharField(
         max_length=256, blank=True,
-        verbose_name=_('Title (quinary)'),
+        verbose_name=_('Title (quinary language)'),
         help_text=_('The title for this question set (in the quinary language).')
     )
     help_lang1 = models.TextField(
         blank=True,
-        verbose_name=_('Help (primary)'),
+        verbose_name=_('Help (primary language)'),
         help_text=_('The help text for this question set (in the primary language).')
     )
     help_lang2 = models.TextField(
         blank=True,
-        verbose_name=_('Help (secondary)'),
+        verbose_name=_('Help (secondary language)'),
         help_text=_('The help text for this question set (in the secondary language).')
     )
     help_lang3 = models.TextField(
         blank=True,
-        verbose_name=_('Help (tertiary)'),
+        verbose_name=_('Help (tertiary language)'),
         help_text=_('The help text for this question set (in the tertiary language).')
     )
     help_lang4 = models.TextField(
         blank=True,
-        verbose_name=_('Help (quaternary)'),
+        verbose_name=_('Help (quaternary language)'),
         help_text=_('The help text for this question set (in the quaternary language).')
     )
     help_lang5 = models.TextField(
         blank=True,
-        verbose_name=_('Help (quinary)'),
+        verbose_name=_('Help (quinary language)'),
         help_text=_('The help text for this question set (in the quinary language).')
     )
     verbose_name_lang1 = models.CharField(
         max_length=256, blank=True,
-        verbose_name=_('Name (primary)'),
+        verbose_name=_('Name (primary language)'),
         help_text=_('The name displayed for this question set (in the primary language).')
     )
     verbose_name_lang2 = models.CharField(
         max_length=256, blank=True,
-        verbose_name=_('Name (secondary)'),
+        verbose_name=_('Name (secondary language)'),
         help_text=_('The name displayed for this question set (in the secondary language).')
     )
     verbose_name_lang3 = models.CharField(
         max_length=256, blank=True,
-        verbose_name=_('Name (tertiary)'),
+        verbose_name=_('Name (tertiary language)'),
         help_text=_('The name displayed for this question set (in the tertiary language).')
     )
     verbose_name_lang4 = models.CharField(
         max_length=256, blank=True,
-        verbose_name=_('Name (quaternary)'),
+        verbose_name=_('Name (quaternary language)'),
         help_text=_('The name displayed for this question set (in the quaternary language).')
     )
     verbose_name_lang5 = models.CharField(
         max_length=256, blank=True,
-        verbose_name=_('Name (quinary)'),
+        verbose_name=_('Name (quinary language)'),
         help_text=_('The name displayed for this question set (in the quinary language).')
     )
     conditions = models.ManyToManyField(

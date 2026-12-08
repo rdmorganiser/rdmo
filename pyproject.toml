@@ -234,10 +234,12 @@ exclude_lines = [
 ]
 
 [tool.typos] # Ref: https://github.com/crate-ci/typos/blob/master/docs/reference.md
-# add "spellchecker:disable-line" to ignore specific lines
+# add "spellchecker:disable-line" to ignore specific lines,
+# or wrap blocks in "<!-- spellchecker:off -->" and "<!-- spellchecker:on -->"
 default.extend-ignore-re = [
   "(?Rm)^.*(#|//)\\s*spellchecker:disable-line$", # for .py files
   "(?Rm)^.*<!-- spellchecker:disable-line -->$", # for .html files
+  "(?s)<!-- spellchecker:off -->.*?<!-- spellchecker:on -->", # for blocks in .md files
 ]
 files.extend-exclude = ["rdmo/core/templates/core/home.html"]
 

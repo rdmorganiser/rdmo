@@ -82,13 +82,13 @@ class VisibilityAdmin(admin.ModelAdmin):
 
     @admin.display(description=_('Sites'))
     def sites_list_display(self, obj):
-        return _('all Sites') if obj.sites.count() == 0 else ', '.join([
+        return _('all sites') if obj.sites.count() == 0 else ', '.join([
             site.domain for site in obj.sites.all()
         ])
 
     @admin.display(description=_('Groups'))
     def groups_list_display(self, obj):
-        return _('all Groups') if obj.groups.count() == 0 else ', '.join([
+        return _('all groups') if obj.groups.count() == 0 else ', '.join([
             group.name for group in obj.groups.all()
         ])
 

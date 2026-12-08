@@ -562,7 +562,7 @@ class ProjectViewSet(ModelViewSet):
                         send_contact_message(request, subject, message)
                     except SendMailException as e:
                         raise ValidationError({'non_field_errors': [
-                            _('Could not send e-mail: %(reason)s') % {'reason': str(e)}
+                            _('Could not send email: %(reason)s') % {'reason': str(e)}
                         ]}) from e
                     return Response(status=status.HTTP_204_NO_CONTENT)
                 else:
@@ -1112,7 +1112,7 @@ class ProjectInviteViewSet(ProjectNestedViewSetMixin, ProjectUserViewSetMixin, M
                     send_invite_email(self.request, serializer.instance)
         except SendMailException as e:
             raise ValidationError({'non_field_errors': [
-                _('Could not send e-mail: %(reason)s') % {'reason': str(e)}
+                _('Could not send email: %(reason)s') % {'reason': str(e)}
             ]}) from e
 
 
@@ -1190,7 +1190,7 @@ class ProjectIssueViewSet(ProjectNestedViewSetMixin, ListModelMixin, RetrieveMod
             )
         except SendMailException as e:
             raise serializers.ValidationError({
-                'non_field_errors': [_('Could not send e-mail: %(reason)s') % {'reason': str(e)}]
+                'non_field_errors': [_('Could not send email: %(reason)s') % {'reason': str(e)}]
             }) from e
 
         issue.status = Issue.ISSUE_STATUS_IN_PROGRESS
@@ -1304,7 +1304,7 @@ class ProjectValueViewSet(ProjectNestedViewSetMixin, ModelViewSet):
         copy_value = get_object_or_404(Value.objects.filter_user(request.user), id=copy_value_id)
         source_catalog = copy_value.project.catalog
         if source_catalog is None:
-            raise CatalogMissingConflict(_('The source project has no catalog.'))
+            raise CatalogMissingConflict(_('The original project has no catalog.'))
 
         # when the user can see this value, collect all values for this set and its descendants
         copy_values = Value.objects.filter_user(request.user).filter_set(copy_value, source_catalog)
@@ -1415,7 +1415,7 @@ class ProjectValueViewSet(ProjectNestedViewSetMixin, ModelViewSet):
             file_quota = human2bytes(settings.PROJECT_FILE_QUOTA)
             if value.file and get_file_size(value.file, default=0) + value.project.file_size > file_quota:
                 raise serializers.ValidationError({
-                    'value': [_('You reached the file quota for this project.')]
+                    'value': [_('You have reached the file quota for this project.')]
                 })
 
             value.save()

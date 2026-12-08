@@ -55,8 +55,8 @@ const Catalog = ({
         </div>
 
         <div className="d-flex align-items-center gap-1">
-          <ReadOnlyIcon title={gettext('This catalog is read only')} show={catalog.read_only} />
-          <NestedLink title={gettext('View catalog nested')} href={nestedUrl} onClick={fetchNested} />
+          <ReadOnlyIcon title={gettext('This catalog is read-only')} show={catalog.read_only} />
+          <NestedLink title={gettext('View nested catalog')} href={nestedUrl} onClick={fetchNested} />
           <EditLink title={gettext('Edit catalog')} href={editUrl} onClick={fetchEdit} />
           <CopyLink title={gettext('Copy catalog')} href={copyUrl} onClick={fetchCopy} />
           <AddLink title={gettext('Add section')} onClick={createSection} disabled={catalog.read_only} />

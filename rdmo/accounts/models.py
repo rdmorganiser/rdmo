@@ -94,7 +94,7 @@ class Role(models.Model):
     manager = models.ManyToManyField(
         Site, related_name='managers', blank=True,
         verbose_name=_('Manager'),
-        help_text=_('The sites for which this user is manager.')
+        help_text=_('The sites for which this user is a manager.')
     )
     editor = models.ManyToManyField(
         Site, related_name='editors', blank=True,

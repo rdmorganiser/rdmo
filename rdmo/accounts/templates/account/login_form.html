@@ -30,7 +30,7 @@
     <div class="mt-3">
         {% url 'account_reset_password' as reset_url %}
         {% blocktrans trimmed %}
-        If you forgot your password and want to reset it, click <a href="{{ reset_url }}">here</a>.
+        If you have forgotten your password and wish to reset it, please click <a href="{{ reset_url }}">here</a>.
         {% endblocktrans %}
     </div>
     {% endif %}
@@ -38,7 +38,7 @@
     {% if settings.ACCOUNT_SIGNUP %}
     <div class="mt-3">
         {% blocktrans trimmed %}
-        If you have not created an account yet, then please <a href="{{ signup_url }}">sign up</a> first.
+        If you have not created an account yet, please <a href="{{ signup_url }}">sign up</a> first.
         {% endblocktrans %}
     </div>
     {% endif %}

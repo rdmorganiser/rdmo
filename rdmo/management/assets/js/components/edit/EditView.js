@@ -42,7 +42,7 @@ const EditView = ({ view }) => {
           <strong className="flex-grow-1 text-center text-sm-start">
             {view.id ? gettext('Edit view') : gettext('Create view')}
           </strong>
-          <ReadOnlyIcon title={gettext('This view is read only')} show={view.read_only} />
+          <ReadOnlyIcon title={gettext('This view is read-only')} show={view.read_only} />
           <BackButton />
           <SaveButton elementAction={elementAction} onClick={storeView} disabled={view.read_only} />
           <SaveButton elementAction={elementAction} onClick={storeView} disabled={view.read_only} back={true}/>

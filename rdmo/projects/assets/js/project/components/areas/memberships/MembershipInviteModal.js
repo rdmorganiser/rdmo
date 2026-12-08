@@ -67,7 +67,7 @@ const MembershipInviteModal = ({ show, onClose }) => {
             type="text"
             className="form-control mt-2"
             name="lookup"
-            placeholder={gettext('Username or e-mail')}
+            placeholder={gettext('Username or email address')}
             required
             value={formData.lookup}
             onChange={(e) => setField('lookup', e.target.value)}

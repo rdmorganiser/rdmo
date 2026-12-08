@@ -54,9 +54,9 @@ const Section = ({ section, display = 'list', indent = 0, filter = false, filter
         </div>
 
         <div className="d-flex align-items-center gap-1">
-          <ReadOnlyIcon title={gettext('This section is read only')} show={section.read_only} />
+          <ReadOnlyIcon title={gettext('This section is read-only')} show={section.read_only} />
           <NestedLink
-            title={gettext('View section nested')}
+            title={gettext('View nested section')}
             href={nestedUrl} onClick={fetchNested}
             show={display != 'nested'}
           />

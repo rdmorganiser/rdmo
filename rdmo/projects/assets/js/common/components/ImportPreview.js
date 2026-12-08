@@ -13,7 +13,7 @@ const getValueLabel = (value) => {
   if (value.question) {
     return value.question.text
   } else if (value.attribute?.key === 'id') {
-    return <i>{gettext('Title of a set.')}</i>
+    return <i>{gettext('The title for this set.')}</i>
   } else {
     return (
       <span className="d-flex align-items-center gap-2">

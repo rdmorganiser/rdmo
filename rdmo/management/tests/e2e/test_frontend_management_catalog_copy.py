@@ -24,13 +24,13 @@ def test_management_catalog_copy(page: Page) -> None:
     expect(source_row).to_be_visible()
     source_row.get_by_title("Copy catalog").click()
 
-    # expect the form is there with a URI Prefix field
-    expect(page.get_by_role("textbox", name="URI Prefix")).to_be_visible()
+    # expect the form is there with a URI prefix field
+    expect(page.get_by_role("textbox", name="URI prefix")).to_be_visible()
 
     # create a copy of the catalog
-    page.get_by_role("textbox", name="URI Prefix").fill(copied_prefix)
-    page.get_by_role("textbox", name="URI Path").click()
-    page.get_by_role("textbox", name="URI Path").fill("catalog-copy")
+    page.get_by_role("textbox", name="URI prefix").fill(copied_prefix)
+    page.get_by_role("textbox", name="URI path").click()
+    page.get_by_role("textbox", name="URI path").fill("catalog-copy")
     page.get_by_role("textbox", name="Title (English)").click()
     page.get_by_role("textbox", name="Title (English)").fill("Catalog copy")
     page.get_by_role("button", name="Copy").nth(1).click()

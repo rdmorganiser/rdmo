@@ -103,3 +103,40 @@ Custom CSS code should be kept to a minimum. For CSS classes hyphens `-` should 
 In the interactive front end, regular links (using the `a` tag) should only be used to navigate to a frontend location or a backend URL, which actually exists and which users might want to copy or bookmark. In all other cases, a `button` is preferred. The CSS class `link` can be used to make it look like a link. Usually `button` has `type="button"`, unless used as submit button in a form.
 
 Form input fields should apply or save automatically. This save operation needs a visual indicator to communicate success to the user. An exception are fields in modals, which are saved when the submit button of the modal is clicked.
+
+## Translations
+
+All user-facing strings are written in English in the code and translated using Django's gettext functions (`_()` in Python, `gettext()` and `ngettext()` in JavaScript, `{% trans %}` and `{% blocktrans trimmed %}` in templates). Changes to English strings should be made in the code; translations are updated in the `.po` files. Changes to model `help_text`, `verbose_name` and choices require a migration and should therefore be avoided, unless they fix an actual error.
+
+### English
+
+* Write *email*, never *e-mail*. Use *email address* when the address is meant.
+* *Log in* is the verb, *login* the noun. Use *log in* instead of *sign in*; *sign up* is used for registration.
+* *Delete* is used for permanent deletion, *remove* for taking something out of something else, and *update* for editing.
+* Acronyms are uppercase: ID, URI, URL.
+* Hyphenate compound adjectives: read-only, third-party, multi-site, language-specific.
+* *Option set* and *question set* are written as two words.
+* Labels and buttons use sentence case and read naturally, e.g. *Filter by URI prefix*, *View nested page*, *Create page* vs. *Create new page*.
+* Model help texts are full sentences, e.g. *The title for this project.* Boolean fields start with *Determines whether …*.
+* Use a formal tone without contractions: *do not* instead of *don't*, *Are you sure you want to …?*
+* Use the present perfect for things that have happened (*An error has occurred.*) and put the condition first (*If you have not received it …, please contact us.*).
+* No Oxford comma. Use *e.g.* for examples. Write an ellipsis with a space before it: *Loading ...*
+* American spelling, e.g. *authorization*, *customized*.
+
+### German
+
+<!-- spellchecker:off -->
+
+* Always use the formal *Sie*, capitalized, as well as *Ihr* and *Ihnen*.
+* Use commas before infinitive and subordinate clauses: *Sie sind dabei, … zu löschen*, *Das Projekt, zu dem …*.
+* Hyphenate compounds with abbreviations or loanwords: *E-Mail-Adresse*, *URI-Präfix*, *RDMO-XML-Datei*, *OAuth-Fehler*.
+* Use German spellings and terms: *Passwort*, *Präfix*, *Vorlage*, *Schaltfläche* (not *Button*), *Upload-Limit* (not *Quota*), *Datum und Uhrzeit*.
+* *Löschen* translates *delete*, *entfernen* translates *remove*. Use *dauerhaft* instead of *permanent*.
+* Terminology: *Tab* (not *Registerkarte*), *Site*/*Sites* (not *Seite*, which is used for *page*), *Optionenset*, *Fragenset*, *Werttyp*, *Projektübersicht*.
+* *Create X* is *X erstellen*, *Create new X* is *Neue(s) X erstellen*. Labels use the infinitive: *Alle sichtbaren Elemente exportieren*, *URI filtern*.
+* Prefer fluent word order: *Möchten Sie … wirklich …?*, *Sollten Sie … nicht erhalten, kontaktieren Sie uns bitte.*
+* Prefer the genitive to *von*: *die Position dieses Katalogs*.
+* Use German quotation marks („…“) and write *z. B.* with a space.
+* Use gender-inclusive language. Prefer neutral wording where it fits (*Benutzerkonto*, *Person*, *Mitglieder*, *Hallo*), otherwise use a colon (*Benutzer:innen*, *Autor:in*). Compounds like *Benutzername* and neutral terms like *Mitglied*, *Gast* and *Admin* stay unchanged.
+
+<!-- spellchecker:on -->

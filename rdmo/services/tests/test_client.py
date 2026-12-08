@@ -443,7 +443,7 @@ def test_callback_state_mismatch(rf, plugin, oauth_client, scoped_session, mocke
 
     oauth_client.callback()
 
-    assert str(mocked_render_error.call_args.args[1]) == 'State parameter did not match.'
+    assert str(mocked_render_error.call_args.args[1]) == 'The state parameter did not match.'
     mocked_post.assert_not_called()
     assert scoped_session.get('oauth_access_token') is None
 
@@ -508,4 +508,4 @@ def test_callback_external_next_url(rf, plugin, oauth_client, scoped_session, mo
 
     # the user is not redirected to another host
     assert response.status_code == 200
-    assert str(mocked_render_error.call_args.args[1]) == 'But no redirect could be found.'
+    assert str(mocked_render_error.call_args.args[1]) == 'However, no redirect could be found.'

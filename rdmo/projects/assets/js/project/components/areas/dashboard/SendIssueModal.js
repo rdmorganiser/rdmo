@@ -94,7 +94,7 @@ const SendIssueModal = ({
         role="status"
         aria-hidden="true"
       />
-      {gettext('Sending...')}
+      {gettext('Sending ...')}
     </>
   ) : (
     sendMethod === 'mail' ? (
@@ -259,7 +259,7 @@ const SendIssueModal = ({
                   }
                   onClick={() => setSendMethod('mail')}
                 >
-                  <i className="bi bi-send" aria-hidden="true"></i> {gettext('Send by mail')}
+                  <i className="bi bi-send" aria-hidden="true"></i> {gettext('Send by email')}
                 </button>
               </li>
               <li className="nav-item">

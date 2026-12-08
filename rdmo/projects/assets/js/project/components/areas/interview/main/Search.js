@@ -130,7 +130,7 @@ const Search = ({ question, attribute, values, errors, setValues, collection = f
         placeholder={gettext('Restrict the search to a particular project ...')}
         noOptionsMessage={
           () => gettext(
-            'No projects matching your search.'
+            'No projects match your search.'
           )
         }
         loadingMessage={() => gettext('Loading ...')}

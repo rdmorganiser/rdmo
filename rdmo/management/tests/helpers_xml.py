@@ -13,9 +13,9 @@ xml_test_files = {
     'file-does-not-exist.xml':
         'This field may not be blank.',  # or 'This file does not exists'
     "xml/error.xml":
-        "The content of the XML file does not consist of well-formed data or markup. XML Parsing Error: syntax error: line 1, column 0",  # noqa: E501
+        "The content of the XML file does not consist of correctly formatted data or markup. XML Parsing Error: syntax error: line 1, column 0",  # noqa: E501
     "xml/projects/project.xml":
-        "This XML does not contain RDMO content.",
+        "This XML file does not contain RDMO content.",
     'xml/error-version.xml':
         'The "version" attribute in this RDMO XML file is not a valid version.',
     'xml/error-version-required.xml':

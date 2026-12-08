@@ -150,7 +150,7 @@ class UserLookupSerializer(serializers.Serializer):
     first_name = serializers.CharField(source='user.first_name', read_only=True)
     last_name = serializers.CharField(source='user.last_name', read_only=True)
     lookup = serializers.CharField(
-        required=False, write_only=True, help_text=_("The username or e-mail of the user.")
+        required=False, write_only=True, help_text=_("The username or email address of the user.")
     )
 
     def validate_lookup(self, value: str) -> str:
@@ -182,7 +182,7 @@ class UserLookupSerializer(serializers.Serializer):
                     return None, value
                 raise serializers.ValidationError({"lookup": _("No user found.")}) from e
             except User.MultipleObjectsReturned as e:
-                raise serializers.ValidationError({"lookup": _("Multiple users found with that e-mail.")}) from e
+                raise serializers.ValidationError({"lookup": _("Multiple users found with that email address.")}) from e
             else:
                 return user, user.email
         except User.MultipleObjectsReturned as e:

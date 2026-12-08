@@ -47,22 +47,22 @@ class Value(Model):
     set_prefix = models.CharField(
         max_length=16, blank=True, default='',
         verbose_name=_('Set prefix'),
-        help_text=_('The position of this value with respect to superior sets (i.e. for nested question sets).')
+        help_text=_('The position of this value with respect to superior sets (e.g. for nested question sets).')
     )
     set_index = models.IntegerField(
         default=0,
         verbose_name=_('Set index'),
-        help_text=_('The position of this value in a set (i.e. for a question set tagged as collection).')
+        help_text=_('The position of this value in a set (e.g. for a question set tagged as collection).')
     )
     set_collection = models.BooleanField(
         null=True,
         verbose_name=_('Set collection'),
-        help_text=_('Indicates if this value was entered as part of a set (important for conditions).')
+        help_text=_('Indicates whether this value was entered as part of a set (important for conditions).')
     )
     collection_index = models.IntegerField(
         default=0,
         verbose_name=_('Collection index'),
-        help_text=_('The position of this value in a list (i.e. for a question tagged as collection).')
+        help_text=_('The position of this value in a list (e.g. for a question tagged as collection).')
     )
     text = models.TextField(
         blank=True,
@@ -91,8 +91,8 @@ class Value(Model):
     )
     external_id = models.CharField(
         max_length=256, blank=True,
-        verbose_name=_('External id'),
-        help_text=_('External id for this value.')
+        verbose_name=_('External ID'),
+        help_text=_('External ID for this value.')
     )
 
     class Meta:

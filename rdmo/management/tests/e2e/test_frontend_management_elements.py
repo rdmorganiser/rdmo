@@ -133,11 +133,11 @@ def test_management_navigation_filters(page_multisite: Page) -> None:
     page.get_by_role("textbox", name="Filter catalogs").fill("bar")
 
     # filter URI prefix
-    page.get_by_label("Filter URI prefix").select_option("https://bar.example.com/terms")
+    page.get_by_label("Filter by URI prefix").select_option("https://bar.example.com/terms")
 
     # filter sites and editors, requires MULTISITE to be enabled
     page.get_by_label("Filter sites").select_option("3")
-    page.get_by_label("Filter editors").select_option("3")
+    page.get_by_label("Filter by editors").select_option("3")
 
     # assert bar-catalog
     expect(page.get_by_text("bar-catalog", exact=True)).to_be_visible()
@@ -146,9 +146,9 @@ def test_management_navigation_filters(page_multisite: Page) -> None:
     page.reload()
 
     # reset all filters
-    page.get_by_label("Filter URI prefix").select_option("")
+    page.get_by_label("Filter by URI prefix").select_option("")
     page.get_by_label("Filter sites").select_option("")
-    page.get_by_label("Filter editors").select_option("")
+    page.get_by_label("Filter by editors").select_option("")
     page.get_by_role("button", name="Reset").click()
 
     # reload

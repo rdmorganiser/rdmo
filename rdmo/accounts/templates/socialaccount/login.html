@@ -2,7 +2,7 @@
 {% load i18n %}
 
 {% block head_title %}
-{% trans "Sign In" %}
+{% trans "Log in" %}
 {% endblock %}
 
 {% block main %}
@@ -10,28 +10,28 @@
 {% if process == "connect" %}
 
 <h1>
-  {% blocktrans with provider.name as provider %}
+  {% blocktrans trimmed with provider.name as provider %}
   Connect {{ provider }}
   {% endblocktrans %}
 </h1>
 
 <p>
-  {% blocktrans with provider.name as provider %}
-  You are about to connect a new third party account from {{ provider }}.
+  {% blocktrans trimmed with provider.name as provider %}
+  You are about to connect a new third-party account from {{ provider }}.
   {% endblocktrans %}
 </p>
 
 {% else %}
 
 <h1>
-  {% blocktrans with provider.name as provider %}
-  Sign In Via {{ provider }}
+  {% blocktrans trimmed with provider.name as provider %}
+  Log in via {{ provider }}
   {% endblocktrans %}
 </h1>
 
 <p>
-  {% blocktrans with provider.name as provider %}
-  You are about to sign in using a third party account from {{ provider }}.
+  {% blocktrans trimmed with provider.name as provider %}
+  You are about to log in using a third-party account from {{ provider }}.
   {% endblocktrans %}
 </p>
 

@@ -46,7 +46,7 @@ const EditCondition = ({ condition }) => {
           <strong className="flex-grow-1 text-center text-sm-start">
             {condition.id ? gettext('Edit condition') : gettext('Create condition')}
           </strong>
-          <ReadOnlyIcon title={gettext('This condition is read only')} show={condition.read_only} />
+          <ReadOnlyIcon title={gettext('This condition is read-only')} show={condition.read_only} />
           <BackButton />
           <SaveButton elementAction={elementAction} onClick={storeCondition} disabled={condition.read_only} />
           <SaveButton
