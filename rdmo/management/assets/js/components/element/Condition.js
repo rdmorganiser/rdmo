@@ -35,7 +35,7 @@ const Condition = ({ condition, filter = false, filterEditors = false }) => {
             onClick={() => fetchEdit()} />
 
           <div className="d-flex align-items-center gap-1">
-            <ReadOnlyIcon title={gettext('This condition is read only')} show={condition.read_only} />
+            <ReadOnlyIcon title={gettext('This condition is read-only')} show={condition.read_only} />
             <EditLink title={gettext('Edit condition')} href={editUrl} onClick={fetchEdit} />
             <CopyLink title={gettext('Copy condition')} href={copyUrl} onClick={fetchCopy} />
             <LockedLink

@@ -66,7 +66,7 @@ const Tasks = () => {
                   <div className="col-sm-2">
                     <FilterSite
                       value={filterEditor} onChange={setFilterEditor}
-                      options={sites} label={gettext('Filter editors')} allLabel={gettext('All editors')} />
+                      options={sites} label={gettext('Filter by editors')} allLabel={gettext('All editors')} />
                   </div>
                 </>
               )

@@ -52,7 +52,7 @@ const View = ({ view, filter = false, filterSites = false, filterEditors = false
           </div>
 
           <div className="d-flex align-items-center gap-1">
-            <ReadOnlyIcon title={gettext('This view is read only')} show={view.read_only} />
+            <ReadOnlyIcon title={gettext('This view is read-only')} show={view.read_only} />
             <EditLink title={gettext('Edit view')} href={editUrl} onClick={fetchEdit} />
             <CopyLink title={gettext('Copy view')} href={copyUrl} onClick={fetchCopy} />
             <AvailableLink

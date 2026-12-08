@@ -18,7 +18,7 @@ class Membership(models.Model):
     project = models.ForeignKey(
         'Project', on_delete=models.CASCADE, related_name='memberships',
         verbose_name=_('Project'),
-        help_text=_('The project for this membership.')
+        help_text=_('The project to which this membership belongs.')
     )
     user = models.ForeignKey(
         settings.AUTH_USER_MODEL, on_delete=models.CASCADE, related_name='memberships',

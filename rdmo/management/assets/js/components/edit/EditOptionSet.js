@@ -50,7 +50,7 @@ const EditOptionSet = ({ optionset }) => {
           <strong className="flex-grow-1 text-center text-sm-start">
             {optionset.id ? gettext('Edit optionset') : gettext('Create optionset')}
           </strong>
-          <ReadOnlyIcon title={gettext('This option set is read only')} show={optionset.read_only} />
+          <ReadOnlyIcon title={gettext('This option set is read-only')} show={optionset.read_only} />
           <BackButton />
           <SaveButton elementAction={elementAction} onClick={storeOptionSet} disabled={optionset.read_only} />
           <SaveButton

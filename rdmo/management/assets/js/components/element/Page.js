@@ -63,9 +63,9 @@ const Page = ({ page, display = 'list', indent = 0, filter = false, filterEditor
         </div>
 
         <div className="d-flex align-items-center gap-1">
-          <ReadOnlyIcon title={gettext('This page is read only')} show={page.read_only} />
+          <ReadOnlyIcon title={gettext('This page is read-only')} show={page.read_only} />
           <NestedLink
-            title={gettext('View page nested')}
+            title={gettext('View nested page')}
             href={nestedUrl}
             onClick={fetchNested}
             show={display != 'nested'}

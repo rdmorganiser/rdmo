@@ -38,13 +38,13 @@ class RemoveForm(forms.Form):
             self.fields.pop('password')
 
     email = forms.CharField(widget=forms.TextInput(attrs={'required': 'false'}))
-    email.label = _('E-mail')
+    email.label = _('Email')
 
     password = forms.CharField(widget=forms.PasswordInput)
     password.label = _('Password')
 
     consent = forms.BooleanField(required=True)
-    consent.label = _("I confirm that I want my profile to be completely removed. This can not be undone!")
+    consent.label = _("I confirm that I want my profile to be permanently deleted. This cannot be undone!")
 
 
 class AcceptConsentForm(forms.Form):
@@ -65,6 +65,6 @@ class AcceptConsentForm(forms.Form):
         if self.cleaned_data['consent']:
             success = ConsentFieldValue.create_consent(user=self.user, session=session)
             if not success:
-                self.add_error(None, _("Consent could not be saved. Please try again."))  # Add non-field error
+                self.add_error(None, _("Your consent could not be saved. Please try again."))  # Add non-field error
             return success
         return False

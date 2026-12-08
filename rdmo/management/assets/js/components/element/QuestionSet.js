@@ -62,9 +62,9 @@ const QuestionSet = ({ questionset, display = 'list', indent = 0, filter = false
         </div>
 
         <div className="d-flex align-items-center gap-1">
-          <ReadOnlyIcon title={gettext('This question set is read only')} show={questionset.read_only} />
+          <ReadOnlyIcon title={gettext('This question set is read-only')} show={questionset.read_only} />
           <NestedLink
-            title={gettext('View question set nested')}
+            title={gettext('View nested question set')}
             href={nestedUrl}
             onClick={fetchNested}
             show={display != 'nested'}

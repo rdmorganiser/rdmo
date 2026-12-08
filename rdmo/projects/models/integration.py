@@ -81,7 +81,7 @@ class IntegrationOption(models.Model):
     secret = models.BooleanField(
         default=False,
         verbose_name=_('Secret'),
-        help_text=_('Designates whether this integration option is hidden from regular users.')
+        help_text=_('Determines whether this integration option is hidden from regular users.')
     )
 
     class Meta:

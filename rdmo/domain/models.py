@@ -38,7 +38,7 @@ class Attribute(MPTTModel):
     locked = models.BooleanField(
         default=False,
         verbose_name=_('Locked'),
-        help_text=_('Designates whether this attribute (and its descendants) can be changed.')
+        help_text=_('Determines whether this attribute (and its descendants) can be changed.')
     )
     editors = models.ManyToManyField(
         Site, related_name='attributes_as_editor', blank=True,

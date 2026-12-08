@@ -3,11 +3,11 @@
 
 {% block main %}
 
-<h1>{% trans "E-mail Addresses" %}</h1>
+<h1>{% trans "Email addresses" %}</h1>
 
 {% if user.emailaddress_set.all %}
 
-<p>{% trans 'The following e-mail addresses are associated with your account:' %}</p>
+<p>{% trans 'The following email addresses are associated with your account:' %}</p>
 
 <form action="{% url 'account_email' %}" method="post" class="mb-5">
     {% csrf_token %}
@@ -47,10 +47,10 @@
 
     <div class="d-flex gap-2 mb-3">
         <button type="submit" class="btn btn-sm btn-outline-primary" name="action_primary">
-            {% trans 'Make Primary' %}
+            {% trans 'Make primary email address' %}
         </button>
         <button type="submit" class="btn btn-sm btn-outline-secondary" name="action_send">
-            {% trans 'Re-send Verification' %}
+            {% trans 'Resend verification email' %}
         </button>
         <button type="button" class="btn btn-sm btn-outline-danger" data-bs-toggle="modal" data-bs-target="#remove-modal">
             {% trans 'Remove' %}
@@ -65,7 +65,7 @@
                     <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Close"></button>
                     </div>
                 <div class="modal-body">
-                    {% trans 'Do you really want to remove the selected e-mail address?' %}
+                    {% trans 'Are you sure you want to remove the selected email address?' %}
                 </div>
                 <div class="modal-footer">
                     <button class="btn btn-danger" type="submit" name="action_remove">
@@ -84,14 +84,14 @@
 <p>
     <strong>{% trans 'Warning:'%}</strong>
     {% blocktrans trimmed %}
-    You currently do not have any e-mail address set up. You should really add an
-    e-mail address so you can receive notifications, reset your password, etc.
+    Currently, you do not have an email address set up. You should add an email address so you can
+    receive notifications, reset your password, etc.
     {% endblocktrans %}
 </p>
 
 {% endif %}
 
-<h2>{% trans "Add E-mail Address" %}</h2>
+<h2>{% trans "Add email address" %}</h2>
 
 <form method="post" action="{% url 'account_email' %}" class="d-flex align-items-start gap-2 mb-4">
     {% csrf_token %}
@@ -115,7 +115,7 @@
     </div>
 
     <button class="d-block btn btn-outline-primary" name="action_add" type="submit">
-        {% trans "Add E-mail" %}
+        {% trans "Add email" %}
     </button>
 </form>
 

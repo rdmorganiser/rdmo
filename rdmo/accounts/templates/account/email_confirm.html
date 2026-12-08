@@ -4,7 +4,7 @@
 
 {% block main %}
 
-    <h1>{% trans "Confirm E-mail Address" %}</h1>
+    <h1>{% trans "Confirm email address" %}</h1>
 
     {% if confirmation %}
 
@@ -12,7 +12,7 @@
 
     <p>
         {% blocktrans trimmed with confirmation.email_address.email as email %}
-        Please confirm that <a href="mailto:{{ email }}">{{ email }}</a> is an e-mail address for user <strong>{{ user_display }}</strong>.
+        Please confirm that <a href="mailto:{{ email }}">{{ email }}</a> is a valid email address for the user <strong>{{ user_display }}</strong>.
         {% endblocktrans %}
     </p>
 
@@ -30,7 +30,7 @@
 
     <p>
         {% blocktrans trimmed %}
-        This e-mail confirmation link expired or is invalid. Please <a href="{{ email_url }}">issue a new e-mail confirmation request</a>.
+        This confirmation link is either expired or invalid. Please <a href="{{ email_url }}">request a new one</a>.
         {% endblocktrans %}
     </p>
 

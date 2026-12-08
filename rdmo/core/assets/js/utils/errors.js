@@ -38,6 +38,6 @@ export const getErrorMessages = (error) => {
   if (messages.length) return messages
 
   // Fall back to the native error message, HTTP status text, then a translated default.
-  const message = error.message || error.statusText || gettext('An unknown error occurred, please contact support')
+  const message = error.message || error.statusText || gettext('An unknown error has occurred, please contact support')
   return [message]
 }

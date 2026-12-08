@@ -70,7 +70,7 @@ const Question = ({ question, display = 'list', indent = 0, filter = false, filt
           )
         }
         <div className="d-flex align-items-center gap-1">
-          <ReadOnlyIcon title={gettext('This question is read only')} show={question.read_only} />
+          <ReadOnlyIcon title={gettext('This question is read-only')} show={question.read_only} />
           <EditLink title={gettext('Edit question')} href={editUrl} onClick={fetchEdit} />
           <CopyLink title={gettext('Copy question')} href={copyUrl} onClick={fetchCopy} />
           <LockedLink

@@ -41,7 +41,7 @@ class Question(Model, TranslationMixin):
     locked = models.BooleanField(
         default=False,
         verbose_name=_('Locked'),
-        help_text=_('Designates whether this question can be changed.')
+        help_text=_('Determines whether this question can be changed.')
     )
     attribute = models.ForeignKey(
         Attribute, blank=True, null=True, on_delete=models.SET_NULL, related_name='questions',
@@ -51,12 +51,12 @@ class Question(Model, TranslationMixin):
     is_collection = models.BooleanField(
         default=False,
         verbose_name=_('is collection'),
-        help_text=_('Designates whether this question is a collection.')
+        help_text=_('Determines whether this question is a collection.')
     )
     is_optional = models.BooleanField(
         default=False,
         verbose_name=_('is optional'),
-        help_text=_('Designates whether this question is optional.')
+        help_text=_('Determines whether this question is optional.')
     )
     editors = models.ManyToManyField(
         Site, related_name='questions_as_editor', blank=True,
@@ -65,77 +65,77 @@ class Question(Model, TranslationMixin):
     )
     help_lang1 = models.TextField(
         blank=True, default="",
-        verbose_name=_('Help (primary)'),
+        verbose_name=_('Help (primary language)'),
         help_text=_('The help text for this question (in the primary language).')
     )
     help_lang2 = models.TextField(
         blank=True, default="",
-        verbose_name=_('Help (secondary)'),
+        verbose_name=_('Help (secondary language)'),
         help_text=_('The help text for this question (in the secondary language).')
     )
     help_lang3 = models.TextField(
         blank=True, default="",
-        verbose_name=_('Help (tertiary)'),
+        verbose_name=_('Help (tertiary language)'),
         help_text=_('The help text for this question (in the tertiary language).')
     )
     help_lang4 = models.TextField(
         blank=True, default="",
-        verbose_name=_('Help (quaternary)'),
+        verbose_name=_('Help (quaternary language)'),
         help_text=_('The help text for this question (in the quaternary language).')
     )
     help_lang5 = models.TextField(
         blank=True, default="",
-        verbose_name=_('Help (quinary)'),
+        verbose_name=_('Help (quinary language)'),
         help_text=_('The help text for this question (in the quinary language).')
     )
     text_lang1 = models.TextField(
         blank=True, default="",
-        verbose_name=_('Text (primary)'),
+        verbose_name=_('Text (primary language)'),
         help_text=_('The text for this question (in the primary language).')
     )
     text_lang2 = models.TextField(
         blank=True, default="",
-        verbose_name=_('Text (secondary)'),
+        verbose_name=_('Text (secondary language)'),
         help_text=_('The text for this question (in the secondary language).')
     )
     text_lang3 = models.TextField(
         blank=True, default="",
-        verbose_name=_('Text (tertiary)'),
+        verbose_name=_('Text (tertiary language)'),
         help_text=_('The text for this question (in the tertiary language).')
     )
     text_lang4 = models.TextField(
         blank=True, default="",
-        verbose_name=_('Text (quaternary)'),
+        verbose_name=_('Text (quaternary language)'),
         help_text=_('The text for this question (in the quaternary language).')
     )
     text_lang5 = models.TextField(
         blank=True, default="",
-        verbose_name=_('Text (quinary)'),
+        verbose_name=_('Text (quinary language)'),
         help_text=_('The text for this question (in the quinary language).')
     )
     default_text_lang1 = models.TextField(
         blank=True, default="",
-        verbose_name=_('Default text value (primary)'),
+        verbose_name=_('Default text value (primary language)'),
         help_text=_('The default text value for this question (in the primary language).')
     )
     default_text_lang2 = models.TextField(
         blank=True, default="",
-        verbose_name=_('Default text value (secondary)'),
+        verbose_name=_('Default text value (secondary language)'),
         help_text=_('The default text value for this question (in the secondary language).')
     )
     default_text_lang3 = models.TextField(
         blank=True, default="",
-        verbose_name=_('Default text value (tertiary)'),
+        verbose_name=_('Default text value (tertiary language)'),
         help_text=_('The default text value for this question (in the tertiary language).')
     )
     default_text_lang4 = models.TextField(
         blank=True, default="",
-        verbose_name=_('Default text value (quaternary)'),
+        verbose_name=_('Default text value (quaternary language)'),
         help_text=_('The default text value for this question (in the quaternary language).')
     )
     default_text_lang5 = models.TextField(
         default="", blank=True,
-        verbose_name=_('Default text value (quinary)'),
+        verbose_name=_('Default text value (quinary language)'),
         help_text=_('The default text value for this question (in the quinary language).')
     )
     default_option = models.ForeignKey(
@@ -145,32 +145,32 @@ class Question(Model, TranslationMixin):
     )
     default_external_id = models.CharField(
         max_length=256, blank=True,
-        verbose_name=_('Default external id'),
-        help_text=_('The default external id for this question. To be used with dynamic optionsets.')
+        verbose_name=_('Default external ID'),
+        help_text=_('The default external ID for this question. To be used with dynamic optionsets.')
     )
     verbose_name_lang1 = models.CharField(
         max_length=256, blank=True,
-        verbose_name=_('Name (primary)'),
+        verbose_name=_('Name (primary language)'),
         help_text=_('The name displayed for this question (in the primary language).')
     )
     verbose_name_lang2 = models.CharField(
         max_length=256, blank=True,
-        verbose_name=_('Name (secondary)'),
+        verbose_name=_('Name (secondary language)'),
         help_text=_('The name displayed for this question (in the secondary language).')
     )
     verbose_name_lang3 = models.CharField(
         max_length=256, blank=True,
-        verbose_name=_('Name (tertiary)'),
+        verbose_name=_('Name (tertiary language)'),
         help_text=_('The name displayed for this question (in the tertiary language).')
     )
     verbose_name_lang4 = models.CharField(
         max_length=256, blank=True,
-        verbose_name=_('Name (quaternary)'),
+        verbose_name=_('Name (quaternary language)'),
         help_text=_('The name displayed for this question (in the quaternary language).')
     )
     verbose_name_lang5 = models.CharField(
         max_length=256, blank=True,
-        verbose_name=_('Name (quinary)'),
+        verbose_name=_('Name (quinary language)'),
         help_text=_('The name displayed for this question (in the quinary language).')
     )
     widget_type = models.CharField(
@@ -186,7 +186,7 @@ class Question(Model, TranslationMixin):
     minimum = models.FloatField(
         null=True, blank=True,
         verbose_name=_('Minimum'),
-        help_text=_('Minimal value for this question.')
+        help_text=_('Minimum value for this question.')
     )
     maximum = models.FloatField(
         null=True, blank=True,
@@ -196,7 +196,7 @@ class Question(Model, TranslationMixin):
     step = models.FloatField(
         null=True, blank=True,
         verbose_name=_('Step'),
-        help_text=_('Step in which the value for this question can be incremented/decremented.')
+        help_text=_('Step in which the value for this question can be incremented or decremented.')
     )
     unit = models.CharField(
         max_length=64, blank=True,

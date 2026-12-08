@@ -35,7 +35,7 @@ const Dropzone = ({ label, activeLabel, acceptedTypes, disabled = false, inputPr
             </div>
           ) : (
             <div>
-              {label || gettext('Drag and drop a file here or click to select a file')}
+              {label || gettext('Drag and drop a file here or click to select one')}
             </div>
           )
         }

@@ -34,7 +34,7 @@ class Condition(models.Model):
     locked = models.BooleanField(
         default=False,
         verbose_name=_('Locked'),
-        help_text=_('Designates whether this condition can be changed.')
+        help_text=_('Determines whether this condition can be changed.')
     )
     editors = models.ManyToManyField(
         Site, related_name='conditions_as_editor', blank=True,
@@ -45,24 +45,24 @@ class Condition(models.Model):
         Attribute, blank=True, null=True, on_delete=models.SET_NULL, related_name='conditions',
         db_constraint=False,
         verbose_name=_('Source'),
-        help_text=_('The attribute of the value for this condition.')
+        help_text=_('The attribute for the value of this condition.')
     )
     relation = models.CharField(
         max_length=8, choices=RelationTypes,
         verbose_name=_('Relation'),
-        help_text=_('The relation this condition is using.')
+        help_text=_('The relation used by this condition.')
     )
     target_text = models.CharField(
         max_length=256, blank=True,
         verbose_name=_('Target (Text)'),
-        help_text=_('If using a regular value, the text value this condition is checking against '
+        help_text=_('If a regular value is used, the text against which this condition is evaluated '
                     '(for boolean values use 1 and 0).')
     )
     target_option = models.ForeignKey(
         'options.Option', blank=True, null=True, on_delete=models.SET_NULL, related_name='conditions',
         db_constraint=False,
         verbose_name=_('Target (Option)'),
-        help_text=_('If using a value pointing to an option, the option this condition is checking against.')
+        help_text=_('If an option value is used, the option against which this condition is evaluated.')
     )
 
     class Meta:

@@ -57,7 +57,7 @@ const Task = ({ task, filter = false, filterSites = false, filterEditors = false
           </div>
 
           <div className="d-flex align-items-center gap-1">
-            <ReadOnlyIcon title={gettext('This task is read only')} show={task.read_only} />
+            <ReadOnlyIcon title={gettext('This task is read-only')} show={task.read_only} />
             <EditLink title={gettext('Edit task')} href={editUrl} onClick={fetchEdit} />
             <CopyLink title={gettext('Copy task')} href={copyUrl} onClick={fetchCopy} />
             <AvailableLink

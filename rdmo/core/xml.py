@@ -37,7 +37,7 @@ def read_xml(file: Path) -> tuple[xmlElement | None, str | None]:
 
 def validate_root(root: xmlElement | None) -> tuple[bool, str | None]:
     if root is None:
-        return False, _('The content of the XML file does not consist of well-formed data or markup.')
+        return False, _('The content of the XML file does not consist of correctly formatted data or markup.')
     if root.tag != 'rdmo':
         return False, _('This XML does not contain RDMO content.')
     return True, None

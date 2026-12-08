@@ -39,7 +39,7 @@ class Task(TranslationMixin, models.Model):
     locked = models.BooleanField(
         default=False,
         verbose_name=_('Locked'),
-        help_text=_('Designates whether this task can be changed.')
+        help_text=_('Determines whether this task can be changed.')
     )
     order = models.IntegerField(
         default=0,
@@ -84,64 +84,64 @@ class Task(TranslationMixin, models.Model):
     )
     title_lang1 = models.CharField(
         max_length=256, blank=True,
-        verbose_name=_('Title (primary)'),
+        verbose_name=_('Title (primary language)'),
         help_text=_('The title for this task (in the primary language).')
     )
     title_lang2 = models.CharField(
         max_length=256, blank=True,
-        verbose_name=_('Title (secondary)'),
+        verbose_name=_('Title (secondary language)'),
         help_text=_('The title for this task (in the secondary language).')
     )
     title_lang3 = models.CharField(
         max_length=256, blank=True,
-        verbose_name=_('Title (tertiary)'),
+        verbose_name=_('Title (tertiary language)'),
         help_text=_('The title for this task (in the tertiary language).')
     )
     title_lang4 = models.CharField(
         max_length=256, blank=True,
-        verbose_name=_('Title (quaternary)'),
+        verbose_name=_('Title (quaternary language)'),
         help_text=_('The title for this task (in the quaternary language).')
     )
     title_lang5 = models.CharField(
         max_length=256, blank=True,
-        verbose_name=_('Title (quinary)'),
+        verbose_name=_('Title (quinary language)'),
         help_text=_('The title for this task (in the quinary language).')
     )
     text_lang1 = models.TextField(
         blank=True,
-        verbose_name=_('Text (primary)'),
+        verbose_name=_('Text (primary language)'),
         help_text=_('The text for this task (in the primary language).')
     )
     text_lang2 = models.TextField(
         blank=True,
-        verbose_name=_('Text (secondary)'),
+        verbose_name=_('Text (secondary language)'),
         help_text=_('The text for this task (in the secondary language).')
     )
     text_lang3 = models.TextField(
         blank=True,
-        verbose_name=_('Text (tertiary)'),
+        verbose_name=_('Text (tertiary language)'),
         help_text=_('The text for this task (in the tertiary language).')
     )
     text_lang4 = models.TextField(
         blank=True,
-        verbose_name=_('Text (quaternary)'),
+        verbose_name=_('Text (quaternary language)'),
         help_text=_('The text for this task (in the quaternary language).')
     )
     text_lang5 = models.TextField(
         blank=True,
-        verbose_name=_('Text (quinary)'),
+        verbose_name=_('Text (quinary language)'),
         help_text=_('The text for this task (in the quinary language).')
     )
     start_attribute = models.ForeignKey(
         Attribute, blank=True, null=True, on_delete=models.SET_NULL, related_name='tasks_as_start',
         verbose_name=_('Start date attribute'),
-        help_text=_('The attribute that is setting the start date for this task.')
+        help_text=_('The attribute that sets the start date for this task.')
     )
     end_attribute = models.ForeignKey(
         Attribute, blank=True, null=True, on_delete=models.SET_NULL, related_name='tasks_as_end',
         verbose_name=_('End date attribute'),
-        help_text=_('The attribute that is setting the end date for this task '
-                    '(optional, if no end date attribute is given, the start date attribute sets also the end date).')
+        help_text=_('The attribute that sets the end date for this task (optional). If no end date '
+                    'attribute is given, the start date attribute also sets the end date.')
     )
     days_before = models.IntegerField(
         blank=True, null=True,
@@ -161,7 +161,7 @@ class Task(TranslationMixin, models.Model):
     available = models.BooleanField(
         default=True,
         verbose_name=_('Available'),
-        help_text=_('Designates whether this task is generally available for projects.')
+        help_text=_('Determines whether this task is generally available for projects.')
     )
 
     objects = TaskManager()

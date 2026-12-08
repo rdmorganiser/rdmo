@@ -89,7 +89,7 @@ const EditQuestionSet = ({ questionset }) => {
           <strong className="flex-grow-1 text-center text-sm-start">
             {questionset.id ? gettext('Edit questionset') : gettext('Create questionset')}
           </strong>
-          <ReadOnlyIcon title={gettext('This question set is read only')} show={questionset.read_only} />
+          <ReadOnlyIcon title={gettext('This question set is read-only')} show={questionset.read_only} />
           <BackButton />
           <SaveButton elementAction={elementAction} onClick={storeQuestionSet} disabled={questionset.read_only} />
           <SaveButton
