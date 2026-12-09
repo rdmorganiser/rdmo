@@ -48,9 +48,15 @@ class AnswerTree:
             if 'help' in self.verbose:
                 fields['help'] = markdown2html(element.help)
         elif element_type == 'section':
-            fields['title'] = markdown2html(element.short_title) or markdown2html(element.title)
+            if 'title' in self.verbose:
+                fields['title'] = markdown2html(element.title)
+            else:
+                fields['title'] = markdown2html(element.short_title) or markdown2html(element.title)
         elif element_type == 'page':
-            fields['title'] = markdown2html(element.short_title) or markdown2html(element.title)
+            if 'title' in self.verbose:
+                fields['title'] = markdown2html(element.title)
+            else:
+                fields['title'] = markdown2html(element.short_title) or markdown2html(element.title)
             if 'help' in self.verbose:
                 fields['help'] = markdown2html(element.help)
         elif element_type == 'question':

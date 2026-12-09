@@ -25,7 +25,7 @@ def get_value_path(project, snapshot=None):
 
 
 def get_answer_tree_verbose(include_answers=False, include_help=False):
-    verbose = ('catalog', 'section', 'page', 'questionset', 'question')
+    verbose = ('catalog', 'section', 'page', 'questionset', 'question', 'title')
 
     if include_answers:
         verbose = (*verbose, 'set', 'value')
@@ -51,7 +51,7 @@ def flatten_catalog_nodes(node, include_help=False):
     # fields follow `rdmo/projects/answers.py::compute_element_node` and `rdmo/projects/answers.py::get_verbose_fields`
     yield {
         'model': node._meta.label_lower,
-        'title': markdown2html(getattr(node,'short_title', '')) or markdown2html(getattr(node,'title', '')),
+        'title': markdown2html(getattr(node,'title', '')),
         'text': markdown2html(getattr(node,'text', '')),
         'help': markdown2html(getattr(node,'help', '')) if include_help else '',
     }
