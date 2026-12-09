@@ -80,7 +80,7 @@ def flatten_answer_tree_data(node, prefix=''):
         for child_node in node['sets']:
             # add name to data for named collections
             if 'set_name' in child_node:
-                yield from flatten_answer_tree_data(child_node, prefix=f"[{child_node['set_name']}] {prefix}")
+                yield from flatten_answer_tree_data(child_node, prefix=f"{prefix} [{child_node['set_name']}]")
             else:
                 yield from flatten_answer_tree_data(child_node, prefix)
 
