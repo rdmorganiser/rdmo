@@ -35,6 +35,17 @@ def get_answer_tree_verbose(include_answers=False, include_help=False):
     return verbose
 
 
+def compute_answers_document_nodes(project, snapshot, include_answers, include_help):
+    if not project.catalog:
+        return []
+    elif include_answers:
+        return flatten_answer_tree_data(
+            project.get_answer_tree(snapshot=snapshot,
+                verbose=get_answer_tree_verbose(include_answers=include_answers, include_help=include_help)))
+    else:
+        return flatten_catalog_nodes(project.catalog, include_help)
+
+
 def flatten_catalog_nodes(node, include_help=False):
     # compute flat list of nodes from model node tree, ordered by depth-first-traversal
     # fields follow `rdmo/projects/answers.py::compute_element_node` and `rdmo/projects/answers.py::get_verbose_fields`
@@ -83,12 +94,12 @@ def render_attachments(request, project, data):
         project.prefetch_catalog()
 
     if data['attachments_answers']:
+        nodes = compute_answers_document_nodes(project, snapshot, include_answers=True, include_help=False),
         response = render_to_format(
             request, attachments_format, project.title, 'projects/project_answers_export.html', {
                 'project': project,
                 'snapshot': snapshot,
-                'answer_tree_nodes': flatten_answer_tree_data(
-                    project.get_answer_tree(snapshot=snapshot, verbose=get_answer_tree_verbose(include_answers=True))),
+                'answer_tree_nodes': nodes,
                 'include_answers': True,
             }
         )
