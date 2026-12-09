@@ -38,7 +38,6 @@ from rdmo.questions.models import Catalog, Page, Question, QuestionSet
 from rdmo.questions.prefetch import get_page_prefetch_lookups
 from rdmo.tasks.models import Task
 from rdmo.views.models import View
-from rdmo.views.utils import ProjectWrapper
 
 from .constants import ROLE_CHOICES, ROLE_RANKS
 from .exceptions import CatalogMissingConflict, CatalogMissingNotFound
@@ -111,6 +110,7 @@ from .sync import filter_tasks_or_views_for_project
 from .utils import (
     check_conditions,
     check_options,
+    compute_answers_document_nodes,
     compute_set_prefix_from_set_value,
     compute_value_maps,
     copy_project,
@@ -619,16 +619,17 @@ class ProjectViewSet(ModelViewSet):
             raise Http404 from e
 
         include_help = is_truthy(request.GET.get('include_help'))
-        hide_answers = is_truthy(request.GET.get('hide_answers'))
+        include_answers = is_truthy(request.GET.get('include_answers', 'true'))
+
+        nodes = compute_answers_document_nodes(project, snapshot, include_answers, include_help)
 
         serializer = ProjectAnswersSerializer({
             'html': render_to_string('projects/project_answers.html', {
                 'project': project,
                 'snapshot': snapshot,
-                'project_wrapper': ProjectWrapper(project, snapshot),
-                'export_formats': settings.EXPORT_FORMATS,
+                'answer_tree_nodes': nodes,
                 'include_help': include_help,
-                'hide_answers': hide_answers,
+                'include_answers': include_answers,
             }),
             'attachments': project.values.filter(snapshot=snapshot).filter(value_type=VALUE_TYPE_FILE).order_by('file')
         })
@@ -660,14 +661,16 @@ class ProjectViewSet(ModelViewSet):
             raise Http404 from e
 
         include_help = is_truthy(request.GET.get('include_help'))
-        hide_answers = is_truthy(request.GET.get('hide_answers'))
+        include_answers = is_truthy(request.GET.get('include_answers', 'true'))
+
+        nodes = compute_answers_document_nodes(project, snapshot, include_answers, include_help)
 
         return render_to_format(self.request, export_format, project.title, 'projects/project_answers_export.html', {
             'project': project,
             'snapshot': snapshot,
-            'project_wrapper': ProjectWrapper(project, snapshot),
+            'answer_tree_nodes': nodes,
             'include_help': include_help,
-            'hide_answers': hide_answers,
+            'include_answers': include_answers,
         })
 
     @action(

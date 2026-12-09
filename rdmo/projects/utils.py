@@ -12,8 +12,7 @@ from django.utils.timezone import now
 
 from rdmo.core.mail import send_mail
 from rdmo.core.plugins import get_plugins
-from rdmo.core.utils import remove_double_newlines, render_to_format
-from rdmo.views.utils import ProjectWrapper
+from rdmo.core.utils import markdown2html, remove_double_newlines, render_to_format
 
 logger = logging.getLogger(__name__)
 
@@ -25,6 +24,67 @@ def get_value_path(project, snapshot=None):
         return Path('projects') / str(project.id) / 'snapshots' / str(snapshot.id) / 'values'
 
 
+def get_answer_tree_verbose(include_answers=False, include_help=False):
+    verbose = ('catalog', 'section', 'page', 'questionset', 'question', 'title')
+
+    if include_answers:
+        verbose = (*verbose, 'set', 'value')
+    if include_help:
+        verbose = (*verbose, 'help')
+
+    return verbose
+
+
+def compute_answers_document_nodes(project, snapshot, include_answers, include_help):
+    if not project.catalog:
+        return []
+    elif include_answers:
+        return flatten_answer_tree_data(
+            project.get_answer_tree(snapshot=snapshot,
+                verbose=get_answer_tree_verbose(include_answers=include_answers, include_help=include_help)))
+    else:
+        return flatten_catalog_nodes(project.catalog, include_help)
+
+
+def flatten_catalog_nodes(node, include_help=False):
+    # compute flat list of nodes from model node tree, ordered by depth-first-traversal
+    # fields follow `rdmo/projects/answers.py::compute_element_node` and `rdmo/projects/answers.py::get_verbose_fields`
+    yield {
+        'model': node._meta.label_lower,
+        'title': markdown2html(getattr(node,'title', '')),
+        'text': markdown2html(getattr(node,'text', '')),
+        'help': markdown2html(getattr(node,'help', '')) if include_help else '',
+    }
+
+    if hasattr(node, "elements"):
+        for child_node in node.elements:
+            yield from flatten_catalog_nodes(child_node, include_help)
+
+
+def flatten_answer_tree_data(node, prefix=''):
+    # compute flat list of nodes from tree, ordered by depth-first-traversal
+    if 'model' in node and ('show' not in node or node['show']):
+        copy_fields = ('title', 'help', 'text', 'values', 'model')
+        yield {
+            'prefix': prefix,
+            **{field: node[field] for field in copy_fields if field in node}
+        }
+
+    # for catalog, section, valueset from page and questionset
+    if 'elements' in node:
+        for child_node in node['elements']:
+            yield from flatten_answer_tree_data(child_node, prefix)
+
+    # for page, questionset
+    if 'sets' in node:
+        for child_node in node['sets']:
+            # add name to data for named collections
+            if 'set_title' in child_node:
+                yield from flatten_answer_tree_data(child_node, prefix=f"{prefix} [{child_node['set_title']}]")
+            else:
+                yield from flatten_answer_tree_data(child_node, prefix)
+
+
 def render_attachments(request, project, data):
     snapshot = data.get('attachments_snapshot')
     attachments_format = data.get('attachments_format')
@@ -34,11 +94,13 @@ def render_attachments(request, project, data):
         project.prefetch_catalog()
 
     if data['attachments_answers']:
+        nodes = compute_answers_document_nodes(project, snapshot, include_answers=True, include_help=False),
         response = render_to_format(
             request, attachments_format, project.title, 'projects/project_answers_export.html', {
                 'project': project,
                 'snapshot': snapshot,
-                'project_wrapper': ProjectWrapper(project, snapshot)
+                'answer_tree_nodes': nodes,
+                'include_answers': True,
             }
         )
         attachments.append((
