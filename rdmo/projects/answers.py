@@ -39,6 +39,10 @@ class AnswerTree:
         if element_type not in self.verbose:
             return {}
 
+        cache_key = (element.id, element_type)
+        if cache_key in self._fields_cache:
+            return self._fields_cache[cache_key]
+
         fields = {
             'uri': element.uri,
         }
@@ -64,21 +68,19 @@ class AnswerTree:
             if 'help' in self.verbose:
                 fields['help'] = markdown2html(element.help)
 
+        self._fields_cache[cache_key] = fields
         return fields
 
     def compute_element_node(self, element, parent_set=None):
         # recursive function, which will be called for each element
         element_type = element._meta.model_name
 
-        cache_key = (element.id, element_type)
-        if cache_key not in self._fields_cache:
-            self._fields_cache[cache_key] = {
-                'id': element.id,
-                'model': element._meta.label_lower,
-                'show': True,  # init show flag
-                **self.get_verbose_fields(element),
-            }
-        element_node = self._fields_cache[cache_key].copy()
+        element_node = {
+            'id': element.id,
+            'model': element._meta.label_lower,
+            'show': True,  # init show flag
+            **self.get_verbose_fields(element),
+        }
 
         if element_type in ('page', 'questionset', 'question'):
             # for pages, questionsets and questions evaluate conditions
