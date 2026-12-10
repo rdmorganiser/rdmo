@@ -10,7 +10,7 @@ from django.utils.dateparse import parse_datetime
 from django.utils.timezone import is_naive, make_aware
 from django.utils.translation import gettext_lazy as _
 
-from rest_framework.exceptions import ValidationError
+from rest_framework.exceptions import MethodNotAllowed, ValidationError
 
 from rdmo.core.constants import VALUE_TYPE_CHOICES, VALUE_TYPE_TEXT
 from rdmo.core.imports import handle_uploaded_file
@@ -30,19 +30,24 @@ def handle_import(request, plugin_key, current_project=None):
     if not (plugin.create if current_project is None else plugin.update):
         raise Http404
 
-    if request.method == 'GET':
+    if request.method in ('GET', 'HEAD'):
         if not plugin.implements('render'):
             raise Http404
 
         return plugin.render()
-    else:
+    elif request.method == 'POST':
         if not plugin.implements('submit'):
             raise Http404
 
         return plugin.submit()
+    else:
+        raise MethodNotAllowed(request.method)
 
 
 def handle_upload(request, current_project=None):
+    if request.method != 'POST':
+        raise MethodNotAllowed(request.method)
+
     try:
         uploaded_file = request.FILES['uploaded_file']
     except KeyError as e:

@@ -103,6 +103,36 @@ def test_import_post(db, client, login, username, project_id, plugin_key):
         assert response.status_code == 404
 
 
+@pytest.mark.parametrize('plugin_key', plugin_keys)
+def test_import_head(db, client, login, plugin_key):
+    login('owner')
+
+    url = reverse(urlnames['import'], args=[project_id, plugin_key])
+    response = client.head(url)
+
+    assert response.status_code == (404 if plugin_key in plugin_upload else 200)
+
+
+@pytest.mark.parametrize('method', ['put', 'patch', 'delete'])
+def test_import_method_not_allowed(db, client, login, method):
+    login('owner')
+
+    url = reverse(urlnames['import'], args=[project_id, 'url'])
+    response = getattr(client, method)(url)
+
+    assert response.status_code == 405
+
+
+@pytest.mark.parametrize('method', ['put', 'patch', 'delete'])
+def test_upload_method_not_allowed(db, client, login, method):
+    login('owner')
+
+    url = reverse(urlnames['upload'], args=[project_id])
+    response = getattr(client, method)(url)
+
+    assert response.status_code == 405
+
+
 @pytest.mark.parametrize('username', users)
 @pytest.mark.parametrize('project_id', projects)
 def test_upload_post(db, client, login, username, project_id):

@@ -5,6 +5,8 @@ import pytest
 
 from django.core.files import File
 
+from rest_framework.exceptions import MethodNotAllowed
+
 from rdmo.domain.models import Attribute
 from rdmo.options.models import Option
 from rdmo.projects.imports.utils import (
@@ -13,6 +15,8 @@ from rdmo.projects.imports.utils import (
     file_has_changed,
     get_project_changes,
     get_snapshot_changes,
+    handle_import,
+    handle_upload,
     save_project,
     validate_project,
     value_has_changed,
@@ -24,6 +28,24 @@ from rdmo.questions.models import Catalog
 # value 240 of project 1 contains the file test.txt (891 bytes), which is also in testing/xml/projects/file.xml
 value_id = 240
 media_file = Path(__file__).parents[3] / 'testing' / 'media' / 'projects' / '1' / 'values' / '240' / 'test.txt'
+
+
+@pytest.mark.parametrize('method', ['put', 'patch', 'delete', 'options'])
+def test_handle_import_method_not_allowed(db, rf, method):
+    with pytest.raises(MethodNotAllowed):
+        handle_import(getattr(rf, method)('/'), 'url')
+
+
+@pytest.mark.parametrize('method', ['put', 'patch', 'delete', 'options'])
+def test_handle_import_current_project_method_not_allowed(db, rf, method):
+    with pytest.raises(MethodNotAllowed):
+        handle_import(getattr(rf, method)('/'), 'url', Project.objects.get(id=1))
+
+
+@pytest.mark.parametrize('method', ['get', 'head', 'put', 'patch', 'delete', 'options'])
+def test_handle_upload_method_not_allowed(rf, method):
+    with pytest.raises(MethodNotAllowed):
+        handle_upload(getattr(rf, method)('/'))
 
 
 def get_import_value(file_name=None, file_content=None, **kwargs):

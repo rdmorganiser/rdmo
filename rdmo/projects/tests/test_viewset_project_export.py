@@ -118,11 +118,32 @@ def test_get_download(db, client, login, username, project_id, plugin_key):
         assert response.status_code == 404
 
 
-def test_post_download(db, client, login):
+@pytest.mark.parametrize('plugin_key', plugin_keys)
+def test_head(db, client, login, plugin_key):
+    login('owner')
+
+    url = reverse(urlnames['export'], args=[1, plugin_key])
+    response = client.head(url)
+
+    assert response.status_code == (404 if plugin_key in plugin_download else 200)
+
+
+@pytest.mark.parametrize('method', ['put', 'patch', 'delete'])
+def test_method_not_allowed(db, client, login, method):
+    login('owner')
+
+    url = reverse(urlnames['export'], args=[1, 'set'])
+    response = getattr(client, method)(url)
+
+    assert response.status_code == 405
+
+
+@pytest.mark.parametrize('method', ['head', 'post', 'put', 'patch', 'delete'])
+def test_download_method_not_allowed(db, client, login, method):
     login('owner')
 
     url = reverse(urlnames['download'], args=[1, 'xml'])
-    response = client.post(url)
+    response = getattr(client, method)(url)
 
     assert response.status_code == 405
 

@@ -75,6 +75,36 @@ def test_import_post(db, client, login, username, plugin_key):
         assert response.status_code == (404 if plugin_key in plugin_upload else 200)
 
 
+@pytest.mark.parametrize('plugin_key', plugin_keys)
+def test_import_head(db, client, login, plugin_key):
+    login('user')
+
+    url = reverse(urlnames['import'], args=[plugin_key])
+    response = client.head(url)
+
+    assert response.status_code == (404 if plugin_key in plugin_upload else 200)
+
+
+@pytest.mark.parametrize('method', ['put', 'patch', 'delete'])
+def test_import_method_not_allowed(db, client, login, method):
+    login('user')
+
+    url = reverse(urlnames['import'], args=['url'])
+    response = getattr(client, method)(url)
+
+    assert response.status_code == 405
+
+
+@pytest.mark.parametrize('method', ['put', 'patch', 'delete'])
+def test_upload_method_not_allowed(db, client, login, method):
+    login('user')
+
+    url = reverse(urlnames['upload'])
+    response = getattr(client, method)(url)
+
+    assert response.status_code == 405
+
+
 @pytest.mark.parametrize('username', users)
 def test_upload_render(db, client, login, monkeypatch, tmp_path, username):
     monkeypatch.setattr(tempfile, 'tempdir', str(tmp_path))

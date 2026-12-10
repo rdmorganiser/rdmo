@@ -1,24 +1,31 @@
 from django.http import Http404
 
+from rest_framework.exceptions import MethodNotAllowed
+
 from rdmo.core.plugins import get_plugin, get_plugins
 
 
 def handle_export(request, plugin_key, project, snapshot=None):
     plugin = get_export_plugin(request, plugin_key, project, snapshot)
 
-    if request.method == 'GET':
+    if request.method in ('GET', 'HEAD'):
         if not plugin.implements('render'):
             raise Http404
 
         return plugin.render()
-    else:
+    elif request.method == 'POST':
         if not plugin.implements('submit'):
             raise Http404
 
         return plugin.submit()
+    else:
+        raise MethodNotAllowed(request.method)
 
 
 def handle_download(request, plugin_key, project, snapshot=None):
+    if request.method != 'GET':
+        raise MethodNotAllowed(request.method)
+
     plugin = get_export_plugin(request, plugin_key, project, snapshot)
 
     if not plugin.implements('download'):
