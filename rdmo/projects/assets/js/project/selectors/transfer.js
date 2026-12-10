@@ -28,3 +28,15 @@ export const selectUpdateImports = createSelector(
     perms.can_import_project ? Object.entries(importList ?? {}).filter(([, { update }]) => update) : []
   )
 )
+
+// imports with upload, which update the current project, they share one dropzone
+export const selectUploadImports = createSelector(
+  [selectUpdateImports],
+  (updateImports) => updateImports.filter(([, { upload }]) => upload)
+)
+
+// the parent import, it is only available (as update import), if the project has ancestors
+export const selectParentImport = createSelector(
+  [selectUpdateImports],
+  (updateImports) => updateImports.find(([key]) => key === 'parent') ?? null
+)

@@ -17,6 +17,7 @@ const Export = () => {
   const label = useSelector((state) => state.export.exportList?.[current?.key]?.label) ?? current?.key
   const description = useSelector((state) => state.export.exportList?.[current?.key]?.description)
   const isSubmitting = useSelector((state) => state.pending.items.includes('submitExport'))
+  const previousLocation = useSelector((state) => state.previousLocation)
 
   const handleSubmit = (event) => {
     event.preventDefault()
@@ -27,7 +28,7 @@ const Export = () => {
     dispatch(submitExport(current.key, formData))
       .then((response) => {
         if (response?.success || response?.cancel || response?.location) {
-          dispatch(navigateDashboard(response.location ?? { area: 'transfer' }))
+          dispatch(navigateDashboard(response.location ?? previousLocation ?? { area: 'transfer' }))
         }
       })
   }

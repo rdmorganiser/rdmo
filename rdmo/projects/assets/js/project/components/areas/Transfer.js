@@ -10,7 +10,7 @@ import { combineUploadAccept } from '../../../common/utils/import'
 import { downloadExport } from '../../actions/exportActions'
 import { uploadImport } from '../../actions/importActions'
 import { navigateDashboard } from '../../actions/navigationActions'
-import { selectProjectExports, selectUpdateImports } from '../../selectors/transfer'
+import { selectProjectExports, selectUpdateImports, selectUploadImports } from '../../selectors/transfer'
 
 import Tile from '../../../common/components/Tile'
 
@@ -19,10 +19,10 @@ const Transfer = () => {
 
   const projectExports = useSelector(selectProjectExports)
   const updateImports = useSelector(selectUpdateImports)
+  const uploadImports = useSelector(selectUploadImports)
   const uploadError = useSelector((state) => state.import.uploadError)
 
   const formImports = updateImports.filter(([, { upload }]) => !upload)
-  const uploadImports = updateImports.filter(([, { upload }]) => upload)
 
   const handleUpload = (file) => {
     dispatch(uploadImport(file)).then((response) => {

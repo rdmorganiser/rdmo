@@ -34,6 +34,7 @@ import interviewReducer from '../reducers/interviewSlice'
 import issueReducer from '../reducers/issueSlice'
 import locationReducer from '../reducers/locationSlice'
 import membershipReducer from '../reducers/membershipSlice'
+import previousLocationReducer from '../reducers/previousLocationSlice'
 import progressReducer from '../reducers/progressSlice'
 import projectErrorsReducer from '../reducers/projectErrorsSlice'
 import projectReducer from '../reducers/projectSlice'
@@ -63,6 +64,7 @@ export default function configureStore() {
     reducer: {
       config: configReducer,
       location: locationReducer,
+      previousLocation: previousLocationReducer,
       errors: errorsReducer,
       pending: pendingReducer,
       project: projectReducer,

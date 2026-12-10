@@ -20,11 +20,12 @@ const Import = () => {
     (state) => state.import.importList?.[current?.key]?.execute_script_tags
   )
   const isSubmitting = useSelector((state) => state.pending.items.includes('submitImport'))
+  const previousLocation = useSelector((state) => state.previousLocation)
 
   const handleResponse = (response) => {
     if (response?.success || response?.cancel || response?.location) {
       dispatch(fetchProject()).catch(() => {})
-      dispatch(navigateDashboard(response.location ?? { area: 'transfer' }))
+      dispatch(navigateDashboard(response.location ?? previousLocation ?? { area: 'transfer' }))
     }
   }
 

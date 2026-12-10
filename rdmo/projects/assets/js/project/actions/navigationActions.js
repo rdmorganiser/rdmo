@@ -12,7 +12,7 @@ import { fetchExport, fetchExports } from './exportActions'
 import { clearUploadError, fetchImport, fetchImports } from './importActions'
 import { fetchContinue, fetchPage, storeDefaultValues } from './interviewActions'
 import { fetchProjectIssues } from './issueActions'
-import { setLocation } from './locationActions'
+import { setLocation, setPreviousLocation } from './locationActions'
 import { fetchProjectInvites, fetchProjectMemberships } from './membershipActions'
 import { fetchNavigation, fetchProgress } from './progressActions'
 import { fetchCatalogs, fetchProjectHierarchy } from './projectActions'
@@ -98,7 +98,12 @@ export function navigateDashboard(location, back = null) {
           dispatch(fetchExports())
           dispatch(fetchImports())
 
-          // the render method of an export or import plugin can return a location to navigate to
+          if (isNil(location.exportKey) && isNil(location.importKey)) {
+            dispatch(setPreviousLocation(null))
+          } else {
+            dispatch(setPreviousLocation(currentLocation))
+          }
+
           if (!isNil(location.exportKey)) {
             dispatch(fetchExport(location.exportKey)).then((response) => {
               if (response?.location) {

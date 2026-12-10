@@ -4,9 +4,16 @@ import classNames from 'classnames'
 import { isEmpty } from 'lodash'
 
 import { Html, LinkButton, Tooltip } from 'rdmo/core/assets/js/components'
+import { useModal } from 'rdmo/core/assets/js/hooks'
 
+import { clearUploadError, uploadImport } from '../../../actions/importActions'
 import { navigateDashboard } from '../../../actions/navigationActions'
+import { selectParentImport, selectUploadImports } from '../../../selectors/transfer'
 import { LocationLink } from '../../helper'
+
+import UploadModal from '../../../../common/components/UploadModal'
+
+import ExportDropdown from './ExportDropdown'
 
 const InterviewOverview = () => {
   const dispatch = useDispatch()
@@ -14,6 +21,29 @@ const InterviewOverview = () => {
   const navigation = useSelector((state) => state.progress.navigation)
   const catalogHelp = useSelector((state) => state.project.project.catalog_help)
   const continuation = useSelector((state) => state.interview.continuation)
+  const parentImport = useSelector(selectParentImport)
+  const uploadImports = useSelector(selectUploadImports)
+  const uploadError = useSelector((state) => state.import.uploadError)
+
+  const uploadModal = useModal()
+
+  const handleOpenUpload = () => {
+    dispatch(clearUploadError())
+    uploadModal.open()
+  }
+
+  // after the upload, the import is shown in the transfer area, like when using the transfer area
+  const handleUpload = (file) => {
+    dispatch(uploadImport(file)).then((response) => {
+      if (response?.location) {
+        uploadModal.close()
+        dispatch(navigateDashboard(response.location))
+      } else if (response?.key) {
+        uploadModal.close()
+        dispatch(navigateDashboard({ area: 'transfer', importKey: response.key }))
+      }
+    })
+  }
 
   const handleCardClick = (section) => dispatch(navigateDashboard({area: 'interview', pageId: section.first}))
 
@@ -22,20 +52,29 @@ const InterviewOverview = () => {
       <div className="d-lg-flex justify-content-between align-items-center gap-5 mb-5">
         <h1 className="mb-lg-0 flex-grow-1">{gettext('Interview')}</h1>
 
-        <LinkButton
-          title={gettext('Import from parent project')}
-          className="d-block"
-          onClick={() => {}}
-        >
-          <i className="bi bi-upload me-1"></i> {gettext('Import from parent project')}
-        </LinkButton>
-        <LinkButton
-          title={gettext('Import from uploaded file')}
-          className="d-block"
-          onClick={() => {}}
-        >
-          <i className="bi bi-upload me-1"></i> {gettext('Import from uploaded file')}
-        </LinkButton>
+        {
+          parentImport && (
+            <LinkButton
+              title={gettext('Import from parent project')}
+              className="d-block"
+              onClick={() => dispatch(navigateDashboard({ area: 'transfer', importKey: 'parent' }))}
+            >
+              <i className="bi bi-upload me-1"></i> {gettext('Import from parent project')}
+            </LinkButton>
+          )
+        }
+        {
+          !isEmpty(uploadImports) && (
+            <LinkButton
+              title={gettext('Import from uploaded file')}
+              className="d-block"
+              onClick={handleOpenUpload}
+            >
+              <i className="bi bi-upload me-1"></i> {gettext('Import from uploaded file')}
+            </LinkButton>
+          )
+        }
+        <ExportDropdown />
       </div>
 
       {
@@ -149,6 +188,14 @@ const InterviewOverview = () => {
           </div>
         ))
       }
+
+      <UploadModal
+        show={uploadModal.show}
+        uploadImports={uploadImports}
+        uploadError={uploadError}
+        onUpload={handleUpload}
+        onClose={uploadModal.close}
+      />
     </div>
   )
 }
