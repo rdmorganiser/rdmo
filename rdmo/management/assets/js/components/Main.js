@@ -1,6 +1,8 @@
-import React, { useEffect } from 'react'
+import React from 'react'
 import { useSelector } from 'react-redux'
 import { isEmpty, isNil } from 'lodash'
+
+import { usePageTitle } from 'rdmo/core/assets/js/hooks'
 
 import Errors from 'rdmo/core/assets/js/components/Errors'
 
@@ -11,8 +13,6 @@ import Elements from '../components/elements/Elements'
 import Import from '../components/import/Import'
 import Nested from '../components/nested/Nested'
 
-const managementTitle = document.title
-
 const Main = () => {
   const settings = useSelector((state) => state.settings)
   const constants = useSelector((state) => state.constants)
@@ -22,10 +22,7 @@ const Main = () => {
 
   const { element, elementType, elementId, elementAction } = elements
 
-  useEffect(() => {
-    const label = elementLabels[elementType]
-    if (typeof label === 'string') document.title = `${label} · ${managementTitle}`
-  }, [elementType])
+  usePageTitle(elementLabels[elementType])
 
   const render = () => {
     // check if anything was loaded yet

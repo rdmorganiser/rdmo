@@ -6,4 +6,6 @@ export const staticUrl = document.querySelector('meta[name="staticurl"]').conten
 
 export const siteId = Number(document.querySelector('meta[name="site_id"]').content)
 
+export const siteName = document.querySelector('meta[property="og:title"]')?.content
+
 export const language = document.querySelector('meta[name="language"]').content

@@ -1,6 +1,8 @@
-import React, { useEffect } from 'react'
+import React from 'react'
 import { useSelector } from 'react-redux'
 import { isNil } from 'lodash'
+
+import { usePageTitle } from 'rdmo/core/assets/js/hooks'
 
 import Errors from 'rdmo/core/assets/js/components/Errors'
 
@@ -19,14 +21,8 @@ const Main = () => {
   const { area, snapshotId, viewId, detail } = useSelector((state) => state.location)
   const { project } = useSelector((state) => state.project)
   const showDocument = !isNil(viewId) || ['questions', 'answers'].includes(detail)
-  const projectTitle = project?.title
-  const areaLabel = areaLabels[area]
 
-  useEffect(() => {
-    if (projectTitle) {
-      document.title = typeof areaLabel === 'string' ? `${areaLabel} · ${projectTitle}` : projectTitle
-    }
-  }, [areaLabel, projectTitle])
+  usePageTitle(project?.title, areaLabels[area])
 
   const renderArea = () => {
     switch (area) {

@@ -1,11 +1,11 @@
-import React, { useEffect, useState } from 'react'
+import React, { useState } from 'react'
 import { useDispatch, useSelector } from 'react-redux'
 import { isEmpty } from 'lodash'
 
 import * as configActions from 'rdmo/core/assets/js/actions/configActions'
 import { Modal } from 'rdmo/core/assets/js/components'
 import { LinkButton } from 'rdmo/core/assets/js/components'
-import { useConfig, useConfigToggle, useModal, useScrollToTop } from 'rdmo/core/assets/js/hooks'
+import { useConfig, useConfigToggle, useModal, usePageTitle, useScrollToTop } from 'rdmo/core/assets/js/hooks'
 import { formatDateTime } from 'rdmo/core/assets/js/utils/date'
 import { baseUrl } from 'rdmo/core/assets/js/utils/meta'
 
@@ -47,9 +47,7 @@ const Main = () => {
 
   const headline = myProjects ? gettext('My projects') : gettext('All projects')
 
-  useEffect(() => {
-    document.title = headline
-  }, [headline])
+  usePageTitle(headline)
 
   if (!projectsObject.ready) return <Errors />
   const { allowedTypes, catalogs, importUrls, invites, projects, projectsCount, hasNext } = projectsObject
