@@ -5,7 +5,10 @@ import { stripTags } from 'rdmo/core/assets/js/utils/html'
 
 import { areaLabels } from '../utils/translations'
 
-const detailLabels = { questions: gettext('Questions'), answers: gettext('Answers') }
+const detailLabels = {
+  questions: gettext('Questions'),
+  answers: gettext('Answers')
+}
 
 export const selectPageTitleParts = createSelector(
   [
@@ -17,13 +20,24 @@ export const selectPageTitleParts = createSelector(
   ({ area, detail, viewId, snapshotId }, projectTitle, views, snapshots) => {
     if (!area || !projectTitle) return []
 
-    const isDocumentArea = area === 'documents' || area === 'snapshots'
-    const view = isDocumentArea && views?.find(({ id }) => id == viewId)
-    const snapshot = isDocumentArea && snapshots?.find(({ id }) => id == snapshotId)
-    const detailLabel = isDocumentArea && isNil(viewId) ? detailLabels[detail] : null
-    const areaLabel = snapshot?.title && isNil(viewId) ? null : areaLabels[area]
-    const label = (view?.title && stripTags(view.title)) || (typeof detailLabel === 'string' ? detailLabel : areaLabel)
+    const areaLabel = areaLabels[area]
+    if (area !== 'documents' && area !== 'snapshots') {
+      return [areaLabel, projectTitle]
+    }
 
-    return [label, snapshot?.title, projectTitle].filter((part) => typeof part === 'string' && part)
+    const snapshotTitle = snapshots?.find((snapshot) => snapshot.id == snapshotId)?.title
+
+    if (!isNil(viewId)) {
+      const view = views?.find((view) => view.id == viewId)
+      const viewTitle = view?.title ? stripTags(view.title) : undefined
+      return [viewTitle || areaLabel, snapshotTitle, projectTitle]
+    }
+
+    const detailLabel = detailLabels[detail]
+    if (!isNil(detailLabel)) {
+      return [detailLabel, snapshotTitle, projectTitle]
+    }
+
+    return [isNil(snapshotId) ? areaLabel : areaLabels.documents, snapshotTitle, projectTitle]
   }
 )
