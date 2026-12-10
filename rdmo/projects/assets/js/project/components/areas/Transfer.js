@@ -7,16 +7,17 @@ import { getErrorMessages } from 'rdmo/core/assets/js/utils/errors'
 import Dropzone from 'rdmo/core/assets/js/components/Dropzone'
 
 import { combineUploadAccept } from '../../../common/utils/import'
+import { downloadExport } from '../../actions/exportActions'
 import { uploadImport } from '../../actions/importActions'
 import { navigateDashboard } from '../../actions/navigationActions'
-import { selectFormExports, selectUpdateImports } from '../../selectors/transfer'
+import { selectProjectExports, selectUpdateImports } from '../../selectors/transfer'
 
 import Tile from '../../../common/components/Tile'
 
 const Transfer = () => {
   const dispatch = useDispatch()
 
-  const formExports = useSelector(selectFormExports)
+  const projectExports = useSelector(selectProjectExports)
   const updateImports = useSelector(selectUpdateImports)
   const uploadError = useSelector((state) => state.import.uploadError)
 
@@ -33,33 +34,41 @@ const Transfer = () => {
     })
   }
 
+  const handleExport = (key, download) => {
+    if (download) {
+      dispatch(downloadExport(key))
+    } else {
+      dispatch(navigateDashboard({ area: 'transfer', exportKey: key }))
+    }
+  }
+
   const uploadAccept = combineUploadAccept(uploadImports)
 
   return (
     <div className="project-transfer">
       <h1 className="mb-5">
         {
-          (!isEmpty(formExports) && !isEmpty(updateImports)) ? gettext('Export / Import') : (
-            !isEmpty(formExports) ? gettext('Export') : gettext('Import')
+          (!isEmpty(projectExports) && !isEmpty(updateImports)) ? gettext('Export / Import') : (
+            !isEmpty(projectExports) ? gettext('Export') : gettext('Import')
           )
         }
       </h1>
 
       {
-        !isEmpty(formExports) && (
+        !isEmpty(projectExports) && (
           <div className="project-transfer-exports mb-4">
             <h2>{gettext('Export')}</h2>
             <div className="row">
               {
-                formExports.map(([key, { label, description }]) => (
+                projectExports.map(([key, { label, description, download }]) => (
                   <Tile
                     key={key}
                     className="col-lg-4 mb-4"
                     title={label}
-                    buttonLabel={gettext('Export')}
+                    buttonLabel={download ? gettext('Download') : gettext('Export')}
                     buttonClassName="btn-primary"
-                    buttonIconClassName="bi bi-arrow-right"
-                    onClick={() => dispatch(navigateDashboard({ area: 'transfer', exportKey: key }))}
+                    buttonIconClassName={download ? 'bi bi-download' : 'bi bi-arrow-right'}
+                    onClick={() => handleExport(key, download)}
                   >
                     <p className="text-secondary">{description}</p>
                   </Tile>

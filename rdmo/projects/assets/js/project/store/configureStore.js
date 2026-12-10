@@ -130,7 +130,7 @@ export default function configureStore() {
         store.dispatch(integrationActions.fetchProviders())
       }
       // dispatched here, for the label of the Export / Import link in the sidebar
-      if (permissions.can_export_project || permissions.can_export_snapshot) {
+      if (permissions.can_export_project) {
         store.dispatch(exportActions.fetchExports())
       }
       if (permissions.can_import_project) {

@@ -6,7 +6,7 @@ import { Link } from 'rdmo/core/assets/js/components'
 import { baseUrl } from 'rdmo/core/assets/js/utils/meta'
 
 import { navigateDashboard } from '../actions/navigationActions'
-import { selectFormExports, selectUpdateImports } from '../selectors/transfer'
+import { selectProjectExports, selectUpdateImports } from '../selectors/transfer'
 import { buildPath } from '../utils/location'
 
 const Sidebar = () => {
@@ -15,7 +15,7 @@ const Sidebar = () => {
   const { area } = useSelector((state) => state.location)
   const { project, visibility } = useSelector((state) => state.project)
   const providers = useSelector((state) => state.integration.providers) ?? {}
-  const hasExports = useSelector(selectFormExports).length > 0
+  const hasExports = useSelector(selectProjectExports).length > 0
   const hasImports = useSelector(selectUpdateImports).length > 0
 
   const transferName = (hasExports && hasImports) ? gettext('Export / Import') : (
