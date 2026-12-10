@@ -1,14 +1,7 @@
-import Cookies from 'js-cookie'
 import isUndefined from 'lodash/isUndefined'
 
-import { baseUrl, csrfCookieName, csrfHeaderName, csrfTokenFromPage } from '../utils/meta'
-
-export function getCsrfToken() {
-  if (csrfCookieName) {
-    return Cookies.get(csrfCookieName) ?? csrfTokenFromPage
-  }
-  return csrfTokenFromPage
-}
+import { csrfToken } from '../utils/api'
+import { baseUrl, csrfHeaderName } from '../utils/meta'
 
 // Explicit error types remain stable when constructor names are minified.
 function ApiError(statusText, status) {
@@ -66,7 +59,7 @@ class BaseApi {
       method: 'POST',
       headers: {
         'Content-Type': 'application/json',
-        [csrfHeaderName]: getCsrfToken()
+        [csrfHeaderName]: csrfToken()
       },
       body: JSON.stringify(data)
     }).catch(error => {
@@ -92,7 +85,7 @@ class BaseApi {
     return fetch(baseUrl + url, {
       method: 'POST',
       headers: {
-        [csrfHeaderName]: getCsrfToken()
+        [csrfHeaderName]: csrfToken()
       },
       body: formData
     }).catch(error => {
@@ -115,7 +108,7 @@ class BaseApi {
       method: 'PUT',
       headers: {
         'Content-Type': 'application/json',
-        [csrfHeaderName]: getCsrfToken()
+        [csrfHeaderName]: csrfToken()
       },
       body: JSON.stringify(data)
     }).catch(error => {
@@ -138,7 +131,7 @@ class BaseApi {
       method: 'PATCH',
       headers: {
         'Content-Type': 'application/json',
-        [csrfHeaderName]: getCsrfToken()
+        [csrfHeaderName]: csrfToken()
       },
       body: JSON.stringify(data)
     }).catch(error => {
@@ -161,7 +154,7 @@ class BaseApi {
       method: 'DELETE',
       headers: {
         'Content-Type': 'application/json',
-        [csrfHeaderName]: getCsrfToken()
+        [csrfHeaderName]: csrfToken()
       }
     }).catch(error => {
       throw new ApiError(error.message)
@@ -185,7 +178,7 @@ class BaseApi {
     return fetch(baseUrl + url, {
       method: 'POST',
       headers: {
-        [csrfHeaderName]: getCsrfToken()
+        [csrfHeaderName]: csrfToken()
       },
       body: formData
     }).catch(error => {

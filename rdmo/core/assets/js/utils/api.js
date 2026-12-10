@@ -12,4 +12,6 @@ const encodeParams = params => {
   }).join('&')
 }
 
-export { encodeParams }
+const csrfToken = () => document.querySelector('meta[name="csrf-token"]')?.content
+
+export { csrfToken, encodeParams }

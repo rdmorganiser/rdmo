@@ -123,8 +123,6 @@ class CSRFViewMixin(View):
 
     def get_context_data(self, **kwargs):
         context = super().get_context_data(**kwargs)
-        if not (settings.CSRF_COOKIE_HTTPONLY or settings.CSRF_USE_SESSIONS):
-            context['csrf_cookie_name'] = settings.CSRF_COOKIE_NAME
         context['csrf_header_name'] = settings.CSRF_HEADER_NAME.removeprefix('HTTP_').replace('_', '-')
         return context
 
