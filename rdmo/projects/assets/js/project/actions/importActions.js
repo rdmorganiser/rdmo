@@ -57,20 +57,31 @@ export function fetchImport(key) {
 }
 
 export function submitImport(key, formData) {
-  return function (dispatch) {
+  return function (dispatch, getState) {
+    if (getState().pending.items.includes('submitImport')) {
+      return Promise.resolve()
+    }
+
     dispatch(addToPending('submitImport'))
     dispatch(errorActions.clearError('import'))
     dispatch(actions.submitImportInit())
 
+    let redirected = false
+
     return ProjectApi.submitProjectImport(projectId, key, formData)
       .then(response => {
-        handleRedirect(response?.redirect_url)
+        redirected = handleRedirect(response?.redirect_url)
 
         dispatch(actions.submitImportSuccess({ key, ...response }))
         return response
       })
       .catch(error => dispatch(errorActions.setError('import', error, gettext('Import'))))
-      .finally(() => dispatch(removeFromPending('submitImport')))
+      .finally(() => {
+        // while the browser is redirected (e.g. to authorize an external service), the import stays pending
+        if (!redirected) {
+          dispatch(removeFromPending('submitImport'))
+        }
+      })
   }
 }
 

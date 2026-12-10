@@ -19,6 +19,7 @@ const Import = () => {
   const executeScriptTags = useSelector(
     (state) => state.import.importList?.[current?.key]?.execute_script_tags
   )
+  const isSubmitting = useSelector((state) => state.pending.items.includes('submitImport'))
 
   const handleResponse = (response) => {
     if (response?.success || response?.cancel || response?.location) {
@@ -50,9 +51,9 @@ const Import = () => {
       }
       {
         current.html ? (
-          <div onSubmit={handleSubmit}>
+          <fieldset disabled={isSubmitting} onSubmit={handleSubmit}>
             <Html html={current.html} executeScriptTags={executeScriptTags} />
-          </div>
+          </fieldset>
         ) : (
           current.values && (
             <ImportPreview project={current} onSubmit={handleConfirm} />

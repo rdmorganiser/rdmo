@@ -20,6 +20,8 @@ const Import = () => {
     (state) => state.import.importList?.[current?.key]?.execute_script_tags
   )
 
+  const isSubmitting = useSelector((state) => state.pending.items.includes('submitImport'))
+
   const handleResponse = (response) => {
     // the import is done (or was cancelled), return to the imports
     if (response?.success || response?.cancel) {
@@ -54,9 +56,9 @@ const Import = () => {
               }
               {
                 current.html ? (
-                  <div onSubmit={handleSubmit}>
+                  <fieldset disabled={isSubmitting} onSubmit={handleSubmit}>
                     <Html html={current.html} executeScriptTags={executeScriptTags} />
-                  </div>
+                  </fieldset>
                 ) : (
                   current.values && (
                     <ImportPreview project={current} onSubmit={handleConfirm} />

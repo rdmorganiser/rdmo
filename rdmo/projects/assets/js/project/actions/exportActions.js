@@ -52,19 +52,30 @@ export function downloadExport(key, snapshotId = null) {
 }
 
 export function submitExport(key, formData) {
-  return function (dispatch) {
+  return function (dispatch, getState) {
+    if (getState().pending.items.includes('submitExport')) {
+      return Promise.resolve()
+    }
+
     dispatch(addToPending('submitExport'))
     dispatch(errorActions.clearError('export'))
     dispatch(actions.submitExportInit())
 
+    let redirected = false
+
     return ProjectApi.submitProjectExport(projectId, key, formData)
       .then(response => {
-        handleRedirect(response?.redirect_url)
+        redirected = handleRedirect(response?.redirect_url)
 
         dispatch(actions.submitExportSuccess({ key, ...response }))
         return response
       })
       .catch(error => dispatch(errorActions.setError('export', error, gettext('Export'))))
-      .finally(() => dispatch(removeFromPending('submitExport')))
+      .finally(() => {
+        // while the browser is redirected (e.g. to authorize an external service), the export stays pending
+        if (!redirected) {
+          dispatch(removeFromPending('submitExport'))
+        }
+      })
   }
 }

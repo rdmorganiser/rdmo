@@ -16,6 +16,7 @@ const Export = () => {
   )
   const label = useSelector((state) => state.export.exportList?.[current?.key]?.label) ?? current?.key
   const description = useSelector((state) => state.export.exportList?.[current?.key]?.description)
+  const isSubmitting = useSelector((state) => state.pending.items.includes('submitExport'))
 
   const handleSubmit = (event) => {
     event.preventDefault()
@@ -40,9 +41,9 @@ const Export = () => {
       {
         description && <p className="text-muted mb-3">{description}</p>
       }
-      <div onSubmit={handleSubmit}>
+      <fieldset disabled={isSubmitting} onSubmit={handleSubmit}>
         <Html html={current.html} executeScriptTags={executeScriptTags} />
-      </div>
+      </fieldset>
     </div>
   )
 }
