@@ -59,7 +59,8 @@ def test_list(db, client, login, username, project_id):
         assert response.json()['xml']['description']
         assert response.json()['xml']['download'] is True
         assert response.json()['xml']['snapshots'] is True
-        assert response.json()['set']['snapshots'] is False
+        assert response.json()['set']['snapshots'] is True
+        assert response.json()['oauth']['snapshots'] is False
         assert response.json()['xml']['execute_script_tags'] is None
         assert response.json()['script']['execute_script_tags'] is True
     else:
