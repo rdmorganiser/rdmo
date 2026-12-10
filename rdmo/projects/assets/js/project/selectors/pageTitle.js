@@ -7,7 +7,7 @@ import { areaLabels } from '../utils/translations'
 
 const detailLabels = { questions: gettext('Questions'), answers: gettext('Answers') }
 
-export const selectPageTitle = createSelector(
+export const selectPageTitleParts = createSelector(
   [
     (state) => state.location,
     (state) => state.project.project?.title,
@@ -15,7 +15,7 @@ export const selectPageTitle = createSelector(
     (state) => state.snapshot.snapshots
   ],
   ({ area, detail, viewId, snapshotId }, projectTitle, views, snapshots) => {
-    if (!area || !projectTitle) return
+    if (!area || !projectTitle) return []
 
     const isDocumentArea = area === 'documents' || area === 'snapshots'
     const view = isDocumentArea && views?.find(({ id }) => id == viewId)
@@ -24,6 +24,6 @@ export const selectPageTitle = createSelector(
     const areaLabel = snapshot?.title && isNil(viewId) ? null : areaLabels[area]
     const label = (view?.title && stripTags(view.title)) || (typeof detailLabel === 'string' ? detailLabel : areaLabel)
 
-    return [label, snapshot?.title, projectTitle].filter((part) => typeof part === 'string' && part).join(' · ')
+    return [label, snapshot?.title, projectTitle].filter((part) => typeof part === 'string' && part)
   }
 )
