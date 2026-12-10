@@ -6,7 +6,7 @@ import { usePageTitle } from 'rdmo/core/assets/js/hooks'
 
 import Errors from 'rdmo/core/assets/js/components/Errors'
 
-import { areaLabels } from '../utils/translations'
+import { selectPageTitle } from '../selectors/pageTitle'
 
 import Dashboard from './areas/Dashboard'
 import Documents from './areas/Documents'
@@ -20,9 +20,10 @@ import Snapshots from './areas/Snapshots'
 const Main = () => {
   const { area, snapshotId, viewId, detail } = useSelector((state) => state.location)
   const { project } = useSelector((state) => state.project)
+  const pageTitle = useSelector(selectPageTitle)
   const showDocument = !isNil(viewId) || ['questions', 'answers'].includes(detail)
 
-  usePageTitle(project?.title, areaLabels[area])
+  usePageTitle(pageTitle)
 
   const renderArea = () => {
     switch (area) {
