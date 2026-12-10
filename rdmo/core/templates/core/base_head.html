@@ -16,5 +16,11 @@
     <meta name="language" content="{{ LANGUAGE_CODE }}">
     <meta name="csrf-header-name" content="{{ csrf_header_name }}" />
     <meta name="csrf-token" content="{{ csrf_token }}" />
+    {% if store_id %}
+    <meta name="store-id" content="{{ store_id }}" />
+    {% endif %}
+    {% if request.user.is_anonymous %}
+    <script src="{% static 'core/js/base.js' %}" id="rdmo-clear-storage" defer></script>
+    {% endif %}
 
     <link rel="shortcut icon" href="{% static 'core/img/favicon.png' %}" type="image/png" />

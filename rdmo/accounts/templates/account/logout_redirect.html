@@ -1,0 +1,6 @@
+{% extends 'core/main.html' %}
+{% load i18n %}
+
+{% block main %}
+    <a href="{{ redirect_url }}" id="logout-redirect">{% trans 'Continue' %}</a>
+{% endblock %}

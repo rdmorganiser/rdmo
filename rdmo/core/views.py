@@ -129,18 +129,10 @@ class CSRFViewMixin(View):
 
 class StoreIdViewMixin(View):
 
-    def render_to_response(self, context, **response_kwargs):
-        response = super().render_to_response(context, **response_kwargs)
-        response.set_cookie(
-            'storeid',
-            self.get_store_id(),
-            path=settings.SESSION_COOKIE_PATH,
-            domain=settings.SESSION_COOKIE_DOMAIN,
-            secure=settings.SESSION_COOKIE_SECURE,
-            httponly=False,
-            samesite=settings.SESSION_COOKIE_SAMESITE,
-        )
-        return response
+    def get_context_data(self, **kwargs):
+        context = super().get_context_data(**kwargs)
+        context['store_id'] = self.get_store_id()
+        return context
 
     def get_store_id(self):
         session_key = self.request.session.session_key or 'anonymous'
