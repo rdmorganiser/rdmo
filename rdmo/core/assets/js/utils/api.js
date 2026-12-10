@@ -14,6 +14,8 @@ const encodeParams = params => {
   }).join('&')
 }
 
+const csrfToken = () => document.querySelector('meta[name="csrf-token"]')?.content
+
 // get the file name from a Content-Disposition header, as created by django.utils.http.content_disposition_header:
 // non-ascii names are percent-encoded in filename*=utf-8''..., other names are quoted (with escaped quotes)
 const getFilename = (contentDisposition) => {
@@ -40,4 +42,4 @@ const handleRedirect = (redirectUrl) => {
   return false
 }
 
-export { encodeParams, getFilename, handleRedirect }
+export { csrfToken, encodeParams, getFilename, handleRedirect }

@@ -15,9 +15,6 @@
     <meta name="site_id" content="{{ settings.SITE_ID }}" />
     <meta name="language" content="{{ LANGUAGE_CODE }}">
     {% if csrf_header_name %}
-    {% if csrf_cookie_name %}
-    <meta name="csrf-cookie-name" content="{{ csrf_cookie_name }}" />
-    {% endif %}
     <meta name="csrf-header-name" content="{{ csrf_header_name }}" />
     <meta name="csrf-token" content="{{ csrf_token }}" />
     {% endif %}
