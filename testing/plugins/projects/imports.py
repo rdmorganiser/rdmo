@@ -137,13 +137,6 @@ class OAuthImport(Import):
     def response(self):
         return PluginResponse(self)
 
-    @property
-    def next_url(self):
-        if self.current_project is None:
-            return reverse('projects_import', args=[self.key])
-        else:
-            return reverse('project_import', args=[self.current_project.id, self.key])
-
     def render(self):
         try:
             project = self.fetch_project()

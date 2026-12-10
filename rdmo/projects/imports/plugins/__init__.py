@@ -1,5 +1,6 @@
 from pathlib import Path
 
+from django.urls import reverse
 from django.utils.functional import cached_property
 from django.utils.timezone import now
 
@@ -23,6 +24,13 @@ class Import(Plugin):
 
         self.project = None
         self.now = now()
+
+    @property
+    def next_url(self):
+        if self.current_project is None:
+            return reverse('projects_import', args=[self.key])
+        else:
+            return reverse('project_import', args=[self.current_project.id, self.key])
 
     def upload(self):
         # handles an uploaded file (self.file_name, self.tmp_file_name) after check returned True, e.g. stores

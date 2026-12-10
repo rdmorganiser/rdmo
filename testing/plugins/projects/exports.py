@@ -1,6 +1,5 @@
 from django import forms
 from django.conf import settings
-from django.urls import reverse
 from django.utils.functional import cached_property
 from django.utils.translation import gettext_lazy as _
 
@@ -103,10 +102,6 @@ class OAuthExport(Export):
     @property
     def response(self):
         return PluginResponse(self)
-
-    @property
-    def next_url(self):
-        return reverse('project_export', args=[self.project.id, self.key])
 
     def render(self):
         try:

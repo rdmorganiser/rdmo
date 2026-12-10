@@ -1,3 +1,5 @@
+from django.urls import reverse
+
 from rdmo.core.plugins import Plugin
 
 
@@ -9,6 +11,13 @@ class Export(Plugin):
 
         self.project = project
         self.snapshot = snapshot
+
+    @property
+    def next_url(self):
+        if self.snapshot:
+            return reverse('project_snapshot_export', args=[self.project.id, self.snapshot.id, self.key])
+        else:
+            return reverse('project_export', args=[self.project.id, self.key])
 
     def download(self):
         # returns the exported file directly, exports which implement this method are downloaded
