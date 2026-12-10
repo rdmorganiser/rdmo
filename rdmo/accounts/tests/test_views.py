@@ -786,8 +786,9 @@ def test_shibboleth_logout(db, client, settings, account):
 
     assert response.redirect_chain == [
         (reverse('account_logout') + f'?next={settings.SHIBBOLETH_LOGOUT_URL}', 307),
-        (settings.SHIBBOLETH_LOGOUT_URL, 302),
     ]
+    assertTemplateUsed(response, 'account/logout_redirect.html')
+    assert response.context['redirect_url'] == settings.SHIBBOLETH_LOGOUT_URL
     assert SESSION_KEY not in client.session
 
 
