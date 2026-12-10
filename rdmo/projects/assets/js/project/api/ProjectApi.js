@@ -182,8 +182,12 @@ export default class ProjectApi extends BaseApi {
     return this.get(`/api/v1/projects/projects/${projectId}/exports/`)
   }
 
-  static fetchProjectExport(projectId, key) {
-    return this.get(`/api/v1/projects/projects/${projectId}/exports/${key}/`)
+  static fetchProjectExport(projectId, key, snapshotId) {
+    if (isNil(snapshotId)) {
+      return this.get(`/api/v1/projects/projects/${projectId}/exports/${key}/`)
+    } else {
+      return this.get(`/api/v1/projects/projects/${projectId}/snapshots/${snapshotId}/exports/${key}/`)
+    }
   }
 
   static downloadProjectExport(projectId, key, snapshotId) {
@@ -194,8 +198,14 @@ export default class ProjectApi extends BaseApi {
     }
   }
 
-  static submitProjectExport(projectId, key, formData) {
-    return this.postFormData(`/api/v1/projects/projects/${projectId}/exports/${key}/`, formData)
+  static submitProjectExport(projectId, key, snapshotId, formData) {
+    if (isNil(snapshotId)) {
+      return this.postFormData(`/api/v1/projects/projects/${projectId}/exports/${key}/`, formData)
+    } else {
+      return this.postFormData(
+        `/api/v1/projects/projects/${projectId}/snapshots/${snapshotId}/exports/${key}/`, formData
+      )
+    }
   }
 
   static fetchImports(projectId) {

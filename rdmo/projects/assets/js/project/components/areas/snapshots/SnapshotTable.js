@@ -9,6 +9,7 @@ import { selectPermissions } from 'rdmo/projects/assets/js/common/selectors/perm
 
 import { navigateDashboard } from '../../../actions/navigationActions'
 import { buildPath } from '../../../utils/location'
+import { ExportDropdown } from '../../helper'
 
 import EmptyTableRow from '../../../../common/components/EmptyTableRow'
 
@@ -106,6 +107,7 @@ const SnapshotTable = ({ snapshots, onCreate}) => {
                             </button>
                           )
                         }
+                        <ExportDropdown snapshotId={snapshot.id} iconOnly />
                         {
                           perms.can_delete_snapshot && (
                             <button

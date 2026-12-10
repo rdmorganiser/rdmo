@@ -13,9 +13,11 @@ urlpatterns = [
             ProjectJoinView.as_view(), name='project_join'),
     re_path(r'^(?P<project_id>[0-9]+)/integrations/(?P<pk>[0-9]+)/webhook/$',
             IntegrationWebhookView.as_view(), name='integration_webhook'),
-    re_path(r'^(?P<pk>[0-9]+)/transfer/export/(?P<export_key>[\w-]+)/$',
+    re_path(r'^(?P<pk>[0-9]+)/transfer/exports/(?P<export_key>[\w-]+)/$',
             ProjectDetailView.as_view(), name='project_export'),
-    re_path(r'^(?P<pk>[0-9]+)/transfer/import/(?P<import_key>[\w-]+)/$',
+    re_path(r'^(?P<pk>[0-9]+)/snapshots/(?P<snapshot_id>[0-9]+)/exports/(?P<export_key>[\w-]+)/$',
+            ProjectDetailView.as_view(), name='project_snapshot_export'),
+    re_path(r'^(?P<pk>[0-9]+)/transfer/imports/(?P<import_key>[\w-]+)/$',
             ProjectDetailView.as_view(), name='project_import'),
 
     # ProjectDetailView needs to come last, since it catches all routes

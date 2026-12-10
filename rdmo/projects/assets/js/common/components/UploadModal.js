@@ -6,7 +6,7 @@ import { getErrorMessages } from 'rdmo/core/assets/js/utils/errors'
 
 import Dropzone from 'rdmo/core/assets/js/components/Dropzone'
 
-import { combineUploadAccept } from '../utils/import'
+import { combineUploadAccept } from '../utils/transfer'
 
 const UploadModal = ({ show, uploadImports, uploadError, onUpload, onClose }) => (
   <Modal show={show} size="md" title={gettext('Import')} onClose={onClose}>

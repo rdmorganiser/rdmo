@@ -5,7 +5,7 @@ import { isEmpty } from 'lodash'
 
 import { Html } from 'rdmo/core/assets/js/components'
 
-import { getMessages, isImportable, showProject, showValue } from '../utils/import'
+import { getMessages, isImportable, showProject, showValue } from '../utils/transfer'
 
 import ImportField from './ImportField'
 

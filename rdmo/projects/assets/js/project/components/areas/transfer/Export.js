@@ -10,6 +10,8 @@ import { navigateDashboard } from '../../../actions/navigationActions'
 const Export = () => {
   const dispatch = useDispatch()
 
+  const { snapshotId } = useSelector((state) => state.location)
+  const snapshot = useSelector((state) => state.snapshot.snapshots?.find(({ id }) => id == snapshotId))
   const current = useSelector((state) => state.export.current)
   const executeScriptTags = useSelector(
     (state) => state.export.exportList?.[current?.key]?.execute_script_tags
@@ -19,16 +21,19 @@ const Export = () => {
   const isSubmitting = useSelector((state) => state.pending.items.includes('submitExport'))
   const previousLocation = useSelector((state) => state.previousLocation)
 
+  // without a previous location, the user returns to the transfer area or to the snapshot table
+  const fallbackLocation = { area: isNil(snapshotId) ? 'transfer' : 'snapshots' }
+
   const handleSubmit = (event) => {
     event.preventDefault()
 
     // the submitter adds the name of the clicked button, e.g. cancel, to the form data
     const formData = new FormData(event.target, event.nativeEvent.submitter)
 
-    dispatch(submitExport(current.key, formData))
+    dispatch(submitExport(current.key, snapshotId, formData))
       .then((response) => {
         if (response?.success || response?.cancel || response?.location) {
-          dispatch(navigateDashboard(response.location ?? previousLocation ?? { area: 'transfer' }))
+          dispatch(navigateDashboard(response.location ?? previousLocation ?? fallbackLocation))
         }
       })
   }
@@ -38,6 +43,9 @@ const Export = () => {
     <div className="project-export">
       <div className="d-flex justify-content-between align-items-center mb-5">
         <h1 className="mb-0">{label}</h1>
+        {
+          snapshot && <span className="text-muted">{gettext('Snapshot')}: {snapshot.title}</span>
+        }
       </div>
       {
         description && <p className="text-muted mb-3">{description}</p>

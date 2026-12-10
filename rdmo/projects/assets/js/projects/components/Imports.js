@@ -7,7 +7,7 @@ import { getErrorMessages } from 'rdmo/core/assets/js/utils/errors'
 import Dropzone from 'rdmo/core/assets/js/components/Dropzone'
 import Errors from 'rdmo/core/assets/js/components/Errors'
 
-import { combineUploadAccept } from '../../common/utils/import'
+import { combineUploadAccept } from '../../common/utils/transfer'
 import { navigateImport, navigateProjects, uploadImport } from '../actions/importActions'
 import { selectCreateImports, selectFormImports, selectUploadImports } from '../selectors/imports'
 

@@ -26,6 +26,7 @@ class SetExportForm(forms.Form):
 class SetExport(Export):
     label = _('Dataset')
     description = _('Export a single dataset of the project, which can be selected in a form.')
+    snapshots = True
 
     @property
     def session(self):

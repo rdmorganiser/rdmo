@@ -9,11 +9,9 @@ import { useModal } from 'rdmo/core/assets/js/hooks'
 import { clearUploadError, uploadImport } from '../../../actions/importActions'
 import { navigateDashboard } from '../../../actions/navigationActions'
 import { selectParentImport, selectUploadImports } from '../../../selectors/transfer'
-import { LocationLink } from '../../helper'
+import { ExportDropdown, LocationLink } from '../../helper'
 
 import UploadModal from '../../../../common/components/UploadModal'
-
-import ExportDropdown from './ExportDropdown'
 
 const InterviewOverview = () => {
   const dispatch = useDispatch()

@@ -10,7 +10,7 @@ urlnames = {
 
 project_id = 1
 
-next_url = f'/projects/{project_id}/transfer/export/oauth/'
+next_url = f'/projects/{project_id}/transfer/exports/oauth/'
 
 oauth_session_prefix = 'project_exports.oauth'
 

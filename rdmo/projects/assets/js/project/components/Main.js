@@ -30,7 +30,13 @@ const Main = () => {
       case 'documents':
         return showDocument ? <Document /> : <Documents />
       case 'snapshots':
-        return showDocument ? <Document /> : (snapshotId ? <Documents /> : <Snapshots />)
+        if (isNil(snapshotId)) {
+          return <Snapshots />
+        } else if (!isNil(exportKey)) {
+          return <Export />
+        } else {
+          return showDocument ? <Document /> : <Documents />
+        }
       case 'information':
         return <Information />
       case 'memberships':

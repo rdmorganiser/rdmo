@@ -3,6 +3,7 @@ import { addToPending, removeFromPending } from 'rdmo/core/assets/js/actions/pen
 import { handleRedirect } from 'rdmo/core/assets/js/utils/api'
 import { serializeError } from 'rdmo/core/assets/js/utils/errors'
 
+import { isCurrentImport } from '../../common/utils/transfer'
 import { actions } from '../reducers/importSlice'
 import { projectId } from '../utils/meta'
 
@@ -46,8 +47,7 @@ export function fetchImport(key) {
 
     return ProjectApi.fetchProjectImport(projectId, key)
       .then(response => {
-        // the user navigated to another import in the meantime, the response is ignored
-        if (getState().location.importKey !== key) {
+        if (!isCurrentImport(getState().location, key)) {
           return
         }
 
@@ -57,7 +57,7 @@ export function fetchImport(key) {
         return response
       })
       .catch(error => {
-        if (getState().location.importKey === key) {
+        if (isCurrentImport(getState().location, key)) {
           dispatch(errorActions.setError('import', error, gettext('Import')))
         }
       })
@@ -79,8 +79,7 @@ export function submitImport(key, formData) {
 
     return ProjectApi.submitProjectImport(projectId, key, formData)
       .then(response => {
-        // the user navigated to another import in the meantime, the response is ignored
-        if (getState().location.importKey !== key) {
+        if (!isCurrentImport(getState().location, key)) {
           return
         }
 
@@ -90,7 +89,7 @@ export function submitImport(key, formData) {
         return response
       })
       .catch(error => {
-        if (getState().location.importKey === key) {
+        if (isCurrentImport(getState().location, key)) {
           dispatch(errorActions.setError('import', error, gettext('Import')))
         }
       })

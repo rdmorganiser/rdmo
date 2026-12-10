@@ -2,7 +2,7 @@ import React from 'react'
 import PropTypes from 'prop-types'
 import ReactDiffViewer, { DiffMethod } from 'react-diff-viewer-continued'
 
-import { showField } from '../utils/import'
+import { showField } from '../utils/transfer'
 
 // the colors are defined as css variables for .diff-viewer (see rdmo/core/assets/scss/base/diff.scss),
 // so that they can be changed by a theme without rebuilding the frontend

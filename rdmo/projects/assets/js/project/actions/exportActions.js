@@ -2,6 +2,7 @@ import * as errorActions from 'rdmo/core/assets/js/actions/errorsActions'
 import { addToPending, removeFromPending } from 'rdmo/core/assets/js/actions/pendingActions'
 import { handleRedirect } from 'rdmo/core/assets/js/utils/api'
 
+import { isCurrentExport } from '../../common/utils/transfer'
 import { actions } from '../reducers/exportSlice'
 import { projectId } from '../utils/meta'
 
@@ -20,16 +21,15 @@ export function fetchExports() {
   }
 }
 
-export function fetchExport(key) {
+export function fetchExport(key, snapshotId = null) {
   return function (dispatch, getState) {
     dispatch(addToPending('fetchExport'))
     dispatch(errorActions.clearError('export'))
     dispatch(actions.fetchExportInit())
 
-    return ProjectApi.fetchProjectExport(projectId, key)
+    return ProjectApi.fetchProjectExport(projectId, key, snapshotId)
       .then(response => {
-        // the user navigated to another export in the meantime, the response is ignored
-        if (getState().location.exportKey !== key) {
+        if (!isCurrentExport(getState().location, key, snapshotId)) {
           return
         }
 
@@ -39,7 +39,7 @@ export function fetchExport(key) {
         return response
       })
       .catch(error => {
-        if (getState().location.exportKey === key) {
+        if (isCurrentExport(getState().location, key, snapshotId)) {
           dispatch(errorActions.setError('export', error, gettext('Export')))
         }
       })
@@ -60,7 +60,7 @@ export function downloadExport(key, snapshotId = null) {
   }
 }
 
-export function submitExport(key, formData) {
+export function submitExport(key, snapshotId, formData) {
   return function (dispatch, getState) {
     if (getState().pending.items.includes('submitExport')) {
       return Promise.resolve()
@@ -72,10 +72,9 @@ export function submitExport(key, formData) {
 
     let redirected = false
 
-    return ProjectApi.submitProjectExport(projectId, key, formData)
+    return ProjectApi.submitProjectExport(projectId, key, snapshotId, formData)
       .then(response => {
-        // the user navigated to another export in the meantime, the response is ignored
-        if (getState().location.exportKey !== key) {
+        if (!isCurrentExport(getState().location, key, snapshotId)) {
           return
         }
 
@@ -85,7 +84,7 @@ export function submitExport(key, formData) {
         return response
       })
       .catch(error => {
-        if (getState().location.exportKey === key) {
+        if (isCurrentExport(getState().location, key, snapshotId)) {
           dispatch(errorActions.setError('export', error, gettext('Export')))
         }
       })

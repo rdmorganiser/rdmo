@@ -42,3 +42,11 @@ export const showProject = (project) => (
     project.warnings?.catalog, project.errors?.catalog
   )
 )
+
+// the response to an export request is ignored, if the user navigated to another export (or snapshot) in the meantime
+export const isCurrentExport = (location, key, snapshotId) => (
+  location.exportKey === key && (location.snapshotId ?? null) == (snapshotId ?? null)
+)
+
+// the response to an import request is ignored, if the user navigated to another import in the meantime
+export const isCurrentImport = (location, key) => location.importKey === key

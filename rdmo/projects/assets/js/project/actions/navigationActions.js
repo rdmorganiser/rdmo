@@ -89,7 +89,22 @@ export function navigateDashboard(location, back = null) {
           break
         case 'snapshots':
           dispatch(fetchProjectSnapshots())
-          if (!isNil(location.snapshotId)) {
+          if (isNil(location.snapshotId)) {
+            // /snapshots/
+            if (permissions.can_export_snapshot) {
+              dispatch(fetchExports())
+            }
+          } else if (!isNil(location.exportKey)) {
+            // /snapshots/1/exports/xml/
+            dispatch(fetchExports())
+            dispatch(setPreviousLocation(currentLocation))
+            dispatch(fetchExport(location.exportKey, location.snapshotId)).then((response) => {
+              if (response?.location) {
+                dispatch(navigateDashboard(response.location))
+              }
+            })
+          } else {
+            // /snapshots/1/
             dispatch(fetchProjectViews())
           }
           break
