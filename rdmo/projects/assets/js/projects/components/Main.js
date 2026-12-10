@@ -12,11 +12,13 @@ import { baseUrl } from 'rdmo/core/assets/js/utils/meta'
 import Errors from 'rdmo/core/assets/js/components/Errors'
 
 import { combinePermissions } from '../../common/utils/permissions'
-import { navigateImports } from '../actions/importActions'
+import { clearUploadError, navigateImport, navigateImports, uploadImport } from '../actions/importActions'
 import * as projectsActions from '../actions/projectsActions'
+import { selectUploadImports, selectUploadOnly } from '../selectors/imports'
 import { HEADER_FORMATTERS, SORTABLE_COLUMNS } from '../utils'
 
 import CopyProjectModal from '../../common/components/CopyProjectModal'
+import UploadModal from '../../common/components/UploadModal'
 import ProjectDeleteModal from '../../project/components/areas/information/ProjectDeleteModal'
 import ProjectForm from '../../project/components/areas/information/ProjectForm'
 
@@ -30,7 +32,9 @@ const Main = () => {
   const projectsObject = useSelector(state => state.projects)
   const currentUserObject = useSelector(state => state.currentUser)
   const isFetchingProjects = useSelector(state => state.pending.items.includes('fetchProjects'))
-  const { imports, importKey } = useSelector(state => state.import)
+  const { imports, importKey, uploadError } = useSelector(state => state.import)
+  const uploadImports = useSelector(selectUploadImports)
+  const uploadOnly = useSelector(selectUploadOnly)
 
   const [selectedProject, setSelectedProject] = useState(null)
 
@@ -41,6 +45,7 @@ const Main = () => {
   const { show: showCreate, open: openCreate, close: closeCreate } = useModal()
   const { show: showDelete, open: openDelete, close: closeDelete } = useModal()
   const { show: showCopy, open: openCopy, close: closeCopy } = useModal()
+  const { show: showImport, open: openImport, close: closeImport } = useModal()
 
   const [myProjects, toggleMyProjects] = useConfigToggle('myProjects')
   const [params] = useConfig('params', {})
@@ -141,6 +146,24 @@ const Main = () => {
   const handleView = () => {
     toggleMyProjects()
     dispatch(projectsActions.fetchProjects())
+  }
+
+  const handleImport = () => {
+    if (uploadOnly) {
+      dispatch(clearUploadError())
+      openImport()
+    } else {
+      dispatch(navigateImports())
+    }
+  }
+
+  const handleUpload = (file) => {
+    dispatch(uploadImport(file)).then((response) => {
+      if (response?.key) {
+        closeImport()
+        dispatch(navigateImport(response.key))
+      }
+    })
   }
 
   const buildAncestorLink = (ancestors) => {
@@ -349,7 +372,7 @@ const Main = () => {
                 </button>
               )
             }
-            <button type="button" className="link font-small" onClick={() => dispatch(navigateImports())}>
+            <button type="button" className="link font-small" onClick={handleImport}>
               <i className="bi bi-download" aria-hidden="true"></i> {gettext('Import project')}
             </button>
             <button type="button" className="link font-small" onClick={openCreate}>
@@ -439,6 +462,13 @@ const Main = () => {
             show={showDelete}
             onClose={handleCloseDelete}
             onDeleted={() => dispatch(projectsActions.refetchLoadedPages())}
+          />
+          <UploadModal
+            show={showImport}
+            uploadImports={uploadImports}
+            uploadError={uploadError}
+            onUpload={handleUpload}
+            onClose={closeImport}
           />
         </div>
       </div>

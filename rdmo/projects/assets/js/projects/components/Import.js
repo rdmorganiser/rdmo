@@ -6,7 +6,8 @@ import { Html } from 'rdmo/core/assets/js/components'
 
 import Errors from 'rdmo/core/assets/js/components/Errors'
 
-import { navigateImports, submitImport } from '../actions/importActions'
+import { navigateImports, navigateProjects, submitImport } from '../actions/importActions'
+import { selectUploadOnly } from '../selectors/imports'
 
 import ImportPreview from '../../common/components/ImportPreview'
 
@@ -19,13 +20,13 @@ const Import = () => {
   const executeScriptTags = useSelector(
     (state) => state.import.importList?.[current?.key]?.execute_script_tags
   )
-
   const isSubmitting = useSelector((state) => state.pending.items.includes('submitImport'))
+  const uploadOnly = useSelector(selectUploadOnly)
 
   const handleResponse = (response) => {
-    // the import is done (or was cancelled), return to the imports
+    // the import is done (or was cancelled), return to the imports, or to the projects
     if (response?.success || response?.cancel) {
-      dispatch(navigateImports())
+      dispatch(uploadOnly ? navigateProjects() : navigateImports())
     }
   }
 

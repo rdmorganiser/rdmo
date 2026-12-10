@@ -9,6 +9,7 @@ import Errors from 'rdmo/core/assets/js/components/Errors'
 
 import { combineUploadAccept } from '../../common/utils/import'
 import { navigateImport, navigateProjects, uploadImport } from '../actions/importActions'
+import { selectCreateImports, selectFormImports, selectUploadImports } from '../selectors/imports'
 
 import Tile from '../../common/components/Tile'
 
@@ -19,9 +20,9 @@ const Imports = () => {
 
   // only plugins which can create projects are used here, plugins with upload are used
   // with the dropzone, the other plugins are opened directly
-  const createImports = Object.entries(importList ?? {}).filter(([, { create }]) => create)
-  const formImports = createImports.filter(([, { upload }]) => !upload)
-  const uploadImports = createImports.filter(([, { upload }]) => upload)
+  const createImports = useSelector(selectCreateImports)
+  const formImports = useSelector(selectFormImports)
+  const uploadImports = useSelector(selectUploadImports)
 
   const handleUpload = (file) => {
     dispatch(uploadImport(file)).then((response) => {
