@@ -7,6 +7,7 @@ import pytest
 from django.core.files.uploadedfile import SimpleUploadedFile
 from django.template.defaultfilters import filesizeformat
 from django.urls import reverse
+from django.utils.html import escape
 
 from rdmo.projects.imports.utils import get_import_token
 from rdmo.projects.models import Project, Value
@@ -205,13 +206,19 @@ def test_import_get_preview(db, client, files, login, tmp_path):
     # project.xml contains the two snapshots of project 1 (newest first), they are reversed by the import
     assert [snapshot['current']['id'] for snapshot in data['snapshots']] == [1, 7]
 
-    # the first question of the catalog for each attribute, like in fetch_questions
+    # the first question of the catalog for each attribute, like in fetch_labels
     catalog = Catalog.objects.get(uri=data['catalog']['uri'])
     catalog.prefetch_elements()
-    questions = {}
+    questions_by_attribute = {}
     for question in catalog.questions:
         if question.attribute is not None:
-            questions.setdefault(question.attribute.uri, question)
+            questions_by_attribute.setdefault(question.attribute.uri, question)
+
+    # the attributes of the pages, which are collections, contain the ids of the sets
+    set_id_attributes = {
+        page.attribute.uri for page in catalog.pages
+        if page.is_collection and page.attribute is not None
+    }
 
     values = data['values'] + [value for snapshot in data['snapshots'] for value in snapshot['values']]
     for value in values:
@@ -219,15 +226,21 @@ def test_import_get_preview(db, client, files, login, tmp_path):
 
         if value['attribute'] is None:
             # the attribute is not available in this instance
-            assert value['question'] is None
+            assert 'bi-ban' in value['label']
             continue
 
         assert value['attribute']['key']
         assert value['attribute']['path']
 
-        # the question for the attribute, or none if the attribute is not used in the catalog
-        question = questions.get(value['attribute']['uri'])
-        assert (value['question'] or {}).get('id') == (question.id if question else None)
+        # the label is html, which starts with the text of the question for the attribute, or which
+        # marks the value as the id of a set, or as not available in this catalog
+        question = questions_by_attribute.get(value['attribute']['uri'])
+        if question is not None:
+            assert value['label'].startswith(escape(question.text))
+        elif value['set_prefix'] == '' and value['attribute']['uri'] in set_id_attributes:
+            assert value['label'].startswith('<i>')
+        else:
+            assert 'bi-ban' in value['label']
 
         # the current value is shown with its value_display, files are shown with their size
         if value['current'] is not None:
@@ -239,7 +252,7 @@ def test_import_get_preview(db, client, files, login, tmp_path):
                 assert value['current']['value_display'] == str(current_value.value_and_unit)
 
     # the test file contains values with questions and values, which already exist in the project
-    assert any(value['question'] for value in data['values'])
+    assert any('bi-ban' not in value['label'] for value in data['values'])
     assert any(value['current'] for value in data['values'])
 
     # the comparison with the current values is done on the server

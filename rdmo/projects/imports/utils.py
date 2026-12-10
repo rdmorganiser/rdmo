@@ -7,6 +7,8 @@ from django.core.exceptions import ValidationError as DjangoValidationError
 from django.db import transaction
 from django.http import Http404
 from django.utils.dateparse import parse_datetime
+from django.utils.html import format_html
+from django.utils.text import capfirst
 from django.utils.timezone import is_naive, make_aware
 from django.utils.translation import gettext_lazy as _
 
@@ -16,6 +18,7 @@ from rdmo.core.constants import VALUE_TYPE_CHOICES, VALUE_TYPE_TEXT
 from rdmo.core.imports import handle_uploaded_file
 from rdmo.core.plugins import get_plugin, get_plugins
 from rdmo.core.utils import get_file_size, human2bytes
+from rdmo.questions.models import Question
 
 from ..models import Membership, Project, Snapshot, Value
 from ..progress import compute_progress
@@ -131,26 +134,101 @@ def get_value_type(text):
     return text
 
 
-def fetch_questions(project):
-    if project.catalog is None:
-        return
+def fetch_labels(project):
+    questions_by_attribute = {}
+    pages_by_question = {}
+    pages_by_attribute = {}
 
-    # map the attributes to the questions of the catalog, if there are several questions
-    # for an attribute, the first one is used
-    project.catalog.prefetch_elements()
-    questions = {}
-    for question in project.catalog.questions:
-        if question.attribute_id is not None:
-            questions.setdefault(question.attribute_id, question)
+    # without a catalog, there are no questions and sets, but the values still get a label
+    if project.catalog is not None:
+        project.catalog.prefetch_elements()
 
-    # add the question to each (unsaved) value of the project
-    for value in project._values:
-        value._question = questions.get(value.attribute_id)
+        for question in project.catalog.questions:
+            if question.attribute_id is not None:
+                questions_by_attribute.setdefault(question.attribute_id, question)
 
-    # add the question to each (unsaved) value of the snapshots
-    for snapshot in project._snapshots:
-        for value in snapshot._values:
-            value._question = questions.get(value.attribute_id)
+        for page in project.catalog.pages:
+            if page.is_collection:
+                if page.attribute_id is not None:
+                    pages_by_attribute.setdefault(page.attribute_id, page)
+
+                for descendant in page.descendants:
+                    if isinstance(descendant, Question):
+                        pages_by_question.setdefault(descendant.id, page)
+
+    # add the label (as html) to each (unsaved) value of the project and of the snapshots
+    for values in [project._values, *[snapshot._values for snapshot in project._snapshots]]:
+        # the texts of the values, which can be the id of a set, by their attribute and set_index
+        ids_by_set = {
+            (value.attribute_id, value.set_index): value.text
+            for value in values if value.attribute_id is not None and value.set_prefix == '' and value.text
+        }
+
+        for value in values:
+            value._label = get_label(value, questions_by_attribute, pages_by_question, pages_by_attribute, ids_by_set)
+
+
+def get_label(value, questions_by_attribute, pages_by_question, pages_by_attribute, ids_by_set):
+    question = questions_by_attribute.get(value.attribute_id)
+
+    if question is not None:
+        set_id = get_set_id(value, question, pages_by_question, ids_by_set)
+        set_name = get_set_name(value, question, pages_by_question, pages_by_attribute)
+        position = []
+
+        # the set of the value, named after its page, e.g. "Dataset: Dataset A"
+        if set_id:
+            position.append(f'{capfirst(set_name) or _("Set")}: {set_id}')
+
+        # the index of the value in a collection, named after its question, e.g. "Keyword: 2"
+        if question.is_collection:
+            position.append(f'{capfirst(question.verbose_name) or _("Item")}: {value.collection_index + 1}')
+
+        if position:
+            return format_html('{}<span class="text-secondary">({})</span>', question.text, ', '.join(position))
+        else:
+            return format_html('{}', question.text)
+
+    elif is_set_id(value, question, pages_by_attribute):
+        set_name = get_set_name(value, question, pages_by_question, pages_by_attribute)
+        return format_html('<i>{}</i>', _('%s title') % capfirst(set_name) if set_name else _('Set title'))
+
+    else:
+        return format_html('<i class="bi bi-ban"></i><i>{}</i>', _('Not available in this catalog.'))
+
+
+def is_set_id(value, question, pages_by_attribute):
+    # the value contains the id of a set
+    return question is None and value.set_prefix == '' and value.attribute_id in pages_by_attribute
+
+
+def get_set_name(value, question, pages_by_question, pages_by_attribute):
+    # the name of the set is the verbose name of its page, e.g. "Dataset"
+    if question is not None:
+        page = pages_by_question.get(question.id)
+    elif is_set_id(value, question, pages_by_attribute):
+        page = pages_by_attribute[value.attribute_id]
+    else:
+        page = None
+
+    return (page.verbose_name or None) if page else None
+
+
+def get_set_id(value, question, pages_by_question, ids_by_set):
+    if question is None:
+        return None
+
+    page = pages_by_question.get(question.id)
+    if page is None:
+        return None
+
+    # the index of the set of the page is the first part of the set_prefix for values in
+    # questionsets of the page, or the set_index for values directly in the page
+    set_index = int(value.set_prefix.split('|')[0]) if value.set_prefix else value.set_index
+
+    # the id of the set is the text of the value for the attribute of the page, like in the interview,
+    # without such a value (or without an attribute for the page), the sets are numbered
+    return ids_by_set.get((page.attribute_id, set_index)) or f'#{set_index + 1}'
 
 
 def fetch_current_project(project, current_project):

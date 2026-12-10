@@ -9,7 +9,7 @@ from rdmo.core.plugins import PluginResponse, PluginSession
 from ...models import Project
 from ...serializers.imports import ProjectSerializer
 from ..copy import get_value_copy
-from ..utils import fetch_current_project, fetch_questions, save_project, validate_project
+from ..utils import fetch_current_project, fetch_labels, save_project, validate_project
 from . import Import
 
 
@@ -85,7 +85,7 @@ class ParentImport(Import):
             self.project = self.get_project(ancestor)
 
             fetch_current_project(self.project, self.current_project)
-            fetch_questions(self.project)
+            fetch_labels(self.project)
 
             return self.render_preview(ancestor)
 
@@ -101,7 +101,7 @@ class ParentImport(Import):
         fields = self.request.POST.getlist('fields')
 
         if not validate_project(self.project, self.current_project, include=fields):
-            fetch_questions(self.project)
+            fetch_labels(self.project)
             return self.render_preview(ancestor)
 
         save_project(self.project, self.current_project, include=fields)

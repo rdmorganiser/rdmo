@@ -1,5 +1,6 @@
 import io
 from pathlib import Path
+from types import SimpleNamespace
 
 import pytest
 
@@ -13,10 +14,14 @@ from rdmo.projects.imports.utils import (
     fetch_current_project,
     field_has_changed,
     file_has_changed,
+    get_label,
     get_project_changes,
+    get_set_id,
+    get_set_name,
     get_snapshot_changes,
     handle_import,
     handle_upload,
+    is_set_id,
     save_project,
     validate_project,
     value_has_changed,
@@ -28,6 +33,131 @@ from rdmo.questions.models import Catalog
 # value 240 of project 1 contains the file test.txt (891 bytes), which is also in testing/xml/projects/file.xml
 value_id = 240
 media_file = Path(__file__).parents[3] / 'testing' / 'media' / 'projects' / '1' / 'values' / '240' / 'test.txt'
+
+# a page with the attribute 1 for the set ids, which contains the question 2
+set_page = SimpleNamespace(attribute_id=1)
+set_question = SimpleNamespace(id=2)
+ids_by_set = {(1, 0): 'Dataset A', (1, 1): 'Dataset B'}
+
+
+@pytest.mark.parametrize('set_prefix,set_index,set_id', [
+    ('', 0, 'Dataset A'),     # value directly in the page
+    ('', 1, 'Dataset B'),
+    ('1', 0, 'Dataset B'),    # value in a questionset of the page
+    ('1|2', 3, 'Dataset B'),  # value in a nested questionset of the page
+    ('', 2, '#3'),            # no id for this set
+])
+def test_get_set_id(set_prefix, set_index, set_id):
+    value = SimpleNamespace(set_prefix=set_prefix, set_index=set_index)
+    assert get_set_id(value, set_question, {set_question.id: set_page}, ids_by_set) == set_id
+
+
+def test_get_set_id_no_page_attribute():
+    value = SimpleNamespace(set_prefix='', set_index=0)
+    assert get_set_id(value, set_question, {set_question.id: SimpleNamespace(attribute_id=None)}, ids_by_set) == '#1'
+
+
+def test_get_set_id_no_set():
+    value = SimpleNamespace(set_prefix='', set_index=0)
+    assert get_set_id(value, set_question, {}, ids_by_set) is None
+
+
+def test_get_set_id_no_question():
+    value = SimpleNamespace(set_prefix='', set_index=0)
+    assert get_set_id(value, None, {set_question.id: set_page}, ids_by_set) is None
+
+
+@pytest.mark.parametrize('verbose_name,set_name', [
+    ('dataset', 'dataset'),
+    ('', None),
+])
+def test_get_set_name(verbose_name, set_name):
+    value = SimpleNamespace(attribute_id=3, set_prefix='')
+    page = SimpleNamespace(attribute_id=1, verbose_name=verbose_name)
+    assert get_set_name(value, set_question, {set_question.id: page}, {}) == set_name
+
+
+@pytest.mark.parametrize('verbose_name,set_name', [
+    ('dataset', 'dataset'),
+    ('', None),
+])
+def test_get_set_name_set_id(verbose_name, set_name):
+    value = SimpleNamespace(attribute_id=1, set_prefix='')
+    page = SimpleNamespace(attribute_id=1, verbose_name=verbose_name)
+    assert get_set_name(value, None, {}, {1: page}) == set_name
+
+
+def test_get_set_name_no_set():
+    value = SimpleNamespace(attribute_id=3, set_prefix='')
+    assert get_set_name(value, set_question, {}, {}) is None
+    assert get_set_name(value, None, {}, {}) is None
+
+
+@pytest.mark.parametrize('question,attribute_id,set_prefix,result', [
+    (None, 1, '', True),           # value for the attribute of the page
+    (set_question, 1, '', False),  # there is a question for the attribute
+    (None, 1, '0', False),         # value in a questionset of the page
+    (None, 3, '', False),          # other attribute, e.g. an attribute with the key "id" of another page
+    (None, None, '', False),       # the attribute is not available in this instance
+])
+def test_is_set_id(question, attribute_id, set_prefix, result):
+    value = SimpleNamespace(attribute_id=attribute_id, set_prefix=set_prefix)
+    assert is_set_id(value, question, {1: set_page}) == result
+
+
+def test_is_set_id_no_pages():
+    # without collection pages (with an attribute), there are no set ids
+    value = SimpleNamespace(attribute_id=1, set_prefix='')
+    assert is_set_id(value, None, {}) is False
+
+
+@pytest.mark.parametrize('is_collection,verbose_name,set_page,set_index,label', [
+    (False, '', None, 0, 'Question?'),  # not part of a set
+    (False, '', SimpleNamespace(attribute_id=1, verbose_name='dataset'), 0,
+     'Question?<span class="text-secondary">(Dataset: Dataset A)</span>'),
+    (False, '', SimpleNamespace(attribute_id=1, verbose_name=''), 1,
+     'Question?<span class="text-secondary">(Set: Dataset B)</span>'),
+    (False, '', SimpleNamespace(attribute_id=1, verbose_name='dataset'), 2,  # no id for this set
+     'Question?<span class="text-secondary">(Dataset: #3)</span>'),
+    (True, 'keyword', None, 0, 'Question?<span class="text-secondary">(Keyword: 2)</span>'),
+    (True, '', None, 0, 'Question?<span class="text-secondary">(Item: 2)</span>'),
+    (True, 'keyword', SimpleNamespace(attribute_id=1, verbose_name='dataset'), 0,
+     'Question?<span class="text-secondary">(Dataset: Dataset A, Keyword: 2)</span>'),
+])
+def test_get_label_question(is_collection, verbose_name, set_page, set_index, label):
+    question = SimpleNamespace(id=2, text='Question?', is_collection=is_collection, verbose_name=verbose_name)
+    value = SimpleNamespace(attribute_id=3, set_prefix='', set_index=set_index, collection_index=1)
+    pages_by_question = {question.id: set_page} if set_page else {}
+    assert get_label(value, {value.attribute_id: question}, pages_by_question, {}, ids_by_set) == label
+
+
+def test_get_label_escape():
+    # the texts come from the imported file and are escaped
+    question = SimpleNamespace(id=2, text='<b>Question?</b>', is_collection=False, verbose_name='')
+    page = SimpleNamespace(attribute_id=1, verbose_name='dataset')
+    value = SimpleNamespace(attribute_id=3, set_prefix='', set_index=0, collection_index=0)
+    set_ids = {(1, 0): '<script>alert(1)</script>'}
+    label = get_label(value, {value.attribute_id: question}, {question.id: page}, {}, set_ids)
+    assert '<script>' not in label
+    assert '<b>' not in label
+    assert '&lt;script&gt;' in label
+
+
+@pytest.mark.parametrize('verbose_name,label', [
+    ('dataset', '<i>Dataset title</i>'),
+    ('', '<i>Set title</i>'),
+])
+def test_get_label_set_id(verbose_name, label):
+    page = SimpleNamespace(attribute_id=1, verbose_name=verbose_name)
+    value = SimpleNamespace(attribute_id=1, set_prefix='', set_index=0)
+    assert get_label(value, {}, {}, {1: page}, ids_by_set) == label
+
+
+def test_get_label_not_available():
+    value = SimpleNamespace(attribute_id=3, set_prefix='', set_index=0)
+    label = get_label(value, {}, {}, {1: set_page}, ids_by_set)
+    assert 'bi-ban' in label
+    assert 'Not available in this catalog.' in label
 
 
 @pytest.mark.parametrize('method', ['put', 'patch', 'delete', 'options'])

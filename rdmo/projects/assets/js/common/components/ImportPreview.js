@@ -3,26 +3,11 @@ import PropTypes from 'prop-types'
 import { useSelector } from 'react-redux'
 import { isEmpty } from 'lodash'
 
+import { Html } from 'rdmo/core/assets/js/components'
+
 import { getMessages, isImportable, showProject, showValue } from '../utils/import'
 
 import ImportField from './ImportField'
-
-// the label of a value is the text of its question, values for the attribute id contain the title of a set,
-// otherwise, the attribute is available in this instance, but there is no question for it in this catalog
-const getValueLabel = (value) => {
-  if (value.question) {
-    return value.question.text
-  } else if (value.attribute?.key === 'id') {
-    return <i>{gettext('Title of a set.')}</i>
-  } else {
-    return (
-      <span className="d-flex align-items-center gap-2">
-        <i className="bi bi-ban" />
-        <i>{gettext('Not available in this catalog.')}</i>
-      </span>
-    )
-  }
-}
 
 const ImportPreview = ({ project, onSubmit }) => {
   const formRef = useRef(null)
@@ -160,7 +145,7 @@ const ImportPreview = ({ project, onSubmit }) => {
                 <ImportField
                   key={index}
                   id={`values.${index}`}
-                  label={getValueLabel(value)}
+                  label={<Html className="d-flex align-items-center gap-2" html={value.label} />}
                   currentValue={value.current?.value_display}
                   importedValue={value.value_display}
                   changed={value.changed}
@@ -205,7 +190,7 @@ const ImportPreview = ({ project, onSubmit }) => {
                     <ImportField
                       key={index}
                       id={`snapshots.${snapshotIndex}.values.${index}`}
-                      label={getValueLabel(value)}
+                      label={<Html className="d-flex align-items-center gap-2" html={value.label} />}
                       currentValue={value.current?.value_display}
                       importedValue={value.value_display}
                       changed={value.changed}

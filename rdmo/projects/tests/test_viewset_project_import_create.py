@@ -356,7 +356,8 @@ def test_import_get_preview(db, client, login, tmp_path):
     assert values
     assert all(value['current'] is None for value in values)
     assert all('value_display' in value for value in values)
-    assert any(value['question'] for value in values)
+    assert all(value['label'] for value in values)
+    assert any('bi-ban' not in value['label'] for value in values)
 
 
 def test_upload_post_no_file(db, client, login):

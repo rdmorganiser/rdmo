@@ -4,7 +4,7 @@ from rest_framework import serializers
 
 from rdmo.domain.models import Attribute
 from rdmo.options.models import Option
-from rdmo.questions.models import Catalog, Question
+from rdmo.questions.models import Catalog
 
 from ..models import Project, Snapshot, Value
 from ..utils import get_value_display
@@ -51,16 +51,6 @@ class ProjectOptionSerializer(serializers.ModelSerializer):
         )
 
 
-class ProjectQuestionSerializer(serializers.ModelSerializer):
-    class Meta:
-        model = Question
-        fields = (
-            'id',
-            'uri',
-            'text',
-        )
-
-
 class ProjectCurrentValueSerializer(serializers.ModelSerializer):
     option = ProjectOptionSerializer()
     value_display = serializers.SerializerMethodField()
@@ -91,7 +81,7 @@ class ProjectCurrentValueSerializer(serializers.ModelSerializer):
 class ProjectValueSerializer(serializers.ModelSerializer):
     file_name = serializers.CharField(source='_file_name', read_only=True, default=None)
     current = ProjectCurrentValueSerializer(source='_current', read_only=True, default=None)
-    question = ProjectQuestionSerializer(source='_question', read_only=True, default=None)
+    label = serializers.CharField(source='_label', read_only=True, default=None)
     attribute = ProjectAttributeSerializer()
     option = ProjectOptionSerializer()
     value_display = serializers.SerializerMethodField()
@@ -117,7 +107,7 @@ class ProjectValueSerializer(serializers.ModelSerializer):
             'value_display',
             'created',
             'updated',
-            'question',
+            'label',
             'current',
             'changed',
             'warnings',
