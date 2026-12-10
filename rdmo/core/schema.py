@@ -146,14 +146,6 @@ class OptionViewSetExtension(OperationIdMixin, ExportViewSetMixin, ViewExtension
     operation_id_template = 'options_options_{}'
 
 
-class ProjectUploadSerializer(serializers.Serializer):
-    uploaded_file = serializers.FileField(help_text='The file to import.')
-
-
-class ProjectUploadResponseSerializer(serializers.Serializer):
-    key = serializers.CharField(help_text='The key of the import plugin, which accepted the file.')
-
-
 class ProjectViewSetExtension(ViewExtension):
     target_class = 'rdmo.projects.viewsets.ProjectViewSet'
     actions = ('index', )
@@ -183,18 +175,29 @@ class ProjectViewSetExtension(ViewExtension):
     # the uploads are mapped to the POST method of the create_imports and update_imports actions
     # (using @create_imports.mapping.post), @extend_schema_view does not see such mapped methods,
     # so extend_schema is applied directly to (an isolated copy of) them
-    upload_methods = ['create_upload', 'update_upload']
+    upload_methods = {
+        'create_upload': 'ProjectCreateUpload',
+        'update_upload': 'ProjectUpdateUpload'
+    }
 
     def view_replacement(self):
         replaced_class = super().view_replacement()
 
-        for method_name in self.upload_methods:
+        for method_name, name in self.upload_methods.items():
             extend_schema(
                 request={
-                    'multipart/form-data': ProjectUploadSerializer
+                    'multipart/form-data': inline_serializer(
+                        name=name,
+                        fields={'uploaded_file': serializers.FileField(help_text='The file to import.')}
+                    )
                 },
                 responses={
-                    200: ProjectUploadResponseSerializer
+                    200: inline_serializer(
+                        name=f'{name}Response',
+                        fields={'key': serializers.CharField(
+                            help_text='The key of the import plugin, which accepted the file.'
+                        )}
+                    )
                 }
             )(isolate_view_method(replaced_class, method_name))
 
