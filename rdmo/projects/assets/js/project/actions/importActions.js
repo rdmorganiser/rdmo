@@ -39,19 +39,28 @@ export function uploadImport(file) {
 }
 
 export function fetchImport(key) {
-  return function (dispatch) {
+  return function (dispatch, getState) {
     dispatch(addToPending('fetchImport'))
     dispatch(errorActions.clearError('import'))
     dispatch(actions.fetchImportInit())
 
     return ProjectApi.fetchProjectImport(projectId, key)
       .then(response => {
+        // the user navigated to another import in the meantime, the response is ignored
+        if (getState().location.importKey !== key) {
+          return
+        }
+
         handleRedirect(response?.redirect_url)
 
         dispatch(actions.fetchImportSuccess({ key, ...response }))
         return response
       })
-      .catch(error => dispatch(errorActions.setError('import', error, gettext('Import'))))
+      .catch(error => {
+        if (getState().location.importKey === key) {
+          dispatch(errorActions.setError('import', error, gettext('Import')))
+        }
+      })
       .finally(() => dispatch(removeFromPending('fetchImport')))
   }
 }
@@ -70,12 +79,21 @@ export function submitImport(key, formData) {
 
     return ProjectApi.submitProjectImport(projectId, key, formData)
       .then(response => {
+        // the user navigated to another import in the meantime, the response is ignored
+        if (getState().location.importKey !== key) {
+          return
+        }
+
         redirected = handleRedirect(response?.redirect_url)
 
         dispatch(actions.submitImportSuccess({ key, ...response }))
         return response
       })
-      .catch(error => dispatch(errorActions.setError('import', error, gettext('Import'))))
+      .catch(error => {
+        if (getState().location.importKey === key) {
+          dispatch(errorActions.setError('import', error, gettext('Import')))
+        }
+      })
       .finally(() => {
         // while the browser is redirected (e.g. to authorize an external service), the import stays pending
         if (!redirected) {

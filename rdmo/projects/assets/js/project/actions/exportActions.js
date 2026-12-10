@@ -21,19 +21,28 @@ export function fetchExports() {
 }
 
 export function fetchExport(key) {
-  return function (dispatch) {
+  return function (dispatch, getState) {
     dispatch(addToPending('fetchExport'))
     dispatch(errorActions.clearError('export'))
     dispatch(actions.fetchExportInit())
 
     return ProjectApi.fetchProjectExport(projectId, key)
       .then(response => {
+        // the user navigated to another export in the meantime, the response is ignored
+        if (getState().location.exportKey !== key) {
+          return
+        }
+
         handleRedirect(response?.redirect_url)
 
         dispatch(actions.fetchExportSuccess({ key, ...response }))
         return response
       })
-      .catch(error => dispatch(errorActions.setError('export', error, gettext('Export'))))
+      .catch(error => {
+        if (getState().location.exportKey === key) {
+          dispatch(errorActions.setError('export', error, gettext('Export')))
+        }
+      })
       .finally(() => dispatch(removeFromPending('fetchExport')))
   }
 }
@@ -65,12 +74,21 @@ export function submitExport(key, formData) {
 
     return ProjectApi.submitProjectExport(projectId, key, formData)
       .then(response => {
+        // the user navigated to another export in the meantime, the response is ignored
+        if (getState().location.exportKey !== key) {
+          return
+        }
+
         redirected = handleRedirect(response?.redirect_url)
 
         dispatch(actions.submitExportSuccess({ key, ...response }))
         return response
       })
-      .catch(error => dispatch(errorActions.setError('export', error, gettext('Export'))))
+      .catch(error => {
+        if (getState().location.exportKey === key) {
+          dispatch(errorActions.setError('export', error, gettext('Export')))
+        }
+      })
       .finally(() => {
         // while the browser is redirected (e.g. to authorize an external service), the export stays pending
         if (!redirected) {
