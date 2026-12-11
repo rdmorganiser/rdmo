@@ -2,11 +2,11 @@ import React from 'react'
 import { useSelector } from 'react-redux'
 import { isNil } from 'lodash'
 
-import { usePageTitle } from 'rdmo/core/assets/js/hooks'
+import { useHtmlTitle } from 'rdmo/core/assets/js/hooks'
 
 import Errors from 'rdmo/core/assets/js/components/Errors'
 
-import { selectPageTitleParts } from '../selectors/pageTitle'
+import { selectHtmlTitleParts } from '../selectors/htmlTitle'
 
 import Dashboard from './areas/Dashboard'
 import Documents from './areas/Documents'
@@ -20,10 +20,10 @@ import Snapshots from './areas/Snapshots'
 const Main = () => {
   const { area, snapshotId, viewId, detail } = useSelector((state) => state.location)
   const { project } = useSelector((state) => state.project)
-  const pageTitleParts = useSelector(selectPageTitleParts)
+  const htmlTitleParts = useSelector(selectHtmlTitleParts)
   const showDocument = !isNil(viewId) || ['questions', 'answers'].includes(detail)
 
-  usePageTitle(...pageTitleParts)
+  useHtmlTitle(...htmlTitleParts)
 
   const renderArea = () => {
     switch (area) {

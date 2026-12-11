@@ -2,7 +2,7 @@ import React from 'react'
 import { useSelector } from 'react-redux'
 import { isEmpty, isNil } from 'lodash'
 
-import { usePageTitle } from 'rdmo/core/assets/js/hooks'
+import { useHtmlTitle } from 'rdmo/core/assets/js/hooks'
 
 import Errors from 'rdmo/core/assets/js/components/Errors'
 
@@ -22,7 +22,7 @@ const Main = () => {
 
   const { element, elementType, elementId, elementAction } = elements
 
-  usePageTitle(elementLabels[elementType])
+  useHtmlTitle(elementLabels[elementType])
 
   const render = () => {
     // check if anything was loaded yet

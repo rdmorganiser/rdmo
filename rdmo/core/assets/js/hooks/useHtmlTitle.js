@@ -3,15 +3,15 @@ import { isNil } from 'lodash'
 
 import { siteName } from '../utils/meta'
 
-const usePageTitle = (...parts) => {
+const useHtmlTitle = (...parts) => {
   const titleParts = parts.filter((part) => !isNil(part) && part !== '')
   if (titleParts.length && siteName) titleParts.push(siteName)
 
-  const pageTitle = titleParts.join(' · ')
+  const htmlTitle = titleParts.join(' · ')
 
   useEffect(() => {
-    if (pageTitle) document.title = pageTitle
-  }, [pageTitle])
+    if (htmlTitle) document.title = htmlTitle
+  }, [htmlTitle])
 }
 
-export default usePageTitle
+export default useHtmlTitle

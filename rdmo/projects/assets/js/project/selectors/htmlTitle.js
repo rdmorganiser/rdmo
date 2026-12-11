@@ -10,7 +10,7 @@ const detailLabels = {
   answers: gettext('Answers')
 }
 
-export const selectPageTitleParts = createSelector(
+export const selectHtmlTitleParts = createSelector(
   [
     (state) => state.location,
     (state) => state.project.project?.title,
