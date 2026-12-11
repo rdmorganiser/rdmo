@@ -119,9 +119,6 @@ const importsSlice = createSlice({
           }
         })
       })
-    },
-    resetElements(state) {
-      state.elements = []
     }
   },
   extraReducers: builder => {
