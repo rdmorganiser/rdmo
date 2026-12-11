@@ -250,6 +250,29 @@
             // in a radio widget, the buttons are positioned at the top
             align-items: start;
         }
+
+        // the options are laid out in a grid, the buttons are placed top right next to the
+        // first option, so that it (and its additional input) leaves space for the buttons
+        .options {
+            display: grid;
+            grid-template-columns: minmax(0, 1fr) auto;
+            row-gap: 0.5rem;
+
+            > * {
+                grid-column: 1 / -1;
+            }
+
+            > .buttons {
+                grid-column: 2;
+                grid-row: 1;
+                margin-left: 0.5rem;
+            }
+
+            > .buttons + * {
+                grid-column: 1;
+                grid-row: 1;
+            }
+        }
     }
 
     &.radio-input,

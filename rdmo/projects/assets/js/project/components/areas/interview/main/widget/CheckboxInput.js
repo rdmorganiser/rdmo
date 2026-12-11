@@ -1,11 +1,10 @@
-import React, { useRef } from 'react'
+import React from 'react'
 import PropTypes from 'prop-types'
 import classNames from 'classnames'
 import { useDebouncedCallback } from 'use-debounce'
 import { isEmpty, isNil } from 'lodash'
 
 import useAdditionalInputs from '../../../../../hooks/useAdditionalInputs'
-import useAdjustLabel from '../../../../../hooks/useAdjustLabel'
 import useIdle from '../../../../../hooks/useIdle'
 import { getQuestionCheckboxId } from '../../../../../utils/question'
 
@@ -18,15 +17,12 @@ const CheckboxInput = ({
   question, value, currentSet, option, optionIndex, disabled, onCreate, onUpdate, onDelete
 }) => {
   const id = getQuestionCheckboxId(question, currentSet, option)
-  const ref = useRef(null)
   const [getAdditionalInput, setAdditionalInput] = useAdditionalInputs(value, [option])
   const [idle, setIdle] = useIdle([value])
 
-  useAdjustLabel(ref)
-
   const checked = !isNil(value)
 
-  const classnames = classNames('d-flex flex-column gap-2 checkbox-row ', {
+  const classnames = classNames('d-flex flex-column gap-2', {
     'text-muted': disabled
   })
 
@@ -83,7 +79,7 @@ const CheckboxInput = ({
   }, 500)
 
   return (
-    <div ref={ref} className={classnames}>
+    <div className={classnames}>
       <div className="d-flex align-items-start gap-2">
         <div className="form-check">
           <input
