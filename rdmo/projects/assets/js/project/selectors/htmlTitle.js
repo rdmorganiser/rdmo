@@ -3,7 +3,7 @@ import { isNil } from 'lodash'
 
 import { stripTags } from 'rdmo/core/assets/js/utils/html'
 
-import { areaLabels } from '../utils/translations'
+import { areaLabels } from '../constants/areas'
 
 const detailLabels = {
   questions: gettext('Questions'),
