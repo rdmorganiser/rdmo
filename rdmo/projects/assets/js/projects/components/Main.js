@@ -5,7 +5,7 @@ import { isEmpty } from 'lodash'
 import * as configActions from 'rdmo/core/assets/js/actions/configActions'
 import { Modal } from 'rdmo/core/assets/js/components'
 import { LinkButton } from 'rdmo/core/assets/js/components'
-import { useConfig, useConfigToggle, useModal, useScrollToTop } from 'rdmo/core/assets/js/hooks'
+import { useConfig, useConfigToggle, useHtmlTitle, useModal, useScrollToTop } from 'rdmo/core/assets/js/hooks'
 import { formatDateTime } from 'rdmo/core/assets/js/utils/date'
 import { baseUrl } from 'rdmo/core/assets/js/utils/meta'
 
@@ -44,6 +44,10 @@ const Main = () => {
   const [searchString, setSearchString] = useConfig('params.search', '')
   const [ordering, setOrdering] = useConfig('params.ordering')
   const [page, setPage] = useConfig('params.page', 1)
+
+  const headline = myProjects ? gettext('My projects') : gettext('All projects')
+
+  useHtmlTitle(headline)
 
   if (!projectsObject.ready) return <Errors />
   const { allowedTypes, catalogs, importUrls, invites, projects, projectsCount, hasNext } = projectsObject
@@ -130,7 +134,6 @@ const Main = () => {
   }
 
   const viewLinkText = myProjects ? gettext('View all projects') : gettext('View my projects')
-  const headline = myProjects ? gettext('My projects') : gettext('All projects')
 
   // inlining the title attributes caused problems with django's translation system
   const labels = {

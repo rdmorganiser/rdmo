@@ -54,4 +54,18 @@ const verboseNames = {
   'views.view': gettext('View')
 }
 
-export { codeClass, elementModules, elementTypes, verboseNames }
+const elementLabels = {
+  catalogs: gettext('Catalogs'),
+  sections: gettext('Sections'),
+  pages: gettext('Pages'),
+  questionsets: gettext('Question sets'),
+  questions: gettext('Questions'),
+  attributes: gettext('Attributes'),
+  optionsets: gettext('Option sets'),
+  options: gettext('Options'),
+  conditions: gettext('Conditions'),
+  tasks: gettext('Tasks'),
+  views: gettext('Views')
+}
+
+export { codeClass, elementLabels, elementModules, elementTypes, verboseNames }

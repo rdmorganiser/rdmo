@@ -2,7 +2,11 @@ import React from 'react'
 import { useSelector } from 'react-redux'
 import { isEmpty, isNil } from 'lodash'
 
+import { useHtmlTitle } from 'rdmo/core/assets/js/hooks'
+
 import Errors from 'rdmo/core/assets/js/components/Errors'
+
+import { elementLabels } from '../constants/elements'
 
 import Edit from '../components/edit/Edit'
 import Elements from '../components/elements/Elements'
@@ -17,6 +21,8 @@ const Main = () => {
   const errors = useSelector((state) => state.errors)
 
   const { element, elementType, elementId, elementAction } = elements
+
+  useHtmlTitle(elementLabels[elementType])
 
   const render = () => {
     // check if anything was loaded yet
