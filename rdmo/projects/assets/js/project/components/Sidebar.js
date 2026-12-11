@@ -20,23 +20,23 @@ const Sidebar = () => {
     {
       title: '',
       items: [
-        { area: 'dashboard', name: gettext('Dashboard'), icon: 'bi-grid' }
+        { area: 'dashboard', label: gettext('Dashboard'), icon: 'bi-grid' }
       ],
     },
     {
       title: gettext('Data management plan'),
       items: [
-        { area: 'interview', name: areaLabels.interview, icon: 'bi-clipboard-check' },
-        { area: 'documents', name: areaLabels.documents, icon: 'bi-file-text' },
-        { area: 'snapshots', name: areaLabels.snapshots, icon: 'bi-stack' },
+        { area: 'interview', label: areaLabels.interview, icon: 'bi-clipboard-check' },
+        { area: 'documents', label: areaLabels.documents, icon: 'bi-file-text' },
+        { area: 'snapshots', label: areaLabels.snapshots, icon: 'bi-stack' },
       ],
     },
     {
       title: gettext('Settings'),
       items: [
-        { area: 'information', name: areaLabels.information, icon: 'bi-info-square' },
-        { area: 'memberships', name: areaLabels.memberships, icon: 'bi-people' },
-        { area: 'integrations', name: areaLabels.integrations, icon: 'bi-wrench' },
+        { area: 'information', label: areaLabels.information, icon: 'bi-info-square' },
+        { area: 'memberships', label: areaLabels.memberships, icon: 'bi-people' },
+        { area: 'integrations', label: areaLabels.integrations, icon: 'bi-wrench' },
       ],
     },
   ]
@@ -70,13 +70,13 @@ const Sidebar = () => {
                       <Link
                         key={itemIndex}
                         href={buildPath({ area: item.area })}
-                        title={item.name}
+                        title={item.label}
                         className={classNames('nav-link', { active: area === item.area })}
                         onClick={() => dispatch(navigateDashboard({ area: item.area }))}
                       >
                         <div className="d-flex align-items-center gap-2">
                           <i className={`bi ${item.icon}`}></i>
-                          <span className="d-none d-lg-inline">{item.name}</span>
+                          <span className="d-none d-lg-inline">{item.label}</span>
                         </div>
                       </Link>
                     )
