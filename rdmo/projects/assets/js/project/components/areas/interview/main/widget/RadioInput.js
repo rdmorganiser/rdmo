@@ -65,59 +65,48 @@ const RadioInput = ({ question, value, currentSet, options, buttons, disabled, o
               const id = `radio-${value.tmp_id || value.id}-${option.id}`
 
               return (
-                <div key={optionIndex} className="d-flex align-items-start gap-2">
-                  <div className="form-check">
-                    <input
-                      id={id}
-                      type="radio"
-                      className="form-check-input"
-                      checked={option.has_provider ? (value.external_id === option.id) : (value.option === option.id)}
-                      disabled={disabled}
-                      aria-label={option.text}
-                      onChange={() => handleChange(option)}
-                    />
-                    <label className="form-check-label" htmlFor={id}>
-                      <OptionText option={option} />
-                    </label>
-                  </div>
-                  {
-                    isEmpty(option.additional_input) && (
-                      <OptionHelp className="ml-10" option={option} />
-                    )
-                  }
+                <div key={optionIndex} className="form-check">
+                  <input
+                    id={id}
+                    type="radio"
+                    className="form-check-input"
+                    checked={option.has_provider ? (value.external_id === option.id) : (value.option === option.id)}
+                    disabled={disabled}
+                    aria-label={option.text}
+                    onChange={() => handleChange(option)}
+                  />
+                  <label className="form-check-label" htmlFor={id}>
+                    <OptionText option={option} />
+                  </label>
+                  <OptionHelp option={option} />
                   {
                     option.additional_input == 'text' && (
-                      <>
-                        <AdditionalTextInput
-                          className=""
-                          inputValue={getAdditionalInput(option)}
-                          disabled={disabled}
-                          onChange={
-                            (additionalInput) => {
-                              setAdditionalInput(option, additionalInput)
-                              handleAdditionalInputChange(value, option, additionalInput)
-                            }
+                      <AdditionalTextInput
+                        className="mt-1"
+                        inputValue={getAdditionalInput(option)}
+                        disabled={disabled}
+                        onChange={
+                          (additionalInput) => {
+                            setAdditionalInput(option, additionalInput)
+                            handleAdditionalInputChange(value, option, additionalInput)
                           }
-                        />
-                        <OptionHelp className="ml-10" option={option} />
-                      </>
+                        }
+                      />
                     )
                   }
                   {
                     option.additional_input == 'textarea' && (
-                      <>
-                        <AdditionalTextareaInput
-                          inputValue={getAdditionalInput(option)}
-                          disabled={disabled}
-                          onChange={
-                            (additionalInput) => {
-                              setAdditionalInput(option, additionalInput)
-                              handleAdditionalInputChange(value, option, additionalInput)
-                            }
+                      <AdditionalTextareaInput
+                        className="mt-1"
+                        inputValue={getAdditionalInput(option)}
+                        disabled={disabled}
+                        onChange={
+                          (additionalInput) => {
+                            setAdditionalInput(option, additionalInput)
+                            handleAdditionalInputChange(value, option, additionalInput)
                           }
-                        />
-                        <OptionHelp option={option} />
-                      </>
+                        }
+                      />
                     )
                   }
                 </div>
