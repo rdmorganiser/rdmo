@@ -102,6 +102,5 @@ export function resetElements() {
     } else {
       dispatch(fetchElement(elementType, elementId, elementAction))
     }
-    dispatch(actions.resetElements())
   }
 }
