@@ -74,8 +74,7 @@ const Catalog = ({
             title={catalog.locked ? gettext('Unlock catalog') : gettext('Lock catalog')}
             locked={catalog.locked} onClick={toggleLocked} disabled={catalog.read_only} />
           <ExportLink
-            title={gettext('Export catalog')} exportUrl={exportUrl}
-            exportFormats={settings.export_formats} full={true} />
+            title={gettext('Export catalog')} exportUrl={exportUrl} full={true} />
         </div>
 
         {backButton && <BackButton />}

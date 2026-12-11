@@ -6,13 +6,17 @@ import pytest
 from django.core.files.base import File
 from django.utils import translation
 
+from rdmo.core.exports import XMLResponse
 from rdmo.core.utils import (
+    get_content_disposition,
+    get_content_type,
     get_file_size,
     human2bytes,
     join_url,
     parse_date_from_string,
     parse_metadata,
     remove_double_newlines,
+    render_to_csv,
     sanitize_url,
 )
 from rdmo.projects.models import Value
@@ -146,3 +150,76 @@ def test_parse_metadata(input_html, metadata, output_html):
 @pytest.mark.parametrize('input_string, output_string', double_newline_strings)
 def test_remove_double_newlines(input_string, output_string):
     assert remove_double_newlines(input_string) == output_string
+
+
+@pytest.mark.parametrize('export_format,content_type', [
+    ('pdf', 'application/pdf'),
+    ('docx', 'application/vnd.openxmlformats-officedocument.wordprocessingml.document'),
+    ('odt', 'application/vnd.oasis.opendocument.text'),
+    ('rtf', 'application/rtf'),
+    ('html', 'text/html; charset=utf-8'),
+    ('markdown', 'text/markdown; charset=utf-8'),
+    ('mediawiki', 'text/plain; charset=utf-8'),
+    ('tex', 'text/x-tex; charset=utf-8'),
+    ('csv', 'text/csv; charset=utf-8'),
+    ('epub', 'application/epub+zip'),  # not in EXPORT_CONTENT_TYPES, guessed by mimetypes
+    ('unknown', 'application/octet-stream'),
+])
+def test_get_content_type(export_format, content_type):
+    assert get_content_type(export_format) == content_type
+
+
+@pytest.mark.parametrize('export_format,disposition', [
+    ('pdf', 'inline'),  # by default, only pdf is displayed
+    ('html', 'attachment'),
+    ('docx', 'attachment'),
+])
+def test_get_content_disposition_export_format(export_format, disposition):
+    assert get_content_disposition('Test', export_format) == f'{disposition}; filename="Test"'
+
+
+@pytest.mark.parametrize('export_format,disposition', [
+    ('pdf', 'attachment'),
+    ('html', 'inline'),
+    ('xml', 'inline'),
+])
+def test_get_content_disposition_export_format_display(settings, export_format, disposition):
+    settings.EXPORT_DISPLAY = ['html', 'xml']
+    assert get_content_disposition('Test', export_format) == f'{disposition}; filename="Test"'
+
+
+def test_get_content_disposition_default():
+    # without a format, files are downloaded
+    assert get_content_disposition('Test.pdf', None) == 'attachment; filename="Test.pdf"'
+
+
+def test_get_content_disposition_file_name():
+    # slashes are replaced, non-ascii characters are encoded
+    assert get_content_disposition('Tést/x.xml', None) == "attachment; filename*=utf-8''T%C3%A9st_x.xml"
+
+
+@pytest.mark.parametrize('display,disposition', [
+    (['pdf', 'xml'], 'inline'),
+    (['pdf'], 'attachment'),
+])
+def test_xml_response(settings, display, disposition):
+    settings.EXPORT_DISPLAY = display
+    response = XMLResponse('<catalogs/>', name='catalogs')
+    assert response['Content-Disposition'] == f'{disposition}; filename="catalogs.xml"'
+
+
+def test_xml_response_no_name():
+    response = XMLResponse('<catalogs/>')
+    assert 'Content-Disposition' not in response
+
+
+@pytest.mark.parametrize('display,disposition', [
+    (['pdf', 'csv'], 'inline'),
+    (['pdf'], 'attachment'),
+])
+def test_render_to_csv(settings, display, disposition):
+    settings.EXPORT_DISPLAY = display
+    response = render_to_csv('Test', [['a', 'b'], [None, 1]])
+    assert response['Content-Type'] == 'text/csv; charset=utf-8'
+    assert response['Content-Disposition'] == f'{disposition}; filename="Test.csv"'
+    assert response.content == b'a,b\r\n,1\r\n'

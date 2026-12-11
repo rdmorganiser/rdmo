@@ -1,6 +1,7 @@
 import importlib
 import json
 import logging
+import mimetypes
 import os
 import re
 from datetime import datetime
@@ -13,14 +14,15 @@ from django.template.loader import get_template, render_to_string
 from django.utils.dateparse import parse_date
 from django.utils.encoding import force_str
 from django.utils.formats import get_format
+from django.utils.http import content_disposition_header
 from django.utils.translation import gettext_lazy as _
 
 import nh3
 from defusedcsv import csv
 from markdown import markdown
 
-from .constants import HUMAN2BYTES_MAPPER
-from .pandoc import get_pandoc_content, get_pandoc_content_disposition
+from .constants import EXPORT_CONTENT_TYPES, HUMAN2BYTES_MAPPER
+from .pandoc import get_pandoc_content
 
 log = logging.getLogger(__name__)
 
@@ -148,29 +150,26 @@ def render_to_format(request, export_format, title, template_src, context):
     html = os.linesep.join([line for line in html.splitlines() if line.strip()])
 
     if export_format == 'html':
-        # create the response object
-        response = HttpResponse(html)
-        response['Content-Disposition'] = f'filename="{title}.{export_format}"'
-
+        content = html
     else:
-        pandoc_content = get_pandoc_content(html, metadata, export_format, context)
-        pandoc_content_disposition = get_pandoc_content_disposition(export_format, title)
+        content = get_pandoc_content(html, metadata, export_format, context)
 
-        response = HttpResponse(pandoc_content, content_type=f'application/{export_format}')
-        response['Content-Disposition'] = pandoc_content_disposition.encode('utf-8')
+    response = HttpResponse(content, content_type=get_content_type(export_format))
+    response['Content-Disposition'] = get_content_disposition(f'{title}.{export_format}', export_format)
 
     return response
 
 
 def render_to_csv(title, rows, delimiter=','):
-    response = HttpResponse(content_type='text/csv')
-    response['Content-Disposition'] = f'attachment; filename="{title}.csv"'
+    response = HttpResponse(content_type=get_content_type('csv'))
 
     writer = csv.writer(response, delimiter=delimiter)
     for row in rows:
         writer.writerow(
             ['' if x is None else str(x) for x in row]
         )
+
+    response['Content-Disposition'] = get_content_disposition(f'{title}.csv', 'csv')
     return response
 
 
@@ -183,6 +182,24 @@ def return_file_response(file_path, content_type):
             return response
     else:
         raise Http404
+
+
+def get_content_type(export_format):
+    content_type = (
+        EXPORT_CONTENT_TYPES.get(export_format)
+        or mimetypes.guess_type(f'export.{export_format}')[0]
+        or 'application/octet-stream'
+    )
+    if content_type.startswith('text/'):
+        content_type = f'{content_type}; charset={settings.DEFAULT_CHARSET}'
+    return content_type
+
+
+def get_content_disposition(file_name, export_format):
+    # exports with a format in EXPORT_DISPLAY are displayed in the browser (inline), all other files
+    # are downloaded (attachment), slashes are replaced, since the name might be used as a path
+    as_attachment = export_format is None or export_format not in settings.EXPORT_DISPLAY
+    return content_disposition_header(as_attachment, file_name.replace('/', '_'))
 
 
 def sanitize_url(s):

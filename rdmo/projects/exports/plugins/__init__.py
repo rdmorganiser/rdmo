@@ -5,6 +5,7 @@ from rdmo.core.plugins import Plugin
 
 class Export(Plugin):
     snapshots = False
+    export_format = None
 
     def __init__(self, *args, project=None, snapshot=None, **kwargs):
         super().__init__(*args, **kwargs)

@@ -1,6 +1,6 @@
 import React from 'react'
 import PropTypes from 'prop-types'
-import { useDispatch, useSelector } from 'react-redux'
+import { useDispatch } from 'react-redux'
 
 import { useConfig } from 'rdmo/core/assets/js/hooks'
 
@@ -14,8 +14,6 @@ import { AddLink, CodeLink, CopyLink, EditLink,          ExportLink, LockedLink,
 
 const OptionSet = ({ optionset, display = 'list', filter = false, filterEditors = false }) => {
   const dispatch = useDispatch()
-
-  const settings = useSelector((state) => state.settings)
 
   const showElement = useFilterElement(filter, false, filterEditors, optionset)
 
@@ -54,8 +52,7 @@ const OptionSet = ({ optionset, display = 'list', filter = false, filterEditors 
             title={optionset.locked ? gettext('Unlock option set') : gettext('Lock option set')}
             locked={optionset.locked} onClick={toggleLocked} disabled={optionset.read_only} />
           <ExportLink
-            title={gettext('Export option set')} exportUrl={exportUrl}
-            exportFormats={settings.export_formats} full={true} />
+            title={gettext('Export option set')} exportUrl={exportUrl} full={true} />
         </div>
       </div>
       {

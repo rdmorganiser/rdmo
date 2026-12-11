@@ -69,8 +69,7 @@ const View = ({ view, filter = false, filterSites = false, filterEditors = false
               title={view.locked ? gettext('Unlock view') : gettext('Lock view')}
               locked={view.locked} onClick={toggleLocked} disabled={view.read_only} />
             <ExportLink
-              title={gettext('Export view')} exportUrl={exportUrl}
-              exportFormats={settings.export_formats} />
+              title={gettext('Export view')} exportUrl={exportUrl} />
           </div>
         </div>
         {
