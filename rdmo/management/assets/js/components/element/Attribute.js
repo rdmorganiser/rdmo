@@ -6,11 +6,19 @@ import { createElement, fetchElement, patchElement } from '../../actions/element
 import useFilterElement from '../../hooks/useFilterElement'
 import { buildApiPath, buildPath } from '../../utils/location'
 
+import { BackButton } from '../common/Buttons'
 import { ElementErrors } from '../common/Errors'
 import { ReadOnlyIcon } from '../common/Icons'
 import { AddLink, CodeLink, CopyLink, EditLink, ExportLink, LockedLink, NestedLink } from '../common/Links'
 
-const Attribute = ({ attribute, display = 'list', indent = 0, filter = null, filterEditors = false }) => {
+const Attribute = ({
+  attribute,
+  display = 'list',
+  indent = 0,
+  filter = null,
+  filterEditors = false,
+  backButton = false
+}) => {
   const dispatch = useDispatch()
 
   const settings = useSelector((state) => state.settings)
@@ -30,7 +38,7 @@ const Attribute = ({ attribute, display = 'list', indent = 0, filter = null, fil
   const createAttribute = () => dispatch(createElement('attributes', { attribute }))
 
   const elementNode = (
-    <div className="d-flex flex-column gap-2">
+    <div className="d-flex flex-column gap-1">
       <div className="d-flex flex-column flex-sm-row align-items-sm-center gap-1 gap-sm-2">
         <strong>{gettext('Attribute')}</strong>
         <CodeLink
@@ -52,6 +60,8 @@ const Attribute = ({ attribute, display = 'list', indent = 0, filter = null, fil
             title={gettext('Export attribute')} exportUrl={exportUrl}
             exportFormats={settings.export_formats} csv={true} />
         </div>
+
+        {backButton && <BackButton />}
       </div>
       <ElementErrors element={attribute} />
     </div>
@@ -91,7 +101,8 @@ Attribute.propTypes = {
   display: PropTypes.string,
   indent: PropTypes.number,
   filter: PropTypes.string,
-  filterEditors: PropTypes.bool
+  filterEditors: PropTypes.bool,
+  backButton: PropTypes.bool
 }
 
 export default Attribute

@@ -11,6 +11,7 @@ import { createElement, fetchElement, patchElement, toggleElements } from '../..
 import useFilterElement from '../../hooks/useFilterElement'
 import { buildApiPath, buildPath } from '../../utils/location'
 
+import { BackButton } from '../common/Buttons'
 import { Drag, Drop } from '../common/DragAndDrop'
 import { ElementErrors } from '../common/Errors'
 import { ReadOnlyIcon } from '../common/Icons'
@@ -22,7 +23,15 @@ import {
 import Question from './Question'
 import QuestionSet from './QuestionSet'
 
-const Page = ({ page, display = 'list', indent = 0, filter = false, filterEditors = false, order }) => {
+const Page = ({
+  page,
+  display = 'list',
+  indent = 0,
+  filter = false,
+  filterEditors = false,
+  order,
+  backButton = false
+}) => {
   const dispatch = useDispatch()
 
   const settings = useSelector((state) => state.settings)
@@ -55,7 +64,7 @@ const Page = ({ page, display = 'list', indent = 0, filter = false, filterEditor
   const [displayUriConditions] = useConfig('display.uri.conditions', true)
 
   const elementNode = (
-    <div className="d-flex flex-column gap-2">
+    <div className="d-flex flex-column gap-1">
       <div className="d-flex flex-column flex-sm-row align-items-sm-center gap-1 gap-sm-2">
         <strong>{gettext('Page')}</strong>
         <div className="flex-grow-1">
@@ -84,6 +93,8 @@ const Page = ({ page, display = 'list', indent = 0, filter = false, filterEditor
             exportFormats={settings.export_formats} full={true} />
           <Drag element={page} show={display == 'nested'} />
         </div>
+
+        {backButton && <BackButton />}
       </div>
       {
         displayUriPages && (
@@ -181,7 +192,8 @@ Page.propTypes = {
   indent: PropTypes.number,
   filter: PropTypes.string,
   filterEditors: PropTypes.bool,
-  order: PropTypes.number
+  order: PropTypes.number,
+  backButton: PropTypes.bool
 }
 
 export default Page

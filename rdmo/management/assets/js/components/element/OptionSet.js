@@ -8,11 +8,18 @@ import { createElement, fetchElement, patchElement } from '../../actions/element
 import useFilterElement from '../../hooks/useFilterElement'
 import { buildApiPath, buildPath } from '../../utils/location'
 
+import { BackButton } from '../common/Buttons'
 import { ElementErrors } from '../common/Errors'
 import { ReadOnlyIcon } from '../common/Icons'
 import { AddLink, CodeLink, CopyLink, EditLink,          ExportLink, LockedLink, NestedLink } from '../common/Links'
 
-const OptionSet = ({ optionset, display = 'list', filter = false, filterEditors = false }) => {
+const OptionSet = ({
+  optionset,
+  display = 'list',
+  filter = false,
+  filterEditors = false,
+  backButton = false
+}) => {
   const dispatch = useDispatch()
 
   const settings = useSelector((state) => state.settings)
@@ -37,12 +44,9 @@ const OptionSet = ({ optionset, display = 'list', filter = false, filterEditors 
   const [displayUriConditions] = useConfig('display.uri.conditions', true)
 
   const elementNode = (
-    <div className="d-flex flex-column gap-2">
+    <div className="d-flex flex-column gap-1">
       <div className="d-flex flex-column flex-sm-row align-items-sm-center gap-1 gap-sm-2">
-        <strong>{gettext('Option set')}</strong>
-        <CodeLink
-          className="flex-grow-1" type="options" uri={optionset.uri} href={editUrl}
-          onClick={() => fetchEdit()} />
+        <strong className="flex-grow-1">{gettext('Option set')}</strong>
 
         <div className="d-flex align-items-center gap-1">
           <ReadOnlyIcon title={gettext('This option set is read only')} show={optionset.read_only} />
@@ -57,7 +61,10 @@ const OptionSet = ({ optionset, display = 'list', filter = false, filterEditors 
             title={gettext('Export option set')} exportUrl={exportUrl}
             exportFormats={settings.export_formats} full={true} />
         </div>
+
+        {backButton && <BackButton />}
       </div>
+      <CodeLink type="options" uri={optionset.uri} href={editUrl} onClick={() => fetchEdit()} />
       {
         displayUriConditions && optionset.condition_uris.map((uri, index) => (
           <CodeLink
@@ -89,7 +96,8 @@ OptionSet.propTypes = {
   optionset: PropTypes.object.isRequired,
   display: PropTypes.string,
   filter: PropTypes.string,
-  filterEditors: PropTypes.bool
+  filterEditors: PropTypes.bool,
+  backButton: PropTypes.bool
 }
 
 export default OptionSet

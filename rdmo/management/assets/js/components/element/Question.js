@@ -45,7 +45,7 @@ const Question = ({ question, display = 'list', indent = 0, filter = false, filt
   const [displayUriOptionSets] = useConfig('display.uri.optionsets', true)
 
   const elementNode = (
-    <div className="d-flex flex-column gap-2">
+    <div className="d-flex flex-column gap-1">
       <div className="d-flex flex-column flex-sm-row align-items-sm-center gap-1 gap-sm-2">
         <strong>{gettext('Question')}</strong>
         <div className="flex-grow-1">
