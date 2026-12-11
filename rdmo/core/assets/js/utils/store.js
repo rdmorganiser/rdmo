@@ -3,7 +3,7 @@ import { removeFromStale } from '../actions/staleActions'
 // bump this when the format of the data in the local storage changes
 const STORE_VERSION = '2'
 
-export const clearRdmoLocalStorage = () => {
+export const clearLocalStorage = () => {
   Object.keys(localStorage)
     .filter(key => key.startsWith('rdmo.'))
     .forEach(key => localStorage.removeItem(key))
@@ -15,7 +15,7 @@ export const checkStoreId = () => {
   const localStoreVersion = localStorage.getItem('rdmo.storeversion')
 
   if (localStoreId !== currentStoreId || localStoreVersion !== STORE_VERSION) {
-    clearRdmoLocalStorage()
+    clearLocalStorage()
     if (currentStoreId) {
       localStorage.setItem('rdmo.storeid', currentStoreId)
       localStorage.setItem('rdmo.storeversion', STORE_VERSION)
