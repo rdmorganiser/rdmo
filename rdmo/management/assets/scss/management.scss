@@ -22,11 +22,6 @@
         strong {
             text-transform: uppercase;  // match the table style
         }
-
-        .card-header-import {
-            // match the height of the headers with .btn-sm buttons
-            min-height: calc(var(--rdmo-font-size-sm) * 1.5 + 0.5rem + 2px);
-        }
     }
 
     .form-control .diff-viewer {
