@@ -6,8 +6,8 @@ import { Link } from 'rdmo/core/assets/js/components'
 import { baseUrl } from 'rdmo/core/assets/js/utils/meta'
 
 import { navigateDashboard } from '../actions/navigationActions'
+import { areaLabels } from '../constants/areas'
 import { buildPath } from '../utils/location'
-import { areaLabels } from '../utils/translations'
 
 const Sidebar = () => {
   const dispatch = useDispatch()
