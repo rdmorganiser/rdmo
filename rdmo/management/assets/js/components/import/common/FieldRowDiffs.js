@@ -6,6 +6,32 @@ import isEmpty from 'lodash/isEmpty'
 import Errors from './Errors'
 import Warnings from './Warnings'
 
+// the colors are defined as css variables for .diff-viewer (see rdmo/core/assets/scss/base/diff.scss),
+// so that they can be changed by a theme without rebuilding the frontend
+const styles = {
+  variables: {
+    light: {
+      diffViewerBackground: 'var(--rdmo-diff-bg)',
+      addedBackground: 'var(--rdmo-diff-added-bg)',
+      removedBackground: 'var(--rdmo-diff-removed-bg)',
+      changedBackground: 'var(--rdmo-diff-bg)',
+      gutterBackground: 'var(--rdmo-diff-bg)',
+      wordAddedBackground: 'var(--rdmo-diff-word-added-bg)',
+      wordRemovedBackground: 'var(--rdmo-diff-word-removed-bg)'
+    }
+  },
+  diffContainer: {
+    minWidth: '100%',
+    maxWidth: '100%',
+    width: '100%'
+  },
+  contentText: {
+    lineHeight: '1.6em',
+    overflowWrap: 'anywhere',
+    wordBreak: 'break-word'
+  }
+}
+
 const FieldRowDiffs = ({ element, field }) => {
   if (isEmpty(element.updated_and_changed[field])) {
     return null
@@ -20,60 +46,16 @@ const FieldRowDiffs = ({ element, field }) => {
   const warnings = fieldDiffData.warnings ?? {}
   const errors = fieldDiffData.errors ?? []
 
-  const newStyles = {
-    variables: {
-      light: {
-        diffViewerBackground: '#fff',
-        addedBackground: '#eafaf0',
-        removedBackground: '#fff0f2',
-        changedBackground: '#fff',
-        gutterBackground: '#fff',
-        wordAddedBackground: '#a7e8b8',
-        wordRemovedBackground: '#f5b5bf',
-      },
-    },
-    diffContainer: {
-      minWidth: '100%',
-      maxWidth: '100%',
-      width: '100%',
-    },
-    marker: {
-      width: '28px',
-      minWidth: '28px',
-      paddingLeft: 8,
-      paddingRight: 4,
-      textAlign: 'left',
-      overflow: 'visible',
-      pre: {
-        backgroundColor: 'transparent',
-        border: 'none',
-        boxShadow: 'none',
-        lineHeight: '1.6em',
-        overflow: 'visible',
-        padding: 0,
-      },
-    },
-    contentText: {
-      backgroundColor: '#fff !important',
-      border: '1px solid #ccc',
-      borderRadius: 4,
-      display: 'block',
-      lineHeight: '1.6em',
-      overflowWrap: 'anywhere',
-      padding: '5px 10px',
-      wordBreak: 'break-word',
-    },
-  }
-
   return (changed && (
-    <div className="field-diff mt-1">
+    <div className="diff-viewer">
       <ReactDiffViewer
-        styles={newStyles}
+        styles={styles}
         oldValue={oldVal}
         newValue={newVal}
         compareMethod={compareMethod}
         splitView={splitView}
         hideSummary={true}
+        showDiffOnly={false}
         hideLineNumbers={hideLineNumbers}
       />
       {
