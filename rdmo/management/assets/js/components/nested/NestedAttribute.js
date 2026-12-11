@@ -15,22 +15,24 @@ const NestedAttribute = ({ attribute }) => {
 
   return (
     <div className="card card-tile card-nested">
-      <div className="card-header">
-        <Attribute attribute={attribute} display="plain" backButton={true} />
-      </div>
+      <div className="card-sticky">
+        <div className="card-header">
+          <Attribute attribute={attribute} display="plain" backButton={true} />
+        </div>
 
-      <div className="card-body pb-0">
-        <div className="mb-lg-2">
-          <div className="row">
-            <div className="col-sm-8">
-              <FilterString
-                value={filterString} onChange={setFilterString}
-                label={gettext('Filter attributes')} />
-            </div>
-            <div className="col-sm-4">
-              <FilterUriPrefix
-                value={filterUriPrefix} onChange={setFilterUriPrefix}
-                options={getUriPrefixes(attribute.elements)} />
+        <div className="card-body pb-0">
+          <div className="mb-lg-2">
+            <div className="row">
+              <div className="col-sm-8">
+                <FilterString
+                  value={filterString} onChange={setFilterString}
+                  label={gettext('Filter attributes')} />
+              </div>
+              <div className="col-sm-4">
+                <FilterUriPrefix
+                  value={filterUriPrefix} onChange={setFilterUriPrefix}
+                  options={getUriPrefixes(attribute.elements)} />
+              </div>
             </div>
           </div>
         </div>

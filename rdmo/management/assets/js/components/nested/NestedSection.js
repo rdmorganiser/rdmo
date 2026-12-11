@@ -36,57 +36,59 @@ const NestedSection = ({ section }) => {
 
   return (
     <div className="card card-tile card-nested">
-      <div className="card-header">
-        <Section section={section} display="plain" backButton={true} />
-      </div>
+      <div className="card-sticky">
+        <div className="card-header">
+          <Section section={section} display="plain" backButton={true} />
+        </div>
 
-      <div className="card-body">
-        <div className="mb-lg-2">
-          <div className="row">
-            <div className="col-sm-8">
-              <FilterString
-                value={filterString} onChange={setFilterString}
-                label={gettext('Filter sections')} />
-            </div>
-            <div className="col-sm-4">
-              <FilterUriPrefix
-                value={filterUriPrefix} onChange={setFilterUriPrefix}
-                options={getUriPrefixes(section.elements)} />
+        <div className="card-body">
+          <div className="mb-lg-2">
+            <div className="row">
+              <div className="col-sm-8">
+                <FilterString
+                  value={filterString} onChange={setFilterString}
+                  label={gettext('Filter sections')} />
+              </div>
+              <div className="col-sm-4">
+                <FilterUriPrefix
+                  value={filterUriPrefix} onChange={setFilterUriPrefix}
+                  options={getUriPrefixes(section.elements)} />
+              </div>
             </div>
           </div>
-        </div>
-        <div className="input-group input-group-sm row-gap-1 mb-2">
-          <label className="input-group-text">{gettext('Show URIs')}</label>
-          <button type="button" onClick={toggleDisplayUriSections} className={btnClass(displayUriSections)}>
-            {gettext('Sections')}
-          </button>
-          <button type="button" onClick={toggleDisplayUriPages} className={btnClass(displayUriPages)}>
-            {gettext('Pages')}
-          </button>
-          <button type="button" onClick={toggleDisplayUriQuestionSets} className={btnClass(displayUriQuestionSets)}>
-            {gettext('Question sets')}
-          </button>
-          <button type="button" onClick={toggleDisplayUriQuestions} className={btnClass(displayUriQuestions)}>
-            {gettext('Questions')}
-          </button>
-          <button type="button" onClick={toggleDisplayUriAttributes} className={btnClass(displayUriAttributes)}>
-            {gettext('Attributes')}
-          </button>
-          <button type="button" onClick={toggleDisplayUriConditions} className={btnClass(displayUriConditions)}>
-            {gettext('Conditions')}
-          </button>
-          <button type="button" onClick={toggleDisplayUriOptionSets} className={btnClass(displayUriOptionSets)}>
-            {gettext('Option sets')}
-          </button>
-        </div>
-        <div className="input-group input-group-sm row-gap-1">
-          <label className="input-group-text">{gettext('Toggle elements')}</label>
-          <button type="button" onClick={togglePages} className="btn btn-outline-primary border">
-            {gettext('Pages')}
-          </button>
-          <button type="button" onClick={toggleQuestionSets} className="btn btn-outline-primary border">
-            {gettext('Question sets')}
-          </button>
+          <div className="input-group input-group-sm row-gap-1 mb-2">
+            <label className="input-group-text">{gettext('Show URIs')}</label>
+            <button type="button" onClick={toggleDisplayUriSections} className={btnClass(displayUriSections)}>
+              {gettext('Sections')}
+            </button>
+            <button type="button" onClick={toggleDisplayUriPages} className={btnClass(displayUriPages)}>
+              {gettext('Pages')}
+            </button>
+            <button type="button" onClick={toggleDisplayUriQuestionSets} className={btnClass(displayUriQuestionSets)}>
+              {gettext('Question sets')}
+            </button>
+            <button type="button" onClick={toggleDisplayUriQuestions} className={btnClass(displayUriQuestions)}>
+              {gettext('Questions')}
+            </button>
+            <button type="button" onClick={toggleDisplayUriAttributes} className={btnClass(displayUriAttributes)}>
+              {gettext('Attributes')}
+            </button>
+            <button type="button" onClick={toggleDisplayUriConditions} className={btnClass(displayUriConditions)}>
+              {gettext('Conditions')}
+            </button>
+            <button type="button" onClick={toggleDisplayUriOptionSets} className={btnClass(displayUriOptionSets)}>
+              {gettext('Option sets')}
+            </button>
+          </div>
+          <div className="input-group input-group-sm row-gap-1">
+            <label className="input-group-text">{gettext('Toggle elements')}</label>
+            <button type="button" onClick={togglePages} className="btn btn-outline-primary border">
+              {gettext('Pages')}
+            </button>
+            <button type="button" onClick={toggleQuestionSets} className="btn btn-outline-primary border">
+              {gettext('Question sets')}
+            </button>
+          </div>
         </div>
       </div>
 

@@ -34,49 +34,51 @@ const QuestionSets = () => {
 
   return (
     <div className="card card-tile">
-      <div className="card-header">
-        <div className="d-flex flex-column flex-sm-row align-items-sm-center gap-2">
-          <strong className="flex-grow-1 text-center text-sm-start">{gettext('Question sets')}</strong>
-          <BackButton />
-          <NewButton onClick={createQuestionSet} />
-        </div>
-      </div>
-
-      <div className="card-body">
-        <div className="mb-lg-2">
-          <div className="row">
-            <div className={settings.multisite ? 'col-sm-6' : 'col-sm-8'}>
-              <FilterString
-                value={filterString} onChange={setFilterString}
-                label={gettext('Filter question sets')} />
-            </div>
-            <div className="col-sm-4">
-              <FilterUriPrefix
-                value={filterUriPrefix} onChange={setFilterUriPrefix}
-                options={getUriPrefixes(questionsets)} />
-            </div>
-            {
-              settings.multisite && (
-                <div className="col-sm-2">
-                  <FilterSite
-                    value={filterEditor} onChange={setFilterEditor}
-                    options={sites} label={gettext('Filter editors')} allLabel={gettext('All editors')} />
-                </div>
-              )
-            }
+      <div className="card-sticky">
+        <div className="card-header">
+          <div className="d-flex flex-column flex-sm-row align-items-sm-center gap-2">
+            <strong className="flex-grow-1 text-center text-sm-start">{gettext('Question sets')}</strong>
+            <BackButton />
+            <NewButton onClick={createQuestionSet} />
           </div>
         </div>
-        <div className="input-group input-group-sm row-gap-1">
-          <label className="input-group-text">{gettext('Show URIs')}</label>
-          <button type="button" onClick={toggleDisplayUriQuestionSets} className={btnClass(displayUriQuestionSets)}>
-            {gettext('Question sets')}
-          </button>
-          <button type="button" onClick={toggleDisplayUriAttributes} className={btnClass(displayUriAttributes)}>
-            {gettext('Attributes')}
-          </button>
-          <button type="button" onClick={toggleDisplayUriConditions} className={btnClass(displayUriConditions)}>
-            {gettext('Conditions')}
-          </button>
+
+        <div className="card-body">
+          <div className="mb-lg-2">
+            <div className="row">
+              <div className={settings.multisite ? 'col-sm-6' : 'col-sm-8'}>
+                <FilterString
+                  value={filterString} onChange={setFilterString}
+                  label={gettext('Filter question sets')} />
+              </div>
+              <div className="col-sm-4">
+                <FilterUriPrefix
+                  value={filterUriPrefix} onChange={setFilterUriPrefix}
+                  options={getUriPrefixes(questionsets)} />
+              </div>
+              {
+                settings.multisite && (
+                  <div className="col-sm-2">
+                    <FilterSite
+                      value={filterEditor} onChange={setFilterEditor}
+                      options={sites} label={gettext('Filter editors')} allLabel={gettext('All editors')} />
+                  </div>
+                )
+              }
+            </div>
+          </div>
+          <div className="input-group input-group-sm row-gap-1">
+            <label className="input-group-text">{gettext('Show URIs')}</label>
+            <button type="button" onClick={toggleDisplayUriQuestionSets} className={btnClass(displayUriQuestionSets)}>
+              {gettext('Question sets')}
+            </button>
+            <button type="button" onClick={toggleDisplayUriAttributes} className={btnClass(displayUriAttributes)}>
+              {gettext('Attributes')}
+            </button>
+            <button type="button" onClick={toggleDisplayUriConditions} className={btnClass(displayUriConditions)}>
+              {gettext('Conditions')}
+            </button>
+          </div>
         </div>
       </div>
 
