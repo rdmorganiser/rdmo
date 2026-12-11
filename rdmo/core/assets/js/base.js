@@ -1,1 +1,3 @@
-// This file is intentionally left empty.
+import { clearLocalStorage } from './utils/localStorage'
+
+clearLocalStorage()
