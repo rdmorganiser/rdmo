@@ -8,7 +8,7 @@ import { getUriPrefixes } from '../../../utils/filter'
 
 import { FilterString, FilterUriPrefix } from '../../common/Filter'
 
-const ImportFilters = ({ elements, changedElements, filteredElements, success = false }) => {
+const ImportFilters = ({ elements, changedElements, success = false, children }) => {
   const [filterString, setFilterString] = useConfig('filter.import.elements.search', '')
   const [filterUriPrefix, setFilterUriPrefix] = useConfig('filter.import.elements.uri_prefix', '')
   const [filterChanged, toggleFilterChanged] = useConfigToggle('filter.import.elements.changed')
@@ -23,7 +23,7 @@ const ImportFilters = ({ elements, changedElements, filteredElements, success = 
 
   return !isEmpty(elements) && (
     <>
-      <div className="row">
+      <div className="row mb-2">
         <div className={'col-sm-8'}>
           <FilterString
             value={filterString} onChange={setFilterString}
@@ -38,8 +38,8 @@ const ImportFilters = ({ elements, changedElements, filteredElements, success = 
       </div>
       {
         elements.length > 0 && (
-          <>
-            <div className="form-check mb-2">
+          <div className="d-flex flex-column flex-sm-row align-items-sm-center justify-content-between gap-2">
+            <div className="form-check mb-0">
               <input
                 className="form-check-input" type="checkbox" id="import-filter-changed"
                 checked={filterChanged} onChange={toggleFilterChanged} />
@@ -47,10 +47,10 @@ const ImportFilters = ({ elements, changedElements, filteredElements, success = 
                 {filterCheckBoxText}
               </label>
             </div>
-            <div>
-              {gettext('Shown')}: {filteredElements.length} / {elements.length}
+            <div className="d-flex flex-wrap gap-1">
+              {children}
             </div>
-          </>
+          </div>
         )
       }
     </>
@@ -60,8 +60,8 @@ const ImportFilters = ({ elements, changedElements, filteredElements, success = 
 ImportFilters.propTypes = {
   elements: PropTypes.array.isRequired,
   changedElements: PropTypes.array.isRequired,
-  filteredElements: PropTypes.array.isRequired,
-  success: PropTypes.bool
+  success: PropTypes.bool,
+  children: PropTypes.node
 }
 
 export default ImportFilters

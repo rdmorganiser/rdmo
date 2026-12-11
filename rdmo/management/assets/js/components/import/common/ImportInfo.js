@@ -2,9 +2,9 @@ import React from 'react'
 import PropTypes from 'prop-types'
 import {isUndefined} from 'lodash'
 
-const renderElementLengthInfo = (label, length) => (
+const renderElementLengthInfo = (label, length, className = 'text-bg-light border') => (
   length > 0 && (
-    <span>{gettext(label)}: {length}</span>
+    <span className={`badge rounded-pill ${className}`}>{gettext(label)}: {length}</span>
   )
 )
 
@@ -14,21 +14,25 @@ const ImportInfo = ({
   createdLength,
   changedLength,
   warningsLength,
-  errorsLength
+  errorsLength,
+  shownLength
 }) => {
   if (isUndefined(elementsLength) || elementsLength === 0) {
     return null
   }
 
   return (
-    <div className="d-flex gap-2">
+    <>
       {renderElementLengthInfo('Total', elementsLength)}
       {renderElementLengthInfo('Updated', updatedLength)}
       {renderElementLengthInfo('Changed', changedLength)}
       {renderElementLengthInfo('Created', createdLength)}
-      {renderElementLengthInfo('Warnings', warningsLength)}
-      {renderElementLengthInfo('Errors', errorsLength)}
-    </div>
+      {renderElementLengthInfo('Warnings', warningsLength, 'text-bg-warning')}
+      {renderElementLengthInfo('Errors', errorsLength, 'text-bg-danger')}
+      <span className="badge rounded-pill text-bg-light border">
+        {gettext('Shown')}: {shownLength} / {elementsLength}
+      </span>
+    </>
   )
 }
 
@@ -39,6 +43,7 @@ ImportInfo.propTypes = {
   changedLength: PropTypes.number,
   warningsLength: PropTypes.number,
   errorsLength: PropTypes.number,
+  shownLength: PropTypes.number,
 }
 
 export default ImportInfo
