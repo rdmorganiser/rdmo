@@ -32,43 +32,45 @@ const Options = () => {
 
   return (
     <div className="card card-tile">
-      <div className="card-header">
-        <div className="d-flex flex-column flex-sm-row align-items-sm-center gap-2">
-          <strong className="flex-grow-1 text-center text-sm-start">{gettext('Options')}</strong>
-          <BackButton />
-          <NewButton onClick={createOption} />
-        </div>
-      </div>
-
-      <div className="card-body">
-        <div className="mb-lg-2">
-          <div className="row">
-            <div className={settings.multisite ? 'col-sm-6' : 'col-sm-8'}>
-              <FilterString
-                value={filterString} onChange={setFilterString}
-                label={gettext('Filter options')} />
-            </div>
-            <div className="col-sm-4">
-              <FilterUriPrefix
-                value={filterUriPrefix} onChange={setFilterUriPrefix}
-                options={getUriPrefixes(options)} />
-            </div>
-            {
-              settings.multisite && (
-                <div className="col-sm-2">
-                  <FilterSite
-                    value={filterEditor} onChange={setFilterEditor}
-                    options={sites} label={gettext('Filter editors')} allLabel={gettext('All editors')} />
-                </div>
-              )
-            }
+      <div className="card-sticky">
+        <div className="card-header">
+          <div className="d-flex flex-column flex-sm-row align-items-sm-center gap-2">
+            <strong className="flex-grow-1 text-center text-sm-start">{gettext('Options')}</strong>
+            <BackButton />
+            <NewButton onClick={createOption} />
           </div>
         </div>
-        <div className="input-group input-group-sm row-gap-1">
-          <label className="input-group-text">{gettext('Show URIs')}</label>
-          <button type="button" onClick={toggleDisplayUriOptions} className={btnClass(displayUriOptions)}>
-            {gettext('Options')}
-          </button>
+
+        <div className="card-body">
+          <div className="mb-lg-2">
+            <div className="row">
+              <div className={settings.multisite ? 'col-sm-6' : 'col-sm-8'}>
+                <FilterString
+                  value={filterString} onChange={setFilterString}
+                  label={gettext('Filter options')} />
+              </div>
+              <div className="col-sm-4">
+                <FilterUriPrefix
+                  value={filterUriPrefix} onChange={setFilterUriPrefix}
+                  options={getUriPrefixes(options)} />
+              </div>
+              {
+                settings.multisite && (
+                  <div className="col-sm-2">
+                    <FilterSite
+                      value={filterEditor} onChange={setFilterEditor}
+                      options={sites} label={gettext('Filter editors')} allLabel={gettext('All editors')} />
+                  </div>
+                )
+              }
+            </div>
+          </div>
+          <div className="input-group input-group-sm row-gap-1">
+            <label className="input-group-text">{gettext('Show URIs')}</label>
+            <button type="button" onClick={toggleDisplayUriOptions} className={btnClass(displayUriOptions)}>
+              {gettext('Options')}
+            </button>
+          </div>
         </div>
       </div>
 

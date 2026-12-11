@@ -39,7 +39,20 @@
         word-break: break-word;
     }
 
-    .card-nested > .card-header .element-button {
+    .card-sticky {
+        // the header and the first card-body (e.g. with the filters) of a card, which stick to the top
+        position: sticky;
+        top: var(--rdmo-navbar-height);  // below the fixed navbar, like .sticky-top
+        z-index: 1020;  // same as .sticky-top
+        background-color: var(--bs-card-bg);
+
+        // the border is shown when the content scrolls below, the negative margin lets it
+        // overlap with the border-top of the next element, so that there is no double border
+        border-bottom: var(--bs-border-width) solid var(--bs-border-color);
+        margin-bottom: calc(-1 * var(--bs-border-width));
+    }
+
+    .card-nested .card-header .element-button {
         // the back button in the header of the nested views should not increase the height of the first line,
         // the button has the same line height as the text, so only its padding and border need to be compensated
         margin-block: calc(-1 * (var(--bs-btn-padding-y) + var(--bs-btn-border-width)));
