@@ -43,6 +43,13 @@ h4, .h4 {
     font-size: var(--rdmo-font-size-larger) !important;
 }
 
+.font-sm {
+    font-size: var(--rdmo-font-size-sm) !important;
+}
+.font-xs {
+    font-size: var(--rdmo-font-size-xs) !important;
+}
+
 .help-text {
     // same as .font-small and .text-muted or .form-text without margins
     font-size: var(--rdmo-font-size-small);

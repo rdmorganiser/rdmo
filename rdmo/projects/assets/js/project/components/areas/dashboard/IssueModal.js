@@ -2,11 +2,10 @@ import React from 'react'
 import PropTypes from 'prop-types'
 
 import { Modal } from 'rdmo/core/assets/js/components'
-import { baseUrl } from 'rdmo/core/assets/js/utils/meta'
 
 import Select from 'rdmo/core/assets/js/components/forms/Select'
 
-import { projectId } from '../../../utils/meta'
+import { LocationLink } from '../../helper'
 
 import IssueDate from '../../../../common/components/IssueDate'
 
@@ -38,85 +37,96 @@ const IssueModal = ({
         )
       }
     >
-      <p>{issue.task.text}</p>
-      <Select
-        isDisabled={!canChangeIssue}
-        label={gettext('Status')}
-        options={statusOptions}
-        value={issue.status}
-        onChange={onStatusChange}
-      />
-      {
-        issue.resources?.length > 0 && (
-          <div className="mt-3">
-            <div className="fw-bold mb-2">{gettext('External resources for this task')}</div>
-            <ul>
-              {
-                issue.resources.map((resource) => (
-                  <li key={resource.id}>
-                    <a href={resource.url} target="_blank" rel="noopener noreferrer">{resource.url}</a>
-                  </li>
-                ))
-              }
-            </ul>
+      <div className="d-flex flex-column gap-3">
+        <div className="row">
+          <div className="col-8">
+            {issue.task.text}
           </div>
-        )
-      }
-      <div className="row mt-3">
-        <div className={issue.dates?.length > 0 ? 'col-md-8' : 'col-md-12'}>
-          {/* questions */}
-          {
-            issue.questions?.length > 0 && (
-              <>
-                <div className="fw-bold mb-2">{gettext('Why is this task shown?')}</div>
-                <p>{gettext('This task is shown based on your answers:')}</p>
+          <div className="col-4">
+            <div className="d-flex flex-column gap-3">
+              <Select
+                isDisabled={!canChangeIssue}
+                label={gettext('Status')}
+                options={statusOptions}
+                value={issue.status}
+                onChange={onStatusChange}
+              />
+              {
+                issue.dates?.length > 0 && (
+                  <div>
+                    <div className="fw-bold font-sm mb-1">{gettext('Dates')}</div>
+                    {
+                      issue.dates.map((date, index) => (
+                        <div key={index} className="mb-2">
+                          <IssueDate date={date} />
+                        </div>
+                      ))
+                    }
+                  </div>
+                )
+              }
+            </div>
+          </div>
+        </div>
+        {
+          issue.resources?.length > 0 && (
+            <div>
+              <div className="fw-bold">{gettext('External resources for this task')}</div>
+              <ul className="mb-0">
+                {
+                  issue.resources.map((resource) => (
+                    <li key={resource.id}>
+                      <a href={resource.url} target="_blank" rel="noopener noreferrer">{resource.url}</a>
+                    </li>
+                  ))
+                }
+              </ul>
+            </div>
+          )
+        }
+        {
+          issue.questions?.length > 0 && (
+            <div>
+              <div className="fw-bold mb-1">
+                {gettext('Why is this task shown?')}
+              </div>
+              <div className="help-text mb-2">
+                {gettext('This task is shown based on your answers to the following questions.')}
+              </div>
+              <ul className="d-flex flex-column gap-2 mb-0 list-unstyled">
                 {
                   issue.questions.map((question) => (
-                    <div key={question.id} className="mb-3">
+                    <li key={question.id}>
                       {
-                        question.pages?.map((page) => {
-                          const url = `${baseUrl}/projects/${projectId}/interview/${page.id}/`
-
-                          return (
-                            <div key={page.id}>
-                              <p>{gettext('QUESTION:')} <a href={url}>{question.text}</a></p>
-                            </div>
-                          )
-                        })
+                        question.pages?.map((page) => (
+                          <div key={page.id} className="d-flex justify-content-between gap-2">
+                            <strong key={page.id}>{question.text}</strong>
+                            <LocationLink
+                              title={gettext('Show question in interview')}
+                              location={{ area: 'interview', pageId: page.id }}
+                            >
+                              <i className="bi bi-clipboard-check"></i>
+                            </LocationLink>
+                          </div>
+                        ))
                       }
-                      {/* conditions */}
                       {
                         issue.task.conditions?.length > 0 && (
                           issue.task.conditions
                             ?.filter((condition) => condition.source === question.attribute)
                             .map((condition) => (
-                              <div key={condition.id} className="mb-3">
-                                <p>{gettext('YOUR ANSWER:')} {condition.relation_label} {' '}
-                                  {condition.target_option_text || condition.target_text}</p>
+                              <div key={condition.id}>
+                                {condition.relation_label}
+                                {' '}
+                                {condition.target_option_text || condition.target_text}
                               </div>
                             ))
                         )
                       }
-                    </div>
+                    </li>
                   ))
                 }
-              </>
-            )
-          }
-        </div>
-
-        {
-          issue.dates?.length > 0 && (
-            <div className="col-md-4">
-              <div className="fw-bold mb-2">{gettext('Dates')}</div>
-
-              {
-                issue.dates.map((date, index) => (
-                  <div key={index} className="mb-2">
-                    <IssueDate date={date} />
-                  </div>
-                ))
-              }
+              </ul>
             </div>
           )
         }
