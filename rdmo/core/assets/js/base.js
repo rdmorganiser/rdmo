@@ -1,4 +1,4 @@
-import { clearLocalStorage } from './utils/store'
+import { clearLocalStorage } from './utils/localStorage'
 
 if (document.currentScript?.id === 'rdmo-clear-storage') {
   try {
