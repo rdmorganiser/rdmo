@@ -32,74 +32,72 @@ const NestedQuestionSet = ({ questionset }) => {
   const btnClass = (value) => classNames('btn border', value ? 'btn-light' : '')
 
   return (
-    <>
-      <div className="card">
-        <div className="card-header">
-          <QuestionSet questionset={questionset} display="plain" backButton={true} />
-        </div>
+    <div className="card card-tile card-nested">
+      <div className="card-header">
+        <QuestionSet questionset={questionset} display="plain" backButton={true} />
+      </div>
 
-        <div className="card-body">
-          <div className="mb-lg-2">
-            <div className="row">
-              <div className="col-sm-8">
-                <FilterString
-                  value={filterString} onChange={setFilterString}
-                  label={gettext('Filter question sets')} />
-              </div>
-              <div className="col-sm-4">
-                <FilterUriPrefix
-                  value={filterUriPrefix} onChange={setFilterUriPrefix}
-                  options={getUriPrefixes(questionset.elements)} />
-              </div>
+      <div className="card-body">
+        <div className="mb-lg-2">
+          <div className="row">
+            <div className="col-sm-8">
+              <FilterString
+                value={filterString} onChange={setFilterString}
+                label={gettext('Filter question sets')} />
+            </div>
+            <div className="col-sm-4">
+              <FilterUriPrefix
+                value={filterUriPrefix} onChange={setFilterUriPrefix}
+                options={getUriPrefixes(questionset.elements)} />
             </div>
           </div>
-          <div className="input-group input-group-sm row-gap-1 mb-2">
-            <label className="input-group-text">{gettext('Show URIs')}</label>
-            <button type="button" onClick={toggleDisplayUriQuestionSets} className={btnClass(displayUriQuestionSets)}>
-              {gettext('Question sets')}
-            </button>
-            <button type="button" onClick={toggleDisplayUriQuestions} className={btnClass(displayUriQuestions)}>
-              {gettext('Questions')}
-            </button>
-            <button type="button" onClick={toggleDisplayUriAttributes} className={btnClass(displayUriAttributes)}>
-              {gettext('Attributes')}
-            </button>
-            <button type="button" onClick={toggleDisplayUriConditions} className={btnClass(displayUriConditions)}>
-              {gettext('Conditions')}
-            </button>
-            <button type="button" onClick={toggleDisplayUriOptionSets} className={btnClass(displayUriOptionSets)}>
-              {gettext('Option sets')}
-            </button>
-          </div>
-          <div className="input-group input-group-sm row-gap-1">
-            <label className="input-group-text">{gettext('Toggle elements')}</label>
-            <button type="button" onClick={toggleQuestionSets} className="btn btn-outline-primary border">
-              {gettext('Question sets')}
-            </button>
-          </div>
         </div>
-
-        <div className="card-body border-top pt-0">
-          {
-            !isEmpty(questionset.elements) &&
-            <Drop element={questionset.elements[0]} indent={1} mode="before" />
-          }
-          {
-            questionset.elements.map((element, index) => {
-              if (element.model == 'questions.questionset') {
-                return (
-                  <QuestionSet key={index} questionset={element} display="nested" filter="questionset" indent={1} />
-                )
-              } else {
-                return (
-                  <Question key={index} question={element} display="nested" filter="questionset" indent={1} />
-                )
-              }
-            })
-          }
+        <div className="input-group input-group-sm row-gap-1 mb-2">
+          <label className="input-group-text">{gettext('Show URIs')}</label>
+          <button type="button" onClick={toggleDisplayUriQuestionSets} className={btnClass(displayUriQuestionSets)}>
+            {gettext('Question sets')}
+          </button>
+          <button type="button" onClick={toggleDisplayUriQuestions} className={btnClass(displayUriQuestions)}>
+            {gettext('Questions')}
+          </button>
+          <button type="button" onClick={toggleDisplayUriAttributes} className={btnClass(displayUriAttributes)}>
+            {gettext('Attributes')}
+          </button>
+          <button type="button" onClick={toggleDisplayUriConditions} className={btnClass(displayUriConditions)}>
+            {gettext('Conditions')}
+          </button>
+          <button type="button" onClick={toggleDisplayUriOptionSets} className={btnClass(displayUriOptionSets)}>
+            {gettext('Option sets')}
+          </button>
+        </div>
+        <div className="input-group input-group-sm row-gap-1">
+          <label className="input-group-text">{gettext('Toggle elements')}</label>
+          <button type="button" onClick={toggleQuestionSets} className="btn btn-outline-primary border">
+            {gettext('Question sets')}
+          </button>
         </div>
       </div>
-    </>
+
+      <div className="card-body border-top pt-0">
+        {
+          !isEmpty(questionset.elements) &&
+          <Drop element={questionset.elements[0]} indent={1} mode="before" />
+        }
+        {
+          questionset.elements.map((element, index) => {
+            if (element.model == 'questions.questionset') {
+              return (
+                <QuestionSet key={index} questionset={element} display="nested" filter="questionset" indent={1} />
+              )
+            } else {
+              return (
+                <Question key={index} question={element} display="nested" filter="questionset" indent={1} />
+              )
+            }
+          })
+        }
+      </div>
+    </div>
   )
 }
 

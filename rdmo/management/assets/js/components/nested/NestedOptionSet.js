@@ -20,44 +20,42 @@ const NestedOptionSet = ({ optionset }) => {
   const btnClass = (value) => classNames('btn border', value ? 'btn-light' : '')
 
   return (
-    <>
-      <div className="card">
-        <div className="card-header">
-          <OptionSet optionset={optionset} display="plain" backButton={true} />
-        </div>
+    <div className="card card-tile card-nested">
+      <div className="card-header">
+        <OptionSet optionset={optionset} display="plain" backButton={true} />
+      </div>
 
-        <div className="card-body">
-          <div className="mb-lg-2">
-            <div className="row">
-              <div className="col-sm-8">
-                <FilterString
-                  value={filterString} onChange={setFilterString}
-                  label={gettext('Filter option sets')} />
-              </div>
-              <div className="col-sm-4">
-                <FilterUriPrefix
-                  value={filterUriPrefix} onChange={setFilterUriPrefix}
-                  options={getUriPrefixes(optionset.elements)} />
-              </div>
+      <div className="card-body">
+        <div className="mb-lg-2">
+          <div className="row">
+            <div className="col-sm-8">
+              <FilterString
+                value={filterString} onChange={setFilterString}
+                label={gettext('Filter option sets')} />
+            </div>
+            <div className="col-sm-4">
+              <FilterUriPrefix
+                value={filterUriPrefix} onChange={setFilterUriPrefix}
+                options={getUriPrefixes(optionset.elements)} />
             </div>
           </div>
-          <div className="input-group input-group-sm row-gap-1">
-            <label className="input-group-text">{gettext('Show URIs')}</label>
-            <button type="button" onClick={toggleDisplayUriOptions} className={btnClass(displayUriOptions)}>
-              {gettext('Options')}
-            </button>
-          </div>
         </div>
-
-        <div className="card-body border-top pt-0">
-          {
-            optionset.elements.map((option, index) => (
-              <Option key={index} option={option} display="nested" filter="optionset" indent={1} />
-            ))
-          }
+        <div className="input-group input-group-sm row-gap-1">
+          <label className="input-group-text">{gettext('Show URIs')}</label>
+          <button type="button" onClick={toggleDisplayUriOptions} className={btnClass(displayUriOptions)}>
+            {gettext('Options')}
+          </button>
         </div>
       </div>
-    </>
+
+      <div className="card-body border-top pt-0">
+        {
+          optionset.elements.map((option, index) => (
+            <Option key={index} option={option} display="nested" filter="optionset" indent={1} />
+          ))
+        }
+      </div>
+    </div>
   )
 }
 

@@ -39,6 +39,12 @@
         word-break: break-word;
     }
 
+    .card-nested > .card-header .element-button {
+        // the back button in the header of the nested views should not increase the height of the first line,
+        // the button has the same line height as the text, so only its padding and border need to be compensated
+        margin-block: calc(-1 * (var(--bs-btn-padding-y) + var(--bs-btn-border-width)));
+    }
+
     .modal-body {
         > p:last-child {
             margin-bottom: 0;
@@ -88,12 +94,9 @@
     }
     .drop-in {
         &.over .card {
-            border: 2px solid var(--rdmo-link-color);
-
-            .card-header {
-                // adjust for the thicker border
-                padding: calc(var(--bs-card-cap-padding-y) - 1px) calc(var(--bs-card-cap-padding-x) - 1px);
-            }
+            // the box-shadow adds a second pixel to the border, without changing the size of the card
+            border-color: var(--rdmo-link-color);
+            box-shadow: 0 0 0 1px var(--rdmo-link-color);
         }
     }
 }
