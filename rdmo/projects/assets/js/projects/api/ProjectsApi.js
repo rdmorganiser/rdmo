@@ -1,7 +1,5 @@
-import Cookies from 'js-cookie'
-
 import { encodeParams } from 'rdmo/core/assets/js/utils/api'
-import { baseUrl } from 'rdmo/core/assets/js/utils/meta'
+import { baseUrl, csrfHeaderName, csrfToken } from 'rdmo/core/assets/js/utils/meta'
 
 import BaseApi from 'rdmo/core/assets/js/api/BaseApi'
 
@@ -44,7 +42,7 @@ class ProjectsApi extends BaseApi {
     return fetch(baseUrl + url, {
       method: 'POST',
       headers: {
-        'X-CSRFToken': Cookies.get('csrftoken'),
+        [csrfHeaderName]: csrfToken,
       },
       body: formData
     }).catch(error => {

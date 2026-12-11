@@ -49,7 +49,9 @@ def test_api_user(db, client, username, password):
     assert response.status_code == 200
 
 
-def test_i18n_switcher(db, client):
+def test_i18n_switcher(db, client, settings):
+    settings.LANGUAGE_COOKIE_SECURE = True
+
     # get the url to switch to german
     url = reverse('i18n_switcher', args=['de'])
 
@@ -57,6 +59,7 @@ def test_i18n_switcher(db, client):
     response = client.get(url, HTTP_REFERER='http://testserver/')
     assert response.status_code == 302
     assert 'de' in response['Content-Language']
+    assert response.cookies[settings.LANGUAGE_COOKIE_NAME]['secure']
 
     # get the url to switch to english
     url = reverse('i18n_switcher', args=['en'])
