@@ -1,6 +1,5 @@
 import React from 'react'
 import { useDispatch, useSelector } from 'react-redux'
-import classNames from 'classnames'
 import { isEmpty } from 'lodash'
 
 import { useConfig, useConfigToggle } from 'rdmo/core/assets/js/hooks'
@@ -9,6 +8,7 @@ import { createElement } from '../../actions/elementActions'
 import { getUriPrefixes } from '../../utils/filter'
 
 import { BackButton, NewButton } from '../common/Buttons'
+import Dropdown from '../common/Dropdown'
 import { FilterSite, FilterString, FilterUriPrefix} from '../common/Filter'
 import Catalog from '../element/Catalog'
 
@@ -28,8 +28,6 @@ const Catalogs = () => {
 
 
   const createCatalog = () => dispatch(createElement('catalogs'))
-
-  const btnClass = (value) => classNames('btn border', value ? 'btn-light' : '')
 
   return (
     <div className="card card-tile">
@@ -73,12 +71,13 @@ const Catalogs = () => {
               }
             </div>
           </div>
-          <div className="input-group input-group-sm row-gap-1">
-            <label className="input-group-text">{gettext('Show URIs')}</label>
-            <button type="button" onClick={toggleDisplayUriCatalogs} className={btnClass(displayUriCatalogs)}>
-              {gettext('Catalogs')}
-            </button>
-          </div>
+          <Dropdown
+            label={gettext('Show URIs')} autoClose="outside"
+            items={
+              [
+                { label: gettext('Catalogs'), active: displayUriCatalogs, onClick: toggleDisplayUriCatalogs }
+              ]
+            } />
         </div>
       </div>
 

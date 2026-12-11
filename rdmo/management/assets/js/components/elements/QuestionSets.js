@@ -1,6 +1,5 @@
 import React from 'react'
 import { useDispatch, useSelector } from 'react-redux'
-import classNames from 'classnames'
 import { isEmpty } from 'lodash'
 
 import { useConfig, useConfigToggle } from 'rdmo/core/assets/js/hooks'
@@ -9,6 +8,7 @@ import { createElement } from '../../actions/elementActions'
 import { getUriPrefixes } from '../../utils/filter'
 
 import { BackButton, NewButton } from '../common/Buttons'
+import Dropdown from '../common/Dropdown'
 import { FilterSite, FilterString, FilterUriPrefix } from '../common/Filter'
 import QuestionSet from '../element/QuestionSet'
 
@@ -29,8 +29,6 @@ const QuestionSets = () => {
 
 
   const createQuestionSet = () => dispatch(createElement('questionsets'))
-
-  const btnClass = (value) => classNames('btn border', value ? 'btn-light' : '')
 
   return (
     <div className="card card-tile">
@@ -67,18 +65,18 @@ const QuestionSets = () => {
               }
             </div>
           </div>
-          <div className="input-group input-group-sm row-gap-1">
-            <label className="input-group-text">{gettext('Show URIs')}</label>
-            <button type="button" onClick={toggleDisplayUriQuestionSets} className={btnClass(displayUriQuestionSets)}>
-              {gettext('Question sets')}
-            </button>
-            <button type="button" onClick={toggleDisplayUriAttributes} className={btnClass(displayUriAttributes)}>
-              {gettext('Attributes')}
-            </button>
-            <button type="button" onClick={toggleDisplayUriConditions} className={btnClass(displayUriConditions)}>
-              {gettext('Conditions')}
-            </button>
-          </div>
+          <Dropdown
+            label={gettext('Show URIs')} autoClose="outside"
+            items={
+              [
+                {
+                  label: gettext('Question sets'), active: displayUriQuestionSets,
+                  onClick: toggleDisplayUriQuestionSets
+                },
+                { label: gettext('Attributes'), active: displayUriAttributes, onClick: toggleDisplayUriAttributes },
+                { label: gettext('Conditions'), active: displayUriConditions, onClick: toggleDisplayUriConditions }
+              ]
+            } />
         </div>
       </div>
 
