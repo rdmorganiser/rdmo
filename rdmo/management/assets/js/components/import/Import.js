@@ -1,5 +1,6 @@
 import React from 'react'
 import { useSelector } from 'react-redux'
+import { isEmpty } from 'lodash'
 
 import { useConfig } from 'rdmo/core/assets/js/hooks'
 
@@ -34,12 +35,11 @@ const Import = () => {
   const filteredElements = filterElements(elements, selectFilterChanged, selectedUriPrefix, searchString)
 
   return (
-    <div className="card">
+    <div className="card card-tile">
       <div className="card-header">
-        <div className="d-flex align-items-center gap-2">
-          <strong>{gettext('Import from')}</strong>
-          <div className="flex-grow-1">
-            <code className="code-import">{file.name}</code>
+        <div className="card-header-import d-flex flex-column flex-sm-row align-items-sm-center gap-2">
+          <div className="flex-grow-1 text-center text-sm-start">
+            <strong>{gettext('Import from')}</strong> <code className="code-import">{file.name}</code>
           </div>
 
           <ImportInfo
@@ -55,17 +55,21 @@ const Import = () => {
         <WarningsAggregated elements={importWarnings} />
         <ErrorsAggregated elements={importErrors} />
       </div>
-      <ul className="list-group list-group-flush">
-        {
-          filteredElements.map((element, index) => {
-            if (success) {
-              return <ImportSuccessElement key={index} element={element} />
-            } else {
-              return <ImportElement key={index} element={element} />
+      {
+        !isEmpty(filteredElements) && (
+          <ul className="list-group list-group-flush border-top">
+            {
+              filteredElements.map((element, index) => {
+                if (success) {
+                  return <ImportSuccessElement key={index} element={element} />
+                } else {
+                  return <ImportElement key={index} element={element} />
+                }
+              })
             }
-          })
-        }
-      </ul>
+          </ul>
+        )
+      }
     </div>
   )
 }
