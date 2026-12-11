@@ -14,6 +14,7 @@ const QuestionContact = ({ question, values }) => {
   return settings.project_contact && (
     <LinkButton
       type="button"
+      className="flex-shrink-0"
       title={gettext('Contact support')}
       aria-label={gettext('Contact support')}
       onClick={() => dispatch(fetchContact({ question, values }))}

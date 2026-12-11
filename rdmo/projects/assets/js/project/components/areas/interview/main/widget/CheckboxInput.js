@@ -84,7 +84,7 @@ const CheckboxInput = ({
 
   return (
     <div ref={ref} className={classnames}>
-      <div className="d-flex align-items-top gap-2">
+      <div className="d-flex align-items-start gap-2">
         <div className="form-check">
           <input
             id={id}

@@ -7,7 +7,7 @@ import Html from 'rdmo/core/assets/js/components/Html'
 import { getQuestionTextId } from '../../../../../utils/question'
 
 const QuestionText = ({ question, currentSet }) => {
-  const classnames = classNames('mb-0', {
+  const classnames = classNames('mb-0 text-break', {
     'text-muted': question.is_optional
   })
 

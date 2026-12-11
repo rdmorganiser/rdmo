@@ -236,6 +236,12 @@
             height: 2rem;
             bottom: 0;
         }
+
+        .unit {
+            // in a textarea widget, the unit is aligned with the first line of the textarea
+            align-items: start;
+            padding-top: calc(0.3125rem + var(--bs-border-width));
+        }
     }
 
     &.radio-input,
@@ -255,6 +261,12 @@
 
             .form-check-label {
                 font-weight: normal;
+            }
+
+            // next to an additional input, the label only breaks if it needs more than half of the space
+            &:has(+ .form-control) {
+                flex-shrink: 0;
+                max-width: 50%;
             }
         }
 
