@@ -5,7 +5,7 @@ import { isEmpty } from 'lodash'
 import * as configActions from 'rdmo/core/assets/js/actions/configActions'
 import { Modal } from 'rdmo/core/assets/js/components'
 import { LinkButton } from 'rdmo/core/assets/js/components'
-import { useConfig, useConfigToggle, useModal, usePageTitle, useScrollToTop } from 'rdmo/core/assets/js/hooks'
+import { useConfig, useConfigToggle, useHtmlTitle, useModal, useScrollToTop } from 'rdmo/core/assets/js/hooks'
 import { formatDateTime } from 'rdmo/core/assets/js/utils/date'
 import { baseUrl } from 'rdmo/core/assets/js/utils/meta'
 
@@ -55,7 +55,7 @@ const Main = () => {
 
   const headline = myProjects ? gettext('My projects') : gettext('All projects')
 
-  usePageTitle(headline)
+  useHtmlTitle(headline)
 
   if (importKey) return <Import />
   if (imports) return <Imports />
