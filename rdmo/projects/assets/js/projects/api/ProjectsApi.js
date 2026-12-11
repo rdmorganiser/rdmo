@@ -1,5 +1,5 @@
-import { csrfToken, encodeParams } from 'rdmo/core/assets/js/utils/api'
-import { baseUrl, csrfHeaderName } from 'rdmo/core/assets/js/utils/meta'
+import { encodeParams } from 'rdmo/core/assets/js/utils/api'
+import { baseUrl, csrfHeaderName, csrfToken } from 'rdmo/core/assets/js/utils/meta'
 
 import BaseApi from 'rdmo/core/assets/js/api/BaseApi'
 
@@ -42,7 +42,7 @@ class ProjectsApi extends BaseApi {
     return fetch(baseUrl + url, {
       method: 'POST',
       headers: {
-        [csrfHeaderName]: csrfToken(),
+        [csrfHeaderName]: csrfToken,
       },
       body: formData
     }).catch(error => {
