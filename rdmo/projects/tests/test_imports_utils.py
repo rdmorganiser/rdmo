@@ -17,8 +17,10 @@ from rdmo.projects.imports.utils import (
     file_has_changed,
     get_label,
     get_project_changes,
+    get_question_label,
     get_set_id,
     get_set_name,
+    get_set_prefix,
     get_snapshot_changes,
     handle_import,
     handle_upload,
@@ -40,6 +42,41 @@ media_file = Path(__file__).parents[3] / 'testing' / 'media' / 'projects' / '1' 
 set_page = SimpleNamespace(attribute_id=1)
 set_question = SimpleNamespace(id=2)
 ids_by_set = {(1, 0): 'Dataset A', (1, 1): 'Dataset B'}
+
+
+@pytest.mark.parametrize('text,set_prefix', [
+    (None, ''),  # e.g. a missing node in the xml
+    ('', ''),
+    ('0', '0'),
+    ('0|1', '0|1'),
+    ('10|20|30', '10|20|30'),
+    ('0|0|0|0|0|0|0|0', '0|0|0|0|0|0|0|0'),  # 15 characters, within the max_length of 16
+])
+def test_get_set_prefix(text, set_prefix):
+    assert get_set_prefix(text) == set_prefix
+
+
+@pytest.mark.parametrize('text', [
+    'a',
+    'a|1',
+    '0|',
+    '|0',
+    '0||1',
+    ' 1',
+    '1 ',
+    '-1',
+    '1.0',
+    '１',  # a fullwidth digit, which int() would accept  # noqa: RUF001
+])
+def test_get_set_prefix_invalid(text):
+    with pytest.raises(ValueError, match='is not a valid set prefix'):
+        get_set_prefix(text)
+
+
+def test_get_set_prefix_too_long():
+    # 17 characters, longer than the max_length of 16
+    with pytest.raises(ValueError, match='is too long for a set prefix'):
+        get_set_prefix('0|0|0|0|0|0|0|0|0')
 
 
 @pytest.mark.parametrize('set_prefix,set_index,set_id', [
@@ -130,7 +167,7 @@ def test_get_label_question(is_collection, verbose_name, set_page, set_index, la
     question = SimpleNamespace(id=2, text='Question?', is_collection=is_collection, verbose_name=verbose_name)
     value = SimpleNamespace(attribute_id=3, set_prefix='', set_index=set_index, collection_index=1)
     pages_by_question = {question.id: set_page} if set_page else {}
-    assert get_label(value, {value.attribute_id: question}, pages_by_question, {}, ids_by_set) == label
+    assert get_label(value, {value.attribute_id: question}, {}, pages_by_question, {}, ids_by_set) == label
 
 
 def test_get_label_escape():
@@ -139,10 +176,44 @@ def test_get_label_escape():
     page = SimpleNamespace(attribute_id=1, verbose_name='dataset')
     value = SimpleNamespace(attribute_id=3, set_prefix='', set_index=0, collection_index=0)
     set_ids = {(1, 0): '<script>alert(1)</script>'}
-    label = get_label(value, {value.attribute_id: question}, {question.id: page}, {}, set_ids)
+    label = get_label(value, {value.attribute_id: question}, {}, {question.id: page}, {}, set_ids)
     assert '<script>' not in label
     assert '<b>' not in label
     assert '&lt;script&gt;' in label
+
+
+def test_get_label_unnamed_question():
+    # the fallback for questions without a text is used with the position of the value as well
+    question = SimpleNamespace(id=2, text='', is_collection=True, verbose_name='keyword')
+    value = SimpleNamespace(attribute_id=3, set_prefix='', set_index=0, collection_index=1)
+    parents_by_question = {question.id: SimpleNamespace(title='General')}
+    label = get_label(value, {value.attribute_id: question}, parents_by_question, {}, {}, ids_by_set)
+    assert label == '<i>Unnamed question from General</i><span class="text-secondary">(Keyword: 2)</span>'
+
+
+@pytest.mark.parametrize('text,parent,label', [
+    ('Question?', None, 'Question?'),
+    ('Question?', SimpleNamespace(title='General'), 'Question?'),  # the parent is only used without a text
+    ('', SimpleNamespace(title='General'), '<i>Unnamed question from General</i>'),
+    ('', SimpleNamespace(title=''), '<i>Unnamed question</i>'),  # the parent has no title
+    ('', None, '<i>Unnamed question</i>'),  # no parent was found
+])
+def test_get_question_label(text, parent, label):
+    question = SimpleNamespace(id=2, text=text)
+    parents_by_question = {question.id: parent} if parent else {}
+    assert get_question_label(question, parents_by_question) == label
+
+
+def test_get_question_label_escape():
+    # the texts of the question and its parent are escaped
+    question = SimpleNamespace(id=2, text='<b>Question?</b>')
+    assert get_question_label(question, {}) == '&lt;b&gt;Question?&lt;/b&gt;'
+
+    question = SimpleNamespace(id=2, text='')
+    parents_by_question = {question.id: SimpleNamespace(title='<script>alert(1)</script>')}
+    label = get_question_label(question, parents_by_question)
+    assert '<script>' not in label
+    assert label == '<i>Unnamed question from &lt;script&gt;alert(1)&lt;/script&gt;</i>'
 
 
 @pytest.mark.parametrize('verbose_name,label', [
@@ -152,12 +223,12 @@ def test_get_label_escape():
 def test_get_label_set_id(verbose_name, label):
     page = SimpleNamespace(attribute_id=1, verbose_name=verbose_name)
     value = SimpleNamespace(attribute_id=1, set_prefix='', set_index=0)
-    assert get_label(value, {}, {}, {1: page}, ids_by_set) == label
+    assert get_label(value, {}, {}, {}, {1: page}, ids_by_set) == label
 
 
 def test_get_label_not_available():
     value = SimpleNamespace(attribute_id=3, set_prefix='', set_index=0)
-    label = get_label(value, {}, {}, {1: set_page}, ids_by_set)
+    label = get_label(value, {}, {}, {}, {1: set_page}, ids_by_set)
     assert 'bi-ban' in label
     assert 'Not available in this catalog.' in label
 
