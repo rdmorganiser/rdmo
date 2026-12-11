@@ -29,7 +29,7 @@ const ImportElement = ({ element }) => {
 
   return (
     <li className="list-group-item">
-      <div className="d-flex align-items-center gap-2">
+      <div className="d-flex align-items-baseline gap-2">
         <ImportSelectCheckbox element={element} toggleImport={toggleImport} updateShowField={updateShowField} />
 
         {

@@ -19,7 +19,7 @@ const ImportSuccessElement = ({ element }) => {
 
   return (
     <li className="list-group-item">
-      <div className="d-flex align-items-center gap-2">
+      <div className="d-flex align-items-baseline gap-2">
         <strong>{verboseNames[element.model]}</strong>
         <code className={codeClass[element.model]}>{element.uri}</code>
 
