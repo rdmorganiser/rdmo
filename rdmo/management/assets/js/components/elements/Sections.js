@@ -1,6 +1,5 @@
 import React from 'react'
 import { useDispatch, useSelector } from 'react-redux'
-import classNames from 'classnames'
 import { isEmpty } from 'lodash'
 
 import { useConfig, useConfigToggle } from 'rdmo/core/assets/js/hooks'
@@ -9,6 +8,7 @@ import { createElement } from '../../actions/elementActions'
 import { getUriPrefixes } from '../../utils/filter'
 
 import { BackButton, NewButton } from '../common/Buttons'
+import Dropdown from '../common/Dropdown'
 import { FilterSite, FilterString, FilterUriPrefix } from '../common/Filter'
 import Section from '../element/Section'
 
@@ -27,8 +27,6 @@ const Sections = () => {
 
 
   const createSection = () => dispatch(createElement('sections'))
-
-  const btnClass = (value) => classNames('btn border', value ? 'btn-light' : '')
 
   return (
     <div className="card card-tile">
@@ -65,12 +63,13 @@ const Sections = () => {
               }
             </div>
           </div>
-          <div className="input-group input-group-sm row-gap-1">
-            <label className="input-group-text">{gettext('Show URIs')}</label>
-            <button type="button" onClick={toggleDisplayUriSections} className={btnClass(displayUriSections)}>
-              {gettext('Sections')}
-            </button>
-          </div>
+          <Dropdown
+            label={gettext('Show URIs')} autoClose="outside"
+            items={
+              [
+                { label: gettext('Sections'), active: displayUriSections, onClick: toggleDisplayUriSections }
+              ]
+            } />
         </div>
       </div>
 

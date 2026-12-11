@@ -1,11 +1,11 @@
 import React from 'react'
 import PropTypes from 'prop-types'
-import classNames from 'classnames'
 
 import { useConfig, useConfigToggle } from 'rdmo/core/assets/js/hooks'
 
 import { getUriPrefixes } from '../../utils/filter'
 
+import Dropdown from '../common/Dropdown'
 import { FilterString, FilterUriPrefix } from '../common/Filter'
 import Option from '../element/Option'
 import OptionSet from '../element/OptionSet'
@@ -15,9 +15,6 @@ const NestedOptionSet = ({ optionset }) => {
   const [filterUriPrefix, setFilterUriPrefix] = useConfig('filter.optionset.uri_prefix', '')
 
   const [displayUriOptions, toggleDisplayUriOptions] = useConfigToggle('display.uri.options', true)
-
-
-  const btnClass = (value) => classNames('btn border', value ? 'btn-light' : '')
 
   return (
     <div className="card card-tile card-nested">
@@ -41,12 +38,13 @@ const NestedOptionSet = ({ optionset }) => {
               </div>
             </div>
           </div>
-          <div className="input-group input-group-sm row-gap-1">
-            <label className="input-group-text">{gettext('Show URIs')}</label>
-            <button type="button" onClick={toggleDisplayUriOptions} className={btnClass(displayUriOptions)}>
-              {gettext('Options')}
-            </button>
-          </div>
+          <Dropdown
+            label={gettext('Show URIs')} autoClose="outside"
+            items={
+              [
+                { label: gettext('Options'), active: displayUriOptions, onClick: toggleDisplayUriOptions }
+              ]
+            } />
         </div>
       </div>
 
