@@ -136,6 +136,7 @@ def get_value_type(text):
 
 def fetch_labels(project):
     questions_by_attribute = {}
+    parents_by_question = {}
     pages_by_question = {}
     pages_by_attribute = {}
 
@@ -146,6 +147,11 @@ def fetch_labels(project):
         for question in project.catalog.questions:
             if question.attribute_id is not None:
                 questions_by_attribute.setdefault(question.attribute_id, question)
+
+        for parent in [*project.catalog.pages, *project.catalog.questionsets]:
+            for element in parent.elements:
+                if isinstance(element, Question):
+                    parents_by_question.setdefault(element.id, parent)
 
         for page in project.catalog.pages:
             if page.is_collection:
@@ -165,13 +171,16 @@ def fetch_labels(project):
         }
 
         for value in values:
-            value._label = get_label(value, questions_by_attribute, pages_by_question, pages_by_attribute, ids_by_set)
+            value._label = get_label(
+                value, questions_by_attribute, parents_by_question, pages_by_question, pages_by_attribute, ids_by_set
+            )
 
 
-def get_label(value, questions_by_attribute, pages_by_question, pages_by_attribute, ids_by_set):
+def get_label(value, questions_by_attribute, parents_by_question, pages_by_question, pages_by_attribute, ids_by_set):
     question = questions_by_attribute.get(value.attribute_id)
 
     if question is not None:
+        question_label = get_question_label(question, parents_by_question)
         set_id = get_set_id(value, question, pages_by_question, ids_by_set)
         set_name = get_set_name(value, question, pages_by_question, pages_by_attribute)
         position = []
@@ -185,9 +194,9 @@ def get_label(value, questions_by_attribute, pages_by_question, pages_by_attribu
             position.append(f'{capfirst(question.verbose_name) or _("Item")}: {value.collection_index + 1}')
 
         if position:
-            return format_html('{}<span class="text-secondary">({})</span>', question.text, ', '.join(position))
+            return format_html('{}<span class="text-secondary">({})</span>', question_label, ', '.join(position))
         else:
-            return format_html('{}', question.text)
+            return question_label
 
     elif is_set_id(value, question, pages_by_attribute):
         set_name = get_set_name(value, question, pages_by_question, pages_by_attribute)
@@ -195,6 +204,18 @@ def get_label(value, questions_by_attribute, pages_by_question, pages_by_attribu
 
     else:
         return format_html('<i class="bi bi-ban"></i><i>{}</i>', _('Not available in this catalog.'))
+
+
+def get_question_label(question, parents_by_question):
+    if question.text:
+        return format_html('{}', question.text)
+
+    # questions without a text are named after their page or questionset, e.g. "Unnamed question from Dataset"
+    parent = parents_by_question.get(question.id)
+    if parent is not None and parent.title:
+        return format_html('<i>{}</i>', _('Unnamed question from %s') % parent.title)
+    else:
+        return format_html('<i>{}</i>', _('Unnamed question'))
 
 
 def is_set_id(value, question, pages_by_attribute):
