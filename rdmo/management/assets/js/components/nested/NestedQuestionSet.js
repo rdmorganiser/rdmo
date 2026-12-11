@@ -39,16 +39,18 @@ const NestedQuestionSet = ({ questionset }) => {
         </div>
 
         <div className="card-body">
-          <div className="row">
-            <div className="col-sm-8">
-              <FilterString
-                value={filterString} onChange={setFilterString}
-                label={gettext('Filter question sets')} />
-            </div>
-            <div className="col-sm-4">
-              <FilterUriPrefix
-                value={filterUriPrefix} onChange={setFilterUriPrefix}
-                options={getUriPrefixes(questionset.elements)} />
+          <div className="mb-lg-2">
+            <div className="row">
+              <div className="col-sm-8">
+                <FilterString
+                  value={filterString} onChange={setFilterString}
+                  label={gettext('Filter question sets')} />
+              </div>
+              <div className="col-sm-4">
+                <FilterUriPrefix
+                  value={filterUriPrefix} onChange={setFilterUriPrefix}
+                  options={getUriPrefixes(questionset.elements)} />
+              </div>
             </div>
           </div>
           <div className="input-group input-group-sm row-gap-1 mb-2">
