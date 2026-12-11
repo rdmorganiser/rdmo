@@ -24,9 +24,13 @@ def get_value_path(project, snapshot=None):
 
 
 def get_value_display(value, file_name, file):
-    # like Value.value_and_unit, but files are shown with their size, since the files are compared by their
-    # name and size (see imports.utils.file_has_changed), the order is the same as in Value.value (option, file,
-    # text)
+    # like Value.value_and_unit, but with the information which is compared in the import preview
+    # (see imports.utils.value_has_changed), the order is the same as in Value.value (option, file, text):
+    # - values with an option or a text are shown like in Value.value_and_unit
+    # - files are shown with their name and size, since the files are compared by their name and size
+    #   (see imports.utils.file_has_changed), e.g. "data.csv (1.2 KB)"
+    # - the external_id is appended in brackets, e.g. "Some label [ext-123]", unless it is already
+    #   part of the display, or shown on its own, e.g. "[ext-123]", if there is nothing else to show
     if value.option is None and file:
         file_size = get_file_size(file)
         if file_size is None:
@@ -34,9 +38,14 @@ def get_value_display(value, file_name, file):
         else:
             display = f'{file_name} ({filesizeformat(file_size)})'
 
-        return f'{display} {value.unit}' if value.unit else display
+        display = f'{display} {value.unit}' if value.unit else display
+    else:
+        display = str(value.value_and_unit)
 
-    return str(value.value_and_unit)
+    if value.external_id and value.external_id not in display:
+        display = f'{display} [{value.external_id}]' if display else f'[{value.external_id}]'
+
+    return display
 
 
 def render_attachments(request, project, data):

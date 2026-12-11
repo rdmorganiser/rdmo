@@ -5,6 +5,7 @@ from types import SimpleNamespace
 import pytest
 
 from django.core.files import File
+from django.template.defaultfilters import filesizeformat
 
 from rest_framework.exceptions import MethodNotAllowed
 
@@ -28,6 +29,7 @@ from rdmo.projects.imports.utils import (
 )
 from rdmo.projects.models import Project, Snapshot, Value
 from rdmo.projects.serializers.imports import ProjectSerializer
+from rdmo.projects.utils import get_value_display
 from rdmo.questions.models import Catalog
 
 # value 240 of project 1 contains the file test.txt (891 bytes), which is also in testing/xml/projects/file.xml
@@ -288,6 +290,61 @@ def test_value_has_changed_file(db, files):
     import_value = get_import_value('other.txt', media_file.read_bytes())
 
     assert value_has_changed(import_value, current_value)
+
+
+def get_import_value_display(value):
+    # like ProjectValueSerializer.get_value_display
+    return get_value_display(value, value._file_name or '', value._file)
+
+
+@pytest.mark.parametrize('text,unit,external_id,display', [
+    ('', '', '', ''),
+    ('Lorem ipsum', '', '', 'Lorem ipsum'),
+    ('42', 'm', '', '42 m'),
+    ('Lorem ipsum', '', 'ext-1', 'Lorem ipsum [ext-1]'),
+    ('42', 'm', 'ext-1', '42 m [ext-1]'),
+    ('', '', 'ext-1', '[ext-1]'),  # only the external_id
+    ('ext-1', '', 'ext-1', 'ext-1'),  # the external_id is already part of the text
+    ('Lorem ipsum (ext-1)', 'm', 'ext-1', 'Lorem ipsum (ext-1) m'),
+])
+def test_get_value_display_text(text, unit, external_id, display):
+    value = get_import_value(text=text, unit=unit, external_id=external_id, value_type='text')
+    assert get_import_value_display(value) == display
+
+
+@pytest.mark.parametrize('external_id,suffix', [
+    ('', ''),
+    ('ext-1', ' [ext-1]'),
+])
+def test_get_value_display_option(db, external_id, suffix):
+    option = Option.objects.first()
+    value = get_import_value(option=option, external_id=external_id, value_type='option')
+    assert get_import_value_display(value) == (option.view_text or option.text) + suffix
+
+
+@pytest.mark.parametrize('unit,external_id,suffix', [
+    ('', '', ''),
+    ('m', '', ' m'),
+    ('', 'ext-1', ' [ext-1]'),
+    ('m', 'ext-1', ' m [ext-1]'),
+])
+def test_get_value_display_file(unit, external_id, suffix):
+    # files are shown with their name and size
+    value = get_import_value('test.txt', b'content', unit=unit, external_id=external_id)
+    assert get_import_value_display(value) == f'test.txt ({filesizeformat(7)}){suffix}'
+
+
+def test_get_value_display_current_file(db, files):
+    current_value = Value.objects.get(id=value_id)
+    display = get_value_display(current_value, current_value.file_name, current_value.file)
+    assert display == f'test.txt ({filesizeformat(media_file.stat().st_size)})'
+
+
+def test_get_value_display_missing_current_file(db, settings, tmp_path):
+    # the current file is in the database, but not in the (empty) storage, only its name is shown
+    settings.MEDIA_ROOT = tmp_path
+    current_value = Value.objects.get(id=value_id)
+    assert get_value_display(current_value, current_value.file_name, current_value.file) == 'test.txt'
 
 
 @pytest.mark.parametrize('import_field,current_field,changed', [
