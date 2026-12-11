@@ -611,7 +611,11 @@ def save_value(import_value, project, snapshot=None):
 
         value = current_value
 
-    value.set_collection = import_value.set_collection
+    # the plugins might set None for set_collection, e.g. for older xml exports without this node,
+    # then the set_collection of the current value is kept
+    if import_value.set_collection is not None or current_value is None:
+        value.set_collection = import_value.set_collection
+
     value.text = import_value.text
     value.option = import_value.option
     value.external_id = import_value.external_id
