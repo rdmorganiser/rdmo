@@ -1,8 +1,8 @@
-import { clearRdmoLocalStorage } from './utils/store'
+import { clearLocalStorage } from './utils/store'
 
 if (document.currentScript?.id === 'rdmo-clear-storage') {
   try {
-    clearRdmoLocalStorage()
+    clearLocalStorage()
   } finally {
     const redirect = document.getElementById('logout-redirect')
     if (redirect) {
