@@ -9,3 +9,5 @@ export const siteId = Number(document.querySelector('meta[name="site_id"]').cont
 export const language = document.querySelector('meta[name="language"]').content
 
 export const csrfHeaderName = document.querySelector('meta[name="csrf-header-name"]').content
+
+export const csrfToken = document.querySelector('meta[name="csrf-token"]').content
