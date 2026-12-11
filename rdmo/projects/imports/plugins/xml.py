@@ -19,6 +19,7 @@ from ..utils import (
     fetch_labels,
     get_datetime,
     get_import_token,
+    get_set_prefix,
     get_value_type,
     save_project,
     validate_project,
@@ -160,10 +161,7 @@ class XMLImportMixin:
             return self.find_attribute(attribute_uri)
 
     def get_value_set_prefix(self, value_node):
-        try:
-            return value_node.find('set_prefix').text or ''
-        except AttributeError:
-            return ''
+        return get_set_prefix(value_node.findtext('set_prefix'))
 
     def get_value_set_index(self, value_node):
         return int(value_node.find('set_index').text)

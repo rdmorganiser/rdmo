@@ -1,4 +1,5 @@
 import hashlib
+import re
 from pathlib import Path
 
 from django.conf import settings
@@ -122,6 +123,19 @@ def get_datetime(text):
         value = make_aware(value)
 
     return value
+
+
+def get_set_prefix(text):
+    if not text:
+        return ''
+
+    if not re.fullmatch(r'[0-9]+(\|[0-9]+)*', text):
+        raise ValueError(f'"{text}" is not a valid set prefix.')
+
+    if len(text) > Value._meta.get_field('set_prefix').max_length:
+        raise ValueError(f'"{text}" is too long for a set prefix.')
+
+    return text
 
 
 def get_value_type(text):
