@@ -98,6 +98,7 @@ def shibboleth_logout(request):
     if settings.SHIBBOLETH_USERNAME_PATTERN is None \
             or re.search(settings.SHIBBOLETH_USERNAME_PATTERN, request.user.username):
         logout_url += f'?next={settings.SHIBBOLETH_LOGOUT_URL}'
+        return render(request, 'account/logout_redirect.html', {'logout_url': logout_url})
     return HttpResponseRedirect(logout_url, preserve_request=True)
 
 

@@ -51,8 +51,7 @@ MIDDLEWARE = [
     'django.contrib.messages.middleware.MessageMiddleware',
     'django.middleware.clickjacking.XFrameOptionsMiddleware',
     'django.contrib.sites.middleware.CurrentSiteMiddleware',
-    'rdmo.accounts.middleware.TermsAndConditionsRedirectMiddleware',
-    'rdmo.accounts.middleware.LogoutStorageMiddleware',
+    'rdmo.accounts.middleware.TermsAndConditionsRedirectMiddleware'
 ]
 
 ROOT_URLCONF = 'config.urls'

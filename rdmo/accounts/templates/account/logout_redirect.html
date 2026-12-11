@@ -1,6 +1,16 @@
 {% extends 'core/main.html' %}
 {% load i18n %}
+{% load static %}
+
+{% block js %}
+    {{ block.super }}
+    <script src="{% static 'core/js/shibboleth-logout.js' %}" defer></script>
+{% endblock %}
 
 {% block main %}
-    <a href="{{ redirect_url }}" id="logout-redirect">{% trans 'Continue' %}</a>
+    <p>{% trans 'Logging you out…' %}</p>
+    <form id="logout-form" method="post" action="{{ logout_url }}">
+        {% csrf_token %}
+        <button type="submit" class="btn btn-primary">{% trans 'Logout' %}</button>
+    </form>
 {% endblock %}
