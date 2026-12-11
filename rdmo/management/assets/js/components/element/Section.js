@@ -1,6 +1,7 @@
 import React from 'react'
 import PropTypes from 'prop-types'
 import { useDispatch } from 'react-redux'
+import classNames from 'classnames'
 import isEmpty from 'lodash/isEmpty'
 
 import { useConfig } from 'rdmo/core/assets/js/hooks'
@@ -53,7 +54,7 @@ const Section = ({
   const [displayUriSections] = useConfig('display.uri.sections', true)
 
   const elementNode = (
-    <div className="d-flex flex-column gap-1">
+    <div className={classNames('d-flex flex-column gap-1', { 'mb-1': backButton })}>
       <div className="d-flex flex-column flex-sm-row align-items-sm-center gap-1 gap-sm-2">
         <strong>{gettext('Section')}</strong>
         <div className="flex-grow-1">
