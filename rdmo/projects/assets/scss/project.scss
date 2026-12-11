@@ -251,25 +251,18 @@
             align-items: start;
         }
 
-        // the options are laid out in a grid, the buttons are placed top right next to the
-        // first option, so that it leaves space for the buttons
+        // the buttons are floated to the right, so that the text of the first option flows
+        // around them, while the help and the additional input below can use the full width
         .options {
-            display: grid;
-            grid-template-columns: minmax(0, 1fr) auto;
-
-            > * {
-                grid-column: 1 / -1;
-            }
+            display: flow-root;
 
             > .buttons {
-                grid-column: 2;
-                grid-row: 1;
+                float: right;
                 margin-left: 0.5rem;
             }
 
-            > .buttons + * {
-                grid-column: 1;
-                grid-row: 1;
+            > :not(.buttons) + :not(.buttons) {
+                margin-top: 0.5rem;
             }
         }
     }
@@ -283,6 +276,7 @@
 
             .form-check-label {
                 font-weight: normal;
+                display: inline;  // needed for the float layout in .options
             }
         }
 
