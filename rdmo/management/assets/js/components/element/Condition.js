@@ -27,7 +27,7 @@ const Condition = ({ condition, filter = false, filterEditors = false }) => {
 
   return showElement && (
     <li className="list-group-item">
-      <div className="d-flex flex-column gap-2">
+      <div className="d-flex flex-column gap-1">
         <div className="d-flex flex-column flex-sm-row align-items-sm-center gap-1 gap-sm-2">
           <strong>{gettext('Condition')}</strong>
           <CodeLink

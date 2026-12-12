@@ -5,6 +5,7 @@ import isUndefined from 'lodash/isUndefined'
 
 import { processElementDiffs } from '../utils/diff'
 import { buildPathForAttribute, buildUri } from '../utils/elements'
+import { isChanged } from '../utils/imports'
 
 import { actions as elementActions } from './elementsSlice'
 
@@ -67,7 +68,7 @@ const importsSlice = createSlice({
     },
     selectChangedElements(state, action) {
       state.elements.forEach(element => {
-        if (element.changed || element.created) {
+        if (isChanged(element)) {
           element.import = action.payload
         } else if (action.payload) {
           element.import = !action.payload
@@ -81,7 +82,7 @@ const importsSlice = createSlice({
     },
     showChangedElements(state, action) {
       state.elements.forEach(element => {
-        if (element.changed || element.created) {
+        if (isChanged(element)) {
           element.show = action.payload
         } else if (action.payload) {
           element.show = !action.payload
@@ -118,9 +119,6 @@ const importsSlice = createSlice({
           }
         })
       })
-    },
-    resetElements(state) {
-      state.elements = []
     }
   },
   extraReducers: builder => {

@@ -32,7 +32,7 @@ const Option = ({ option, display = 'list', indent = 0, filter = false, filterEd
   const [displayUriOptions] = useConfig('display.uri.options', true)
 
   const elementNode = (
-    <div className="d-flex flex-column gap-2">
+    <div className="d-flex flex-column gap-1">
       <div className="d-flex flex-column flex-sm-row align-items-sm-center gap-1 gap-sm-2">
         <strong>{gettext('Option')}</strong>
         <div className="flex-grow-1">

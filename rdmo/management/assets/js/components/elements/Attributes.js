@@ -26,36 +26,38 @@ const Attributes = () => {
 
   return (
     <div className="card card-tile">
-      <div className="card-header">
-        <div className="d-flex flex-column flex-sm-row align-items-sm-center gap-2">
-          <strong className="flex-grow-1 text-center text-sm-start">{gettext('Attributes')}</strong>
-          <BackButton />
-          <NewButton onClick={createAttribute} />
+      <div className="card-sticky">
+        <div className="card-header">
+          <div className="d-flex flex-column flex-sm-row align-items-sm-center gap-2">
+            <strong className="flex-grow-1 text-center text-sm-start">{gettext('Attributes')}</strong>
+            <BackButton />
+            <NewButton onClick={createAttribute} />
+          </div>
         </div>
-      </div>
 
-      <div className="card-body pb-0">
-        <div className="mb-lg-2">
-          <div className="row">
-            <div className={settings.multisite ? 'col-sm-6' : 'col-sm-8'}>
-              <FilterString
-                value={filterString} onChange={setFilterString}
-                label={gettext('Filter attributes')} />
+        <div className="card-body pb-0">
+          <div className="mb-lg-2">
+            <div className="row">
+              <div className={settings.multisite ? 'col-sm-6' : 'col-sm-8'}>
+                <FilterString
+                  value={filterString} onChange={setFilterString}
+                  label={gettext('Filter attributes')} />
+              </div>
+              <div className="col-sm-4">
+                <FilterUriPrefix
+                  value={filterUriPrefix} onChange={setFilterUriPrefix}
+                  options={getUriPrefixes(attributes)} />
+              </div>
+              {
+                settings.multisite && (
+                  <div className="col-sm-2">
+                    <FilterSite
+                      value={filterEditor} onChange={setFilterEditor}
+                      options={sites} label={gettext('Filter editors')} allLabel={gettext('All editors')} />
+                  </div>
+                )
+              }
             </div>
-            <div className="col-sm-4">
-              <FilterUriPrefix
-                value={filterUriPrefix} onChange={setFilterUriPrefix}
-                options={getUriPrefixes(attributes)} />
-            </div>
-            {
-              settings.multisite && (
-                <div className="col-sm-2">
-                  <FilterSite
-                    value={filterEditor} onChange={setFilterEditor}
-                    options={sites} label={gettext('Filter editors')} allLabel={gettext('All editors')} />
-                </div>
-              )
-            }
           </div>
         </div>
       </div>

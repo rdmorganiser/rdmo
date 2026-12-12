@@ -1,7 +1,8 @@
 import React from 'react'
 import PropTypes from 'prop-types'
-import ReactDiffViewer from 'react-diff-viewer-continued'
 import isEmpty from 'lodash/isEmpty'
+
+import DiffViewer from 'rdmo/core/assets/js/components/DiffViewer'
 
 import Errors from './Errors'
 import Warnings from './Warnings'
@@ -15,67 +16,12 @@ const FieldRowDiffs = ({ element, field }) => {
   const oldVal = fieldDiffData.oldValue ?? ''
   const changed = fieldDiffData.changed ?? false
   const compareMethod = fieldDiffData.compareMethod
-  const splitView = false
-  const hideLineNumbers = true
   const warnings = fieldDiffData.warnings ?? {}
   const errors = fieldDiffData.errors ?? []
 
-  const newStyles = {
-    variables: {
-      light: {
-        diffViewerBackground: '#fff',
-        addedBackground: '#eafaf0',
-        removedBackground: '#fff0f2',
-        changedBackground: '#fff',
-        gutterBackground: '#fff',
-        wordAddedBackground: '#a7e8b8',
-        wordRemovedBackground: '#f5b5bf',
-      },
-    },
-    diffContainer: {
-      minWidth: '100%',
-      maxWidth: '100%',
-      width: '100%',
-    },
-    marker: {
-      width: '28px',
-      minWidth: '28px',
-      paddingLeft: 8,
-      paddingRight: 4,
-      textAlign: 'left',
-      overflow: 'visible',
-      pre: {
-        backgroundColor: 'transparent',
-        border: 'none',
-        boxShadow: 'none',
-        lineHeight: '1.6em',
-        overflow: 'visible',
-        padding: 0,
-      },
-    },
-    contentText: {
-      backgroundColor: '#fff !important',
-      border: '1px solid #ccc',
-      borderRadius: 4,
-      display: 'block',
-      lineHeight: '1.6em',
-      overflowWrap: 'anywhere',
-      padding: '5px 10px',
-      wordBreak: 'break-word',
-    },
-  }
-
   return (changed && (
-    <div className="field-diff mt-1">
-      <ReactDiffViewer
-        styles={newStyles}
-        oldValue={oldVal}
-        newValue={newVal}
-        compareMethod={compareMethod}
-        splitView={splitView}
-        hideSummary={true}
-        hideLineNumbers={hideLineNumbers}
-      />
+    <div>
+      <DiffViewer oldValue={oldVal} newValue={newVal} compareMethod={compareMethod} />
       {
         !isEmpty(warnings) && (
           <>
