@@ -39,10 +39,10 @@ const IssueModal = ({
     >
       <div className="d-flex flex-column gap-3">
         <div className="row">
-          <div className="col-8">
+          <div className="col-lg-8 mb-3 mb-lg-0">
             {issue.task.text}
           </div>
-          <div className="col-4">
+          <div className="col-lg-4">
             <div className="d-flex flex-column gap-3">
               <Select
                 isDisabled={!canChangeIssue}
@@ -55,13 +55,15 @@ const IssueModal = ({
                 issue.dates?.length > 0 && (
                   <div>
                     <div className="fw-bold font-sm mb-1">{gettext('Dates')}</div>
-                    {
-                      issue.dates.map((date, index) => (
-                        <div key={index} className="mb-2">
-                          <IssueDate date={date} />
-                        </div>
-                      ))
-                    }
+                    <div className="d-flex flex-column gap-1">
+                      {
+                        issue.dates.map((date, index) => (
+                          <div key={index}>
+                            <IssueDate date={date} />
+                          </div>
+                        ))
+                      }
+                    </div>
                   </div>
                 )
               }
@@ -71,7 +73,7 @@ const IssueModal = ({
         {
           issue.resources?.length > 0 && (
             <div>
-              <div className="fw-bold">{gettext('External resources for this task')}</div>
+              <div className="fw-bold mb-1">{gettext('External resources for this task')}</div>
               <ul className="mb-0">
                 {
                   issue.resources.map((resource) => (
@@ -87,13 +89,13 @@ const IssueModal = ({
         {
           issue.questions?.length > 0 && (
             <div>
-              <div className="fw-bold mb-1">
+              <div className="fw-bold mb-0">
                 {gettext('Why is this task shown?')}
               </div>
               <div className="help-text mb-2">
                 {gettext('This task is shown based on your answers to the following questions.')}
               </div>
-              <ul className="d-flex flex-column gap-2 mb-0 list-unstyled">
+              <ul className="d-flex flex-column gap-2 mb-0">
                 {
                   issue.questions.map((question) => (
                     <li key={question.id}>
@@ -102,7 +104,12 @@ const IssueModal = ({
                           <div key={page.id} className="d-flex justify-content-between gap-2">
                             <strong key={page.id}>{question.text}</strong>
                             <LocationLink
-                              title={gettext('Show question in interview')}
+                              title={
+                                interpolate(
+                                  gettext('Go to question "%s" on page "%s" in the interview'),
+                                  [question.text, page.title]
+                                )
+                              }
                               location={{ area: 'interview', pageId: page.id }}
                             >
                               <i className="bi bi-clipboard-check"></i>
