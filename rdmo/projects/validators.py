@@ -26,6 +26,8 @@ from rdmo.core.validators import InstanceValidator
 from rdmo.questions.constants import WIDGET_TYPE_RANGE
 from rdmo.questions.models import Question
 
+from .utils import get_project_fields
+
 
 class ProjectParentValidator(InstanceValidator):
 
@@ -37,6 +39,35 @@ class ProjectParentValidator(InstanceValidator):
             self.raise_validation_error({
                 'parent': [_('A project may not be moved to be a child of itself or one of its descendants.')]
             }, serializer)
+
+
+class ProjectFieldsValidator:
+
+    def __call__(self, data):
+        errors = {}
+        for field, question in get_project_fields().items():
+            field_data = data.get(field)
+            if field_data is None:
+                continue
+
+            # the option needs to belong to an optionset of the question
+            option = field_data.get('option')
+            if option is not None and not any(
+                option == optionset_option.option_id
+                for optionset in question.optionsets.all()
+                for optionset_option in optionset.optionset_options.all()
+            ):
+                errors[field] = {'option': [_('This option is not available for this question.')]}
+                continue
+
+            # the text needs to match the value_type of the question
+            try:
+                ValueTypeValidator().validate(field_data.get('text'), question.value_type)
+            except ValidationError as e:
+                errors[field] = {'text': e.messages}
+
+        if errors:
+            raise serializers.ValidationError(errors)
 
 
 class ValueConflictValidator:

@@ -3,8 +3,8 @@ from collections import defaultdict
 from django.conf import settings
 from django.contrib.sites.shortcuts import get_current_site
 from django.db import transaction
-from django.db.models import Case, F, IntegerField, OuterRef, Prefetch, Q, Subquery, When
-from django.db.models.functions import Coalesce, Greatest
+from django.db.models import Case, F, IntegerField, JSONField, OuterRef, Prefetch, Q, Subquery, When
+from django.db.models.functions import Coalesce, Greatest, JSONObject
 from django.http import Http404, HttpResponseRedirect
 from django.template import TemplateSyntaxError
 from django.template.loader import render_to_string
@@ -117,7 +117,7 @@ from .serializers.v1 import (
     ValueSerializer,
 )
 from .serializers.v1.overview import CatalogSerializer, ProjectOverviewSerializer
-from .serializers.v1.page import PageSerializer
+from .serializers.v1.page import PageSerializer, QuestionSerializer
 from .signals import value_created, value_deleted, value_updated
 from .sync import filter_tasks_or_views_for_project
 from .utils import (
@@ -128,8 +128,10 @@ from .utils import (
     compute_value_maps,
     get_contact_message,
     get_issue_send_content,
+    get_project_fields,
     get_value_path,
     render_attachments,
+    save_project_fields,
     send_contact_message,
     send_invite_email,
 )
@@ -242,29 +244,37 @@ class ProjectViewSet(ModelViewSet):
 
         # prepare extra subqueries for project fields
         extra_subqueries = {}
-        if settings.PROJECT_FIELDS and self.action in ('list', 'user', 'retrieve'):
-            # map the question uris to their attributes, missing questions (or questions
-            # without an attribute) are skipped silently, since they might not be imported yet
-            attributes_by_question = {
-                question.uri: question.attribute_id
-                for question in Question.objects.filter(
-                    uri__in=settings.PROJECT_FIELDS.values(),
-                    attribute__isnull=False
-                )
-            }
+        if settings.PROJECT_FIELDS and self.action in (
+            'list',
+            'user',
+            'retrieve',
+            'create',
+            'update',
+            'partial_update',
+            'copy',
+        ):
             extra_subqueries.update({
                 field: Subquery(
                     Value.objects.filter(
                         project=OuterRef('pk'),
                         snapshot=None,
-                        attribute_id=attributes_by_question[question_uri],
+                        attribute_id=question.attribute_id,
                         set_prefix='',
                         set_index=0,
                         collection_index=0
-                    ).values('text')[:1]
+                    ).annotate(
+                        field=JSONObject(
+                            id='id',
+                            text='text',
+                            option='option_id',
+                            external_id='external_id',
+                            unit='unit',
+                            value_type='value_type'
+                        )
+                    ).values('field')[:1],
+                    output_field=JSONField()
                 )
-                for field, question_uri in settings.PROJECT_FIELDS.items()
-                if question_uri in attributes_by_question
+                for field, question in get_project_fields().items()
             })
 
         # annotate the queryset with the subqueries
@@ -331,6 +341,12 @@ class ProjectViewSet(ModelViewSet):
         site = get_current_site(self.request)
         owners = [self.request.user]
         project_copy = copy_project(instance, site, owners)
+
+        # store the values for the project fields in the copy
+        save_project_fields(project_copy, serializer.validated_data)
+
+        # re-fetch the project to get all the fields from the subqueries
+        project_copy = self.get_queryset().get(pk=project_copy.pk)
 
         serializer = self.get_serializer(project_copy)
         headers = self.get_success_headers(serializer.data)
@@ -1002,6 +1018,16 @@ class ProjectViewSet(ModelViewSet):
             }
             for key, plugin in get_plugins('PROJECT_ISSUE_PROVIDERS').items()
         })
+
+    @action(detail=False, permission_classes=(IsAuthenticated, ))
+    def fields(self, request):
+        return Response([
+            {
+                'key': field,
+                'question': QuestionSerializer(question, context={'request': request}).data
+            }
+            for field, question in get_project_fields().items()
+        ])
 
     def create(self, request, *args, **kwargs):
         response = super().create(request, *args, **kwargs)

@@ -339,3 +339,58 @@ def send_contact_message(request, subject, message):
     send_mail(subject, message,
               to=settings.PROJECT_CONTACT_RECIPIENTS,
               cc=[request.user.email], reply_to=[request.user.email])
+
+
+def get_project_fields():
+    from rdmo.questions.models import Question
+
+    if not settings.PROJECT_FIELDS:
+        return {}
+
+    questions_by_uri = {
+        question.uri: question
+        for question in Question.objects.filter(
+            uri__in=settings.PROJECT_FIELDS.values(),
+            attribute__isnull=False
+        ).select_related('attribute').prefetch_related(
+            'conditions',
+            'optionsets__optionset_options__option',
+            'optionsets__conditions'
+        )
+    }
+
+    return {
+        field: questions_by_uri[question_uri]
+        for field, question_uri in settings.PROJECT_FIELDS.items()
+        if question_uri in questions_by_uri
+    }
+
+
+def save_project_fields(project, data):
+    from .models import Value
+
+    for field, question in get_project_fields().items():
+        if field not in data:
+            continue
+
+        values = Value.objects.filter(
+            project=project,
+            snapshot=None,
+            attribute=question.attribute,
+            set_prefix='',
+            set_index=0,
+            collection_index=0
+        )
+
+        field_data = data[field]
+        if field_data is None:
+            values.delete()
+            continue
+
+        value = values.first() or Value(project=project, attribute=question.attribute)
+        value.text = field_data.get('text') or ''
+        value.option_id = field_data.get('option')
+        value.external_id = field_data.get('external_id') or ''
+        value.unit = field_data.get('unit') or ''
+        value.value_type = question.value_type
+        value.save()
