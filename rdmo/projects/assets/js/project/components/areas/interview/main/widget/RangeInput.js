@@ -4,12 +4,16 @@ import classNames from 'classnames'
 import { useDebouncedCallback } from 'use-debounce'
 import { isNil, toString } from 'lodash'
 
+import { debounceDelayShort } from 'rdmo/core/assets/js/utils/constants'
+
 import { getQuestionHelpId, getQuestionTextId } from '../../../../../utils/question'
 import { isDefaultValue } from '../../../../../utils/value'
 
 import Unit from './common/Unit'
 
-const RangeInput = ({ question, value, currentSet, buttons, disabled, onChange }) => {
+const RangeInput = ({
+  question, value, currentSet, buttons, disabled, onChange, debounce = true
+}) => {
   const ref = useRef(null)
   const sliderRef = useRef(null)
 
@@ -72,7 +76,7 @@ const RangeInput = ({ question, value, currentSet, buttons, disabled, onChange }
     }
 
     onChange(value, { text: savedText, unit: question.unit, value_type: question.value_type })
-  }, 500)
+  }, debounce ? debounceDelayShort : 0)
 
   const classnames = classNames('project-interview-input range-input', {
     'default': isDefaultValue(question, value)
@@ -142,6 +146,7 @@ RangeInput.propTypes = {
   buttons: PropTypes.node,
   disabled: PropTypes.bool.isRequired,
   onChange: PropTypes.func.isRequired,
+  debounce: PropTypes.bool,
 }
 
 export default RangeInput

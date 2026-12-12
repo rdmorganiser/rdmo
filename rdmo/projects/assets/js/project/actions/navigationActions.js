@@ -5,6 +5,7 @@ import * as sitesActions from 'rdmo/core/assets/js/actions/sitesActions'
 import { selectConfig } from 'rdmo/core/assets/js/reducers/configSlice'
 import { decodeParams } from 'rdmo/core/assets/js/utils/api'
 
+import * as projectFieldsActions from '../../common/actions/projectFieldsActions'
 import * as rolesActions from '../../common/actions/rolesActions'
 import { selectPermissions } from '../../common/selectors/permissions'
 
@@ -71,6 +72,7 @@ export function navigateDashboard(location, back = null) {
         case 'information':
           dispatch(fetchProjectHierarchy())
           dispatch(fetchCatalogs())
+          dispatch(projectFieldsActions.fetchProjectFields())
           if (permissions.can_view_visibility) {
             if (state.settings.multisite && permissions.can_view_site) {
               dispatch(sitesActions.fetchSites()).catch(() => {})

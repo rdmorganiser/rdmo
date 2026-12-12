@@ -1,11 +1,12 @@
-import React, { useEffect, useMemo, useState } from 'react'
+import React, { useEffect, useMemo, useRef, useState } from 'react'
 import PropTypes from 'prop-types'
 import { useDispatch, useSelector } from 'react-redux'
 import AsyncSelect from 'react-select/async'
 import { useDebouncedCallback } from 'use-debounce'
-import { isNil } from 'lodash'
+import { isNil, omit } from 'lodash'
 
 import { Tooltip } from 'rdmo/core/assets/js/components'
+import { debounceDelayLong, debounceDelayShort } from 'rdmo/core/assets/js/utils/constants'
 
 import Input from 'rdmo/core/assets/js/components/forms/Input'
 import Select from 'rdmo/core/assets/js/components/forms/Select'
@@ -13,11 +14,15 @@ import Textarea from 'rdmo/core/assets/js/components/forms/Textarea'
 import Html from 'rdmo/core/assets/js/components/Html'
 import Template from 'rdmo/core/assets/js/components/Template'
 
+import { createFieldValue, flattenFieldErrors } from '../../../../common/utils/projectFields'
 import { copyProject, createProject } from '../../../../projects/actions/projectsActions'
 import { updateProject } from '../../../actions/projectActions'
 import { useFieldErrors } from '../../../hooks'
 
 import ProjectApi from '../../../api/ProjectApi'
+import ValueFactory from '../../../factories/ValueFactory'
+
+import ProjectField from './ProjectField'
 
 const ProjectForm = ({
   catalogs: catalogsProp = null,
@@ -34,6 +39,7 @@ const ProjectForm = ({
   const errors = useFieldErrors(backendErrors)
   const selectCatalog = useSelector((state) => state.settings?.project_select_catalog)
   const storeData = useSelector((state) => state.project)
+  const projectFields = useSelector((state) => state.projectFields.projectFields)
   const parentImport = useSelector((state) => 'parent' in (state.import?.importList ?? {}))
 
   const project = mode === 'create' ? {} : currentProject ?? storeData?.project
@@ -53,6 +59,20 @@ const ProjectForm = ({
     return []
   })
   const [parentFetchError, setParentFetchError] = useState(null)
+
+  // the project fields which were changed in this form, only those are sent to the server,
+  // so that values changed elsewhere (e.g. in the interview) are not overwritten
+  const changedFields = useRef(new Set())
+
+  // when creating a project, the fields are initialized with the defaults of the questions
+  useEffect(() => {
+    if (mode !== 'create') return
+
+    setFormData(currentFormData => ({
+      ...Object.fromEntries(projectFields.map(({ key, question }) => [key, createFieldValue(question, true)])),
+      ...currentFormData
+    }))
+  }, [projectFields])
 
   useEffect(() => {
     if (mode !== 'copy') return
@@ -118,28 +138,31 @@ const ProjectForm = ({
     }
   })
 
-  const saveProject = (currentFormData) => {
+  const saveProject = (formData) => {
     setBackendErrors({})
 
     if (mode === 'create') {
-      const { importParent, ...data } = currentFormData
+      const { importParent, ...data } = formData
       return dispatch(createProject(data, importParent))
     }
 
+    // for copy or update, only send the project fields which were actually changed in the form
+    const changedFormData = omit(formData, (
+      projectFields.map(({ key }) => key).filter(key => !changedFields.current.has(key))
+    ))
+
     if (mode === 'copy') {
-      return dispatch(copyProject(currentProject.id, currentFormData))
+      return dispatch(copyProject(currentProject.id, changedFormData))
     }
 
-    const currentProjectParent = project.parent ?? null
-    const currentFormDataParent = currentFormData.parent ?? null
+    const projectParent = project.parent ?? null
+    const formDataParent = changedFormData.parent ?? null
 
-    const payload = { ...currentFormData }
-
-    if (currentProjectParent === currentFormDataParent) {
-      delete payload.parent
+    if (projectParent === formDataParent) {
+      delete changedFormData.parent
     }
 
-    return dispatch(updateProject(payload))
+    return dispatch(updateProject(changedFormData))
   }
 
   const handleSaveError = error => {
@@ -148,11 +171,11 @@ const ProjectForm = ({
 
   const debouncedSaveShort = useDebouncedCallback(
     data => saveProject(data)?.catch(handleSaveError),
-    500
+    debounceDelayShort
   )
   const debouncedSaveLong = useDebouncedCallback(
     data => saveProject(data)?.catch(handleSaveError),
-    1500
+    debounceDelayLong
   )
 
   const handleChange = (key, value) => {
@@ -164,12 +187,31 @@ const ProjectForm = ({
 
     if (submitMode !== 'auto') return
 
+    // the payload contains the whole form, so a pending save with older data can be dropped
     if (key === 'description') {
+      debouncedSaveShort.cancel()
       debouncedSaveLong(updatedFormData)
     } else {
+      debouncedSaveLong.cancel()
       debouncedSaveShort(updatedFormData)
     }
   }
+
+  const handleFieldChange = (key, value, attrs) => {
+    const updatedFormData = { ...formData, [key]: ValueFactory.update({ ...value }, attrs) }
+    setFormData(updatedFormData)
+    changedFields.current.add(key)
+
+    if (submitMode !== 'auto') return
+
+    // in the auto submit mode, the inputs from the interview are debounced, so the project is saved right away,
+    // the payload contains the whole form, so pending saves with older data can be dropped
+    debouncedSaveShort.cancel()
+    debouncedSaveLong.cancel()
+    saveProject(updatedFormData)?.catch(handleSaveError)
+  }
+
+
 
   const handleSubmit = (e) => {
     e.preventDefault()
@@ -236,25 +278,20 @@ const ProjectForm = ({
         isDisabled={disabled}
       />
 
-      {/* TODO feature project phase */}
-      {/*
-      <Select
-        className="mb-3 form-label fw-bold"
-        label={gettext('Project phase')}
-        help={gettext('The phase of the project at this time.')}
-        // "Die Phase, in der sich Ihr Projekt zum aktuellen Zeitpunkt befindet."
-        isClearable={true}
-        options={[
-          { value: 'antragstellung', label: 'Antragstellung' },
-          { value: 'durchführung', label: 'Durchführung' },
-          { value: 'abschluss', label: 'Abschluss' }
-        ]}
-        value={formData.phase || ''}
-        onChange={(value) => handleChange('phase', value)}
-        errors={errors.phase}
-        placeholder={gettext('Select project phase')}
-      />
-      */}
+      {
+        projectFields.map(({ key, question }) => (
+          <ProjectField
+            key={key}
+            className="mb-3"
+            question={question}
+            value={formData[key] ?? createFieldValue(question)}
+            disabled={!!disabled}
+            debounce={submitMode === 'auto'}
+            errors={flattenFieldErrors(errors[key])}
+            onChange={(value, attrs) => handleFieldChange(key, value, attrs)}
+          />
+        ))
+      }
 
       <div className="mb-3">
         <label>{gettext('Catalog')}</label>

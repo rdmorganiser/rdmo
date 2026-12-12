@@ -1,0 +1,23 @@
+import { isPlainObject } from 'lodash'
+
+import ValueFactory from '../../project/factories/ValueFactory'
+
+// create an (unsaved) value for a project field, optionally with the defaults of the question
+const createFieldValue = (question, withDefaults = false) => ValueFactory.create({
+  attribute: question.attribute,
+  text: withDefaults ? question.default_text : '',
+  option: withDefaults ? question.default_option : null,
+  external_id: withDefaults ? question.default_external_id : '',
+  unit: question.unit,
+  value_type: question.value_type
+})
+
+// the errors for a project field are nested, e.g. [{ text: ['...'] }]
+const flattenFieldErrors = (errors = []) => errors.flatMap(error => (
+  isPlainObject(error) ? Object.values(error).flat() : error
+))
+
+export {
+  createFieldValue,
+  flattenFieldErrors
+}

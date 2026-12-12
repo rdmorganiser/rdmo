@@ -13,7 +13,9 @@ import userReducer from 'rdmo/core/assets/js/reducers/userSlice'
 import { getConfigFromLocalStorage } from 'rdmo/core/assets/js/utils/config'
 import { checkStoreId } from 'rdmo/core/assets/js/utils/store'
 
+import * as projectFieldsActions from '../../common/actions/projectFieldsActions'
 import * as rolesActions from '../../common/actions/rolesActions'
+import projectFieldsReducer from '../../common/reducers/projectFieldsSlice'
 import rolesReducer from '../../common/reducers/rolesSlice'
 import * as importActions from '../actions/importActions'
 import * as projectsActions from '../actions/projectsActions'
@@ -52,7 +54,8 @@ export default function configureStore() {
       import: importReducer,
       settings: settingsReducer,
       templates: templateReducer,
-      roles: rolesReducer
+      roles: rolesReducer,
+      projectFields: projectFieldsReducer
     },
     preloadedState: initialState,
     middleware: getDefaultMiddleware => getDefaultMiddleware().concat(middlewares)
@@ -69,6 +72,7 @@ export default function configureStore() {
       store.dispatch(templateActions.fetchTemplates()),
       store.dispatch(userActions.fetchCurrentUser()),
       store.dispatch(projectsActions.fetchCatalogs()),
+      store.dispatch(projectFieldsActions.fetchProjectFields()),
       store.dispatch(rolesActions.fetchRoles())
     ]).then(() => {
       store.dispatch(projectsActions.fetchProjects())
