@@ -394,7 +394,7 @@ def test_send_email_disabled(db, client, settings):
 @pytest.mark.parametrize('username,password', users)
 def test_send_integration(db, client, mocker, username, password):
     mocked_send_issue = mocker.patch(
-        'rdmo.projects.providers.SimpleIssueProvider.send_issue',
+        'plugins.projects.providers.OauthIssueProvider.send_issue',
         return_value=HttpResponseRedirect('https://example.com/login/oauth/authorize')
     )
     client.login(username=username, password=password)
@@ -445,7 +445,7 @@ def test_send_integration_error(db, client, data):
 
 def test_send_integration_provider_error(db, client, mocker):
     mocked_send_issue = mocker.patch(
-        'rdmo.projects.providers.SimpleIssueProvider.send_issue',
+        'plugins.projects.providers.OauthIssueProvider.send_issue',
         return_value=HttpResponse('Integration error')
     )
     client.login(username='owner', password='owner')
@@ -467,7 +467,7 @@ def test_send_integration_provider_error(db, client, mocker):
 
 
 def test_send_integration_template_error(db, client, mocker):
-    mocked_send_issue = mocker.patch('rdmo.projects.providers.SimpleIssueProvider.send_issue')
+    mocked_send_issue = mocker.patch('plugins.projects.providers.OauthIssueProvider.send_issue')
     client.login(username='owner', password='owner')
     issue = Issue.objects.get(pk=1)
     view = issue.project.views.first()

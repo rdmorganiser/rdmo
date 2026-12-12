@@ -93,6 +93,22 @@ def test_visibility_str(db):
         assert str(instance)
 
 
+def test_project_file_size(db, files):
+    # only the files of the values of the project count, not the files of the snapshots
+    project = Project.objects.get(id=1)
+    assert project.file_size == sum(
+        (files / 'projects' / '1' / 'values' / str(pk) / file_name).stat().st_size
+        for pk, file_name in ((238, 'rdmo-logo.svg'), (240, 'test.txt'), (241, 'favicon.png'))
+    )
+
+
+def test_project_file_size_missing_files(db, settings, tmp_path):
+    # the files are in the database, but not in the (empty) storage
+    settings.MEDIA_ROOT = tmp_path
+    project = Project.objects.get(id=1)
+    assert project.file_size == 0
+
+
 @pytest.mark.parametrize('project_id', projects)
 def test_project_delete(db, project_id):
     project = Project.objects.get(id=project_id)

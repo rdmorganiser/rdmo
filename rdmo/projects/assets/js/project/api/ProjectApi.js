@@ -178,6 +178,54 @@ export default class ProjectApi extends BaseApi {
     }
   }
 
+  static fetchExports(projectId) {
+    return this.get(`/api/v1/projects/projects/${projectId}/exports/`)
+  }
+
+  static fetchProjectExport(projectId, key, snapshotId) {
+    if (isNil(snapshotId)) {
+      return this.get(`/api/v1/projects/projects/${projectId}/exports/${key}/`)
+    } else {
+      return this.get(`/api/v1/projects/projects/${projectId}/snapshots/${snapshotId}/exports/${key}/`)
+    }
+  }
+
+  static downloadProjectExport(projectId, key, snapshotId) {
+    if (isNil(snapshotId)) {
+      return this.download(`/api/v1/projects/projects/${projectId}/exports/${key}/download/`)
+    } else {
+      return this.download(`/api/v1/projects/projects/${projectId}/snapshots/${snapshotId}/exports/${key}/download/`)
+    }
+  }
+
+  static submitProjectExport(projectId, key, snapshotId, formData) {
+    if (isNil(snapshotId)) {
+      return this.postFormData(`/api/v1/projects/projects/${projectId}/exports/${key}/`, formData)
+    } else {
+      return this.postFormData(
+        `/api/v1/projects/projects/${projectId}/snapshots/${snapshotId}/exports/${key}/`, formData
+      )
+    }
+  }
+
+  static fetchImports(projectId) {
+    return this.get(`/api/v1/projects/projects/${projectId}/imports/`)
+  }
+
+  static uploadProjectImport(projectId, file) {
+    const formData = new FormData()
+    formData.append('uploaded_file', file)
+    return this.postFormData(`/api/v1/projects/projects/${projectId}/imports/`, formData)
+  }
+
+  static fetchProjectImport(projectId, key) {
+    return this.get(`/api/v1/projects/projects/${projectId}/imports/${key}/`)
+  }
+
+  static submitProjectImport(projectId, key, formData) {
+    return this.postFormData(`/api/v1/projects/projects/${projectId}/imports/${key}/`, formData)
+  }
+
   static fetchProviders() {
     return this.get('/api/v1/projects/projects/providers/')
   }

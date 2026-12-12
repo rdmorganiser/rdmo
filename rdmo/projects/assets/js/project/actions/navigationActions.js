@@ -8,9 +8,11 @@ import * as rolesActions from '../../common/actions/rolesActions'
 import { selectPermissions } from '../../common/selectors/permissions'
 
 import { clearCurrentView, fetchAnswers, fetchProjectViews, fetchView } from './documentActions'
+import { fetchExport, fetchExports } from './exportActions'
+import { clearUploadError, fetchImport, fetchImports } from './importActions'
 import { fetchContinue, fetchPage, storeDefaultValues } from './interviewActions'
 import { fetchProjectIssues } from './issueActions'
-import { setLocation } from './locationActions'
+import { setLocation, setPreviousLocation } from './locationActions'
 import { fetchProjectInvites, fetchProjectMemberships } from './membershipActions'
 import { fetchNavigation, fetchProgress } from './progressActions'
 import { fetchCatalogs, fetchProjectHierarchy } from './projectActions'
@@ -33,7 +35,6 @@ export function navigateDashboard(location, back = null) {
     return storeDefaults().then(() => {
       // for the interview, the location and store are updated after the page is fetched, since pages might be skipped
       if (location.area == 'interview') {
-        // /interview/
         if (isNil(location.pageId)) {
           dispatch(fetchContinue())
           dispatch(fetchNavigation())
@@ -88,8 +89,48 @@ export function navigateDashboard(location, back = null) {
           break
         case 'snapshots':
           dispatch(fetchProjectSnapshots())
-          if (!isNil(location.snapshotId)) {
+          if (isNil(location.snapshotId)) {
+            // /snapshots/
+            if (permissions.can_export_snapshot) {
+              dispatch(fetchExports())
+            }
+          } else if (!isNil(location.exportKey)) {
+            // /snapshots/1/exports/xml/
+            dispatch(fetchExports())
+            dispatch(setPreviousLocation(currentLocation))
+            dispatch(fetchExport(location.exportKey, location.snapshotId)).then((response) => {
+              if (response?.location) {
+                dispatch(navigateDashboard(response.location))
+              }
+            })
+          } else {
+            // /snapshots/1/
             dispatch(fetchProjectViews())
+          }
+          break
+        case 'transfer':
+          dispatch(clearUploadError())
+          dispatch(fetchExports())
+          dispatch(fetchImports())
+
+          if (isNil(location.exportKey) && isNil(location.importKey)) {
+            dispatch(setPreviousLocation(null))
+          } else {
+            dispatch(setPreviousLocation(currentLocation))
+          }
+
+          if (!isNil(location.exportKey)) {
+            dispatch(fetchExport(location.exportKey)).then((response) => {
+              if (response?.location) {
+                dispatch(navigateDashboard(response.location))
+              }
+            })
+          } else if (!isNil(location.importKey)) {
+            dispatch(fetchImport(location.importKey)).then((response) => {
+              if (response?.location) {
+                dispatch(navigateDashboard(response.location))
+              }
+            })
           }
           break
       }

@@ -65,6 +65,7 @@ class IntegrationWebhookView(View):
 
         try:
             integration = Integration.objects.filter(project_id=project_id).get(pk=pk)
-            return integration.provider.webhook(request, integration)
         except Integration.DoesNotExist as e:
             raise Http404 from e
+
+        return integration.get_provider(request).webhook()

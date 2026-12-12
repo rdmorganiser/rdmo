@@ -32,7 +32,10 @@ class ValueSerializer(serializers.ModelSerializer):
 
     def get_file_content(self, obj):
         if obj.file:
-            return base64.b64encode(obj.file.read())
+            try:
+                return base64.b64encode(obj.file.read())
+            except FileNotFoundError:
+                return None  # the file is missing in the storage
 
 
 class SnapshotSerializer(serializers.ModelSerializer):

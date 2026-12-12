@@ -4,7 +4,7 @@ import classNames from 'classnames'
 
 import Html from 'rdmo/core/assets/js/components/Html'
 
-const IssueTile = ({
+const Tile = ({
   title,
   label,
   buttonLabel,
@@ -66,7 +66,7 @@ const IssueTile = ({
   )
 }
 
-IssueTile.propTypes = {
+Tile.propTypes = {
   title: PropTypes.string,
   label: PropTypes.node,
   buttonLabel: PropTypes.node,
@@ -78,4 +78,4 @@ IssueTile.propTypes = {
   onCardClick: PropTypes.func
 }
 
-export default IssueTile
+export default Tile

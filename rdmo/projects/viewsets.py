@@ -31,7 +31,7 @@ from rdmo.core.exceptions import SendMailException
 from rdmo.core.mail import send_mail
 from rdmo.core.permissions import HasModelPermission
 from rdmo.core.plugins import get_plugins
-from rdmo.core.utils import human2bytes, is_truthy, render_to_format, return_file_response
+from rdmo.core.utils import get_file_size, human2bytes, is_truthy, render_to_format, return_file_response
 from rdmo.core.views import ChoicesViewSet
 from rdmo.options.models import OptionSet
 from rdmo.questions.models import Catalog, Page, Question, QuestionSet
@@ -42,6 +42,7 @@ from rdmo.views.utils import ProjectWrapper
 
 from .constants import ROLE_CHOICES, ROLE_RANKS
 from .exceptions import CatalogMissingConflict, CatalogMissingNotFound
+from .exports.utils import get_exports, handle_download, handle_export
 from .filters import (
     AttributeFilterBackend,
     OptionFilterBackend,
@@ -52,8 +53,18 @@ from .filters import (
     ProjectUserFilterBackend,
     SnapshotFilterBackend,
 )
+from .imports.copy import copy_project
+from .imports.utils import get_imports, handle_import, handle_upload
 from .models import Continuation, Integration, Invite, Issue, Membership, Project, Snapshot, Value, Visibility
 from .permissions import (
+    HasProjectCreateImportsModelPermission,
+    HasProjectCreatePermission,
+    HasProjectExportModelPermission,
+    HasProjectExportObjectPermission,
+    HasProjectImportModelPermission,
+    HasProjectImportObjectPermission,
+    HasProjectImportsModelPermission,
+    HasProjectImportsObjectPermission,
     HasProjectIssueSendModelPermission,
     HasProjectIssueSendObjectPermission,
     HasProjectLeavePermission,
@@ -61,6 +72,7 @@ from .permissions import (
     HasProjectPermission,
     HasProjectProgressModelPermission,
     HasProjectProgressObjectPermission,
+    HasProjectSnapshotExportObjectPermission,
     HasProjectsPermission,
     HasProjectVisibilityModelPermission,
     HasProjectVisibilityObjectPermission,
@@ -113,10 +125,8 @@ from .utils import (
     check_options,
     compute_set_prefix_from_set_value,
     compute_value_maps,
-    copy_project,
     get_contact_message,
     get_issue_send_content,
-    get_upload_accept,
     get_value_path,
     render_attachments,
     send_contact_message,
@@ -172,7 +182,18 @@ class ProjectViewSet(ModelViewSet):
             membership_queryset = membership_queryset.prefetch_related('user__socialaccount_set')
 
         queryset = Project.objects.filter_user(self.request.user, filter_for_user).distinct()
-        if self.action in ('navigation', 'answers'):
+        if self.action in (
+            'answers',
+            'export',
+            'export_download',
+            'export_snapshot',
+            'export_snapshot_download',
+            'exports',
+            'navigation',
+            'update_import',
+            'update_imports',
+            'update_upload',
+        ):
             # these actions only need the project catalog and visibility before computing the answer tree.
             return queryset.select_related('catalog', 'visibility')
         elif self.action in ('resolve', 'resolve_post'):
@@ -428,15 +449,16 @@ class ProjectViewSet(ModelViewSet):
 
             # check if the optionset belongs to this catalog and if it has a provider
             project.prefetch_catalog()
+            provider = optionset.get_provider(request)
             if Question.objects.filter_by_catalog(project.catalog).filter(optionsets=optionset) and \
-                    optionset.provider is not None:
+                    provider is not None:
                 options = []
-                for option in optionset.provider.get_options(project, search=request.GET.get('search'),
-                                                             user=request.user, site=request.site):
+                for option in provider.get_options(project, search=request.GET.get('search'),
+                                                   user=request.user, site=request.site):
                     if 'id' not in option:
-                        raise RuntimeError(f"'id' is missing in options of '{optionset.provider.class_name}'")
+                        raise RuntimeError(f"'id' is missing in options of '{provider.label}'")
                     elif 'text' not in option:
-                        raise RuntimeError(f"'text' is missing in options of '{optionset.provider.class_name}'")
+                        raise RuntimeError(f"'text' is missing in options of '{provider.label}'")
                     if 'text_and_help' not in option:
                         if 'help' in option:
                             option['text_and_help'] = '{text} [{help}]'.format(**option)
@@ -771,19 +793,115 @@ class ProjectViewSet(ModelViewSet):
         # extra method since DRF does not officially support optional named parameters inside url_path
         return self.files(request, pk, snapshot_id)
 
-    @action(detail=False, url_path='upload-accept', permission_classes=(IsAuthenticated, ))
-    def upload_accept(self, request):
-        return Response(get_upload_accept())
+    @action(
+        detail=True,
+        methods=['get'],
+        url_path=r'exports',
+        url_name='exports',
+        permission_classes=(HasModelPermission | HasProjectPermission, )
+    )
+    def exports(self, request, pk):
+        return Response(get_exports(request, self.get_object()))
 
-    @action(detail=False, permission_classes=(IsAuthenticated, ))
-    def imports(self, request):
-        # TODO: update after import refactoring
-        return Response([{
-            'key': key,
-            'label': label,
-            'class_name': class_name,
-            'href': ""
-        } for key, label, class_name in settings.PROJECT_IMPORTS if key in settings.PROJECT_IMPORTS_LIST] )
+    @action(
+        detail=True,
+        methods=['get', 'post'],
+        url_path=r'exports/(?P<key>[^/]+)',
+        permission_classes=(HasProjectExportModelPermission | HasProjectExportObjectPermission, )
+    )
+    def export(self, request, pk, key, snapshot_id=None):
+        project = self.get_object()
+
+        try:
+            snapshot = project.snapshots.get(pk=snapshot_id) if snapshot_id else None
+        except Snapshot.DoesNotExist as e:
+            raise Http404 from e
+
+        return handle_export(request, key, project, snapshot)
+
+    @action(
+        detail=True,
+        methods=['get', 'post'],
+        url_path=r'snapshots/(?P<snapshot_id>\d+)/exports/(?P<key>[^/]+)',
+        permission_classes=(HasProjectExportModelPermission | HasProjectSnapshotExportObjectPermission, )
+    )
+    def export_snapshot(self, request, pk, key, snapshot_id):
+        # extra method since DRF does not officially support optional named parameters inside url_path
+        return self.export(request, pk, key, snapshot_id)
+
+    @action(
+        detail=True,
+        methods=['get'],
+        url_path=r'exports/(?P<key>[^/]+)/download',
+        permission_classes=(HasProjectExportModelPermission | HasProjectExportObjectPermission, )
+    )
+    def export_download(self, request, pk, key, snapshot_id=None):
+        project = self.get_object()
+
+        try:
+            snapshot = project.snapshots.get(pk=snapshot_id) if snapshot_id else None
+        except Snapshot.DoesNotExist as e:
+            raise Http404 from e
+
+        return handle_download(request, key, project, snapshot)
+
+    @action(
+        detail=True,
+        methods=['get'],
+        url_path=r'snapshots/(?P<snapshot_id>\d+)/exports/(?P<key>[^/]+)/download',
+        permission_classes=(HasProjectExportModelPermission | HasProjectSnapshotExportObjectPermission, )
+    )
+    def export_snapshot_download(self, request, pk, key, snapshot_id):
+        # extra method since DRF does not officially support optional named parameters inside url_path
+        return self.export_download(request, pk, key, snapshot_id)
+
+    @action(
+        detail=False,
+        methods=['get', 'post'],
+        url_path=r'imports/(?P<key>[^/]+)',
+        url_name='create-import',
+        permission_classes=(HasProjectCreatePermission, )
+    )
+    def create_import(self, request, key):
+        return handle_import(request, key)
+
+    @action(
+        detail=False,
+        methods=['get'],
+        url_path=r'imports',
+        url_name='create-imports',
+        permission_classes=(HasProjectCreateImportsModelPermission, )
+    )
+    def create_imports(self, request):
+        return Response(get_imports(request))
+
+    @create_imports.mapping.post
+    def create_upload(self, request):
+        return handle_upload(request)
+
+    @action(
+        detail=True,
+        methods=['get', 'post'],
+        url_path=r'imports/(?P<key>[^/]+)',
+        url_name='update-import',
+        permission_classes=(HasProjectImportModelPermission | HasProjectImportObjectPermission, )
+    )
+    def update_import(self, request, pk, key):
+        return handle_import(request, key, self.get_object())
+
+    @action(
+        detail=True,
+        methods=['get'],
+        url_path=r'imports',
+        url_name='update-imports',
+        permission_classes=(HasProjectImportsModelPermission | HasProjectImportsObjectPermission, )
+    )
+    def update_imports(self, request, pk):
+        return Response(get_imports(request, self.get_object()))
+
+    @update_imports.mapping.post
+    def update_upload(self, request, pk):
+        return handle_upload(request, self.get_object())
 
     @action(detail=False, permission_classes=(IsAuthenticated, ))
     def providers(self, request):
@@ -1113,14 +1231,9 @@ class ProjectIssueViewSet(ProjectNestedViewSetMixin, ListModelMixin, RetrieveMod
             }) from e
 
         integration = data['integration']
-        response = integration.provider.send_issue(
-            request._request,
-            issue,
-            integration,
-            data['subject'],
-            data['message'],
-            attachments
-        )
+
+        provider = integration.get_provider(request._request)
+        response = provider.send_issue(issue, data['subject'], data['message'], attachments)
 
         if isinstance(response, HttpResponseRedirect):
             return Response({'redirect_url': response.url})
@@ -1299,7 +1412,8 @@ class ProjectValueViewSet(ProjectNestedViewSetMixin, ModelViewSet):
             value.file = request.FILES.get('file')
 
             # check if the project is reached
-            if value.file and value.file.size + value.project.file_size > human2bytes(settings.PROJECT_FILE_QUOTA):
+            file_quota = human2bytes(settings.PROJECT_FILE_QUOTA)
+            if value.file and get_file_size(value.file, default=0) + value.project.file_size > file_quota:
                 raise serializers.ValidationError({
                     'value': [_('You reached the file quota for this project.')]
                 })

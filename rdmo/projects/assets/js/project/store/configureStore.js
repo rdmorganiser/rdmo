@@ -19,17 +19,22 @@ import { checkStoreId, configureLeaveWarning, configureStaleRefresh } from 'rdmo
 
 import rolesReducer from '../../common/reducers/rolesSlice'
 import { selectPermissions } from '../../common/selectors/permissions'
+import * as exportActions from '../actions/exportActions'
+import * as importActions from '../actions/importActions'
 import * as integrationActions from '../actions/integrationActions'
 import * as issueActions from '../actions/issueActions'
 import * as navigationActions from '../actions/navigationActions'
 import * as projectActions from '../actions/projectActions'
 import contactReducer from '../reducers/contactSlice'
 import documentReducer from '../reducers/documentSlice'
+import exportReducer from '../reducers/exportSlice'
+import importReducer from '../reducers/importSlice'
 import integrationReducer from '../reducers/integrationSlice'
 import interviewReducer from '../reducers/interviewSlice'
 import issueReducer from '../reducers/issueSlice'
 import locationReducer from '../reducers/locationSlice'
 import membershipReducer from '../reducers/membershipSlice'
+import previousLocationReducer from '../reducers/previousLocationSlice'
 import progressReducer from '../reducers/progressSlice'
 import projectErrorsReducer from '../reducers/projectErrorsSlice'
 import projectReducer from '../reducers/projectSlice'
@@ -59,6 +64,7 @@ export default function configureStore() {
     reducer: {
       config: configReducer,
       location: locationReducer,
+      previousLocation: previousLocationReducer,
       errors: errorsReducer,
       pending: pendingReducer,
       project: projectReducer,
@@ -69,6 +75,8 @@ export default function configureStore() {
       document: documentReducer,
       issue: issueReducer,
       integration: integrationReducer,
+      export: exportReducer,
+      import: importReducer,
       settings: settingsReducer,
       templates: templateReducer,
       user: userReducer,
@@ -122,6 +130,13 @@ export default function configureStore() {
       // conditional rendering of Integrations link in sidebar depends on available providers
       if (permissions.can_add_integration || permissions.can_change_integration) {
         store.dispatch(integrationActions.fetchProviders())
+      }
+      // dispatched here, for the label of the Export / Import link in the sidebar
+      if (permissions.can_export_project) {
+        store.dispatch(exportActions.fetchExports())
+      }
+      if (permissions.can_import_project) {
+        store.dispatch(importActions.fetchImports())
       }
       // integrations are used in the Integrations area and the Send task modal
       if (permissions.can_view_integration) {

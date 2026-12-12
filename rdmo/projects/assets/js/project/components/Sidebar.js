@@ -6,6 +6,7 @@ import { Link } from 'rdmo/core/assets/js/components'
 import { baseUrl } from 'rdmo/core/assets/js/utils/meta'
 
 import { navigateDashboard } from '../actions/navigationActions'
+import { selectProjectExports, selectUpdateImports } from '../selectors/transfer'
 import { buildPath } from '../utils/location'
 
 const Sidebar = () => {
@@ -14,6 +15,23 @@ const Sidebar = () => {
   const { area } = useSelector((state) => state.location)
   const { project, visibility } = useSelector((state) => state.project)
   const providers = useSelector((state) => state.integration.providers) ?? {}
+  const hasExports = useSelector(selectProjectExports).length > 0
+  const hasImports = useSelector(selectUpdateImports).length > 0
+
+  const transferName = (hasExports && hasImports) ? gettext('Export / Import') : (
+    hasExports ? gettext('Export') : gettext('Import')
+  )
+
+  const isShown = (item) => {
+    switch (item.area) {
+      case 'transfer':
+        return hasExports || hasImports
+      case 'integrations':
+        return Object.keys(providers).length > 0
+      default:
+        return true
+    }
+  }
 
   const menuItems = [
     {
@@ -35,7 +53,8 @@ const Sidebar = () => {
       items: [
         { area: 'information', name: gettext('Project information'), icon: 'bi-info-square' },
         { area: 'memberships', name: gettext('Membership'), icon: 'bi-people' },
-        { area: 'integrations', name: gettext('Integrations'), icon: 'bi-wrench' },
+        { area: 'transfer', name: transferName, icon: 'bi-arrow-down-up' },
+        { area: 'integrations', name: gettext('Integrations'), icon: 'bi-wrench'},
       ],
     },
   ]
@@ -65,7 +84,7 @@ const Sidebar = () => {
               <nav className="nav nav-pills nav-fill flex-column">
                 {
                   group.items.map((item, itemIndex) => (
-                    (item.area !== 'integrations' || Object.keys(providers).length > 0) && (
+                    isShown(item) && (
                       <Link
                         key={itemIndex}
                         href={buildPath({ area: item.area })}

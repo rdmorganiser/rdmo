@@ -5,7 +5,7 @@ import Html from 'rdmo/core/assets/js/components/Html'
 import Img from 'rdmo/core/assets/js/components/Img'
 import Truncate from 'rdmo/core/assets/js/components/Truncate'
 
-import ExportsDropdown from './ExportsDropdown'
+import DownloadDropdown from './DownloadDropdown'
 
 const DocumentTile = ({ title, help, onClick, onExport }) => (
   <div className="card card-tile cursor-pointer mb-4" onClick={onClick}>
@@ -20,7 +20,9 @@ const DocumentTile = ({ title, help, onClick, onExport }) => (
             <p className="card-text text-muted mb-2">
               <Truncate text={<Html html={help} />} selector=".card-body" />
             </p>
-            <ExportsDropdown onExport={onExport} align="start" />
+            {
+              onExport && <DownloadDropdown onExport={onExport} align="start" />
+            }
           </div>
         </div>
       </div>

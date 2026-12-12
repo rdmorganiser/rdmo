@@ -1,5 +1,6 @@
 import { addToPending, removeFromPending } from 'rdmo/core/assets/js/actions/pendingActions'
 import { addToStale } from 'rdmo/core/assets/js/actions/staleActions'
+import { handleRedirect } from 'rdmo/core/assets/js/utils/api'
 import { serializeError } from 'rdmo/core/assets/js/utils/errors'
 
 import { actions } from '../reducers/issueSlice'
@@ -70,9 +71,8 @@ export function sendProjectIssueIntegration(issueId, data) {
       .then((response) => {
         dispatch(actions.sendProjectIssueIntegrationSuccess())
 
-        if (response?.redirect_url) {
+        if (handleRedirect(response?.redirect_url)) {
           dispatch(addToStale('projectIssues'))
-          window.location.href = response.redirect_url
           return response
         }
 

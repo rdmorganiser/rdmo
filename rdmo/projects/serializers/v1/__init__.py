@@ -496,17 +496,18 @@ class ProjectIntegrationSerializer(serializers.ModelSerializer):
         return integration
 
     def get_provider(self, obj):
-        if obj.provider is None:
+        provider = obj.provider
+        if provider is None:
             return None
         return {
-            attr: getattr(obj.provider, attr, None)
+            attr: getattr(provider, attr, None)
             for attr in ['label', 'send_label', 'description']
         }
 
     def get_webhook(self, obj):
-        provider = obj.provider
+        provider = obj.get_provider(self.context.get('request'))
         if provider is not None:
-            return provider.get_webhook_data(self.context.get('request'), obj)
+            return provider.get_webhook_data()
 
 
 class ProjectInviteSerializer(serializers.ModelSerializer):
@@ -843,10 +844,11 @@ class IntegrationSerializer(serializers.ModelSerializer):
         )
 
     def get_provider(self, obj):
-        if obj.provider is None:
+        provider = obj.provider
+        if provider is None:
             return None
         return {
-            attr: getattr(obj.provider, attr, None)
+            attr: getattr(provider, attr, None)
             for attr in ['label', 'send_label', 'description']
         }
 

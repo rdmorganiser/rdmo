@@ -1,0 +1,153 @@
+from django import forms
+from django.conf import settings
+from django.http import Http404
+from django.utils.functional import cached_property
+from django.utils.translation import gettext_lazy as _
+
+from rdmo.core.plugins import PluginResponse, PluginSession
+
+from ...models import Project
+from ...serializers.imports import ProjectSerializer
+from ..copy import get_value_copy
+from ..utils import fetch_current_project, fetch_labels, save_project, validate_project
+from . import Import
+
+
+class ParentImportForm(forms.Form):
+    ancestor = forms.TypedChoiceField(
+        label=_('Import answers from'),
+        coerce=int,
+        widget=forms.RadioSelect
+    )
+
+    def __init__(self, *args, ancestors=None, **kwargs):
+        super().__init__(*args, **kwargs)
+
+        self.fields['ancestor'].choices = [
+            (ancestor.id, ancestor.title)
+            for ancestor in ancestors or []
+        ]
+
+
+class ParentImport(Import):
+    label = _('Parent project')
+    description = _('Import answers from the parent or another ancestor project of this project.')
+
+    create = False
+
+    template_name = 'projects/project_import_parent.html'
+
+    @property
+    def session(self):
+        return PluginSession(self)
+
+    @property
+    def response(self):
+        return PluginResponse(self)
+
+    @property
+    def update(self):
+        return bool(self.ancestors)
+
+    @cached_property
+    def ancestors(self):
+        # the parent and the other ancestors of the current project, which can be viewed by the user
+        if not settings.NESTED_PROJECTS or self.current_project is None:
+            return []
+
+        return [
+            ancestor for ancestor in self.current_project.get_ancestors(ascending=True)
+            if (
+                self.request.user.has_perm('projects.view_project')
+                or self.request.user.has_perm('projects.view_project_object', ancestor)
+            )
+        ]
+
+    def render(self):
+        self.session.drop()
+        return self.render_form(ParentImportForm(ancestors=self.ancestors))
+
+    def submit(self):
+        if 'cancel' in self.request.POST:
+            self.session.drop()
+            return self.response.cancel()
+
+        if 'select' in self.request.POST:
+            # the form was submitted (it contains the hidden select input), the selected project
+            # is stored in the session and the preview is shown
+            form = ParentImportForm(self.request.POST, ancestors=self.ancestors)
+            if not form.is_valid():
+                return self.render_form(form)
+
+            self.session.set('ancestor', form.cleaned_data['ancestor'])
+            ancestor = self.get_ancestor()
+
+            self.project = self.get_project(ancestor)
+
+            fetch_current_project(self.project, self.current_project)
+            fetch_labels(self.project)
+
+            return self.render_preview(ancestor)
+
+        # the preview was confirmed, the checked fields are imported from the selected project
+        ancestor = self.get_ancestor()
+        if ancestor is None:
+            raise Http404
+
+        self.project = self.get_project(ancestor)
+
+        fetch_current_project(self.project, self.current_project)
+
+        fields = self.request.POST.getlist('fields')
+
+        if not validate_project(self.project, self.current_project, include=fields):
+            fetch_labels(self.project)
+            return self.render_preview(ancestor)
+
+        save_project(self.project, self.current_project, include=fields)
+
+        self.session.drop()
+
+        return self.response.success()
+
+    def render_form(self, form):
+        return self.response.html(self.template_name, {
+            'form': form,
+            'submit_label': _('Show preview'),
+        })
+
+    def render_preview(self, ancestor):
+        return self.response.json({
+            'file_name': ancestor.title,
+            **ProjectSerializer(self.project).data
+        })
+
+    def get_ancestor(self):
+        # the selected project is looked up in the ancestors again, since the session might be outdated
+        ancestor_id = self.session.get('ancestor')
+        return next((ancestor for ancestor in self.ancestors if ancestor.id == ancestor_id), None)
+
+    def get_project(self, ancestor):
+        # the title, the description and the catalog are taken from the current project, so that only
+        # the values of the selected project are imported, snapshots of the selected project are not imported
+        project = Project(
+            title=self.current_project.title,
+            description=self.current_project.description,
+            catalog=self.current_project.catalog,
+            created=self.now,
+            updated=self.now,
+        )
+        project._snapshots = []
+        project._values = [
+            get_value_copy(value)
+            for value in ancestor.values.filter(snapshot=None).select_related('attribute', 'option')
+        ]
+
+        if ancestor.catalog_id != self.current_project.catalog_id:
+            project._warnings = {
+                'non_field_warnings': [
+                    _('The selected project uses a different catalog, some answers might not be shown.'),
+                ]
+            }
+
+        return project

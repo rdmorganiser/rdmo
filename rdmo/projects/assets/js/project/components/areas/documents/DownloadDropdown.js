@@ -4,7 +4,7 @@ import { useSelector } from 'react-redux'
 import { Dropdown } from 'bootstrap'
 import classNames from 'classnames'
 
-const ExportsDropdown = ({ onExport, align = 'end', dropdownLabel = gettext('Download') }) => {
+const DownloadDropdown = ({ onExport, align = 'end', dropdownLabel = gettext('Download') }) => {
 
   const exportFormats = useSelector((state) => state.settings.export_formats) ?? []
 
@@ -48,10 +48,10 @@ const ExportsDropdown = ({ onExport, align = 'end', dropdownLabel = gettext('Dow
   )
 }
 
-ExportsDropdown.propTypes = {
+DownloadDropdown.propTypes = {
   onExport: PropTypes.func.isRequired,
   align: PropTypes.oneOf(['start', 'end']),
   dropdownLabel: PropTypes.string
 }
 
-export default ExportsDropdown
+export default DownloadDropdown
