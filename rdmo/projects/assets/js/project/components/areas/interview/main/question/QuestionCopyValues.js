@@ -47,12 +47,13 @@ const QuestionCopyValues = ({ question, sets, values, siblings, currentSet }) =>
         (value.set_index == set.set_index)
     ))
 
-    // check if this set has no siblings at all (for checkboxes) or if every sibling is empty
-    return setSiblings.every((value) => isEmptyValue(value))
+    // check if this set has no siblings at all (for checkboxes) or if every sibling is empty and not disabled
+    return setSiblings.every((value) => isEmptyValue(value) && !value.disabled)
   })
 
   return (
     !readOnly &&
+    !values.some((value) => value.disabled) &&
     question.is_collection &&
     question.set_collection &&
     hasValues &&
