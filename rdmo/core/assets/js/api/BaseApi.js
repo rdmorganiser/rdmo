@@ -1,9 +1,12 @@
 import Cookies from 'js-cookie'
 import isUndefined from 'lodash/isUndefined'
 
+import { getFilename } from '../utils/api'
 import { baseUrl } from '../utils/meta'
 
+// Explicit error types remain stable when constructor names are minified.
 function ApiError(statusText, status) {
+  this.errorType = 'ApiError'
   this.status = status
   this.statusText = statusText
   this.errors = {
@@ -12,16 +15,19 @@ function ApiError(statusText, status) {
 }
 
 function ValidationError(errors) {
+  this.errorType = 'ValidationError'
   this.errors = errors
 }
 
 function BadRequestError(statusText, status, errors) {
+  this.errorType = 'BadRequestError'
   this.status = status
   this.statusText = statusText
   this.errors = errors
 }
 
 function NotFoundError(statusText, status, errors) {
+  this.errorType = 'NotFoundError'
   this.status = status
   this.statusText = statusText
   this.errors = errors
@@ -188,6 +194,50 @@ class BaseApi {
       } else {
         throw new ApiError(response.statusText, response.status)
       }
+    })
+  }
+
+  static download(url) {
+    let filename
+    let attachment
+
+    return fetch(baseUrl + url).catch(error => {
+      throw new ApiError(error.message)
+    }).then(response => {
+      if (response.ok) {
+        const contentDisposition = response.headers.get('Content-Disposition')
+        filename = getFilename(contentDisposition)
+        attachment = /^\s*attachment/i.test(contentDisposition ?? '')
+        return response.blob()
+      } else if (response.status === 400) {
+        return response.json().then(errors => {
+          throw new BadRequestError(response.statusText, response.status, errors)
+        })
+      } else if (response.status === 404) {
+        return response.json().then(errors => {
+          throw new NotFoundError(response.statusText, response.status, errors)
+        })
+      } else {
+        throw new ApiError(response.statusText, response.status)
+      }
+    }).then((blob) => {
+      // browsers download text files like text/csv instead of displaying them, use text/plain instead
+      if (!attachment && /^text\/(?!html|plain|xml)/.test(blob.type)) {
+        blob = new Blob([blob], { type: 'text/plain;charset=utf-8' })
+      }
+
+      const objectUrl = URL.createObjectURL(blob)
+      const a = document.createElement('a')
+      a.href = objectUrl
+      if (attachment) {
+        a.download = filename
+      } else {
+        a.target = '_blank'
+        a.rel = 'noopener'
+      }
+      a.click()
+      // the new tab needs the object url to still be valid when it loads
+      setTimeout(() => URL.revokeObjectURL(objectUrl), attachment ? 0 : 60000)
     })
   }
 

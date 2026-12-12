@@ -174,12 +174,6 @@ def render_to_csv(title, rows, delimiter=','):
     return response
 
 
-def render_to_json(title, data, delimiter=','):
-    response = HttpResponse(json.dumps(data, indent=2), content_type='text/json')
-    response['Content-Disposition'] = f'attachment; filename="{title}.json"'
-    return response
-
-
 def return_file_response(file_path, content_type):
     file_abspath = Path(settings.MEDIA_ROOT) / file_path
     if file_abspath.exists():
@@ -208,6 +202,15 @@ def sanitize_url(s):
 def import_class(string):
     module_name, class_name = string.rsplit('.', 1)
     return getattr(importlib.import_module(module_name), class_name)
+
+
+def get_file_size(file, default=None):
+    if file:
+        try:
+            return file.size
+        except OSError:
+            pass
+    return default
 
 
 def human2bytes(string):

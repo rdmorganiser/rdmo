@@ -1,0 +1,132 @@
+import React from 'react'
+import { useDispatch, useSelector } from 'react-redux'
+import { isEmpty } from 'lodash'
+
+import { getErrorMessages } from 'rdmo/core/assets/js/utils/errors'
+
+import Dropzone from 'rdmo/core/assets/js/components/Dropzone'
+
+import { combineUploadAccept } from '../../../common/utils/transfer'
+import { downloadExport } from '../../actions/exportActions'
+import { uploadImport } from '../../actions/importActions'
+import { navigateDashboard } from '../../actions/navigationActions'
+import { selectProjectExports, selectUpdateImports, selectUploadImports } from '../../selectors/transfer'
+
+import Tile from '../../../common/components/Tile'
+
+const Transfer = () => {
+  const dispatch = useDispatch()
+
+  const projectExports = useSelector(selectProjectExports)
+  const updateImports = useSelector(selectUpdateImports)
+  const uploadImports = useSelector(selectUploadImports)
+  const uploadError = useSelector((state) => state.import.uploadError)
+
+  const formImports = updateImports.filter(([, { upload }]) => !upload)
+
+  const handleUpload = (file) => {
+    dispatch(uploadImport(file)).then((response) => {
+      if (response?.location) {
+        dispatch(navigateDashboard(response.location))
+      } else if (response?.key) {
+        dispatch(navigateDashboard({ area: 'transfer', importKey: response.key }))
+      }
+    })
+  }
+
+  const handleExport = (key, download) => {
+    if (download) {
+      dispatch(downloadExport(key))
+    } else {
+      dispatch(navigateDashboard({ area: 'transfer', exportKey: key }))
+    }
+  }
+
+  const uploadAccept = combineUploadAccept(uploadImports)
+
+  return (
+    <div className="project-transfer">
+      <h1 className="mb-5">
+        {
+          (!isEmpty(projectExports) && !isEmpty(updateImports)) ? gettext('Export / Import') : (
+            !isEmpty(projectExports) ? gettext('Export') : gettext('Import')
+          )
+        }
+      </h1>
+
+      {
+        !isEmpty(projectExports) && (
+          <div className="project-transfer-exports mb-4">
+            <h2>{gettext('Export')}</h2>
+            <div className="row">
+              {
+                projectExports.map(([key, { label, description, download }]) => (
+                  <Tile
+                    key={key}
+                    className="col-lg-4 mb-4"
+                    title={label}
+                    buttonLabel={download ? gettext('Download') : gettext('Export')}
+                    buttonClassName="btn-primary"
+                    buttonIconClassName={download ? 'bi bi-download' : 'bi bi-arrow-right'}
+                    onClick={() => handleExport(key, download)}
+                  >
+                    <p className="text-secondary">{description}</p>
+                  </Tile>
+                ))
+              }
+            </div>
+          </div>
+        )
+      }
+
+      {
+        !isEmpty(updateImports) && (
+          <div className="project-transfer-imports mb-4">
+            <h2>{gettext('Import')}</h2>
+            <div className="row">
+              {
+                formImports.map(([key, { label, description }]) => (
+                  <Tile
+                    key={key}
+                    className="col-lg-4 mb-4"
+                    title={label}
+                    buttonLabel={gettext('Import')}
+                    buttonClassName="btn-primary"
+                    buttonIconClassName="bi bi-arrow-right"
+                    onClick={() => dispatch(navigateDashboard({ area: 'transfer', importKey: key }))}
+                  >
+                    <p className="text-secondary">{description}</p>
+                  </Tile>
+                ))
+              }
+              {
+                !isEmpty(uploadImports) && (
+                  <Tile
+                    className="col-lg-4 mb-4"
+                    title={gettext('Upload')}
+                  >
+                    <p className="text-secondary">
+                      {gettext('Import from a file, which is uploaded from your computer.')}
+                    </p>
+                    <Dropzone
+                      label={gettext('Drop or select a file')}
+                      acceptedTypes={uploadAccept}
+                      onDrop={handleUpload}
+                    />
+                    {
+                      getErrorMessages(uploadError).map((message, index) => (
+                        <div key={index} className="alert alert-danger mt-2 mb-0">{message}</div>
+                      ))
+                    }
+                  </Tile>
+                )
+              }
+            </div>
+          </div>
+        )
+      }
+    </div>
+  )
+}
+
+export default Transfer

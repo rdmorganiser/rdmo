@@ -1,0 +1,32 @@
+{% load i18n %}
+
+<div class="script-export">
+    <p class="script-export-status">{% trans 'The script was not executed.' %}</p>
+    <pre class="script-export-output"></pre>
+</div>
+
+{% include 'projects/project_plugin_form.html' %}
+
+<script>
+(() => {
+  // scope the lookups to this template, not the whole page
+  const container = document.currentScript.parentNode
+  const status = container.querySelector('.script-export-status')
+  const output = container.querySelector('.script-export-output')
+
+  status.textContent = 'The script was executed.'
+  status.classList.add('text-success')
+
+  const fetchProject = async () => {
+    const response = await fetch('{% url "v1-projects:project-detail" project_id %}')
+    if (!response.ok) {
+      throw new Error(`${response.status} ${response.statusText}`)
+    }
+    return response.json()
+  }
+
+  fetchProject()
+    .then((data) => { output.textContent = JSON.stringify(data, null, 2) })
+    .catch((error) => { output.textContent = String(error) })
+})()
+</script>

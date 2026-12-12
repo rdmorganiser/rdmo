@@ -1,0 +1,18 @@
+<?xml version="1.0" ?>
+<project xmlns:dc="http://purl.org/dc/elements/1.1/">
+	<description>This project has no title node and a value with a non-numeric set_index.</description>
+	<catalog dc:uri="http://example.com/terms/questions/catalog"/>
+	<values>
+		<value>
+			<attribute dc:uri="http://example.com/terms/domain/conditions/text"/>
+			<set_index>a</set_index>
+			<collection_index>0</collection_index>
+			<text>test</text>
+			<option/>
+			<file/>
+			<created>2018-07-23T13:29:20.935000+02:00</created>
+			<updated>2018-07-31T13:15:48.762000+02:00</updated>
+		</value>
+	</values>
+	<created>2017-01-30T08:55:13.007000+01:00</created>
+</project>

@@ -2,6 +2,7 @@ import pytest
 
 from django.urls import reverse
 
+from rdmo.conditions.constants import RelationTypes
 from rdmo.conditions.models import Condition
 from rdmo.options.models import OptionSet
 from rdmo.questions.models import Question, QuestionSet
@@ -16,12 +17,11 @@ urlnames = {
     'page_detail': 'v1-projects:project-page-detail',
     'progress': 'v1-projects:project-progress',
     'resolve': 'v1-projects:project-resolve',
+    'hierarchy': 'v1-projects:project-hierarchy',
 }
 
 max_queries = [
     # action, max_queries, url_kwargs
-    ('project_answers', 31, {'pk': 1}),
-    ('project_answers_export', 24, {'pk': 1, 'format': 'html'}),
     ('navigation', 36, {'pk': 1}),
     ('navigation', 36, {'pk': 1, 'section_id': 1}),
     ('answers', 36, {'pk': 1}),
@@ -29,6 +29,8 @@ max_queries = [
     ('page_detail', 41, {'parent_lookup_project': 1, 'pk': 42}),
     ('page_detail', 50, {'parent_lookup_project': 1, 'pk': 87}),
     ('progress', 37, {'pk': 1}),
+    ('hierarchy', 13, {'pk': 2}),
+    ('hierarchy', 13, {'pk': 3}),
 ]
 
 use_post = {'progress'}
@@ -135,7 +137,7 @@ def test_resolve_without_sources_queries(db, client, django_assert_max_num_queri
     client.login(username='owner', password='owner')
     condition = Condition.objects.create(
         uri_prefix='http://example.com/terms', uri_path='resolve-without-source',
-        source=None, relation=Condition.RELATION_EMPTY,
+        source=None, relation=RelationTypes.RELATION_EMPTY,
     )
     params = [{
         'set_prefix': '', 'set_index': 0,

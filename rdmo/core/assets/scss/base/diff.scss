@@ -1,0 +1,9 @@
+.diff-viewer {
+    // the colors of the diff viewer (react-diff-viewer-continued), e.g. in the import preview,
+    // they use the colors of bootstrap, so that they can be changed by a theme
+    --rdmo-diff-bg: var(--bs-body-bg);
+    --rdmo-diff-added-bg: var(--bs-success-bg-subtle);
+    --rdmo-diff-removed-bg: var(--bs-danger-bg-subtle);
+    --rdmo-diff-word-added-bg: var(--bs-success-border-subtle);
+    --rdmo-diff-word-removed-bg: var(--bs-danger-border-subtle);
+}

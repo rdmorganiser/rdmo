@@ -20,25 +20,25 @@ users = (
 
 view_project_permission_map = {
     'owner': [1, 2, 3, 4, 5, 10, 12],
-    'manager': [1, 3, 5, 7, 12],
-    'author': [1, 3, 5, 8, 12],
-    'guest': [1, 3, 5, 9, 12],
+    'manager': [1, 3, 5, 12],
+    'author': [1, 3, 5, 12],
+    'guest': [1, 3, 5, 12],
     'user': [12],
-    'api': [1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12],
-    'site': [1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12]
+    'api': [1, 2, 3, 4, 5, 10, 11, 12],
+    'site': [1, 2, 3, 4, 5, 10, 11, 12]
 }
 
 change_project_permission_map = {
     'owner': [1, 2, 3, 4, 5, 10, 12],
-    'manager': [1, 3, 5, 7],
-    'api': [1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 12],
-    'site': [1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 12]
+    'manager': [1, 3, 5],
+    'api': [1, 2, 3, 4, 5, 10, 12],
+    'site': [1, 2, 3, 4, 5, 10, 12]
 }
 
 delete_project_permission_map = {
     'owner': [1, 2, 3, 4, 5, 10, 12],
-    'api': [1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 12],
-    'site': [1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 12]
+    'api': [1, 2, 3, 4, 5, 10, 12],
+    'site': [1, 2, 3, 4, 5, 10, 12]
 }
 
 urlnames = {
@@ -69,6 +69,23 @@ def test_contact_get(db, client, username, password, project_id):
             assert response.status_code == 404
         else:
             assert response.status_code == 401
+
+
+def test_contact_get_without_catalog(db, client, settings):
+    project = Project.objects.get(pk=1)
+    project.catalog.delete()
+    project.refresh_from_db()
+
+    settings.PROJECT_CONTACT = True
+    value = project.values.filter(snapshot=None).first()
+    client.login(username='owner', password='owner')
+    response = client.get(reverse(urlnames['contact'], args=[project.pk]), {
+        'page': 1, 'questionset': 1, 'question': 1, 'values': [value.pk],
+    })
+    assert response.status_code == 200
+    assert response.json()['subject']
+    assert response.json()['message']
+
 
 def test_contact_get_page(db, client):
     client.login(username='guest', password='guest')
@@ -163,7 +180,7 @@ def test_contact_post(db, client, username, password, project_id):
     if project_id in view_project_permission_map.get(username, []):
         assert response.status_code == 204
         assert len(mail.outbox) == 1
-        assert mail.outbox[0].subject == '[example.com] Test subject'
+        assert mail.outbox[0].subject == '[RDMO] Test subject'
         assert mail.outbox[0].body == 'Test message'
     else:
         if password:
