@@ -379,12 +379,12 @@ export function copyValue(question, ...originalValues) {
           (set.set_index != value.set_index) &&
           (set.element.elements.includes(question))
         )).map((set) => {
-          // check if every sibling is empty
+          // check if every sibling is empty and not disabled
           if (values.filter((v) => (
             (v.attribute == value.attribute) &&
             (v.set_prefix == set.set_prefix) &&
             (v.set_index == set.set_index)
-          )).every(v => isEmptyValue(v))) {
+          )).every(v => isEmptyValue(v) && !v.disabled)) {
             // find the corresponding sibling to this original value
             const sibling = values.find((v) => (
               (v.attribute == value.attribute) &&

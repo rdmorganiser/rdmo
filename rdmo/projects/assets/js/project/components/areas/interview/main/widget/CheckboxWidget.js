@@ -20,6 +20,7 @@ const CheckboxWidget = ({ question, sets, values, siblings, currentSet }) => {
   const dispatch = useDispatch()
   const providerOptions = useSelector((state) => state.interview.providerOptions)
   const readOnly = useSelector(selectReadOnly)
+  const disabled = readOnly || values.some((value) => value.disabled)
 
   const handleCreate = (attrsList) => {
     attrsList.forEach(attrs => {
@@ -65,7 +66,7 @@ const CheckboxWidget = ({ question, sets, values, siblings, currentSet }) => {
                           currentSet={currentSet}
                           option={option}
                           optionIndex={optionIndex}
-                          disabled={readOnly}
+                          disabled={disabled}
                           onCreate={handleCreate}
                           onUpdate={handleUpdate}
                           onDelete={handleDelete}
