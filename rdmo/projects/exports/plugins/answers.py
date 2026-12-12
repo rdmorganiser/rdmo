@@ -64,6 +64,7 @@ class AnswersExportMixin:
 class CSVExport(AnswersExportMixin, Export):
     label = _('CSV')
     description = _('Export the answers of the project as a CSV file.')
+    export_format = 'csv'
 
     delimiter = ','
 
@@ -101,6 +102,7 @@ class CSVSemicolonExport(CSVExport):
 class JSONExport(AnswersExportMixin, Export):
     label = _('JSON')
     description = _('Export the answers of the project as a JSON file.')
+    export_format = 'json'
 
     @property
     def response(self):

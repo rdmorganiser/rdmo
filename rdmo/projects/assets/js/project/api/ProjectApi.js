@@ -136,14 +136,14 @@ export default class ProjectApi extends BaseApi {
     }
   }
 
-  static downloadProjectAnswers(projectId, snapshotId, format, params = {}) {
+  static downloadProjectAnswers(projectId, snapshotId, format, params = {}, display = false) {
     const query = encodeParams(params)
 
     if (isNil(snapshotId)) {
-      return this.download(`/api/v1/projects/projects/${projectId}/answers/export/${format}/?${query}`)
+      return this.download(`/api/v1/projects/projects/${projectId}/answers/export/${format}/?${query}`, display)
     } else {
       return this.download(
-        `/api/v1/projects/projects/${projectId}/snapshots/${snapshotId}/answers/export/${format}/?${query}`
+        `/api/v1/projects/projects/${projectId}/snapshots/${snapshotId}/answers/export/${format}/?${query}`, display
       )
     }
   }
@@ -160,12 +160,12 @@ export default class ProjectApi extends BaseApi {
     }
   }
 
-  static downloadProjectView(projectId, snapshotId, viewId, format) {
+  static downloadProjectView(projectId, snapshotId, viewId, format, display = false) {
     if (isNil(snapshotId)) {
-      return this.download(`/api/v1/projects/projects/${projectId}/views/${viewId}/export/${format}/`)
+      return this.download(`/api/v1/projects/projects/${projectId}/views/${viewId}/export/${format}/`, display)
     } else {
       return this.download(
-        `/api/v1/projects/projects/${projectId}/snapshots/${snapshotId}/views/${viewId}/export/${format}/`
+        `/api/v1/projects/projects/${projectId}/snapshots/${snapshotId}/views/${viewId}/export/${format}/`, display
       )
     }
   }
@@ -190,11 +190,13 @@ export default class ProjectApi extends BaseApi {
     }
   }
 
-  static downloadProjectExport(projectId, key, snapshotId) {
+  static downloadProjectExport(projectId, key, snapshotId, display = false) {
     if (isNil(snapshotId)) {
-      return this.download(`/api/v1/projects/projects/${projectId}/exports/${key}/download/`)
+      return this.download(`/api/v1/projects/projects/${projectId}/exports/${key}/download/`, display)
     } else {
-      return this.download(`/api/v1/projects/projects/${projectId}/snapshots/${snapshotId}/exports/${key}/download/`)
+      return this.download(
+        `/api/v1/projects/projects/${projectId}/snapshots/${snapshotId}/exports/${key}/download/`, display
+      )
     }
   }
 

@@ -93,3 +93,15 @@ RDMO_MODELS = {
   'task': 'tasks.task',
   'view': 'views.view'
 }
+
+EXPORT_CONTENT_TYPES = {
+    'pdf': 'application/pdf',
+    'rtf': 'application/rtf',
+    'odt': 'application/vnd.oasis.opendocument.text',
+    'docx': 'application/vnd.openxmlformats-officedocument.wordprocessingml.document',
+    'html': 'text/html',
+    'markdown': 'text/markdown',
+    'mediawiki': 'text/plain',
+    'tex': 'text/x-tex',
+    'csv': 'text/csv',
+}

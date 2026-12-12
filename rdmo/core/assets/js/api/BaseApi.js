@@ -197,17 +197,25 @@ class BaseApi {
     })
   }
 
-  static download(url) {
+  static download(url, display = false) {
+    if (display) {
+      // displayed files are opened with their url in a new tab, so that they can be saved from the browser,
+      // this needs to happen synchronously in the click handler, otherwise the tab is blocked as a pop-up
+      const a = document.createElement('a')
+      a.href = baseUrl + url
+      a.target = '_blank'
+      a.rel = 'noopener'
+      a.click()
+      return Promise.resolve()
+    }
+
     let filename
-    let attachment
 
     return fetch(baseUrl + url).catch(error => {
       throw new ApiError(error.message)
     }).then(response => {
       if (response.ok) {
-        const contentDisposition = response.headers.get('Content-Disposition')
-        filename = getFilename(contentDisposition)
-        attachment = /^\s*attachment/i.test(contentDisposition ?? '')
+        filename = getFilename(response.headers.get('Content-Disposition'))
         return response.blob()
       } else if (response.status === 400) {
         return response.json().then(errors => {
@@ -221,23 +229,12 @@ class BaseApi {
         throw new ApiError(response.statusText, response.status)
       }
     }).then((blob) => {
-      // browsers download text files like text/csv instead of displaying them, use text/plain instead
-      if (!attachment && /^text\/(?!html|plain|xml)/.test(blob.type)) {
-        blob = new Blob([blob], { type: 'text/plain;charset=utf-8' })
-      }
-
       const objectUrl = URL.createObjectURL(blob)
       const a = document.createElement('a')
       a.href = objectUrl
-      if (attachment) {
-        a.download = filename
-      } else {
-        a.target = '_blank'
-        a.rel = 'noopener'
-      }
+      a.download = filename
       a.click()
-      // the new tab needs the object url to still be valid when it loads
-      setTimeout(() => URL.revokeObjectURL(objectUrl), attachment ? 0 : 60000)
+      setTimeout(() => URL.revokeObjectURL(objectUrl), 0)
     })
   }
 
