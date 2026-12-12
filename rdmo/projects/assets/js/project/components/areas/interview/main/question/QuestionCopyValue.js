@@ -19,7 +19,7 @@ const QuestionCopyValue = ({ question, value, siblings }) => {
     question.set_collection &&
     !question.is_collection &&
     !isEmptyValue(value) &&
-    siblings.some((value) => isEmptyValue(value)) && (
+    siblings.some((value) => isEmptyValue(value) && !value.disabled) && (
       <LinkButton
         className="question-copy-value-button"
         title={title}
