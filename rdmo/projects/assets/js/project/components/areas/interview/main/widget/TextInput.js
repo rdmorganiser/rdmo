@@ -16,7 +16,7 @@ const TextInput = ({ question, value, currentSet, disabled, onChange, buttons })
   useEffect(() => {setInputValue(value.text)}, [value.text])
   useFocusEffect(ref, value.focus)
   useLayoutEffect(() => {
-    if (ref.current) {
+    if (buttons && ref.current) {
       // add a right padding of the size of the buttons div, plus some space for the success indicator
       const buttonsWidth = ref.current.previousElementSibling.offsetWidth + 20
       ref.current.style.paddingRight = `${buttonsWidth}px`
@@ -63,7 +63,7 @@ TextInput.propTypes = {
   currentSet: PropTypes.object.isRequired,
   disabled: PropTypes.bool,
   onChange: PropTypes.func.isRequired,
-  buttons: PropTypes.node.isRequired
+  buttons: PropTypes.node
 }
 
 export default TextInput

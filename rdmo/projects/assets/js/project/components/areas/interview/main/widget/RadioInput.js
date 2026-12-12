@@ -124,7 +124,7 @@ RadioInput.propTypes = {
   value: PropTypes.object.isRequired,
   currentSet: PropTypes.object.isRequired,
   options: PropTypes.array.isRequired,
-  buttons: PropTypes.node.isRequired,
+  buttons: PropTypes.node,
   disabled: PropTypes.bool.isRequired,
   onChange: PropTypes.func.isRequired,
 }
