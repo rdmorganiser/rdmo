@@ -22,7 +22,7 @@ const Question = ({ question, sets, values, siblings, currentSet }) => {
   return checkQuestion(question, currentSet) && (
     <div className={`project-interview-question col-md-${question.width || '12'}`}>
       <div className="project-interview-question-text">
-        <div className="d-flex gap-2 mb-3">
+        <div className="d-flex align-items-start gap-2 mb-2">
           <QuestionText question={question} currentSet={currentSet} />
           <QuestionContact question={question} values={values} />
           <div className="ms-auto"></div>

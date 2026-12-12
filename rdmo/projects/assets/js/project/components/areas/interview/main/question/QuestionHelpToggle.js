@@ -18,7 +18,7 @@ const QuestionHelpToggle = ({ question, currentSet, show, onClick }) => {
     hasAddValueHelp(question, templates, readOnly)
   ) && (
     <LinkButton
-      className="text-muted"
+      className="text-muted flex-shrink-0 text-nowrap"
       title={show ? gettext('Hide help') : gettext('Show help')}
       aria-expanded={show}
       aria-controls={getQuestionHelpId(question, currentSet)}

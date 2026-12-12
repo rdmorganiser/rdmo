@@ -236,6 +236,12 @@
             height: 2rem;
             bottom: 0;
         }
+
+        .unit {
+            // in a textarea widget, the unit is aligned with the first line of the textarea
+            align-items: start;
+            padding-top: calc(0.3125rem + var(--bs-border-width));
+        }
     }
 
     &.radio-input,
@@ -243,6 +249,21 @@
         .buttons {
             // in a radio widget, the buttons are positioned at the top
             align-items: start;
+        }
+
+        // the buttons are floated to the right, so that the text of the first option flows
+        // around them, while the help and the additional input below can use the full width
+        .options {
+            display: flow-root;
+
+            > .buttons {
+                float: right;
+                margin-left: 0.5rem;
+            }
+
+            > :not(.buttons) + :not(.buttons) {
+                margin-top: 0.5rem;
+            }
         }
     }
 
@@ -255,6 +276,7 @@
 
             .form-check-label {
                 font-weight: normal;
+                display: inline;  // needed for the float layout in .options
             }
         }
 
