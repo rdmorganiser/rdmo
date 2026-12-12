@@ -102,7 +102,7 @@ const IssueModal = ({
                       {
                         question.pages?.map((page) => (
                           <div key={page.id} className="d-flex justify-content-between gap-2">
-                            <strong key={page.id}>{question.text}</strong>
+                            <strong>{question.text}</strong>
                             <LocationLink
                               title={
                                 interpolate(
