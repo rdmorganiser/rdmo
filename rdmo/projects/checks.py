@@ -1,7 +1,13 @@
+from django.conf import settings
 from django.core.checks import Error, Warning, register
+from django.db import DatabaseError
 from django.utils.functional import cached_property
 
 from rdmo.core.plugins import get_plugins
+from rdmo.questions.models import Question
+
+from .models import Project
+from .serializers.v1 import ProjectSerializer
 
 
 @register()
@@ -205,6 +211,100 @@ def check_project_export_plugins(app_configs, **kwargs):
                     f'handle the form of the export.',
                     hint='Either remove the "render" method or add a "submit" method to the plugin.',
                     id='projects.E103',
+                )
+            )
+
+    return errors
+
+
+@register()
+def check_project_fields(app_configs, **kwargs):
+    errors = []
+
+    project_fields = settings.PROJECT_FIELDS
+    if not isinstance(project_fields, dict):
+        errors.append(
+            Error(
+                'PROJECT_FIELDS is not a dict.',
+                hint='Set PROJECT_FIELDS to a dict which maps field keys to question URIs.',
+                id='projects.E301',
+            )
+        )
+        return errors
+
+    # the keys are added as fields to the ProjectSerializer and as annotations to the queryset
+    # of the ProjectViewSet, so they must not collide with existing serializer or model fields
+    reserved_keys = {'pk', *ProjectSerializer.Meta.fields}
+    for field in Project._meta.get_fields():
+        reserved_keys.add(field.name)
+        if getattr(field, 'attname', None):
+            reserved_keys.add(field.attname)
+
+    for key, uri in project_fields.items():
+        if not isinstance(key, str) or not key.isidentifier() or '__' in key:
+            errors.append(
+                Error(
+                    f'PROJECT_FIELDS key "{key}" is not a valid field name.',
+                    hint='Use a valid Python identifier without "__", e.g. "identifier".',
+                    id='projects.E302',
+                )
+            )
+        elif key in reserved_keys:
+            errors.append(
+                Error(
+                    f'PROJECT_FIELDS key "{key}" collides with an existing field of the project.',
+                    hint='Choose a different key.',
+                    id='projects.E303',
+                )
+            )
+
+        if not isinstance(uri, str) or not uri:
+            errors.append(
+                Error(
+                    f'PROJECT_FIELDS key "{key}" does not map to a question URI.',
+                    hint='Set the value to the URI of a question, which has an attribute.',
+                    id='projects.E304',
+                )
+            )
+
+    return errors
+
+
+@register()
+def check_project_fields_questions(app_configs, **kwargs):
+    errors = []
+
+    project_fields = settings.PROJECT_FIELDS
+    if not isinstance(project_fields, dict) or not project_fields:
+        return errors  # an invalid setting is reported by check_project_fields
+
+    uris = [uri for uri in project_fields.values() if isinstance(uri, str) and uri]
+
+    try:
+        attribute_ids = dict(Question.objects.filter(uri__in=uris).values_list('uri', 'attribute_id'))
+    except DatabaseError:
+        return errors  # the database is not available or not migrated yet, e.g. during the first migrate
+
+    for key, uri in project_fields.items():
+        if uri not in uris:
+            continue  # an invalid uri is reported by check_project_fields
+
+        if uri not in attribute_ids:
+            errors.append(
+                Warning(
+                    f'PROJECT_FIELDS key "{key}": no question with the URI "{uri}" could be found, '
+                    f'the field is not displayed.',
+                    hint='Check the URI or import the question.',
+                    id='projects.W305',
+                )
+            )
+        elif attribute_ids[uri] is None:
+            errors.append(
+                Warning(
+                    f'PROJECT_FIELDS key "{key}": the question "{uri}" has no attribute, '
+                    f'the field is not displayed.',
+                    hint='Add an attribute to the question.',
+                    id='projects.W306',
                 )
             )
 
