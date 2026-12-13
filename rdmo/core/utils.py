@@ -178,7 +178,7 @@ def return_file_response(file_path, content_type):
     if file_abspath.exists():
         with file_abspath.open('rb') as fp:
             response = HttpResponse(fp.read(), content_type=content_type)
-            response['Content-Disposition'] = 'attachment; filename=' + file_abspath.name
+            response['Content-Disposition'] = get_content_disposition(file_abspath.name)
             return response
     else:
         raise Http404
@@ -195,7 +195,7 @@ def get_content_type(export_format):
     return content_type
 
 
-def get_content_disposition(file_name, export_format):
+def get_content_disposition(file_name, export_format=None):
     # exports with a format in EXPORT_DISPLAY are displayed in the browser (inline), all other files
     # are downloaded (attachment), slashes are replaced, since the name might be used as a path
     as_attachment = export_format not in settings.EXPORT_DISPLAY

@@ -190,12 +190,12 @@ def test_get_content_disposition_export_format_display(settings, export_format, 
 
 def test_get_content_disposition_default():
     # without a format, files are downloaded
-    assert get_content_disposition('Test.pdf', None) == 'attachment; filename="Test.pdf"'
+    assert get_content_disposition('Test.pdf') == 'attachment; filename="Test.pdf"'
 
 
 def test_get_content_disposition_file_name():
     # slashes are replaced, non-ascii characters are encoded
-    assert get_content_disposition('Tést/x.xml', None) == "attachment; filename*=utf-8''T%C3%A9st_x.xml"
+    assert get_content_disposition('Tést/x.xml') == "attachment; filename*=utf-8''T%C3%A9st_x.xml"
 
 
 @pytest.mark.parametrize('display,disposition', [
