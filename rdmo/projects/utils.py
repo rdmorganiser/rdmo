@@ -48,6 +48,12 @@ def get_value_display(value, file_name, file):
     return display
 
 
+def get_mimetype(response):
+    # strip parameters like "; charset=utf-8" from the content type, since EmailMessage.attach
+    # expects a bare mimetype and adds the charset of text attachments itself
+    return response['Content-Type'].split(';')[0].strip()
+
+
 def render_attachments(request, project, data):
     snapshot = data.get('attachments_snapshot')
     attachments_format = data.get('attachments_format')
@@ -65,7 +71,7 @@ def render_attachments(request, project, data):
             }
         )
         attachments.append((
-            f'{project.title}-answers.{attachments_format}', response.content, response['Content-Type']
+            f'{project.title}-answers.{attachments_format}', response.content, get_mimetype(response)
         ))
 
     for view in data['attachments_views']:
@@ -78,7 +84,7 @@ def render_attachments(request, project, data):
             }
         )
         attachments.append((
-            f'{project.title}-{view.title}.{attachments_format}', response.content, response['Content-Type']
+            f'{project.title}-{view.title}.{attachments_format}', response.content, get_mimetype(response)
         ))
 
     for value in data['attachments_files']:

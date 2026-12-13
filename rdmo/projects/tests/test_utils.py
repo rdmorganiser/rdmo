@@ -189,3 +189,4 @@ def test_render_attachments_without_catalog(db, rf):
     })
     assert len(attachments) == 1
     assert b'This project has no catalog.' in attachments[0][1]
+    assert attachments[0][2] == 'text/html'
