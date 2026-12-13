@@ -14,7 +14,7 @@ import Textarea from 'rdmo/core/assets/js/components/forms/Textarea'
 import Html from 'rdmo/core/assets/js/components/Html'
 import Template from 'rdmo/core/assets/js/components/Template'
 
-import { createFieldValue, flattenFieldErrors } from '../../../../common/utils/projectFields'
+import { createFieldValue, flattenFieldErrors, isEmptyFieldValue } from '../../../../common/utils/projectFields'
 import { copyProject, createProject } from '../../../../projects/actions/projectsActions'
 import { updateProject } from '../../../actions/projectActions'
 import { useFieldErrors } from '../../../hooks'
@@ -143,7 +143,13 @@ const ProjectForm = ({
 
     if (mode === 'create') {
       const { importParent, ...data } = formData
-      return dispatch(createProject(data, importParent))
+
+      // when creating, only send the project fields which are not empty, so that no empty values are stored
+      const createFormData = omit(data, (
+        projectFields.map(({ key }) => key).filter(key => isEmptyFieldValue(formData[key]))
+      ))
+
+      return dispatch(createProject(createFormData, importParent))
     }
 
     // for copy or update, only send the project fields which were actually changed in the form
