@@ -162,7 +162,7 @@ def test_remove_double_newlines(input_string, output_string):
     ('mediawiki', 'text/plain; charset=utf-8'),
     ('tex', 'text/x-tex; charset=utf-8'),
     ('csv', 'text/csv; charset=utf-8'),
-    ('epub', 'application/epub+zip'),  # not in EXPORT_CONTENT_TYPES, guessed by mimetypes
+    ('epub','application/epub+zip'),  # not in EXPORT_CONTENT_TYPES, guessed by mimetypes
     ('unknown', 'application/octet-stream'),
 ])
 def test_get_content_type(export_format, content_type):

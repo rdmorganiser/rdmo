@@ -161,7 +161,7 @@ def render_to_format(request, export_format, title, template_src, context):
 
 
 def render_to_csv(title, rows, delimiter=','):
-    response = HttpResponse(content_type=get_content_type('csv'))
+    response = HttpResponse(content_type='text/csv; charset=utf-8')
 
     writer = csv.writer(response, delimiter=delimiter)
     for row in rows:
@@ -198,7 +198,7 @@ def get_content_type(export_format):
 def get_content_disposition(file_name, export_format):
     # exports with a format in EXPORT_DISPLAY are displayed in the browser (inline), all other files
     # are downloaded (attachment), slashes are replaced, since the name might be used as a path
-    as_attachment = export_format is None or export_format not in settings.EXPORT_DISPLAY
+    as_attachment = export_format not in settings.EXPORT_DISPLAY
     return content_disposition_header(as_attachment, file_name.replace('/', '_'))
 
 

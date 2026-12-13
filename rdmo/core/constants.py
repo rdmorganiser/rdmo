@@ -103,5 +103,4 @@ EXPORT_CONTENT_TYPES = {
     'markdown': 'text/markdown',
     'mediawiki': 'text/plain',
     'tex': 'text/x-tex',
-    'csv': 'text/csv',
 }

@@ -204,7 +204,7 @@ class BaseApi {
       const a = document.createElement('a')
       a.href = baseUrl + url
       a.target = '_blank'
-      a.rel = 'noopener'
+      a.rel = 'noreferrer'
       a.click()
       return Promise.resolve()
     }
