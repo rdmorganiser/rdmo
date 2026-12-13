@@ -72,7 +72,7 @@ const ProjectForm = ({
       ...Object.fromEntries(projectFields.map(({ key, question }) => [key, createFieldValue(question, true)])),
       ...currentFormData
     }))
-  }, [projectFields])
+  }, [mode, projectFields])
 
   useEffect(() => {
     if (mode !== 'copy') return
@@ -216,8 +216,6 @@ const ProjectForm = ({
     debouncedSaveLong.cancel()
     saveProject(updatedFormData)?.catch(handleSaveError)
   }
-
-
 
   const handleSubmit = (e) => {
     e.preventDefault()

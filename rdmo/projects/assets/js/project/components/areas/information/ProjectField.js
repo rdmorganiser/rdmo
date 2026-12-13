@@ -16,11 +16,20 @@ import TextareaInput from '../interview/main/widget/TextareaInput'
 import TextInput from '../interview/main/widget/TextInput'
 import YesNoInput from '../interview/main/widget/YesNoInput'
 
+const supportedWidgetTypes = [
+  'date',
+  'radio',
+  'range',
+  'select',
+  'select_creatable',
+  'text',
+  'textarea',
+  'yesno'
+]
+
 const ProjectField = ({ className, question, value, disabled = false, debounce = true, errors = [], onChange }) => {
-  // checkbox and file widgets need more than one value or an upload, and are not supported.
   // the options of optionsets with providers are fetched for the project from the <meta> tag,
   // questions using them are not displayed when there is none (e.g. on the projects page)
-  const supportedWidgetTypes = ['date', 'radio', 'range', 'select', 'select_creatable', 'text', 'textarea', 'yesno']
   const isSupported = (
     supportedWidgetTypes.includes(question.widget_type) &&
     !(question.optionsets.some(optionset => optionset.has_provider) && isNil(projectId))
