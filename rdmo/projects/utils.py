@@ -368,6 +368,7 @@ def get_project_fields():
 
 def save_project_fields(project, data):
     from .models import Value
+    from .signals import value_created, value_deleted, value_updated
 
     for field, question in get_project_fields().items():
         if field not in data:
@@ -384,13 +385,22 @@ def save_project_fields(project, data):
 
         field_data = data[field]
         if field_data is None:
-            values.delete()
+            for value in values:
+                value.delete()
+                value_deleted.send(sender=Value, instance=value)
             continue
 
         value = values.first() or Value(project=project, attribute=question.attribute)
+        created = value.pk is None
+
         value.text = field_data.get('text') or ''
         value.option_id = field_data.get('option')
         value.external_id = field_data.get('external_id') or ''
         value.unit = field_data.get('unit') or ''
         value.value_type = question.value_type
         value.save()
+
+        if created:
+            value_created.send(sender=Value, instance=value)
+        else:
+            value_updated.send(sender=Value, instance=value)
