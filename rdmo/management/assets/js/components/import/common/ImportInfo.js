@@ -4,7 +4,7 @@ import {isUndefined} from 'lodash'
 
 const renderElementLengthInfo = (label, length, className = 'text-bg-light border') => (
   length > 0 && (
-    <span className={`badge rounded-pill ${className}`}>{gettext(label)}: {length}</span>
+    <span className={`badge rounded-pill ${className}`}>{label}: {length}</span>
   )
 )
 
@@ -23,12 +23,12 @@ const ImportInfo = ({
 
   return (
     <>
-      {renderElementLengthInfo('Total', elementsLength)}
-      {renderElementLengthInfo('Updated', updatedLength)}
-      {renderElementLengthInfo('Changed', changedLength)}
-      {renderElementLengthInfo('Created', createdLength)}
-      {renderElementLengthInfo('Warnings', warningsLength, 'text-bg-warning')}
-      {renderElementLengthInfo('Errors', errorsLength, 'text-bg-danger')}
+      {renderElementLengthInfo(gettext('Total'), elementsLength)}
+      {renderElementLengthInfo(gettext('Updated'), updatedLength)}
+      {renderElementLengthInfo(gettext('Changed'), changedLength)}
+      {renderElementLengthInfo(gettext('Created'), createdLength)}
+      {renderElementLengthInfo(gettext('Warnings'), warningsLength, 'text-bg-warning')}
+      {renderElementLengthInfo(gettext('Errors'), errorsLength, 'text-bg-danger')}
       <span className="badge rounded-pill text-bg-light border">
         {gettext('Shown')}: {shownLength} / {elementsLength}
       </span>
