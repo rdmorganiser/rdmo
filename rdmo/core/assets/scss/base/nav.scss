@@ -52,7 +52,7 @@ nav.nav-pills {
     --bs-nav-link-color: var(--rdmo-link-color);
     --bs-nav-link-hover-color: var(--rdmo-link-hover-color);
 
-    --bs-nav-pills-link-active-color: #fff;
+    --bs-nav-pills-link-active-color: var(--rdmo-link-inverse-color);
     --bs-nav-pills-link-active-bg: var(--rdmo-link-color);
 
     .nav-link:hover:not(.active) {

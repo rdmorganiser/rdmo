@@ -34,7 +34,7 @@ h4, .h4 {
     font-size: var(--rdmo-font-size-small) !important;
 }
 .font-normal {
-    font-size: 1em !important;
+    font-size: var(--rdmo-font-size) !important;
 }
 .font-large {
     font-size: var(--rdmo-font-size-large) !important;
@@ -105,17 +105,23 @@ button.unstyled {
 }
 
 .btn-primary {
+    --bs-btn-color: var(--rdmo-link-inverse-color);
     --bs-btn-bg: var(--rdmo-link-color);
     --bs-btn-border-color: var(--rdmo-link-color);
+    --bs-btn-hover-color: var(--rdmo-link-inverse-color);
     --bs-btn-hover-bg: var(--rdmo-link-hover-color);
     --bs-btn-hover-border-color: var(--rdmo-link-hover-color);
+    --bs-btn-active-color: var(--rdmo-link-inverse-color);
+    --bs-btn-disabled-color: var(--rdmo-link-inverse-color);
 }
 
 .btn-outline-primary {
     --bs-btn-color: var(--rdmo-link-color);
     --bs-btn-border-color: var(--rdmo-link-color);
+    --bs-btn-hover-color: var(--rdmo-link-inverse-color);
     --bs-btn-hover-bg: var(--rdmo-link-hover-color);
     --bs-btn-hover-border-color: var(--rdmo-link-hover-color);
+    --bs-btn-active-color: var(--rdmo-link-inverse-color);
     --bs-btn-active-bg: var(--rdmo-link-hover-color);
     --bs-btn-active-border-color: var(--rdmo-link-hover-color);
 }

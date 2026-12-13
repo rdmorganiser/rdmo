@@ -260,10 +260,6 @@
                 float: right;
                 margin-left: 0.5rem;
             }
-
-            > :not(.buttons) + :not(.buttons) {
-                margin-top: 0.5rem;
-            }
         }
     }
 
@@ -279,7 +275,6 @@
                 display: inline;  // needed for the float layout in .options
             }
         }
-
     }
 
     &.select-input {
@@ -292,9 +287,13 @@
             }
 
             .react-select__option--is-selected {
-              a {
-                color: white;
-              }
+                color: var(--rdmo-link-inverse-color);
+                background-color: var(--rdmo-link-color);
+
+                a,
+                .help-text {
+                    color: var(--rdmo-link-inverse-color);
+                }
             }
         }
     }
