@@ -26,6 +26,30 @@ project_fields = {
 project_id = 1
 catalog_id = 1
 
+# the users and permission maps are the same as in test_viewset_project.py
+users = ('owner', 'manager', 'author', 'guest', 'admin', 'api', 'site', 'user', 'anonymous')
+
+view_project_permission_map = {
+    'owner': [1, 2, 3, 4, 5, 10, 12],
+    'manager': [1, 3, 5, 12],
+    'author': [1, 3, 5, 12],
+    'guest': [1, 3, 5, 12],
+    'admin': [1, 2, 3, 4, 5, 10, 11, 12],
+    'api': [1, 2, 3, 4, 5, 10, 11, 12],
+    'site': [1, 2, 3, 4, 5, 10, 11, 12],
+    'user': [12]
+}
+
+change_project_permission_map = {
+    'owner': [1, 2, 3, 4, 5, 10, 12],
+    'manager': [1, 3, 5],
+    'admin': [1, 2, 3, 4, 5, 10, 12],
+    'api': [1, 2, 3, 4, 5, 10, 12],
+    'site': [1, 2, 3, 4, 5, 10, 12]
+}
+
+projects = [1, 2, 3, 4, 5, 12]
+
 
 @pytest.fixture
 def identifier_values(db):
@@ -189,9 +213,12 @@ def test_fields_anonymous(db, client):
     assert response.status_code == 401
 
 
-def test_create(db, client, login, settings):
+@pytest.mark.parametrize('username', users)
+def test_create(db, client, login, settings, username):
     settings.PROJECT_FIELDS = project_fields
-    login('owner')
+    login(username)
+
+    project_count = Project.objects.count()
 
     data = {
         'title': 'Lorem ipsum dolor sit amet',
@@ -201,14 +228,19 @@ def test_create(db, client, login, settings):
         }
     }
     response = client.post(reverse(urlnames['list']), data, content_type='application/json')
-    assert response.status_code == 201
 
-    response_data = response.json()
-    value = Value.objects.get(project_id=response_data['id'], attribute__uri=attribute_uri)
-    assert value.text == 'new identifier'
-    assert value.value_type == 'text'
-    assert response_data['identifier']['id'] == value.id
-    assert response_data['identifier']['text'] == 'new identifier'
+    if username == 'anonymous':
+        assert response.status_code == 401
+        assert Project.objects.count() == project_count
+    else:
+        assert response.status_code == 201
+
+        response_data = response.json()
+        value = Value.objects.get(project_id=response_data['id'], attribute__uri=attribute_uri)
+        assert value.text == 'new identifier'
+        assert value.value_type == 'text'
+        assert response_data['identifier']['id'] == value.id
+        assert response_data['identifier']['text'] == 'new identifier'
 
 
 def test_create_without_field(db, client, login, settings):
@@ -252,24 +284,47 @@ def test_create_value_type_invalid(db, client, login, settings):
     assert Project.objects.count() == project_count
 
 
-def test_update(db, client, login, project_fields_settings):
+@pytest.mark.parametrize('username', users)
+@pytest.mark.parametrize('project_id', projects)
+@pytest.mark.parametrize('method', ['put', 'patch'])
+def test_update(db, client, login, project_fields_settings, username, project_id, method):
+    project = Project.objects.get(id=project_id)
     value = Value.objects.get(project_id=project_id, attribute__uri=attribute_uri)
-    login('owner')
+    login(username)
 
     data = {
         'identifier': {
             'text': 'updated identifier'
         }
     }
-    response = client.patch(reverse(urlnames['detail'], args=[project_id]), data, content_type='application/json')
-    assert response.status_code == 200
+    if method == 'put':
+        data.update({
+            'title': project.title,
+            'catalog': project.catalog.id
+        })
 
-    # the existing value is updated
+    url = reverse(urlnames['detail'], args=[project_id])
+    response = getattr(client, method)(url, data, content_type='application/json')
+
     value.refresh_from_db()
-    assert value.text == 'updated identifier'
-    assert response.json()['identifier']['id'] == value.id
-    assert response.json()['identifier']['text'] == 'updated identifier'
-    assert Value.objects.filter(project_id=project_id, attribute__uri=attribute_uri).count() == 1
+    if project_id in change_project_permission_map.get(username, []):
+        assert response.status_code == 200
+
+        # the existing value is updated
+        assert value.text == 'updated identifier'
+        assert response.json()['identifier']['id'] == value.id
+        assert response.json()['identifier']['text'] == 'updated identifier'
+        assert Value.objects.filter(project_id=project_id, attribute__uri=attribute_uri).count() == 1
+    else:
+        if project_id in view_project_permission_map.get(username, []):
+            assert response.status_code == 403
+        elif username != 'anonymous':
+            assert response.status_code == 404
+        else:
+            assert response.status_code == 401
+
+        # the existing value is not changed
+        assert value.text == f'identifier-{project_id}'
 
 
 def test_update_create_value(db, client, login, project_fields_settings):
@@ -292,16 +347,31 @@ def test_update_create_value(db, client, login, project_fields_settings):
     assert value.collection_index == 0
 
 
-def test_update_null(db, client, login, project_fields_settings):
-    login('owner')
+@pytest.mark.parametrize('username', users)
+@pytest.mark.parametrize('project_id', projects)
+def test_update_null(db, client, login, project_fields_settings, username, project_id):
+    login(username)
 
     data = {
         'identifier': None
     }
     response = client.patch(reverse(urlnames['detail'], args=[project_id]), data, content_type='application/json')
-    assert response.status_code == 200
-    assert response.json()['identifier'] is None
-    assert not Value.objects.filter(project_id=project_id, snapshot=None, attribute__uri=attribute_uri).exists()
+
+    values = Value.objects.filter(project_id=project_id, snapshot=None, attribute__uri=attribute_uri)
+    if project_id in change_project_permission_map.get(username, []):
+        assert response.status_code == 200
+        assert response.json()['identifier'] is None
+        assert not values.exists()
+    else:
+        if project_id in view_project_permission_map.get(username, []):
+            assert response.status_code == 403
+        elif username != 'anonymous':
+            assert response.status_code == 404
+        else:
+            assert response.status_code == 401
+
+        # the existing value is not deleted
+        assert values.get().text == f'identifier-{project_id}'
 
 
 def test_update_without_field(db, client, login, project_fields_settings):
@@ -402,8 +472,12 @@ def test_update_missing_question(db, client, login, settings, identifier_values)
     assert response.json()['missing'] is None
 
 
-def test_copy(db, files, client, login, project_fields_settings):
-    login('owner')
+@pytest.mark.parametrize('username', users)
+@pytest.mark.parametrize('project_id', projects)
+def test_copy(db, files, client, login, project_fields_settings, username, project_id):
+    login(username)
+
+    project_count = Project.objects.count()
 
     project = Project.objects.get(id=project_id)
     data = {
@@ -414,13 +488,22 @@ def test_copy(db, files, client, login, project_fields_settings):
         }
     }
     response = client.post(reverse(urlnames['copy'], args=[project_id]), data, content_type='application/json')
-    assert response.status_code == 201
 
-    response_data = response.json()
-    value = Value.objects.get(project_id=response_data['id'], snapshot=None, attribute__uri=attribute_uri)
-    assert value.text == 'copied identifier'
-    assert response_data['identifier']['id'] == value.id
-    assert response_data['identifier']['text'] == 'copied identifier'
+    if project_id in view_project_permission_map.get(username, []):
+        assert response.status_code == 201
+
+        response_data = response.json()
+        value = Value.objects.get(project_id=response_data['id'], snapshot=None, attribute__uri=attribute_uri)
+        assert value.text == 'copied identifier'
+        assert response_data['identifier']['id'] == value.id
+        assert response_data['identifier']['text'] == 'copied identifier'
+    else:
+        if username != 'anonymous':
+            assert response.status_code == 404
+        else:
+            assert response.status_code == 401
+
+        assert Project.objects.count() == project_count
 
     # the original project is not changed
     original_value = Value.objects.get(project_id=project_id, snapshot=None, attribute__uri=attribute_uri)
