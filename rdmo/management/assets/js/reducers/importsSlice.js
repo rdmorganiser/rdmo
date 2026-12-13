@@ -32,7 +32,7 @@ const importsSlice = createSlice({
     uploadFileSuccess(state, action) {
       state.elements = action.payload.map(element => {
         element = processElementDiffs(element)
-        if (['questions.catalogs', 'tasks.task', 'views.view'].includes(element.model)) {
+        if (['questions.catalog', 'tasks.task', 'views.view'].includes(element.model)) {
           element.available = true
         }
         element.show = false
