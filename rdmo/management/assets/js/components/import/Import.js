@@ -54,7 +54,9 @@ const Import = () => {
             </button>
             {
               !success && (
-                <button type="button" className="btn btn-sm btn-success" onClick={() => dispatch(importElements())}>
+                <button
+                  type="button" className="btn btn-sm btn-success" disabled={count === 0}
+                  onClick={() => dispatch(importElements())}>
                   {interpolate(ngettext('Import one element', 'Import %s elements', count), [count])}
                 </button>
               )

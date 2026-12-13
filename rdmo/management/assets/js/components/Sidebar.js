@@ -34,6 +34,7 @@ const Sidebar = () => {
 
   const settings = useSelector((state) => state.settings)
   const { elementType, elementId, elementAction } = useSelector((state) => state.elements)
+  const imports = useSelector((state) => state.imports)
   const [filter] = useConfig(`filter.${elementType}`)
 
   // check if anything was loaded yet
@@ -132,7 +133,9 @@ const Sidebar = () => {
       </p>
 
       <div className="d-none d-lg-inline text-muted px-3 mb-4">
-        <Select options={exportOptions} onChange={handleExport} placeholder={gettext('Select format ...')} />
+        <Select
+          options={exportOptions} onChange={handleExport} placeholder={gettext('Select format ...')}
+          isDisabled={!isEmpty(imports.elements)} />
       </div>
 
       <h3 className="d-none d-lg-inline px-3 mb-2">
