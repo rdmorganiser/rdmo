@@ -276,9 +276,9 @@ def test_send_email_attachments(db, client, settings, files):
     attachments = mail.outbox[0].attachments
     assert len(attachments) == 3
     assert attachments[0][0] == f'{issue.project.title}-answers.html'
-    assert attachments[0][2] == 'text/html; charset=utf-8'
+    assert attachments[0][2] == 'text/html'
     assert attachments[1][0] == f'{issue.project.title}-{view.title}.html'
-    assert attachments[1][2] == 'text/html; charset=utf-8'
+    assert attachments[1][2] == 'text/html'
     assert attachments[2][0] == 'test.txt'
     assert attachments[2][2] == 'text/plain'
 
