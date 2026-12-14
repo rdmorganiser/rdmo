@@ -29,6 +29,19 @@ export const selectUpdateImports = createSelector(
   )
 )
 
+export const selectTransferLabel = createSelector(
+  [selectProjectExports, selectUpdateImports],
+  (projectExports, updateImports) => {
+    const hasExports = projectExports.length > 0
+    const hasImports = updateImports.length > 0
+
+    if (hasExports && hasImports) return gettext('Export / Import')
+    if (hasExports) return gettext('Export')
+    if (hasImports) return gettext('Import')
+    return null
+  }
+)
+
 // imports with upload, which update the current project, they share one dropzone
 export const selectUploadImports = createSelector(
   [selectUpdateImports],

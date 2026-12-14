@@ -7,7 +7,7 @@ import { baseUrl } from 'rdmo/core/assets/js/utils/meta'
 
 import { navigateDashboard } from '../actions/navigationActions'
 import { areaLabels } from '../constants/areas'
-import { selectProjectExports, selectUpdateImports } from '../selectors/transfer'
+import { selectTransferLabel } from '../selectors/transfer'
 import { buildPath } from '../utils/location'
 
 const Sidebar = () => {
@@ -16,17 +16,12 @@ const Sidebar = () => {
   const { area } = useSelector((state) => state.location)
   const { project, visibility } = useSelector((state) => state.project)
   const providers = useSelector((state) => state.integration.providers) ?? {}
-  const hasExports = useSelector(selectProjectExports).length > 0
-  const hasImports = useSelector(selectUpdateImports).length > 0
-
-  const transferName = (hasExports && hasImports) ? gettext('Export / Import') : (
-    hasExports ? gettext('Export') : gettext('Import')
-  )
+  const transferLabel = useSelector(selectTransferLabel)
 
   const isShown = (item) => {
     switch (item.area) {
       case 'transfer':
-        return hasExports || hasImports
+        return transferLabel !== null
       case 'integrations':
         return Object.keys(providers).length > 0
       default:
@@ -54,7 +49,7 @@ const Sidebar = () => {
       items: [
         { area: 'information', label: areaLabels.information, icon: 'bi-info-square' },
         { area: 'memberships', label: areaLabels.memberships, icon: 'bi-people' },
-        { area: 'transfer', label: transferName, icon: 'bi-arrow-down-up' },
+        { area: 'transfer', label: transferLabel, icon: 'bi-arrow-down-up' },
         { area: 'integrations', label: areaLabels.integrations, icon: 'bi-wrench'},
       ],
     },

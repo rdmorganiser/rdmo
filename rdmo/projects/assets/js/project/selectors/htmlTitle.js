@@ -5,6 +5,8 @@ import { stripTags } from 'rdmo/core/assets/js/utils/html'
 
 import { areaLabels } from '../constants/areas'
 
+import { selectTransferLabel } from './transfer'
+
 const detailLabels = {
   questions: gettext('Questions'),
   answers: gettext('Answers')
@@ -15,12 +17,13 @@ export const selectHtmlTitleParts = createSelector(
     (state) => state.location,
     (state) => state.project.project?.title,
     (state) => state.document.views,
-    (state) => state.snapshot.snapshots
+    (state) => state.snapshot.snapshots,
+    selectTransferLabel
   ],
-  ({ area, detail, viewId, snapshotId }, projectTitle, views, snapshots) => {
+  ({ area, detail, viewId, snapshotId }, projectTitle, views, snapshots, transferLabel) => {
     if (!area || !projectTitle) return []
 
-    const areaLabel = areaLabels[area]
+    const areaLabel = area === 'transfer' ? transferLabel : areaLabels[area]
     if (area !== 'documents' && area !== 'snapshots') {
       return [areaLabel, projectTitle]
     }
