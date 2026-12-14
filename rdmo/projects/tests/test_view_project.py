@@ -2,6 +2,7 @@
 import pytest
 
 from django.urls import reverse
+from django.utils.html import escape
 
 users = (
     ('owner', 'owner'),
@@ -83,6 +84,7 @@ def test_detail(db, client, username, password, project_id):
 
     if project_id in view_project_permission_map.get(username, []):
         assert response.status_code == 200
+        assert f'<title>{escape(response.context["project"].title)}</title>' in response.content.decode()
     else:
         if password:
             assert response.status_code == 403
