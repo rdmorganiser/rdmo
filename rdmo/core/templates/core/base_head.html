@@ -13,5 +13,7 @@
     <meta name="site_id" content="{{ settings.SITE_ID }}" />
     <meta name="site_name" content="{{ request.site.name }}" />
     <meta name="language" content="{{ LANGUAGE_CODE }}">
+    <meta name="csrf-header-name" content="{{ csrf_header_name }}" />
+    <meta name="csrf-token" content="{{ csrf_token }}" />
 
     <link rel="shortcut icon" href="{% static 'core/img/favicon.png' %}" type="image/png" />
