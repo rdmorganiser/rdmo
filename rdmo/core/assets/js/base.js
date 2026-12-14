@@ -1,3 +1,5 @@
 import { clearLocalStorage } from './utils/localStorage'
 
-clearLocalStorage()
+if (document.querySelector('meta[name="user-id"]')?.content === 'null') {
+  clearLocalStorage()
+}

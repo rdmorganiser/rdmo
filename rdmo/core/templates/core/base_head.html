@@ -19,8 +19,6 @@
     {% if store_id %}
     <meta name="store-id" content="{{ store_id }}" />
     {% endif %}
-    {% if request.user.is_anonymous %}
-    <script src="{% static 'core/js/base.js' %}" defer></script>
-    {% endif %}
+    <meta name="user-id" content="{{ request.user.pk|default_if_none:'null' }}" />
 
     <link rel="shortcut icon" href="{% static 'core/img/favicon.png' %}" type="image/png" />
