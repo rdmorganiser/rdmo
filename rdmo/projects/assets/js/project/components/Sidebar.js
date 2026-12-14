@@ -1,6 +1,7 @@
 import React from 'react'
 import { useDispatch, useSelector } from 'react-redux'
 import classNames from 'classnames'
+import { isNil } from 'lodash'
 
 import { Link } from 'rdmo/core/assets/js/components'
 import { baseUrl } from 'rdmo/core/assets/js/utils/meta'
@@ -21,7 +22,7 @@ const Sidebar = () => {
   const isShown = (item) => {
     switch (item.area) {
       case 'transfer':
-        return transferLabel !== null
+        return !isNil(transferLabel)
       case 'integrations':
         return Object.keys(providers).length > 0
       default:
