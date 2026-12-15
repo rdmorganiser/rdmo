@@ -127,14 +127,17 @@ const SelectInput = ({ question, value, currentSet, options, buttons, creatable,
     onChange: handleChange,
     getOptionValue: (option) => option.id,
     getOptionLabel: (option) => option.text,
-    formatOptionLabel: (option) => (
+    formatOptionLabel: (option, { context }) => (
       (option.__isNew__ || isNil(option.id)) ? (
         // options created by the user (new or stored in value.text) are rendered as plain text
         <span className="project-interview-select-option">{option.text}</span>
       ) : (
         <span className="project-interview-select-option">
           <OptionText option={option} />
-          <OptionHelp className="ml-10" option={option} />
+          {
+            // the help is only shown in the open menu, not for the selected value in the closed select
+            context === 'menu' && <OptionHelp option={option} />
+          }
         </span>
       )
     ),

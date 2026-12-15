@@ -1,11 +1,10 @@
-import React, { useRef } from 'react'
+import React from 'react'
 import PropTypes from 'prop-types'
 import classNames from 'classnames'
 import { useDebouncedCallback } from 'use-debounce'
-import { isEmpty, isNil } from 'lodash'
+import { isNil } from 'lodash'
 
 import useAdditionalInputs from '../../../../../hooks/useAdditionalInputs'
-import useAdjustLabel from '../../../../../hooks/useAdjustLabel'
 import useIdle from '../../../../../hooks/useIdle'
 import { getQuestionCheckboxId } from '../../../../../utils/question'
 
@@ -18,15 +17,12 @@ const CheckboxInput = ({
   question, value, currentSet, option, optionIndex, disabled, onCreate, onUpdate, onDelete
 }) => {
   const id = getQuestionCheckboxId(question, currentSet, option)
-  const ref = useRef(null)
   const [getAdditionalInput, setAdditionalInput] = useAdditionalInputs(value, [option])
   const [idle, setIdle] = useIdle([value])
 
-  useAdjustLabel(ref)
-
   const checked = !isNil(value)
 
-  const classnames = classNames('d-flex flex-column gap-2 checkbox-row ', {
+  const classnames = classNames('form-check', {
     'text-muted': disabled
   })
 
@@ -83,63 +79,50 @@ const CheckboxInput = ({
   }, 500)
 
   return (
-    <div ref={ref} className={classnames}>
-      <div className="d-flex align-items-top gap-2">
-        <div className="form-check">
-          <input
-            id={id}
-            type="checkbox"
-            className="form-check-input"
-            checked={checked}
+    <div className={classnames}>
+      <input
+        id={id}
+        type="checkbox"
+        className="form-check-input"
+        checked={checked}
+        disabled={disabled}
+        aria-label={option.text}
+        onChange={() => handleChange()}
+      />
+      <label className="form-check-label" htmlFor={id}>
+        <OptionText option={option} />
+      </label>
+      <OptionHelp option={option} />
+      {
+        option.additional_input == 'text' && (
+          <AdditionalTextInput
+            className="mt-1"
+            inputValue={getAdditionalInput(option)}
             disabled={disabled}
-            aria-label={option.text}
-            onChange={() => handleChange()}
+            onChange={
+              (additionalInput) => {
+                setAdditionalInput(option, additionalInput)
+                handleAdditionalInputChange(value, option, additionalInput)
+              }
+            }
           />
-          <label className="form-check-label" htmlFor={id}>
-            <OptionText option={option} />
-          </label>
-        </div>
-        {
-          isEmpty(option.additional_input) && (
-            <OptionHelp className="ml-10" option={option} />
-          )
-        }
-        {
-          option.additional_input == 'text' && (
-            <>
-              <AdditionalTextInput
-                className="ml-10"
-                inputValue={getAdditionalInput(option)}
-                disabled={disabled}
-                onChange={
-                  (additionalInput) => {
-                    setAdditionalInput(option, additionalInput)
-                    handleAdditionalInputChange(value, option, additionalInput)
-                  }
-                }
-              />
-              <OptionHelp className="ml-10" option={option} />
-            </>
-          )
-        }
-        {
-          option.additional_input == 'textarea' && (
-            <>
-              <AdditionalTextareaInput
-                inputValue={getAdditionalInput(option)}
-                disabled={disabled}
-                onChange={
-                  (additionalInput) => {
-                    setAdditionalInput(option, additionalInput)
-                    handleAdditionalInputChange(value, option, additionalInput)
-                  }
-                }
-              />
-              <OptionHelp option={option} />
-            </>
-          )
-        }
-      </div>
+        )
+      }
+      {
+        option.additional_input == 'textarea' && (
+          <AdditionalTextareaInput
+            className="mt-1"
+            inputValue={getAdditionalInput(option)}
+            disabled={disabled}
+            onChange={
+              (additionalInput) => {
+                setAdditionalInput(option, additionalInput)
+                handleAdditionalInputChange(value, option, additionalInput)
+              }
+            }
+          />
+        )
+      }
     </div>
   )
 }

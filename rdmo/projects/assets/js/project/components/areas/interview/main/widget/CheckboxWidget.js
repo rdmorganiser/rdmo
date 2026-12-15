@@ -45,57 +45,56 @@ const CheckboxWidget = ({ question, sets, values, siblings, currentSet }) => {
     <div className="project-interview-widgets">
       <div className="project-interview-widget">
         <div className="project-interview-input checkbox-input">
-          <div className="buttons-wrapper">
-            <fieldset
-              aria-labelledby={getQuestionTextId(question, currentSet)}
-              aria-describedby={getQuestionHelpId(question, currentSet)}
-            >
-              <div className="d-flex flex-column align-items-top gap-2">
-                {
-                  gatherOptions(question, currentSet, providerOptions).map((option, optionIndex) => {
-                    const value = values.find((value) => (
-                      option.has_provider ? (value.external_id === option.id) : (value.option === option.id)
-                    ))
-
-                    return (
-                      <React.Fragment key={optionIndex}>
-                        <CheckboxInput
-                          question={question}
-                          value={value}
-                          currentSet={currentSet}
-                          option={option}
-                          optionIndex={optionIndex}
-                          disabled={readOnly}
-                          onCreate={handleCreate}
-                          onUpdate={handleUpdate}
-                          onDelete={handleDelete}
-                        />
-                        <QuestionError value={value} />
-                      </React.Fragment>
-                    )
-                  })
-                }
+          <fieldset
+            className="flex-grow-1"
+            aria-labelledby={getQuestionTextId(question, currentSet)}
+            aria-describedby={getQuestionHelpId(question, currentSet)}
+          >
+            <div className="options">
+              <div className="buttons">
+                <QuestionSuccess value={{ success }} />
+                <QuestionReuseValues
+                  question={question}
+                  values={values}
+                  onCreate={handleCreate}
+                  onUpdate={handleUpdate}
+                  onDelete={handleDelete}
+                />
+                <QuestionCopyValues
+                  question={question}
+                  sets={sets}
+                  values={values}
+                  siblings={siblings}
+                  currentSet={currentSet}
+                />
+                <QuestionEraseValues values={values} />
               </div>
-            </fieldset>
-            <div className="buttons">
-              <QuestionSuccess value={{ success }} />
-              <QuestionReuseValues
-                question={question}
-                values={values}
-                onCreate={handleCreate}
-                onUpdate={handleUpdate}
-                onDelete={handleDelete}
-              />
-              <QuestionCopyValues
-                question={question}
-                sets={sets}
-                values={values}
-                siblings={siblings}
-                currentSet={currentSet}
-              />
-              <QuestionEraseValues values={values} />
+              {
+                gatherOptions(question, currentSet, providerOptions).map((option, optionIndex) => {
+                  const value = values.find((value) => (
+                    option.has_provider ? (value.external_id === option.id) : (value.option === option.id)
+                  ))
+
+                  return (
+                    <React.Fragment key={optionIndex}>
+                      <CheckboxInput
+                        question={question}
+                        value={value}
+                        currentSet={currentSet}
+                        option={option}
+                        optionIndex={optionIndex}
+                        disabled={readOnly}
+                        onCreate={handleCreate}
+                        onUpdate={handleUpdate}
+                        onDelete={handleDelete}
+                      />
+                      <QuestionError value={value} />
+                    </React.Fragment>
+                  )
+                })
+              }
             </div>
-          </div>
+          </fieldset>
         </div>
       </div>
     </div>
