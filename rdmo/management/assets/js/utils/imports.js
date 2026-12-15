@@ -1,5 +1,5 @@
 // an element is changed if it was created or if it was updated and its fields changed
-const isChanged = (element) => element.changed || element.created
+const isChanged = (element) => (element.updated && element.changed) || element.created
 
 // computes which options would change something for the given key ('import' or 'show'),
 // the other options are disabled
