@@ -74,6 +74,7 @@ const Import = () => {
               warningsLength={importWarnings.length}
               errorsLength={importErrors.length}
               shownLength={filteredElements.length}
+              success={success}
             />
           </ImportFilters>
         </div>
