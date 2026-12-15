@@ -4,24 +4,24 @@ import isUndefined from 'lodash/isUndefined'
 import uniqueId from 'lodash/uniqueId'
 
 const Errors = ({ elementErrors }) => {
-  const show = !isUndefined(elementErrors) && elementErrors.length > 0
-
   // filter out duplicate errors
-  const uniqueErrors = [...new Set(elementErrors)]
+  const errors = isUndefined(elementErrors) ? [] : [...new Set(elementErrors)]
 
-  return show && (
-    <ul className="list-unstyled text-danger mb-0">
-      {
-        uniqueErrors.map(message => (
-          <li key={uniqueId('error-message')}>{message}</li>
-        ))
-      }
-    </ul>
+  return errors.length > 0 && (
+    <div className="alert alert-danger my-2" role="alert">
+      <ul className="list-unstyled mb-0">
+        {
+          errors.map(message => (
+            <li key={uniqueId('error-message')}>{message}</li>
+          ))
+        }
+      </ul>
+    </div>
   )
 }
 
 Errors.propTypes = {
-  elementErrors: PropTypes.array.isRequired,
+  elementErrors: PropTypes.array
 }
 
 export default Errors

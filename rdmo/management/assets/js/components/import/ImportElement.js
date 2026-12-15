@@ -62,10 +62,7 @@ const ImportElement = ({ element }) => {
         element.show && (
           <div className="mt-2">
             <Errors elementErrors={element.errors} />
-            <Warnings
-              elementWarnings={element.warnings}
-              elementModel={element.model} elementURI={element.uri}
-              showTitle={true} shouldShowURI={false} />
+            <Warnings elementWarnings={element.warnings} />
             <Form element={element} />
             <Fields element={element} />
           </div>
