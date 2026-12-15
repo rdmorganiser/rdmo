@@ -1,6 +1,7 @@
 import React from 'react'
 import PropTypes from 'prop-types'
 import { useDispatch } from 'react-redux'
+import { isEmpty } from 'lodash'
 
 import { updateElement } from '../../actions/importActions'
 import { codeClass, verboseNames } from '../../constants/elements'
@@ -34,6 +35,20 @@ const ImportSuccessElement = ({ element }) => {
           element.created && (
             <span className="badge text-bg-success" onClick={updateShowField}>
               {createdLabelText}
+            </span>
+          )
+        }
+
+        {
+          !isEmpty(element.errors) && (
+            <span className="text-danger">
+              {
+                (element.created || element.updated) ? (
+                  gettext('was imported, but could not be added to the parent element.')
+                ) : (
+                  gettext('could not be imported.')
+                )
+              }
             </span>
           )
         }
