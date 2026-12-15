@@ -31,9 +31,12 @@ const importsSlice = createSlice({
     },
     uploadFileSuccess(state, action) {
       state.elements = action.payload.map(element => {
+        // the current value needs to be read before processElementDiffs converts it to a string
+        const currentAvailable = element.updated_and_changed?.available?.current_data
+
         element = processElementDiffs(element)
         if (['questions.catalog', 'tasks.task', 'views.view'].includes(element.model)) {
-          element.available = true
+          element.available = currentAvailable !== false
         }
         element.show = false
         element.import = true
