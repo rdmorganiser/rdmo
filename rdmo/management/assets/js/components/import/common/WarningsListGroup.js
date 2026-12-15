@@ -7,23 +7,22 @@ import { elementModules, verboseNames } from '../../../constants/elements'
 
 // Helper function to generate warning messages
 export const generateWarningListItems = (elementWarnings, elementModel, elementURI, shouldShowURI = true) =>
-  Object.values(elementWarnings).flatMap((messages) =>
-    messages.map(message => (
-      <li className="list-group-item" key={uniqueId('warning-uri-message')}>
-        {
-          shouldShowURI && elementModel && elementURI && (
-            <div className="mb-1">
-              <strong>{verboseNames[elementModel]}{' '}</strong>
-              <code className={elementModules[elementModel]}>{elementURI}</code>
-            </div>
-          )
-        }
-        <div>
-          {message}
-        </div>
-      </li>
-    ))
-  )
+  // filter out duplicate warnings
+  [...new Set(Object.values(elementWarnings).flat())].map(message => (
+    <li className="list-group-item" key={uniqueId('warning-uri-message')}>
+      {
+        shouldShowURI && elementModel && elementURI && (
+          <div className="mb-1">
+            <strong>{verboseNames[elementModel]}{' '}</strong>
+            <code className={elementModules[elementModel]}>{elementURI}</code>
+          </div>
+        )
+      }
+      <div>
+        {message}
+      </div>
+    </li>
+  ))
 
 const WarningsListGroup = ({ elementWarnings, elementModel, elementURI, shouldShowURI }) => {
   return (

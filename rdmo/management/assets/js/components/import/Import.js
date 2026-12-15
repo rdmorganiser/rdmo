@@ -13,6 +13,7 @@ import ImportButtons from './common/ImportButtons'
 import ImportFilters from './common/ImportFilters'
 import ImportInfo from './common/ImportInfo'
 import ImportUriPrefix from './common/ImportUriPrefix'
+import Success from './common/Success'
 import WarningsAggregated from './common/WarningsAggregated'
 
 import ImportElement from './ImportElement'
@@ -92,8 +93,9 @@ const Import = () => {
         }
       </div>
       {
-        (!isEmpty(importWarnings) || !isEmpty(importErrors)) && (
-          <div className="card-body border-top">
+        (success || !isEmpty(importWarnings) || !isEmpty(importErrors)) && (
+          <div className="card-body border-top d-flex flex-column gap-2">
+            <Success elements={elements} success={success} />
             <WarningsAggregated elements={importWarnings} />
             <ErrorsAggregated elements={importErrors} />
           </div>

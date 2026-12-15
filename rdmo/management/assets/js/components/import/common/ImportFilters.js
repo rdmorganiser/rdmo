@@ -43,7 +43,7 @@ const ImportFilters = ({ elements, changedElements, success = false, children })
               <input
                 className="form-check-input" type="checkbox" id="import-filter-changed"
                 checked={filterChanged} onChange={toggleFilterChanged} />
-              <label className="form-check-label" htmlFor="import-filter-changed">
+              <label className="form-check-label fw-normal" htmlFor="import-filter-changed">
                 {filterCheckBoxText}
               </label>
             </div>

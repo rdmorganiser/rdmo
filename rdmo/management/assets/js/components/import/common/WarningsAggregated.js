@@ -19,14 +19,13 @@ const aggregateWarnings = (elements) => {
 const WarningsAggregated = ({ elements }) => {
   const [showWarnings, toggleShowWarnings] = useConfigToggle('filter.import.warnings.show')
 
-
   // Aggregate all warnings into a single list
   const aggregatedWarnings = aggregateWarnings(elements)
 
   const warningsHeadingText = <strong onClick={toggleShowWarnings}>{gettext('Warnings')} ({elements.length}):</strong>
 
   return ( aggregatedWarnings.length > 0 && (
-    <div className="card text-bg-warning mt-2">
+    <div className="card text-bg-warning">
       <div className="card-header cursor-pointer" onClick={toggleShowWarnings}>
         <div className="d-flex align-items-center">
           <div className="flex-grow-1">
