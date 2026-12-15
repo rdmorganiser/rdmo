@@ -9,7 +9,7 @@ import Link from 'rdmo/core/assets/js/components/Link'
 import { navigateDashboard } from '../../actions/navigationActions'
 import { buildPath } from '../../utils/location'
 
-const LocationLink = ({ title, location, children }) => {
+const LocationLink = ({ title, location, children, ...props }) => {
   const dispatch = useDispatch()
 
   return (
@@ -17,6 +17,7 @@ const LocationLink = ({ title, location, children }) => {
       title={stripTags(title)}
       href={buildPath(location)}
       onClick={() => dispatch(navigateDashboard(location))}
+      {...props}
     >
       {children}
     </Link>
