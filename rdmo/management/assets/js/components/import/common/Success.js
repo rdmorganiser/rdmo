@@ -3,8 +3,10 @@ import PropTypes from 'prop-types'
 import isEmpty from 'lodash/isEmpty'
 
 const Success = ({ elements, success }) => {
-  const importedLength = elements.filter(element => isEmpty(element.errors)).length
-  const hasErrors = importedLength < elements.length
+  // an element counts as imported if it was created or updated, even if it has errors afterwards
+  // (e.g. if it could not be added to its parent element)
+  const importedLength = elements.filter(element => element.created || element.updated).length
+  const hasErrors = elements.some(element => !isEmpty(element.errors))
 
   const importedMessage = interpolate(ngettext(
     'One element was imported.', '%s elements were imported.', importedLength

@@ -16,7 +16,7 @@ const ErrorsAggregated = ({ elements }) => {
       <div className="d-flex align-items-center cursor-pointer" onClick={toggleShowErrors}>
         <div className="flex-grow-1">
           <strong>
-            {interpolate(ngettext('One error occurred.', '%s errors occurred.', elements.length), [elements.length])}
+            {interpolate(ngettext('One error occurred.', '%s errors occurred.', errors.length), [errors.length])}
           </strong>
         </div>
         <span className={classNames('bi', {'bi-chevron-down': !showErrors, 'bi-chevron-up': showErrors})}></span>
