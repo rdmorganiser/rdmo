@@ -2,6 +2,7 @@ import React from 'react'
 import PropTypes from 'prop-types'
 
 import { Modal } from 'rdmo/core/assets/js/components'
+import { stripTags } from 'rdmo/core/assets/js/utils/html'
 
 import Select from 'rdmo/core/assets/js/components/forms/Select'
 
@@ -100,22 +101,25 @@ const IssueModal = ({
                   issue.questions.map((question) => (
                     <li key={question.id}>
                       {
-                        question.pages?.map((page) => (
-                          <div key={page.id} className="d-flex justify-content-between gap-2">
-                            <strong>{question.text}</strong>
-                            <LocationLink
-                              title={
-                                interpolate(
-                                  gettext('Go to question "%s" on page "%s" in the interview'),
-                                  [question.text, page.title]
-                                )
-                              }
-                              location={{ area: 'interview', pageId: page.id }}
-                            >
-                              <i className="bi bi-clipboard-check"></i>
-                            </LocationLink>
-                          </div>
-                        ))
+                        question.pages?.map((page) => {
+                          const label = stripTags(interpolate(
+                            gettext('Go to question "%s" on page "%s" in the interview'),
+                            [question.text, page.title]
+                          ))
+
+                          return (
+                            <div key={page.id} className="d-flex justify-content-between gap-2">
+                              <strong>{question.text}</strong>
+                              <LocationLink
+                                title={label}
+                                aria-label={label}
+                                location={{ area: 'interview', pageId: page.id }}
+                              >
+                                <i className="bi bi-clipboard-check" aria-hidden="true"></i>
+                              </LocationLink>
+                            </div>
+                          )
+                        })
                       }
                       {
                         issue.task.conditions?.length > 0 && (
