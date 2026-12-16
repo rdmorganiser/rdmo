@@ -110,7 +110,6 @@ const SelectInput = ({ question, value, currentSet, options, buttons, creatable,
   const isAsync = question.optionsets.some((optionset) => optionset.has_search)
 
   const selectProps = {
-    key: value.id,
     classNamePrefix: 'react-select',
     className: classnames,
     backspaceRemovesValue: false,
@@ -158,15 +157,16 @@ const SelectInput = ({ question, value, currentSet, options, buttons, creatable,
       {
         creatable ? (
           isAsync ? (
-            <CreatableAsyncSelect {...selectProps} {...creatableProps} loadOptions={handleLoadOptions} defaultOptions />
+            <CreatableAsyncSelect
+              key={value.id} {...selectProps} {...creatableProps} loadOptions={handleLoadOptions} defaultOptions />
           ) : (
-            <CreatableSelect {...selectProps} {...creatableProps} />
+            <CreatableSelect key={value.id} {...selectProps} {...creatableProps} />
           )
         ) : (
           isAsync ? (
-            <AsyncSelect {...selectProps} loadOptions={handleLoadOptions} defaultOptions />
+            <AsyncSelect key={value.id} {...selectProps} loadOptions={handleLoadOptions} defaultOptions />
           ) : (
-            <Select {...selectProps} />
+            <Select key={value.id} {...selectProps} />
           )
         )
       }
