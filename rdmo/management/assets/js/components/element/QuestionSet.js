@@ -25,6 +25,7 @@ import Question from './Question'
 
 const QuestionSet = ({
   questionset,
+  parent,
   display = 'list',
   indent = 0,
   filter = false,
@@ -46,7 +47,7 @@ const QuestionSet = ({
   const getConditionUrl = (index) => buildPath('conditions', questionset.conditions[index])
 
   const fetchEdit = () => dispatch(fetchElement('questionsets', questionset.id))
-  const fetchCopy = () => dispatch(fetchElement('questionsets', questionset.id, 'copy'))
+  const fetchCopy = () => dispatch(fetchElement('questionsets', questionset.id, 'copy', parent))
   const fetchNested = () => dispatch(fetchElement('questionsets', questionset.id, 'nested'))
   const toggleLocked = () => dispatch(patchElement('questionsets', { id: questionset.id, locked: !questionset.locked }))
   const toggleShowElements = () => dispatch(toggleElements(questionset))
@@ -165,7 +166,7 @@ const QuestionSet = ({
                 const questionSetOrder = questionSetInfo ? questionSetInfo.order : undefined
                 return (
                   <QuestionSet
-                    key={index} questionset={element}
+                    key={index} questionset={element} parent={{ questionset }}
                     display="nested" filter={filter} indent={indent + 1} order={questionSetOrder} />
                 )
               } else {
@@ -173,7 +174,7 @@ const QuestionSet = ({
                 const questionOrder = questionInfo ? questionInfo.order : undefined
                 return (
                   <Question
-                    key={index} question={element}
+                    key={index} question={element} parent={{ questionset }}
                     display="nested" filter={filter} indent={indent + 1} order={questionOrder} />
                 )
               }
@@ -189,6 +190,7 @@ const QuestionSet = ({
 
 QuestionSet.propTypes = {
   questionset: PropTypes.object.isRequired,
+  parent: PropTypes.object,
   display: PropTypes.string,
   indent: PropTypes.number,
   filter: PropTypes.string,

@@ -26,6 +26,7 @@ import Page from './Page'
 
 const Section = ({
   section,
+  parent,
   display = 'list',
   indent = 0,
   filter = false,
@@ -44,7 +45,7 @@ const Section = ({
   const exportUrl = buildApiPath('questions', 'sections', section.id, 'export')
 
   const fetchEdit = () => dispatch(fetchElement('sections', section.id))
-  const fetchCopy = () => dispatch(fetchElement('sections', section.id, 'copy'))
+  const fetchCopy = () => dispatch(fetchElement('sections', section.id, 'copy', parent))
   const fetchNested = () => dispatch(fetchElement('sections', section.id, 'nested'))
   const toggleLocked = () => dispatch(patchElement('sections', { id: section.id, locked: !section.locked }))
   const toggleShowElements = () => dispatch(toggleElements(section))
@@ -130,6 +131,7 @@ const Section = ({
                 <Page
                   key={index}
                   page={page}
+                  parent={{ section }}
                   display="nested"
                   filter={filter}
                   indent={indent + 1}
@@ -148,6 +150,7 @@ const Section = ({
 
 Section.propTypes = {
   section: PropTypes.object.isRequired,
+  parent: PropTypes.object,
   display: PropTypes.string,
   indent: PropTypes.number,
   filter: PropTypes.string,

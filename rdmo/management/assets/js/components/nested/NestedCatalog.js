@@ -100,6 +100,7 @@ const NestedCatalog = ({ catalog }) => {
               <Section
                 key={index}
                 section={section}
+                parent={{ catalog }}
                 display="nested"
                 filter="catalog"
                 indent={0}

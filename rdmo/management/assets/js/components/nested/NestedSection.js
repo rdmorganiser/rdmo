@@ -82,20 +82,21 @@ const NestedSection = ({ section }) => {
         </div>
       </div>
 
-      <div className="card-body border-top pt-0">
-        {
-          !isEmpty(section.elements) &&
-          <Drop element={section.elements[0]} indent={1} mode="before" />
-        }
-        {
-          section.elements.map((page, index) => (
-            <Page
-              key={index} page={page}
-              display="nested" filter="section" indent={1} />
-          ))
-        }
+        <div className="card-body border-top pt-0">
+          {
+            !isEmpty(section.elements) &&
+            <Drop element={section.elements[0]} indent={1} mode="before" />
+          }
+          {
+            section.elements.map((page, index) => (
+              <Page
+                key={index} page={page} parent={{ section }}
+                display="nested" filter="section" indent={1} />
+            ))
+          }
+        </div>
       </div>
-    </div>
+    </>
   )
 }
 

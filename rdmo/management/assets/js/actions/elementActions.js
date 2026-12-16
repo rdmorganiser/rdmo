@@ -113,7 +113,7 @@ export function fetchElementsError(error) {
 
 // fetch element
 
-export function fetchElement(elementType, elementId, elementAction = null) {
+export function fetchElement(elementType, elementId, elementAction = null, parent = {}) {
   const pendingId = `fetchElement/${elementType}/${elementId}` + (isNil(elementAction) ? '' : `/${elementAction}`)
 
   return function(dispatch, getState) {
@@ -150,7 +150,7 @@ export function fetchElement(elementType, elementId, elementAction = null) {
             QuestionsApi.fetchPages('index'),
           ]).then(([element, catalogs, pages]) => {
             if (elementAction == 'copy') {
-              delete element.catalogs
+              element.catalogs = parent.catalog ? [parent.catalog.id] : []
             }
             return {
               element, catalogs, pages
@@ -174,7 +174,7 @@ export function fetchElement(elementType, elementId, elementAction = null) {
           ]).then(([element, attributes, conditions, sections,
             questionsets, questions]) => {
             if (elementAction == 'copy') {
-              delete element.sections
+              element.sections = parent.section ? [parent.section.id] : []
             }
 
             return {
@@ -199,8 +199,8 @@ export function fetchElement(elementType, elementId, elementAction = null) {
           ]).then(([element, attributes, conditions, pages,
             questionsets, questions]) => {
             if (elementAction == 'copy') {
-              delete element.pages
-              delete element.parents
+              element.pages = parent.page ? [parent.page.id] : []
+              element.parents = parent.questionset ? [parent.questionset.id] : []
             }
 
             return {
@@ -226,8 +226,8 @@ export function fetchElement(elementType, elementId, elementAction = null) {
           ]).then(([element, attributes, optionsets, options, conditions,
             pages, questionsets]) => {
             if (elementAction == 'copy') {
-              delete element.pages
-              delete element.questionsets
+              element.pages = parent.page ? [parent.page.id] : []
+              element.questionsets = parent.questionset ? [parent.questionset.id] : []
             }
 
             return {
@@ -295,7 +295,7 @@ export function fetchElement(elementType, elementId, elementAction = null) {
           ConditionsApi.fetchConditions('index'),
         ]).then(([element, optionsets, conditions]) => {
           if (elementAction == 'copy') {
-            delete element.optionsets
+            element.optionsets = parent.optionset ? [parent.optionset.id] : []
             delete element.conditions
           }
           return {
@@ -357,6 +357,7 @@ export function fetchElement(elementType, elementId, elementAction = null) {
 
           elements.element.id = null
           elements.element.read_only = false
+          elements.parent = parent
 
           if (settings.multisite) {
             elements.element.sites = [siteId]
