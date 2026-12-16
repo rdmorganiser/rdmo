@@ -13,12 +13,19 @@ const RangeInput = ({ question, value, currentSet, buttons, disabled, onChange }
   const ref = useRef(null)
 
   const [inputValue, setInputValue] = useState('')
+  const [sliderValue, setSliderValue] = useState('')
 
   useEffect(() => setInputValue(value.text), [value.text])
+  useEffect(() => {
+    if (!value.pending && !value.error) {
+      setSliderValue(value.text)
+    }
+  }, [value.text, value.pending, value.error])
 
   useLayoutEffect(() => {
     if (ref.current) {
       const unitElement = ref.current.nextElementSibling
+      const numberElement = unitElement.firstElementChild
 
       // Setup canvas for text measurement
       const canvas = document.createElement('canvas')
@@ -35,9 +42,16 @@ const RangeInput = ({ question, value, currentSet, buttons, disabled, onChange }
         numberWidth = context.measureText(maxString).width
       }
 
+      numberWidth = Math.max(
+        numberWidth,
+        context.measureText(toString(question.minimum)).width,
+        context.measureText(toString(question.maximum)).width
+      )
       const unitWidth = context.measureText(question.unit ?? '').width
-      const totalWidth = Math.ceil(numberWidth + unitWidth + 8) // buffer
+      const inputWidth = Math.ceil(numberWidth) + 28 // padding and number controls
+      const totalWidth = Math.ceil(inputWidth + unitWidth + 8) // buffer
 
+      numberElement.style.width = `${inputWidth}px`
       unitElement.style.flex = `0 0 ${totalWidth}px`
     }
   }, [question])
@@ -61,15 +75,33 @@ const RangeInput = ({ question, value, currentSet, buttons, disabled, onChange }
         aria-labelledby={getQuestionTextId(question, currentSet)}
         aria-describedby={getQuestionHelpId(question, currentSet)}
         disabled={disabled}
-        value={inputValue}
+        value={sliderValue}
         onChange={
           (event) => {
+            setSliderValue(event.target.value)
             setInputValue(event.target.value)
             handleChange(value, event.target.value)
           }
         }
       />
-      <Unit unit={question.unit} inputValue={inputValue} />
+      <div className="unit">
+        <input
+          type="number"
+          className="form-control form-control-sm"
+          step="any"
+          aria-labelledby={getQuestionTextId(question, currentSet)}
+          aria-describedby={getQuestionHelpId(question, currentSet)}
+          disabled={disabled}
+          value={inputValue}
+          onChange={
+            (event) => {
+              setInputValue(event.target.value)
+              handleChange(value, event.target.value)
+            }
+          }
+        />
+        <Unit unit={question.unit} />
+      </div>
       {buttons}
     </div>
   )

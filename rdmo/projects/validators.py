@@ -1,8 +1,9 @@
 from datetime import datetime, timedelta
+from decimal import Decimal, InvalidOperation
 
 from django.conf import settings
 from django.core.exceptions import MultipleObjectsReturned, ObjectDoesNotExist, ValidationError
-from django.core.validators import EmailValidator, RegexValidator, URLValidator
+from django.core.validators import EmailValidator, MaxValueValidator, MinValueValidator, RegexValidator, URLValidator
 from django.utils.dateparse import parse_datetime
 from django.utils.translation import gettext_lazy as _
 
@@ -21,6 +22,7 @@ from rdmo.core.constants import (
 )
 from rdmo.core.utils import human2bytes
 from rdmo.core.validators import InstanceValidator
+from rdmo.questions.constants import WIDGET_TYPE_RANGE
 
 
 class ProjectParentValidator(InstanceValidator):
@@ -99,16 +101,53 @@ class ValueQuotaValidator:
 
 class ValueTypeValidator:
 
-    def __call__(self, data):
+    requires_context = True
+
+    def __call__(self, data, serializer=None):
         text = data.get('text')
         value_type = data.get('value_type')
 
         try:
             self.validate(text, value_type)
+            if text and serializer is not None:
+                attribute = data.get('attribute') or getattr(serializer.instance, 'attribute', None)
+                self.validate_range(text, attribute, serializer.context['view'].project)
         except ValidationError as e:
             raise serializers.ValidationError({
                 'text': e.messages
             }) from e
+
+    def validate_range(self, text, attribute, project):
+        if attribute is None or not project.catalog_id:
+            return
+        if not attribute.questions.filter(widget_type=WIDGET_TYPE_RANGE).exists():
+            return
+
+        catalog = project.catalog
+        catalog.prefetch_elements()
+        bounds = {
+            (question.widget_type,
+             question.minimum if question.minimum is not None else 0,
+             question.maximum if question.maximum is not None else 100)
+            for question in catalog.questions if question.attribute_id == attribute.pk
+        }
+        # A value identifies its attribute, which may be shared by questions with different settings.
+        if len(bounds) != 1:
+            return
+
+        widget_type, minimum, maximum = bounds.pop()
+        if widget_type != WIDGET_TYPE_RANGE:
+            return
+
+        try:
+            number = Decimal(text)
+        except InvalidOperation as e:
+            raise ValidationError(_('Enter a valid number.')) from e
+        if not number.is_finite():
+            raise ValidationError(_('Enter a valid number.'))
+
+        MinValueValidator(Decimal(str(minimum)))(number)
+        MaxValueValidator(Decimal(str(maximum)))(number)
 
     def validate(self, text, value_type):
         if text and settings.PROJECT_VALUES_VALIDATION:
