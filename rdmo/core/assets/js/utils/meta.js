@@ -13,3 +13,7 @@ export const language = document.querySelector('meta[name="language"]').content
 export const csrfHeaderName = document.querySelector('meta[name="csrf-header-name"]').content
 
 export const csrfToken = document.querySelector('meta[name="csrf-token"]').content
+
+export const storeId = document.querySelector('meta[name="store-id"]')?.content
+
+export const isAuthenticated = document.querySelector('meta[name="authenticated"]')?.content === 'true'

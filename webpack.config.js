@@ -32,7 +32,8 @@ const configList = [
       'app': [
         './rdmo/core/assets/js/app.js',
         './rdmo/core/assets/scss/app.scss'
-      ]
+      ],
+      'shibboleth-logout': './rdmo/core/assets/js/shibboleth-logout.js'
     },
     output: {
       path: path.resolve(__dirname, './rdmo/core/static/core/'),
