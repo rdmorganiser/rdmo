@@ -1,5 +1,6 @@
 import { clearLocalStorage } from './utils/localStorage'
+import { isAuthenticated } from './utils/meta'
 
-if (document.querySelector('meta[name="user-id"]')?.content === 'null') {
+if (!isAuthenticated) {
   clearLocalStorage()
 }

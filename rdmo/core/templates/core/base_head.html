@@ -19,6 +19,6 @@
     {% if store_id %}
     <meta name="store-id" content="{{ store_id }}" />
     {% endif %}
-    <meta name="user-id" content="{{ request.user.pk|default_if_none:'null' }}" />
+    <meta name="authenticated" content="{{ request.user.is_authenticated|yesno:'true,false' }}" />
 
     <link rel="shortcut icon" href="{% static 'core/img/favicon.png' %}" type="image/png" />
