@@ -66,7 +66,7 @@ class Issue(models.Model):
 
         if attribute_values_map is None:
             source_ids = {condition.source_id for condition in conditions} - {None}
-            values = self.project.values.filter(snapshot=None, attribute_id__in=source_ids).select_related('option')
+            values = self.project.values.filter(snapshot=None, attribute_id__in=source_ids)
             attribute_values_map, _, _ = compute_value_maps(values)
 
         return any(
@@ -112,8 +112,7 @@ class Issue(models.Model):
 
     @property
     def questions(self):
-        catalog = self.project.catalog
-        if catalog is None:
+        if self.project.catalog is None:
             return []
 
         # collect all source_ids from all conditions of the task of this issue
@@ -122,10 +121,10 @@ class Issue(models.Model):
             return []
 
         # prefetch the catalog and filter all questions for the source_ids and all pages for those questions
-        catalog.prefetch_elements()
-        questions = [question for question in catalog.questions if question.attribute_id in source_ids]
+        self.project.catalog.prefetch_elements()
+        questions = [question for question in self.project.catalog.questions if question.attribute_id in source_ids]
         for question in questions:
-            question.page_list = [page for page in catalog.pages if question in page.elements]
+            question.page_list = [page for page in self.project.catalog.pages if question in page.elements]
 
         return questions
 
