@@ -121,7 +121,8 @@ const ProjectForm = ({
     setBackendErrors({})
 
     if (mode === 'create') {
-      return dispatch(createProject(currentFormData))
+      const { inheritDefaults, ...data } = currentFormData
+      return dispatch(createProject(data, inheritDefaults))
     }
 
     if (mode === 'copy') {
@@ -155,6 +156,9 @@ const ProjectForm = ({
 
   const handleChange = (key, value) => {
     const updatedFormData = { ...formData, [key]: value }
+    if (mode === 'create' && key === 'parent' && isNil(value)) {
+      updatedFormData.inheritDefaults = false
+    }
     setFormData(updatedFormData)
 
     if (submitMode !== 'auto') return
@@ -369,23 +373,26 @@ const ProjectForm = ({
             </div>
           )
         }
-        {/* TODO feature inherit parent defaults / mode create */}
-        {/* <div className="form-check mt-2">
-          <input
-            type="checkbox"
-            className="form-check-input"
-            id="inheritDefaults"
-            checked={!!formData.inheritDefaults}
-            onChange={(e) => handleChange('inheritDefaults', e.target.checked)}
-            disabled={!enableParent}
-          />
-          <label
-            className={`form-check-label ${!enableParent ? 'text-muted' : ''}`}
-            htmlFor="inheritDefaults"
-          >
-            Default-Werte aus übergeordnetem Projekt übernehmen
-          </label>
-        </div> */}
+        {
+          mode === 'create' && (
+            <div className="form-check mt-2">
+              <input
+                type="checkbox"
+                className="form-check-input"
+                id={`${formId}-inheritDefaults`}
+                checked={!!formData.inheritDefaults}
+                onChange={(e) => handleChange('inheritDefaults', e.target.checked)}
+                disabled={disabled || isNil(formData.parent)}
+              />
+              <label
+                className={`form-check-label ${isNil(formData.parent) ? 'text-muted' : ''}`}
+                htmlFor={`${formId}-inheritDefaults`}
+              >
+                {gettext('Import default values from parent project')}
+              </label>
+            </div>
+          )
+        }
       </div>
     </form >
   )

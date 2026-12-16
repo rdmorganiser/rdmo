@@ -37,6 +37,10 @@ export const parseLocation = () => {
     }
   }
 
+  if (location.importKey === 'parent' && new URLSearchParams(window.location.search).get('preview') === '1') {
+    location.previewParent = true
+  }
+
   return location
 }
 

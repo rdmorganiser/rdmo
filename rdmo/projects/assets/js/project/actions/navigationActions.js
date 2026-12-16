@@ -9,7 +9,7 @@ import { selectPermissions } from '../../common/selectors/permissions'
 
 import { clearCurrentView, fetchAnswers, fetchProjectViews, fetchView } from './documentActions'
 import { fetchExport, fetchExports } from './exportActions'
-import { clearUploadError, fetchImport, fetchImports } from './importActions'
+import { clearUploadError, fetchImport, fetchImports, submitImport } from './importActions'
 import { fetchContinue, fetchPage, storeDefaultValues } from './interviewActions'
 import { fetchProjectIssues } from './issueActions'
 import { setLocation, setPreviousLocation } from './locationActions'
@@ -125,6 +125,12 @@ export function navigateDashboard(location, back = null) {
                 dispatch(navigateDashboard(response.location))
               }
             })
+          } else if (location.previewParent && !isNil(state.project.project?.parent)) {
+            // Submit the ancestor selection to open the preview for the newly created project.
+            const formData = new FormData()
+            formData.set('select', '1')
+            formData.set('ancestor', state.project.project.parent)
+            dispatch(submitImport('parent', formData))
           } else if (!isNil(location.importKey)) {
             dispatch(fetchImport(location.importKey)).then((response) => {
               if (response?.location) {
