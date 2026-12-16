@@ -26,7 +26,8 @@ const ProjectForm = ({
   currentProject = null,
   mode = 'edit',
   onSave,
-  submitMode = 'auto'
+  submitMode = 'auto',
+  titleInputRef
 }) => {
   const dispatch = useDispatch()
   const [backendErrors, setBackendErrors] = useState({})
@@ -39,7 +40,9 @@ const ProjectForm = ({
 
   if (!project) return null
 
-  const [formData, setFormData] = useState(project || {})
+  const [formData, setFormData] = useState(() => (
+    mode === 'create' ? { catalog: catalogs?.find(catalog => catalog.available)?.id } : project
+  ))
 
   const [enableParent, setEnableParent] = useState(!!project.parent)
   const [parentOptions, setParentOptions] = useState(() => {
@@ -208,6 +211,7 @@ const ProjectForm = ({
     <form id={formId} onSubmit={submitMode === 'submit' ? handleSubmit : undefined}>
       <Input
         className="mb-3"
+        inputRef={titleInputRef}
         label={gettext('Title')}
         help={<Template template="project_view_title_help" />}
         value={formData.title || ''}
@@ -395,6 +399,7 @@ ProjectForm.propTypes = {
   mode: PropTypes.oneOf(['edit', 'copy', 'create']),
   onSave: PropTypes.func,
   submitMode: PropTypes.oneOf(['auto', 'submit']),
+  titleInputRef: PropTypes.object,
 }
 
 export default ProjectForm
