@@ -41,7 +41,7 @@ const EditCondition = ({ condition }) => {
 
   return (
     <div className="card card-tile">
-      <div className="card-header">
+      <div className="card-header sticky-top">
         <div className="d-flex flex-column flex-sm-row align-items-sm-center gap-2">
           <strong className="flex-grow-1 text-center text-sm-start">
             {condition.id ? gettext('Edit condition') : gettext('Create condition')}

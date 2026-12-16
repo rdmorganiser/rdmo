@@ -13,9 +13,9 @@ const ImportSelectCheckbox = ({ element, toggleImport, updateShowField }) => {
 
   return (
     <>
-      <div className="form-check">
+      <div className="form-check mb-0">
         <input
-          type="checkbox" htmlFor={id} className="form-check-input" checked={element.import}
+          type="checkbox" id={id} className="form-check-input" checked={element.import}
           onChange={toggleImport} />
         <label className="form-check-label" htmlFor={id}>{verboseNames[element.model]}</label>
       </div>

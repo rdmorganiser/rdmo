@@ -24,14 +24,38 @@
         }
     }
 
+    .form-control .diff-viewer {
+        --rdmo-diff-bg: transparent;  // use the background of the surrounding fake input
+    }
+
+    .import-field-value {
+        // mimic the unchanged lines of the diff viewer (react-diff-viewer-continued)
+        padding-left: 28px;
+        font-family: monospace;
+        font-size: 12px;
+        line-height: 1.6em;
+        white-space: pre-wrap;
+        overflow-wrap: anywhere;
+        word-break: break-word;
+    }
+
+    .card-sticky {
+        // the header and the first card-body (e.g. with the filters) of a card, which stick to the top
+        position: sticky;
+        top: var(--rdmo-navbar-height);  // below the fixed navbar, like .sticky-top
+        z-index: 1020;  // same as .sticky-top
+        background-color: var(--bs-card-bg);
+
+        // the border is shown when the content scrolls below, the negative margin lets it
+        // overlap with the border-top of the next element, so that there is no double border
+        border-bottom: var(--bs-border-width) solid var(--bs-border-color);
+        margin-bottom: calc(-1 * var(--bs-border-width));
+    }
+
     .modal-body {
         > p:last-child {
             margin-bottom: 0;
         }
-    }
-
-    .import-card .card-body {
-        padding: 0.3rem 0.75rem;
     }
 
     .drag {
@@ -77,12 +101,9 @@
     }
     .drop-in {
         &.over .card {
-            border: 2px solid var(--rdmo-link-color);
-
-            .card-header {
-                // adjust for the thicker border
-                padding: calc(var(--bs-card-cap-padding-y) - 1px) calc(var(--bs-card-cap-padding-x) - 1px);
-            }
+            // the box-shadow adds a second pixel to the border, without changing the size of the card
+            border-color: var(--rdmo-link-color);
+            box-shadow: 0 0 0 1px var(--rdmo-link-color);
         }
     }
 }
@@ -138,80 +159,6 @@
     &.disabled {
         .cm-scroller {
             background-color: var(--bs-secondary-bg);
-        }
-    }
-}
-
-.field-diff {
-    table[class*="react-diff-"][class*="diff-container"] {
-        margin: 0;
-        border-collapse: separate;  // needed for border radius since this is a table
-        border-spacing: 0;
-
-        tr {
-            td[class*="marker"] {
-                border-left: var(--bs-card-border-width) solid var(--bs-card-border-color);
-            }
-            td[class*="content"] {
-                border-right: var(--bs-card-border-width) solid var(--bs-card-border-color);
-            }
-            &:first-child {
-                td[class*="marker"] {
-                    border-top: var(--bs-card-border-width) solid var(--bs-card-border-color);
-                    border-left: var(--bs-card-border-width) solid var(--bs-card-border-color);
-                    border-top-left-radius: var(--bs-border-radius);
-                }
-                td[class*="content"] {
-                    border-top: var(--bs-card-border-width) solid var(--bs-card-border-color);
-                    border-right: var(--bs-card-border-width) solid var(--bs-card-border-color);
-                    border-top-right-radius: var(--bs-border-radius);
-                }
-            }
-            &:last-child {
-                td[class*="marker"] {
-                    border-bottom: var(--bs-card-border-width) solid var(--bs-card-border-color);
-                    border-left: var(--bs-card-border-width) solid var(--bs-card-border-color);
-                    border-bottom-left-radius: var(--bs-border-radius);
-                }
-                td[class*="content"] {
-                    border-bottom: var(--bs-card-border-width) solid var(--bs-card-border-color);
-                    border-right: var(--bs-card-border-width) solid var(--bs-card-border-color);
-                    border-bottom-right-radius: var(--bs-border-radius);
-                }
-            }
-        }
-
-        // Target elements with classes containing "react-diff-", and "marker"
-        // Target elements with classes containing "react-diff-", and "content"
-        [class*="marker"],
-        [class*="content"] {
-            padding: 0.375rem 0.75rem;  // same as form-control
-            vertical-align: top;
-        }
-
-        td[class*="marker"] {
-            padding-top: 4px;
-            padding-left: 8px;
-
-            pre {
-                padding: 5px 10px;
-                border-radius: var(--bs-border-radius);
-                font-size: 13px;
-                line-height: 18px;
-                background-color: #fff;
-            }
-        }
-
-        td[class*="content"] {
-            padding: 6px 12px;
-
-            pre {
-                padding: 2px;
-            }
-
-            [class*="word-diff"] {
-                border-radius: 0;
-            }
         }
     }
 }

@@ -9,22 +9,18 @@ const FieldRow = ({ element, keyName, value }) => {
   const showDiff = element.updated && element.changed && fieldDiffData?.changed
 
   return (
-    <div className="import-card card mb-2">
-      <div className="card-body">
-        <div className="row">
-          <div className="col-sm-3 mb-5 mt-5">
-            <code className="code-import">{keyName}</code>
-          </div>
-        </div>
-        <div className="row">
-          {
-            showDiff ? (
-              <FieldRowDiffs element={element} field={keyName} />
-            ) : (
-              <FieldRowValue value={value} />
-            )
-          }
-        </div>
+    <div className="mb-2">
+      <div className="form-label fw-bold">
+        <small>{keyName}</small>
+      </div>
+      <div className="form-control bg-body-tertiary p-0 overflow-hidden">
+        {
+          showDiff ? (
+            <FieldRowDiffs element={element} field={keyName} />
+          ) : (
+            <FieldRowValue value={value} />
+          )
+        }
       </div>
     </div>
   )

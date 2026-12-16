@@ -19,7 +19,7 @@ const ImportSuccessElement = ({ element }) => {
 
   return (
     <li className="list-group-item">
-      <div className="d-flex align-items-center gap-2">
+      <div className="d-flex align-items-baseline gap-2">
         <strong>{verboseNames[element.model]}</strong>
         <code className={codeClass[element.model]}>{element.uri}</code>
 
@@ -42,19 +42,20 @@ const ImportSuccessElement = ({ element }) => {
         {
           !isEmpty(element.errors) && (
             <span className="text-danger">
-              {' '}{gettext('could not be imported')}
-              {(element.created || element.updated) && `, ${gettext('but could not be added to parent element')}`}
-              {'.'}
+              {
+                (element.created || element.updated) ? (
+                  gettext('was imported, but could not be added to the parent element.')
+                ) : (
+                  gettext('could not be imported.')
+                )
+              }
             </span>
           )
         }
       </div>
 
       <Errors elementErrors={element.errors} />
-      <Warnings
-        elementWarnings={element.warnings}
-        elementModel={element.model} elementURI={element.uri}
-        showTitle={true} shouldShowURI={false} />
+      <Warnings elementWarnings={element.warnings} />
     </li>
   )
 }

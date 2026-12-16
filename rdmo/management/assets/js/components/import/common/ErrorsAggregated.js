@@ -1,51 +1,38 @@
 import React from 'react'
 import PropTypes from 'prop-types'
 import classNames from 'classnames'
+import uniqueId from 'lodash/uniqueId'
 
 import { useConfigToggle } from 'rdmo/core/assets/js/hooks'
-
-import { generateErrorMessageListItems } from './ErrorsListGroup'
-
-// Function to aggregate unique errors from elements
-const aggregateUniqueErrors = (elements) => {
-  const allErrors = elements.reduce((acc, element) => {
-    return acc.concat(element.errors)
-  }, [])
-
-  // Filter out duplicate errors
-  const uniqueErrors = [...new Set(allErrors)]
-
-  return uniqueErrors
-}
 
 const ErrorsAggregated = ({ elements }) => {
   const [showErrors, toggleShowErrors] = useConfigToggle('filter.import.errors.show')
 
+  // aggregate all errors into a single flat array and filter out duplicate errors
+  const errors = [...new Set(elements.flatMap(element => element.errors))]
 
-  // Aggregate all unique errors into a single flat array
-  const uniqueErrors = aggregateUniqueErrors(elements)
-
-  const errorsHeadingText = <strong onClick={toggleShowErrors}>{gettext('Errors')} ({elements.length}) :</strong>
-
-  return ( uniqueErrors.length > 0 && (
-    <div className="card text-bg-danger mt-2">
-      <div className="card-header cursor-pointer" onClick={toggleShowErrors}>
-        <div className="d-flex align-items-center">
-          <div className="flex-grow-1">
-            {errorsHeadingText}
-          </div>
-          <span className={classNames('bi', {'bi-chevron-down': !showErrors, 'bi-chevron-up': showErrors})}></span>
+  return errors.length > 0 && (
+    <div className="alert alert-danger mb-0" role="alert">
+      <div className="d-flex align-items-center cursor-pointer" onClick={toggleShowErrors}>
+        <div className="flex-grow-1">
+          <strong>
+            {interpolate(ngettext('One error occurred.', '%s errors occurred.', errors.length), [errors.length])}
+          </strong>
         </div>
+        <span className={classNames('bi', {'bi-chevron-down': !showErrors, 'bi-chevron-up': showErrors})}></span>
       </div>
       {
         showErrors && (
-          <ul className="list-group list-group-flush">
-            {generateErrorMessageListItems(uniqueErrors)}
+          <ul className="mt-2 mb-0">
+            {
+              errors.map(message => (
+                <li key={uniqueId('error-message')}>{message}</li>
+              ))
+            }
           </ul>
         )
       }
     </div>
-  )
   )
 }
 

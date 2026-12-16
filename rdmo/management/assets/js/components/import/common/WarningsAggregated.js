@@ -1,53 +1,40 @@
 import React from 'react'
 import PropTypes from 'prop-types'
 import classNames from 'classnames'
+import uniqueId from 'lodash/uniqueId'
 
 import { useConfigToggle } from 'rdmo/core/assets/js/hooks'
-
-import { generateWarningListItems } from './WarningsListGroup'
-
-// Function to aggregate warnings from elements
-const aggregateWarnings = (elements) => {
-  return elements.reduce((acc, element) => {
-    Object.entries(element.warnings).forEach(([uri, messages]) => {
-      acc.push({ elementWarnings: { [uri]: messages }, elementModel: element.model, elementURI: element.uri })
-    })
-    return acc
-  }, [])
-}
 
 const WarningsAggregated = ({ elements }) => {
   const [showWarnings, toggleShowWarnings] = useConfigToggle('filter.import.warnings.show')
 
+  // aggregate all warnings into a single flat array and filter out duplicate warnings
+  const warnings = [...new Set(elements.flatMap(element => Object.values(element.warnings).flat()))]
 
-  // Aggregate all warnings into a single list
-  const aggregatedWarnings = aggregateWarnings(elements)
+  const warningsText = interpolate(
+    ngettext('One warning occurred.', '%s warnings occurred.', warnings.length), [warnings.length]
+  )
 
-  const warningsHeadingText = <strong onClick={toggleShowWarnings}>{gettext('Warnings')} ({elements.length}):</strong>
-
-  return ( aggregatedWarnings.length > 0 && (
-    <div className="card text-bg-warning mt-2">
-      <div className="card-header cursor-pointer" onClick={toggleShowWarnings}>
-        <div className="d-flex align-items-center">
-          <div className="flex-grow-1">
-            {warningsHeadingText}
-          </div>
-          <span className={classNames('bi', {'bi-chevron-down': !showWarnings, 'bi-chevron-up': showWarnings})}></span>
+  return warnings.length > 0 && (
+    <div className="alert alert-warning mb-0" role="alert">
+      <div className="d-flex align-items-center cursor-pointer" onClick={toggleShowWarnings}>
+        <div className="flex-grow-1">
+          <strong>{warningsText}</strong>
         </div>
+        <span className={classNames('bi', {'bi-chevron-down': !showWarnings, 'bi-chevron-up': showWarnings})}></span>
       </div>
       {
         showWarnings && (
-          <ul className="list-group list-group-flush">
+          <ul className="mt-2 mb-0">
             {
-              aggregatedWarnings.map(({ elementWarnings, elementModel, elementURI }) =>
-                generateWarningListItems(elementWarnings, elementModel, elementURI)
-              )
+              warnings.map(message => (
+                <li key={uniqueId('warning-message')}>{message}</li>
+              ))
             }
           </ul>
         )
       }
     </div>
-  )
   )
 }
 

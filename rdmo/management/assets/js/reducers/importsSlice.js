@@ -5,6 +5,7 @@ import isUndefined from 'lodash/isUndefined'
 
 import { processElementDiffs } from '../utils/diff'
 import { buildPathForAttribute, buildUri } from '../utils/elements'
+import { isChanged } from '../utils/imports'
 
 import { actions as elementActions } from './elementsSlice'
 
@@ -30,9 +31,12 @@ const importsSlice = createSlice({
     },
     uploadFileSuccess(state, action) {
       state.elements = action.payload.map(element => {
+        // the current value needs to be read before processElementDiffs converts it to a string
+        const currentAvailable = element.updated_and_changed?.available?.current_data
+
         element = processElementDiffs(element)
-        if (['questions.catalogs', 'tasks.task', 'views.view'].includes(element.model)) {
-          element.available = true
+        if (['questions.catalog', 'tasks.task', 'views.view'].includes(element.model)) {
+          element.available = currentAvailable !== false
         }
         element.show = false
         element.import = true
@@ -67,7 +71,7 @@ const importsSlice = createSlice({
     },
     selectChangedElements(state, action) {
       state.elements.forEach(element => {
-        if (element.changed || element.created) {
+        if (isChanged(element)) {
           element.import = action.payload
         } else if (action.payload) {
           element.import = !action.payload
@@ -81,7 +85,7 @@ const importsSlice = createSlice({
     },
     showChangedElements(state, action) {
       state.elements.forEach(element => {
-        if (element.changed || element.created) {
+        if (isChanged(element)) {
           element.show = action.payload
         } else if (action.payload) {
           element.show = !action.payload
@@ -118,9 +122,6 @@ const importsSlice = createSlice({
           }
         })
       })
-    },
-    resetElements(state) {
-      state.elements = []
     }
   },
   extraReducers: builder => {

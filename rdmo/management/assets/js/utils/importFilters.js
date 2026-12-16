@@ -1,8 +1,9 @@
 import { filterSearch, filterUriPrefix} from './filter'
+import { isChanged } from './imports'
 
 function filterElementsByChanged(elements, selectFilterChanged) {
   if (!selectFilterChanged) return elements
-  return elements.filter((element) => (element.changed || element.created))
+  return elements.filter(isChanged)
 }
 
 function filterElementsByUri(elements, searchString) {

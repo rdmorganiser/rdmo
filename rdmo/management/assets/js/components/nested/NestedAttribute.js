@@ -14,8 +14,8 @@ const NestedAttribute = ({ attribute }) => {
 
 
   return (
-    <>
-      <div className="card">
+    <div className="card card-tile card-nested">
+      <div className="card-sticky">
         <div className="card-header">
           <Attribute attribute={attribute} display="plain" backButton={true} />
         </div>
@@ -36,16 +36,16 @@ const NestedAttribute = ({ attribute }) => {
             </div>
           </div>
         </div>
-
-        <div className="card-body border-top pt-0">
-          {
-            attribute.elements.map((attribute, index) => (
-              <Attribute key={index} attribute={attribute} display="nested" filter="attribute" indent={1} />
-            ))
-          }
-        </div>
       </div>
-    </>
+
+      <div className="card-body border-top pt-0">
+        {
+          attribute.elements.map((attribute, index) => (
+            <Attribute key={index} attribute={attribute} display="nested" filter="attribute" indent={1} />
+          ))
+        }
+      </div>
+    </div>
   )
 }
 

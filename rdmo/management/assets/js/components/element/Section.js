@@ -1,6 +1,7 @@
 import React from 'react'
 import PropTypes from 'prop-types'
 import { useDispatch } from 'react-redux'
+import classNames from 'classnames'
 import isEmpty from 'lodash/isEmpty'
 
 import { useConfig } from 'rdmo/core/assets/js/hooks'
@@ -11,6 +12,7 @@ import { createElement, dropElement, fetchElement, patchElement, toggleElements 
 import useFilterElement from '../../hooks/useFilterElement'
 import { buildApiPath, buildPath } from '../../utils/location'
 
+import { BackButton } from '../common/Buttons'
 import { Drag, Drop } from '../common/DragAndDrop'
 import { ElementErrors } from '../common/Errors'
 import { ReadOnlyIcon } from '../common/Icons'
@@ -22,7 +24,15 @@ import {
 import Page from './Page'
 
 
-const Section = ({ section, display = 'list', indent = 0, filter = false, filterEditors = false, order }) => {
+const Section = ({
+  section,
+  display = 'list',
+  indent = 0,
+  filter = false,
+  filterEditors = false,
+  order,
+  backButton = false
+}) => {
   const dispatch = useDispatch()
 
   const showElement = useFilterElement(filter, false, filterEditors, section)
@@ -44,7 +54,7 @@ const Section = ({ section, display = 'list', indent = 0, filter = false, filter
   const [displayUriSections] = useConfig('display.uri.sections', true)
 
   const elementNode = (
-    <div className="d-flex flex-column gap-2">
+    <div className={classNames('d-flex flex-column gap-1', { 'mb-1': backButton })}>
       <div className="d-flex flex-column flex-sm-row align-items-sm-center gap-1 gap-sm-2">
         <strong>{gettext('Section')}</strong>
         <div className="flex-grow-1">
@@ -72,6 +82,8 @@ const Section = ({ section, display = 'list', indent = 0, filter = false, filter
             title={gettext('Export section')} exportUrl={exportUrl} full={true} />
           <Drag element={section} show={display == 'nested'} />
         </div>
+
+        {backButton && <BackButton />}
       </div>
       {
         displayUriSections &&
@@ -140,7 +152,8 @@ Section.propTypes = {
   indent: PropTypes.number,
   filter: PropTypes.string,
   filterEditors: PropTypes.bool,
-  order: PropTypes.number
+  order: PropTypes.number,
+  backButton: PropTypes.bool
 }
 
 export default Section
