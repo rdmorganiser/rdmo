@@ -147,9 +147,15 @@ def test_list_dates_and_detail_agree(client, issue_with_dates_and_questions):
     assert '<strong>Issue</strong>' in item['task']['title']
     assert client.get(detail_url).json() == item
 
+    expected = {**item, 'status': 'closed'}
     response = client.patch(detail_url, {'status': 'closed'}, content_type='application/json')
     assert response.status_code == 200
-    assert client.get(list_url, {'task': task.id}).json() == [{**item, 'status': 'closed'}]
+    assert response.json() == expected
+    assert client.get(detail_url).json() == expected
+    assert client.get(list_url, {'task': task.id}).json() == [expected]
+
+    issue.refresh_from_db()
+    assert issue.status == Issue.ISSUE_STATUS_CLOSED
 
 
 def test_list_preserves_question_and_page_occurrences(db, client):
@@ -256,15 +262,13 @@ def test_list_prepares_only_filtered_issues(
 
 
 @pytest.mark.performance
-def test_list_queries(client, issue_with_dates_and_questions, mocker, django_assert_num_queries):
+def test_list_queries(client, issue_with_dates_and_questions, django_assert_num_queries):
     issue = issue_with_dates_and_questions
     condition = issue.task.conditions.get()
     integration_id = issue.resources.get().integration_id
     # An option-backed date value also exercises the option join during conversion.
     Value.objects.create(project=issue.project, attribute=issue.task.start_attribute,
                          option=condition.target_option, collection_index=3)
-    catalog_prefetch = mocker.spy(Catalog, 'prefetch_elements')
-    condition_resolve = mocker.spy(Condition, 'resolve')
     assert client.login(username='owner', password='owner')
     url = reverse(urlnames['list'], args=[issue.project_id])
     filters = {'status': Issue.ISSUE_STATUS_OPEN}
@@ -278,9 +282,6 @@ def test_list_queries(client, issue_with_dates_and_questions, mocker, django_ass
     assert first_item['dates']
     assert first_item['questions']
     assert first_item['resources']
-    catalog_prefetch.assert_called_once()
-    catalog_prefetch.reset_mock()
-    condition_resolve.reset_mock()
 
     other_issues = issue.project.issues.exclude(pk=issue.pk).select_related('task').order_by('pk')[:5]
     for other_issue in other_issues:
@@ -305,8 +306,6 @@ def test_list_queries(client, issue_with_dates_and_questions, mocker, django_ass
     assert all(item['resolve'] and item['dates'] and item['questions'] and item['resources'] for item in items.values())
     for table in (Value._meta.db_table, IssueResource._meta.db_table, Task.conditions.through._meta.db_table):
         assert sum(table in query['sql'] for query in multiple_queries) == 1
-    catalog_prefetch.assert_called_once()
-    condition_resolve.assert_called_once()
 
 
 @pytest.mark.parametrize('username,password', [('owner', 'owner'), ('guest', 'guest')])

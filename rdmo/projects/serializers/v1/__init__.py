@@ -704,7 +704,6 @@ class ProjectIssueSerializer(serializers.ModelSerializer):
 
 class ProjectIssueListSerializer(ProjectIssueSerializer):
 
-    questions = ProjectIssueQuestionSerializer(source='prepared_questions', read_only=True, many=True)
     resolve = serializers.BooleanField(source='prepared_resolve', read_only=True)
     dates = serializers.ReadOnlyField(source='prepared_dates')
 

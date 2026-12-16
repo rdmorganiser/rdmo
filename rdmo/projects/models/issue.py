@@ -9,6 +9,7 @@ from rdmo.tasks.constants import TaskTypes
 from rdmo.tasks.models import Task
 
 from ..managers import IssueManager
+from ..utils import compute_value_maps
 
 
 class Issue(models.Model):
@@ -52,10 +53,26 @@ class Issue(models.Model):
 
     @property
     def resolve(self):
-        if self.task.task_type == TaskTypes.TASK:
-            values = self.project.values.filter(snapshot=None)
-            return any(condition.resolve(values) for condition in self.task.conditions.all())
-        return True
+        return self.compute_resolve()
+
+    def compute_resolve(self, attribute_values_map=None):
+        if self.task.task_type != TaskTypes.TASK:
+            return True
+
+        # an ordinary task needs at least one matching condition to resolve
+        conditions = list(self.task.conditions.all())
+        if not conditions:
+            return False
+
+        if attribute_values_map is None:
+            source_ids = {condition.source_id for condition in conditions} - {None}
+            values = self.project.values.filter(snapshot=None, attribute_id__in=source_ids).select_related('option')
+            attribute_values_map, _, _ = compute_value_maps(values)
+
+        return any(
+            condition.resolve(attribute_values_map.get(condition.source_id, ()))
+            for condition in conditions
+        )
 
     @property
     def dates(self):
@@ -95,20 +112,20 @@ class Issue(models.Model):
 
     @property
     def questions(self):
-        if self.project.catalog is None:
+        catalog = self.project.catalog
+        if catalog is None:
             return []
 
         # collect all source_ids from all conditions of the task of this issue
-        source_ids = {
-            condition.source_id
-            for condition in self.task.conditions.all()
-        }
+        source_ids = {condition.source_id for condition in self.task.conditions.all()}
+        if not source_ids:
+            return []
 
         # prefetch the catalog and filter all questions for the source_ids and all pages for those questions
-        self.project.catalog.prefetch_elements()
-        questions = list(filter(lambda q: q.attribute_id in source_ids, self.project.catalog.questions))
+        catalog.prefetch_elements()
+        questions = [question for question in catalog.questions if question.attribute_id in source_ids]
         for question in questions:
-            question.page_list = list(filter(lambda p: question in p.elements, self.project.catalog.pages))
+            question.page_list = [page for page in catalog.pages if question in page.elements]
 
         return questions
 

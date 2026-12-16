@@ -56,6 +56,7 @@ from .filters import (
 )
 from .imports.copy import copy_project
 from .imports.utils import get_imports, handle_import, handle_upload
+from .issues import compute_issues_list
 from .models import Continuation, Integration, Invite, Issue, Membership, Project, Snapshot, Value, Visibility
 from .permissions import (
     HasProjectCreateImportsModelPermission,
@@ -130,7 +131,6 @@ from .utils import (
     get_contact_message,
     get_issue_send_content,
     get_value_path,
-    prepare_list_issues,
     render_attachments,
     send_contact_message,
     send_invite_email,
@@ -1126,7 +1126,6 @@ class ProjectIssueViewSet(ProjectNestedViewSetMixin, ListModelMixin, RetrieveMod
                           UpdateModelMixin, GenericViewSet):
     permission_classes = (HasModelPermission | HasProjectPermission, )
     serializer_class = ProjectIssueSerializer
-    pagination_class = None
 
     filter_backends = (DjangoFilterBackend, )
     filterset_fields = (
@@ -1137,15 +1136,14 @@ class ProjectIssueViewSet(ProjectNestedViewSetMixin, ListModelMixin, RetrieveMod
     )
 
     def get_queryset(self):
-        queryset = Issue.objects.filter(project=self.project).prefetch_related('resources').select_related('task')
+        queryset = self.project.issues.select_related('task').prefetch_related('resources')
         if self.action == 'list':
             queryset = queryset.prefetch_related(condition_prefetch('task__conditions'))
         return queryset
 
     def list(self, request, *args, **kwargs):
         issues = list(self.filter_queryset(self.get_queryset()))
-        if issues:
-            prepare_list_issues(self.project, issues)
+        issues = compute_issues_list(self.project, issues)
 
         serializer = ProjectIssueListSerializer(issues, many=True, context=self.get_serializer_context())
         return Response(serializer.data)
