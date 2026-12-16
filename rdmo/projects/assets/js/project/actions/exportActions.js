@@ -48,12 +48,15 @@ export function fetchExport(key, snapshotId = null) {
 }
 
 export function downloadExport(key, snapshotId = null) {
-  return function (dispatch) {
+  return function (dispatch, getState) {
+    const exportFormat = getState().export.exportList?.[key]?.export_format
+    const display = (getState().settings.export_display ?? []).includes(exportFormat)
+
     dispatch(addToPending('downloadExport'))
     dispatch(errorActions.clearError('export'))
     dispatch(actions.downloadExportInit())
 
-    return ProjectApi.downloadProjectExport(projectId, key, snapshotId)
+    return ProjectApi.downloadProjectExport(projectId, key, snapshotId, display)
       .then(() => dispatch(actions.downloadExportSuccess()))
       .catch(error => dispatch(errorActions.setError('export', error, gettext('Export'))))
       .finally(() => dispatch(removeFromPending('downloadExport')))

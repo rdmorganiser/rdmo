@@ -3,11 +3,10 @@ from pathlib import Path
 from django.conf import settings
 from django.http import HttpResponse
 from django.template.loader import render_to_string
-from django.utils.http import content_disposition_header
 
 from rest_framework.response import Response
 
-from .utils import import_class
+from .utils import get_content_disposition, import_class
 
 
 class Plugin:
@@ -124,15 +123,10 @@ class PluginResponse:
         return Response({'location': location})
 
     def http(self, content, content_type=None, filename=None):
-        # returns the content directly, e.g. for exports
         response = HttpResponse(content, content_type=content_type)
         if filename:
-            # quotes and non-ascii characters are handled by content_disposition_header, slashes are replaced,
-            # since the name might be used as a path, e.g. by the export_projects management command
-            response['Content-Disposition'] = content_disposition_header(
-                settings.EXPORT_CONTENT_DISPOSITION == 'attachment',
-                filename.replace('/', '_')
-            )
+            export_format = getattr(self.plugin, 'export_format', None)
+            response['Content-Disposition'] = get_content_disposition(filename, export_format)
         return response
 
 

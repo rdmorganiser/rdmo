@@ -1,5 +1,6 @@
 import React from 'react'
 import PropTypes from 'prop-types'
+import { useSelector } from 'react-redux'
 import classNames from 'classnames'
 import isNil from 'lodash/isNil'
 import isUndefined from 'lodash/isUndefined'
@@ -145,7 +146,12 @@ ShowElementsLink.propTypes = {
   onClick: PropTypes.func.isRequired
 }
 
-const ExportLink = ({ exportUrl, title, exportFormats, csv = false, full = false }) => {
+const ExportLink = ({ exportUrl, title, csv = false, full = false }) => {
+  const exportFormats = useSelector((state) => state.settings.export_formats) ?? []
+  const exportDisplay = useSelector((state) => state.settings.export_display) ?? []
+
+  const getTargetProps = (format) => exportDisplay.includes(format) ? { target: '_blank', rel: 'noreferrer' } : {}
+
   return (
     <span className="dropdown">
       <button
@@ -153,12 +159,16 @@ const ExportLink = ({ exportUrl, title, exportFormats, csv = false, full = false
         title={title} aria-label={title}></button>
       <ul className="dropdown-menu dropdown-menu-end">
         <li>
-          <a className="dropdown-item" href={exportUrl}>{gettext('XML')}</a>
+          <a className="dropdown-item" href={exportUrl} {...getTargetProps('xml')}>
+            {gettext('XML')}
+          </a>
         </li>
         {
           full && (
             <li>
-              <a className="dropdown-item" href={exportUrl + '?full=true'}>{gettext('XML (full)')}</a>
+              <a className="dropdown-item" href={exportUrl + '?full=true'} {...getTargetProps('xml')}>
+                {gettext('XML (full)')}
+              </a>
             </li>
           )
         }
@@ -167,12 +177,12 @@ const ExportLink = ({ exportUrl, title, exportFormats, csv = false, full = false
           csv && (
             <>
               <li>
-                <a className="dropdown-item" href={`${exportUrl}csvcomma/`}>
+                <a className="dropdown-item" href={`${exportUrl}csvcomma/`} {...getTargetProps('csv')}>
                   {gettext('CSV comma separated')}
                 </a>
               </li>
               <li>
-                <a className="dropdown-item" href={`${exportUrl}csvsemicolon/`}>
+                <a className="dropdown-item" href={`${exportUrl}csvsemicolon/`} {...getTargetProps('csv')}>
                   {gettext('CSV semicolon separated')}
                 </a>
               </li>
@@ -183,11 +193,7 @@ const ExportLink = ({ exportUrl, title, exportFormats, csv = false, full = false
         {
           exportFormats.map(([key, label], index) => (
             <li key={index}>
-              <a
-                className="dropdown-item"
-                href={`${exportUrl}${key}/`}
-                target={['pdf', 'html'].includes(key) ? '_blank' : '_self'}
-                rel="noreferrer">{label}</a>
+              <a className="dropdown-item" href={`${exportUrl}${key}/`} {...getTargetProps(key)}>{label}</a>
             </li>
           ))
         }
@@ -199,7 +205,6 @@ const ExportLink = ({ exportUrl, title, exportFormats, csv = false, full = false
 ExportLink.propTypes = {
   exportUrl: PropTypes.string.isRequired,
   title: PropTypes.string.isRequired,
-  exportFormats: PropTypes.array,
   csv: PropTypes.bool,
   full: PropTypes.bool
 }

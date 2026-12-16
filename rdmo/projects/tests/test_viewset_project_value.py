@@ -421,7 +421,7 @@ def test_file_get(db, client, files, username, password, value_id):
     if value.value_type == VALUE_TYPE_FILE and value.project_id in view_value_permission_map.get(username, []):
         assert response.status_code == 200
         assert response['Content-Type'] == value.file_type
-        assert response['Content-Disposition'] == f'attachment; filename={value.file_name}'
+        assert response['Content-Disposition'] == f'attachment; filename="{value.file_name}"'
         assert response.content == value.file.read()
     else:
         assert response.status_code == 404

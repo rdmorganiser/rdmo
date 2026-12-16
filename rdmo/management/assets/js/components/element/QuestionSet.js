@@ -1,6 +1,6 @@
 import React from 'react'
 import PropTypes from 'prop-types'
-import { useDispatch, useSelector } from 'react-redux'
+import { useDispatch } from 'react-redux'
 import { isEmpty } from 'lodash'
 
 import { useConfig } from 'rdmo/core/assets/js/hooks'
@@ -23,8 +23,6 @@ import Question from './Question'
 
 const QuestionSet = ({ questionset, display = 'list', indent = 0, filter = false, filterEditors = false, order }) => {
   const dispatch = useDispatch()
-
-  const settings = useSelector((state) => state.settings)
 
   const showElement = useFilterElement(filter, false, filterEditors, questionset)
   const [showElements] = useConfig(`display.elements.questionsets.${questionset.id}`, true)
@@ -79,8 +77,7 @@ const QuestionSet = ({ questionset, display = 'list', indent = 0, filter = false
             title={questionset.locked ? gettext('Unlock question set') : gettext('Lock question set')}
             locked={questionset.locked} onClick={toggleLocked} disabled={questionset.read_only} />
           <ExportLink
-            title={gettext('Export question set')} exportUrl={exportUrl}
-            exportFormats={settings.export_formats} full={true} />
+            title={gettext('Export question set')} exportUrl={exportUrl} full={true} />
           <Drag element={questionset} show={display == 'nested'} />
         </div>
       </div>

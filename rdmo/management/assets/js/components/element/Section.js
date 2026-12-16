@@ -1,6 +1,6 @@
 import React from 'react'
 import PropTypes from 'prop-types'
-import { useDispatch, useSelector } from 'react-redux'
+import { useDispatch } from 'react-redux'
 import isEmpty from 'lodash/isEmpty'
 
 import { useConfig } from 'rdmo/core/assets/js/hooks'
@@ -24,8 +24,6 @@ import Page from './Page'
 
 const Section = ({ section, display = 'list', indent = 0, filter = false, filterEditors = false, order }) => {
   const dispatch = useDispatch()
-
-  const settings = useSelector((state) => state.settings)
 
   const showElement = useFilterElement(filter, false, filterEditors, section)
   const [showElements] = useConfig(`display.elements.sections.${section.id}`, true)
@@ -71,8 +69,7 @@ const Section = ({ section, display = 'list', indent = 0, filter = false, filter
             locked={section.locked} onClick={toggleLocked} disabled={section.read_only}
           />
           <ExportLink
-            title={gettext('Export section')} exportUrl={exportUrl}
-            exportFormats={settings.export_formats} full={true} />
+            title={gettext('Export section')} exportUrl={exportUrl} full={true} />
           <Drag element={section} show={display == 'nested'} />
         </div>
       </div>

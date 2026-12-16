@@ -74,8 +74,7 @@ const Task = ({ task, filter = false, filterSites = false, filterEditors = false
               title={task.locked ? gettext('Unlock task') : gettext('Lock task')}
               locked={task.locked} onClick={toggleLocked} disabled={task.read_only} />
             <ExportLink
-              title={gettext('Export task')} exportUrl={exportUrl}
-              exportFormats={settings.export_formats} full={true} />
+              title={gettext('Export task')} exportUrl={exportUrl} full={true} />
           </div>
         </div>
         {

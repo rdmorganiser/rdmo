@@ -101,11 +101,13 @@ export function fetchProjectFiles(snapshotId) {
 }
 
 export function downloadAnswers(snapshotId, format, params = {}) {
-  return function (dispatch) {
+  return function (dispatch, getState) {
+    const display = (getState().settings.export_display ?? []).includes(format)
+
     dispatch(addToPending('downloadAnswers'))
     dispatch(actions.downloadAnswersInit())
 
-    return ProjectApi.downloadProjectAnswers(projectId, snapshotId, format, params)
+    return ProjectApi.downloadProjectAnswers(projectId, snapshotId, format, params, display)
       .then(() => dispatch(actions.downloadAnswersSuccess()))
       .catch(error => dispatch(actions.downloadAnswersError(serializeError(error))))
       .finally(() => dispatch(removeFromPending('downloadAnswers')))
@@ -113,11 +115,13 @@ export function downloadAnswers(snapshotId, format, params = {}) {
 }
 
 export function downloadView(snapshotId, viewId, format) {
-  return function (dispatch) {
+  return function (dispatch, getState) {
+    const display = (getState().settings.export_display ?? []).includes(format)
+
     dispatch(addToPending('downloadView'))
     dispatch(actions.downloadViewInit())
 
-    return ProjectApi.downloadProjectView(projectId, snapshotId, viewId, format)
+    return ProjectApi.downloadProjectView(projectId, snapshotId, viewId, format, display)
       .then(() => dispatch(actions.downloadViewSuccess()))
       .catch(error => dispatch(actions.downloadViewError(serializeError(error))))
       .finally(() => dispatch(removeFromPending('downloadView')))

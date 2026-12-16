@@ -1,6 +1,6 @@
 import React from 'react'
 import PropTypes from 'prop-types'
-import { useDispatch, useSelector } from 'react-redux'
+import { useDispatch } from 'react-redux'
 
 import { fetchElement, patchElement } from '../../actions/elementActions'
 import useFilterElement from '../../hooks/useFilterElement'
@@ -12,8 +12,6 @@ import { CodeLink, CopyLink, EditLink, ExportLink, LockedLink } from '../common/
 
 const Condition = ({ condition, filter = false, filterEditors = false }) => {
   const dispatch = useDispatch()
-
-  const settings = useSelector((state) => state.settings)
 
   const showElement = useFilterElement(filter, false, filterEditors, condition)
 
@@ -42,8 +40,7 @@ const Condition = ({ condition, filter = false, filterEditors = false }) => {
               title={condition.locked ? gettext('Unlock condition') : gettext('Lock condition')}
               locked={condition.locked} onClick={toggleLocked} disabled={condition.read_only} />
             <ExportLink
-              title={gettext('Export condition')} exportUrl={exportUrl}
-              exportFormats={settings.export_formats} full={true} />
+              title={gettext('Export condition')} exportUrl={exportUrl} full={true} />
           </div>
         </div>
         <ElementErrors element={condition} />

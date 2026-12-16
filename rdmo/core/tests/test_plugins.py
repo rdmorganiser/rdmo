@@ -1,7 +1,8 @@
 import pytest
 
+from rdmo.core.plugins import PluginResponse
 from rdmo.options.providers import Provider
-from rdmo.projects.exports import CSVExport, XMLExport
+from rdmo.projects.exports import CSVExport, Export, XMLExport
 from rdmo.projects.imports import Import, XMLImport
 from rdmo.projects.providers import IssueProvider
 
@@ -66,3 +67,45 @@ def test_implements_instance():
 
     assert plugin.implements('render') is True
     assert plugin.implements('submit') is False
+
+
+@pytest.mark.parametrize('display,disposition', [
+    (['pdf', 'xml'], 'inline'),
+    (['pdf'], 'attachment'),
+])
+def test_plugin_response_http(settings, display, disposition):
+    # the export_format of the plugin (here "xml") is checked against EXPORT_DISPLAY
+    settings.EXPORT_DISPLAY = display
+    plugin = XMLExport('xml', 'PROJECT_EXPORTS')
+
+    response = PluginResponse(plugin).http('content', content_type='application/xml', filename='Test.xml')
+    assert response['Content-Type'] == 'application/xml'
+    assert response['Content-Disposition'] == f'{disposition}; filename="Test.xml"'
+
+
+@pytest.mark.parametrize('display,disposition', [
+    (['pdf', 'csv'], 'inline'),
+    (['pdf'], 'attachment'),
+])
+def test_plugin_response_http_csv(settings, display, disposition):
+    settings.EXPORT_DISPLAY = display
+    plugin = CSVExport('csv', 'PROJECT_EXPORTS')
+
+    response = PluginResponse(plugin).http('content', content_type='text/csv', filename='Test.csv')
+    assert response['Content-Disposition'] == f'{disposition}; filename="Test.csv"'
+
+
+def test_plugin_response_http_no_export_format(settings):
+    # plugins without an export_format are always downloaded
+    settings.EXPORT_DISPLAY = ['pdf', 'csv']
+    plugin = Export('export', 'PROJECT_EXPORTS')
+
+    response = PluginResponse(plugin).http('content', content_type='text/csv', filename='Test.csv')
+    assert response['Content-Disposition'] == 'attachment; filename="Test.csv"'
+
+
+def test_plugin_response_http_no_filename():
+    plugin = XMLExport('xml', 'PROJECT_EXPORTS')
+
+    response = PluginResponse(plugin).http('content', content_type='application/xml')
+    assert 'Content-Disposition' not in response

@@ -1,6 +1,6 @@
 import React from 'react'
 import PropTypes from 'prop-types'
-import { useDispatch, useSelector } from 'react-redux'
+import { useDispatch } from 'react-redux'
 
 import { createElement, fetchElement, patchElement } from '../../actions/elementActions'
 import useFilterElement from '../../hooks/useFilterElement'
@@ -12,8 +12,6 @@ import { AddLink, CodeLink, CopyLink, EditLink, ExportLink, LockedLink, NestedLi
 
 const Attribute = ({ attribute, display = 'list', indent = 0, filter = null, filterEditors = false }) => {
   const dispatch = useDispatch()
-
-  const settings = useSelector((state) => state.settings)
 
   const showElement = useFilterElement(filter, false, filterEditors, attribute)
 
@@ -49,8 +47,7 @@ const Attribute = ({ attribute, display = 'list', indent = 0, filter = null, fil
             title={attribute.locked ? gettext('Unlock attribute') : gettext('Lock attribute')}
             locked={attribute.locked} onClick={toggleLocked} disabled={attribute.read_only} />
           <ExportLink
-            title={gettext('Export attribute')} exportUrl={exportUrl}
-            exportFormats={settings.export_formats} csv={true} />
+            title={gettext('Export attribute')} exportUrl={exportUrl} csv={true} />
         </div>
       </div>
       <ElementErrors element={attribute} />

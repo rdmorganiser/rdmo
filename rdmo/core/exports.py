@@ -1,15 +1,16 @@
 from xml.dom.minidom import parseString
 
-from django.conf import settings
 from django.http import HttpResponse
+
+from .utils import get_content_disposition
 
 
 class XMLResponse(HttpResponse):
 
     def __init__(self, xml, name=None):
         super().__init__(prettify_xml(xml), content_type='application/xml')
-        if name and settings.EXPORT_CONTENT_DISPOSITION == 'attachment':
-            self['Content-Disposition'] = 'attachment; filename="{}.xml"'.format(name.replace('/', '_'))
+        if name:
+            self['Content-Disposition'] = get_content_disposition(f'{name}.xml', 'xml')
 
 
 def prettify_xml(xmlstring):

@@ -25,6 +25,7 @@ class XMLExport(XMLExportMixin, Export):
     description = _('Export the project including its snapshots as an RDMO XML file, '
                     'which can be imported into this or another RDMO instance.')
     snapshots = True
+    export_format = 'xml'
 
     @property
     def response(self):

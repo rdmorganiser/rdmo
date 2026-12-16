@@ -52,6 +52,7 @@ def get_exports(request=None, project=None):
             'description': plugin.description,
             'download': plugin.implements('download'),
             'snapshots': plugin.snapshots,
+            'export_format': plugin.export_format,
             'execute_script_tags': plugin.execute_script_tags
         }
         for key, plugin in get_plugins('PROJECT_EXPORTS', request=request, project=project).items()

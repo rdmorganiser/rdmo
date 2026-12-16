@@ -10,7 +10,6 @@ from packaging.version import Version
 from ..pandoc import (
     get_pandoc_args,
     get_pandoc_content,
-    get_pandoc_content_disposition,
     get_pandoc_reference_document,
     get_pandoc_reference_documents,
     get_pandoc_version,
@@ -204,15 +203,3 @@ def test_get_pandoc_content(settings, files, export_format):
     }
 
     assert len(get_pandoc_content(html, metadata, export_format, {'resource_path': 'resources'})) > 0
-
-
-@pytest.mark.parametrize('export_format', export_formats)
-def test_get_pandoc_content_disposition(export_format):
-    title = 'Test'
-
-    if export_format == 'pdf':
-        content_disposition = f'filename="{title}.{export_format}"'
-    else:
-        content_disposition = f'attachment; filename="{title}.{export_format}"'
-
-    assert get_pandoc_content_disposition(export_format, 'Test') == content_disposition
