@@ -201,9 +201,13 @@ const EditQuestionSet = ({ questionset }) => {
         </div>
       </div>
 
-      <DeleteQuestionSetModal
-        questionset={questionset} info={info} show={showDeleteModal}
-        onClose={closeDeleteModal} onDelete={deleteQuestionSet} />
+      {
+        questionset.id && (
+          <DeleteQuestionSetModal
+            questionset={questionset} info={info} show={showDeleteModal}
+            onClose={closeDeleteModal} onDelete={deleteQuestionSet} />
+        )
+      }
     </div>
   )
 }

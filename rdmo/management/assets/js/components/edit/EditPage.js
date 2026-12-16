@@ -181,9 +181,13 @@ const EditPage = ({ page }) => {
         </div>
       </div>
 
-      <DeletePageModal
-        page={page} info={info} show={showDeleteModal}
-        onClose={closeDeleteModal} onDelete={deletePage} />
+      {
+        page.id && (
+          <DeletePageModal
+            page={page} info={info} show={showDeleteModal}
+            onClose={closeDeleteModal} onDelete={deletePage} />
+        )
+      }
     </div>
   )
 }

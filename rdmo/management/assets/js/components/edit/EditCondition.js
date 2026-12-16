@@ -173,9 +173,13 @@ const EditCondition = ({ condition }) => {
         </div>
       </div>
 
-      <DeleteConditionModal
-        condition={condition} info={info} show={showDeleteModal}
-        onClose={closeDeleteModal} onDelete={deleteCondition} />
+      {
+        condition.id && (
+          <DeleteConditionModal
+            condition={condition} info={info} show={showDeleteModal}
+            onClose={closeDeleteModal} onDelete={deleteCondition} />
+        )
+      }
     </div>
   )
 }
