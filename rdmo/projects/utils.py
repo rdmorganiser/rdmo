@@ -398,6 +398,7 @@ def save_project_fields(project, data):
         value.external_id = field_data.get('external_id') or ''
         value.unit = field_data.get('unit') or ''
         value.value_type = question.value_type
+        value.set_collection = False
         value.save()
 
         if created:

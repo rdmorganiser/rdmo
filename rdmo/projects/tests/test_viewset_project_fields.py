@@ -241,6 +241,7 @@ def test_create(db, client, login, settings, username):
         value = Value.objects.get(project_id=response_data['id'], attribute__uri=attribute_uri)
         assert value.text == 'new identifier'
         assert value.value_type == 'text'
+        assert value.set_collection is False
         assert response_data['fields']['identifier']['id'] == value.id
         assert response_data['fields']['identifier']['text'] == 'new identifier'
 
@@ -318,6 +319,7 @@ def test_update(db, client, login, project_fields_settings, username, project_id
 
         # the existing value is updated
         assert value.text == 'updated identifier'
+        assert value.set_collection is False
         assert response.json()['fields']['identifier']['id'] == value.id
         assert response.json()['fields']['identifier']['text'] == 'updated identifier'
         assert Value.objects.filter(project_id=project_id, attribute__uri=attribute_uri).count() == 1
@@ -353,6 +355,7 @@ def test_update_create_value(db, client, login, project_fields_settings):
     assert value.set_prefix == ''
     assert value.set_index == 0
     assert value.collection_index == 0
+    assert value.set_collection is False
 
 
 @pytest.mark.parametrize('username', users)
@@ -517,6 +520,7 @@ def test_copy(db, files, client, login, project_fields_settings, username, proje
         response_data = response.json()
         value = Value.objects.get(project_id=response_data['id'], snapshot=None, attribute__uri=attribute_uri)
         assert value.text == 'copied identifier'
+        assert value.set_collection is False
         assert response_data['fields']['identifier']['id'] == value.id
         assert response_data['fields']['identifier']['text'] == 'copied identifier'
     else:
