@@ -118,9 +118,13 @@ const EditView = ({ view }) => {
         </div>
       </div>
 
-      <DeleteViewModal
-        view={view} info={info} show={showDeleteModal}
-        onClose={closeDeleteModal} onDelete={deleteView} />
+      {
+        view.id && (
+          <DeleteViewModal
+            view={view} info={info} show={showDeleteModal}
+            onClose={closeDeleteModal} onDelete={deleteView} />
+        )
+      }
     </div>
   )
 }

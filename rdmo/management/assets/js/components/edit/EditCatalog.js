@@ -128,9 +128,13 @@ const EditCatalog = ({ catalog }) => {
         </div>
       </div>
 
-      <DeleteCatalogModal
-        catalog={catalog} info={info} show={showDeleteModal}
-        onClose={closeDeleteModal} onDelete={deleteCatalog} />
+      {
+        catalog.id && (
+          <DeleteCatalogModal
+            catalog={catalog} info={info} show={showDeleteModal}
+            onClose={closeDeleteModal} onDelete={deleteCatalog} />
+        )
+      }
     </div>
   )
 }
