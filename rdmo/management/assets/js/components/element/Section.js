@@ -71,7 +71,7 @@ const Section = ({
           />
           <ShowElementsLink showElements={showElements} show={display == 'nested'} onClick={toggleShowElements} />
           <EditLink title={gettext('Edit section')} href={editUrl} onClick={fetchEdit} />
-          <CopyLink title={gettext('Copy section')} href={copyUrl} onClick={fetchCopy} />
+          <CopyLink title={gettext('Copy section')} href={parent ? undefined : copyUrl} onClick={fetchCopy} />
           <AddLink title={gettext('Add page')} onClick={createPage} disabled={section.read_only} />
           <LockedLink
             title={

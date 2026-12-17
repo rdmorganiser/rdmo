@@ -31,11 +31,17 @@ EditLink.propTypes = {
 }
 
 const CopyLink = ({ href, title, onClick }) => {
-  return <Link href={href} className="element-link bi bi-copy" title={title} onClick={onClick} />
+  const className = 'element-link bi bi-copy'
+
+  if (isNil(href)) {
+    return <LinkButton className={className} title={title} onClick={onClick} />
+  }
+
+  return <Link href={href} className={className} title={title} onClick={onClick} />
 }
 
 CopyLink.propTypes = {
-  href: PropTypes.string.isRequired,
+  href: PropTypes.string,
   title: PropTypes.string.isRequired,
   onClick: PropTypes.func.isRequired
 }

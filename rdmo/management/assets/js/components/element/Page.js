@@ -81,7 +81,7 @@ const Page = ({
           />
           <ShowElementsLink showElements={showElements} show={display == 'nested'} onClick={toggleShowElements} />
           <EditLink title={gettext('Edit page')} href={editUrl} onClick={fetchEdit} />
-          <CopyLink title={gettext('Copy page')} href={copyUrl} onClick={fetchCopy} />
+          <CopyLink title={gettext('Copy page')} href={parent ? undefined : copyUrl} onClick={fetchCopy} />
           <AddLink
             title={gettext('Add question')} altTitle={gettext('Add question set')}
             onClick={createQuestion} onAltClick={createQuestionSet} disabled={page.read_only} />
