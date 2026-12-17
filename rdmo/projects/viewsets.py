@@ -641,9 +641,8 @@ class ProjectViewSet(ModelViewSet):
             raise Http404 from e
 
         include_help = is_truthy(request.GET.get('include_help'))
-        include_answers = is_truthy(request.GET.get('include_answers', 'true'))
 
-        nodes = compute_answers_document_nodes(project, snapshot, include_answers, include_help)
+        nodes = compute_answers_document_nodes(project, snapshot, True, include_help)
 
         serializer = ProjectAnswersSerializer({
             'html': render_to_string('projects/project_answers.html', {
@@ -651,7 +650,7 @@ class ProjectViewSet(ModelViewSet):
                 'snapshot': snapshot,
                 'answer_tree_nodes': nodes,
                 'include_help': include_help,
-                'include_answers': include_answers,
+                'include_answers': True,
             }),
             'attachments': project.values.filter(snapshot=snapshot).filter(value_type=VALUE_TYPE_FILE).order_by('file')
         })
@@ -683,16 +682,15 @@ class ProjectViewSet(ModelViewSet):
             raise Http404 from e
 
         include_help = is_truthy(request.GET.get('include_help'))
-        include_answers = is_truthy(request.GET.get('include_answers', 'true'))
 
-        nodes = compute_answers_document_nodes(project, snapshot, include_answers, include_help)
+        nodes = compute_answers_document_nodes(project, snapshot, True, include_help)
 
         return render_to_format(self.request, export_format, project.title, 'projects/project_answers_export.html', {
             'project': project,
             'snapshot': snapshot,
             'answer_tree_nodes': nodes,
             'include_help': include_help,
-            'include_answers': include_answers,
+            'include_answers': True,
         })
 
     @action(
@@ -704,6 +702,54 @@ class ProjectViewSet(ModelViewSet):
     def answers_export_snapshot(self, request, pk, export_format, snapshot_id):
         # extra method since DRF does not officially support optional named parameters inside url_path
         return self.answers_export(request, pk, export_format, snapshot_id)
+
+    @action(
+        detail=True,
+        methods=['get'],
+        url_path=r'questions',
+        permission_classes=(HasModelPermission | HasProjectPermission, )
+    )
+    def questions(self, request, pk):
+        project = self.get_object()
+        project.prefetch_catalog()
+
+        include_help = is_truthy(request.GET.get('include_help'))
+
+        nodes = compute_answers_document_nodes(project, None, False, include_help)
+
+        serializer = ProjectAnswersSerializer({
+            'html': render_to_string('projects/project_answers.html', {
+                'project': project,
+                'snapshot': None,
+                'answer_tree_nodes': nodes,
+                'include_help': include_help,
+                'include_answers': False,
+            }),
+            'attachments': project.values.filter(snapshot=None).filter(value_type=VALUE_TYPE_FILE).order_by('file')
+        })
+        return Response(serializer.data)
+
+    @action(
+        detail=True,
+        methods=['get'],
+        url_path=r'questions/export/(?P<export_format>[a-z]+)',
+        permission_classes=(HasModelPermission | HasProjectPermission, )
+    )
+    def questions_export(self, request, pk, export_format):
+        project = self.get_object()
+        project.prefetch_catalog()
+
+        include_help = is_truthy(request.GET.get('include_help'))
+
+        nodes = compute_answers_document_nodes(project, None, False, include_help)
+
+        return render_to_format(self.request, export_format, project.title, 'projects/project_answers_export.html', {
+            'project': project,
+            'snapshot': None,
+            'answer_tree_nodes': nodes,
+            'include_help': include_help,
+            'include_answers': False,
+        })
 
     @action(detail=True, methods=['get'], permission_classes=(HasModelPermission | HasProjectPermission, ),
             url_path=r'views')
