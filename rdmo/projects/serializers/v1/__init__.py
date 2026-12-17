@@ -33,7 +33,7 @@ from ...models import (
     Value,
     Visibility,
 )
-from ...utils import get_project_fields, save_project_fields
+from ...utils import save_project_fields
 from ...validators import (
     ProjectFieldsConflictValidator,
     ProjectFieldsValidator,
@@ -175,7 +175,7 @@ class ProjectFieldsSerializer(serializers.Serializer):
 
     @cached_property
     def attribute_ids(self):
-        return {field: question.attribute_id for field, question in get_project_fields().items()}
+        return {field: question.attribute_id for field, question in self.context['project_fields'].items()}
 
     def to_representation(self, values):
         # the values of the project fields are prefetched as a list into project.fields by the viewset,
@@ -294,13 +294,13 @@ class ProjectSerializer(MarkdownSerializerMixin, serializers.ModelSerializer):
     def create(self, validated_data):
         project_fields_data = validated_data.pop('fields', {})
         project = super().create(validated_data)
-        save_project_fields(project, project_fields_data)
+        save_project_fields(self.context['project_fields'], project, project_fields_data)
         return project
 
     def update(self, instance, validated_data):
         project_fields_data = validated_data.pop('fields', {})
         project = super().update(instance, validated_data)
-        save_project_fields(project, project_fields_data)
+        save_project_fields(self.context['project_fields'], project, project_fields_data)
         return project
 
     def validate_views(self, value):

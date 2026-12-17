@@ -1,4 +1,5 @@
 from collections import defaultdict
+from functools import cached_property
 
 from django.conf import settings
 from django.contrib.sites.shortcuts import get_current_site
@@ -171,6 +172,10 @@ class ProjectViewSet(ModelViewSet):
         'last_changed'
     )
 
+    @cached_property
+    def project_fields(self):
+        return get_project_fields()
+
     def get_queryset(self):
         if hasattr(self, '_cached_queryset'):
             return self._cached_queryset
@@ -253,7 +258,7 @@ class ProjectViewSet(ModelViewSet):
             'partial_update',
             'copy',
         ):
-            attribute_ids = [question.attribute_id for question in get_project_fields().values()]
+            attribute_ids = [question.attribute_id for question in self.project_fields.values()]
             queryset = queryset.prefetch_related(
                 Prefetch(
                     'values',
@@ -298,6 +303,11 @@ class ProjectViewSet(ModelViewSet):
         else:
             return ProjectSerializer
 
+    def get_serializer_context(self):
+        context = super().get_serializer_context()
+        context['project_fields'] = self.project_fields
+        return context
+
     @action(detail=False, filter_backends=(ProjectSearchFilterBackend, ), pagination_class=None)
     def index(self, request):
         queryset = self.filter_queryset(self.get_queryset())
@@ -332,7 +342,7 @@ class ProjectViewSet(ModelViewSet):
         project_copy = copy_project(instance, site, owners)
 
         # store the values for the project fields in the copy
-        save_project_fields(project_copy, serializer.validated_data.get('fields', {}))
+        save_project_fields(self.project_fields, project_copy, serializer.validated_data.get('fields', {}))
 
         # re-fetch the project to get all the fields from the subqueries
         project_copy = self.get_queryset().get(pk=project_copy.pk)
@@ -1015,7 +1025,7 @@ class ProjectViewSet(ModelViewSet):
                 'key': field,
                 'question': QuestionSerializer(question, context={'request': request}).data
             }
-            for field, question in get_project_fields().items()
+            for field, question in self.project_fields.items()
         ])
 
     def create(self, request, *args, **kwargs):

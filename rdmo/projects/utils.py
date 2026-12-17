@@ -366,11 +366,11 @@ def get_project_fields():
     }
 
 
-def save_project_fields(project, data):
+def save_project_fields(project_fields, project, data):
     from .models import Value
     from .signals import value_created, value_deleted, value_updated
 
-    for field, question in get_project_fields().items():
+    for field, question in project_fields.items():
         if field not in data:
             continue
 

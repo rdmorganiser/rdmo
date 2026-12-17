@@ -27,7 +27,6 @@ from rdmo.questions.constants import WIDGET_TYPE_RANGE
 from rdmo.questions.models import Question
 
 from .models import Value
-from .utils import get_project_fields
 
 
 class ProjectParentValidator(InstanceValidator):
@@ -228,9 +227,11 @@ class ValueTypeValidator:
 
 class ProjectFieldsValidator:
 
-    def __call__(self, data):
+    requires_context = True
+
+    def __call__(self, data, serializer):
         errors = {}
-        for field, question in get_project_fields().items():
+        for field, question in serializer.context['project_fields'].items():
             field_data = data.get(field)
             if field_data is None:
                 continue
@@ -267,7 +268,7 @@ class ProjectFieldsConflictValidator:
             return
 
         errors = {}
-        for field, question in get_project_fields().items():
+        for field, question in serializer.context['project_fields'].items():
             field_data = data.get(field)
             if field_data is None or field_data.get('updated') is None:
                 continue
