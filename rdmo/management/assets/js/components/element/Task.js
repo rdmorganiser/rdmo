@@ -31,7 +31,6 @@ const Task = ({ task, filter = false, filterSites = false, filterEditors = false
   const showElement = useFilterElement(filter, filterSites, filterEditors, task)
 
   const editUrl = buildPath('tasks', task.id)
-  const copyUrl = buildPath('tasks', task.id, 'copy')
   const exportUrl = buildApiPath('tasks', 'tasks', task.id, 'export')
 
   const getConditionUrl = (index) => buildPath('conditions', task.conditions[index])
@@ -59,7 +58,7 @@ const Task = ({ task, filter = false, filterSites = false, filterEditors = false
           <div className="d-flex align-items-center gap-1">
             <ReadOnlyIcon title={gettext('This task is read only')} show={task.read_only} />
             <EditLink title={gettext('Edit task')} href={editUrl} onClick={fetchEdit} />
-            <CopyLink title={gettext('Copy task')} href={copyUrl} onClick={fetchCopy} />
+            <CopyLink title={gettext('Copy task')} onClick={fetchCopy} />
             <AvailableLink
               title={
                 task.available ? gettext('Make task unavailable') : gettext('Make task available')

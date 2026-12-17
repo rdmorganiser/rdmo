@@ -20,7 +20,6 @@ const Option = ({ option, parent, display = 'list', indent = 0, filter = false, 
   const showElement = useFilterElement(filter, false, filterEditors, option)
 
   const editUrl = buildPath('options', option.id)
-  const copyUrl = buildPath('options', option.id, 'copy')
   const exportUrl = buildApiPath('options', 'options', option.id, 'export')
 
   const fetchEdit = () => dispatch(fetchElement('options', option.id))
@@ -40,7 +39,7 @@ const Option = ({ option, parent, display = 'list', indent = 0, filter = false, 
         <div className="d-flex align-items-center gap-1">
           <ReadOnlyIcon title={gettext('This option is read only')} show={option.read_only} />
           <EditLink title={gettext('Edit option')} href={editUrl} onClick={fetchEdit} />
-          <CopyLink title={gettext('Copy option')} href={parent ? undefined : copyUrl} onClick={fetchCopy} />
+          <CopyLink title={gettext('Copy option')} onClick={fetchCopy} />
           <LockedLink
             title={option.locked ? gettext('Unlock option') : gettext('Lock option')}
             locked={option.locked} onClick={toggleLocked} disabled={option.read_only} />

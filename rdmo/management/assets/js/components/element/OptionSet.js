@@ -26,7 +26,6 @@ const OptionSet = ({
   const showElement = useFilterElement(filter, false, filterEditors, optionset)
 
   const editUrl = buildPath('optionsets', optionset.id)
-  const copyUrl = buildPath('optionsets', optionset.id, 'copy')
   const nestedUrl = buildPath('optionsets', optionset.id, 'nested')
   const exportUrl = buildApiPath('options', 'optionsets', optionset.id, 'export')
 
@@ -51,7 +50,7 @@ const OptionSet = ({
           <ReadOnlyIcon title={gettext('This option set is read only')} show={optionset.read_only} />
           <NestedLink title={gettext('View option set nested')} href={nestedUrl} onClick={fetchNested} />
           <EditLink title={gettext('Edit option set')} href={editUrl} onClick={fetchEdit} />
-          <CopyLink title={gettext('Copy option set')} href={copyUrl} onClick={fetchCopy} />
+          <CopyLink title={gettext('Copy option set')} onClick={fetchCopy} />
           <AddLink title={gettext('Add option')} onClick={createOption} disabled={optionset.read_only} />
           <LockedLink
             title={optionset.locked ? gettext('Unlock option set') : gettext('Lock option set')}

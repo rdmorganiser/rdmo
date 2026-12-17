@@ -22,7 +22,6 @@ const Question = ({ question, parent, display = 'list', indent = 0, filter = fal
   const showElement = useFilterElement(filter, false, filterEditors, question)
 
   const editUrl = buildPath('questions', question.id)
-  const copyUrl = buildPath('questions', question.id, 'copy')
   const exportUrl = buildApiPath('questions', 'questions', question.id, 'export')
   const attributeUrl = buildPath('attributes', question.attribute)
 
@@ -70,7 +69,7 @@ const Question = ({ question, parent, display = 'list', indent = 0, filter = fal
         <div className="d-flex align-items-center gap-1">
           <ReadOnlyIcon title={gettext('This question is read only')} show={question.read_only} />
           <EditLink title={gettext('Edit question')} href={editUrl} onClick={fetchEdit} />
-          <CopyLink title={gettext('Copy question')} href={parent ? undefined : copyUrl} onClick={fetchCopy} />
+          <CopyLink title={gettext('Copy question')} onClick={fetchCopy} />
           <LockedLink
             title={question.locked ? gettext('Unlock question') : gettext('Lock question')}
             locked={question.locked} onClick={toggleLocked} disabled={question.read_only} />

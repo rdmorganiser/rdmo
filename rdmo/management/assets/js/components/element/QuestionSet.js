@@ -39,7 +39,6 @@ const QuestionSet = ({
   const [showElements] = useConfig(`display.elements.questionsets.${questionset.id}`, true)
 
   const editUrl = buildPath('questionsets', questionset.id)
-  const copyUrl = buildPath('questionsets', questionset.id, 'copy')
   const nestedUrl = buildPath('questionsets', questionset.id, 'nested')
   const exportUrl = buildApiPath('questions', 'questionsets', questionset.id, 'export')
   const attributeUrl = buildPath('attributes', questionset.attribute)
@@ -80,7 +79,7 @@ const QuestionSet = ({
           />
           <ShowElementsLink showElements={showElements} show={display == 'nested'} onClick={toggleShowElements} />
           <EditLink title={gettext('Edit question set')} href={editUrl} onClick={fetchEdit} />
-          <CopyLink title={gettext('Copy question set')} href={parent ? undefined : copyUrl} onClick={fetchCopy} />
+          <CopyLink title={gettext('Copy question set')} onClick={fetchCopy} />
           <AddLink
             title={gettext('Add question')} altTitle={gettext('Add question set')}
             onClick={createQuestion} onAltClick={createQuestionSet} disabled={questionset.read_only} />

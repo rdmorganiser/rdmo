@@ -40,7 +40,6 @@ const Page = ({
   const [showElements] = useConfig(`display.elements.pages.${page.id}`, true)
 
   const editUrl = buildPath('pages', page.id)
-  const copyUrl = buildPath('pages', page.id, 'copy')
   const nestedUrl = buildPath('pages', page.id, 'nested')
   const exportUrl = buildApiPath('questions', 'pages', page.id, 'export')
   const attributeUrl = buildPath('attributes', page.attribute)
@@ -81,7 +80,7 @@ const Page = ({
           />
           <ShowElementsLink showElements={showElements} show={display == 'nested'} onClick={toggleShowElements} />
           <EditLink title={gettext('Edit page')} href={editUrl} onClick={fetchEdit} />
-          <CopyLink title={gettext('Copy page')} href={parent ? undefined : copyUrl} onClick={fetchCopy} />
+          <CopyLink title={gettext('Copy page')} onClick={fetchCopy} />
           <AddLink
             title={gettext('Add question')} altTitle={gettext('Add question set')}
             onClick={createQuestion} onAltClick={createQuestionSet} disabled={page.read_only} />
