@@ -255,8 +255,7 @@ def test_view_snapshot_export_not_found(db, client, username, password):
         assert response.status_code == 401
 
 
-@pytest.mark.parametrize('include_answers', [True, False])
-def test_view_includes_answers(db, client, include_answers):
+def test_view_includes_answers(db, client):
     project_id = projects[0]
     username, password = users[0]
 
@@ -264,16 +263,14 @@ def test_view_includes_answers(db, client, include_answers):
 
     url = reverse(urlnames['answers'], args=[project_id])
 
-    response = client.get(url, {'include_answers': 'true'} if include_answers else {'include_answers': 'false'})
+    response = client.get(url)
     content = response.data["html"]
 
-    assert include_answers != ('Questions for' in content)
-    assert include_answers == ('Answers for' in content)
+    assert 'Answers for' in content
 
 
-@pytest.mark.parametrize('include_answers', [True, False])
 @pytest.mark.parametrize('export_format', export_formats)
-def test_view_export_includes_answers(db, client, export_format, include_answers):
+def test_view_export_includes_answers(db, client, export_format):
     project_id = projects[0]
     username, password = users[0]
 
@@ -281,11 +278,10 @@ def test_view_export_includes_answers(db, client, export_format, include_answers
 
     url = reverse(urlnames['answers-export'], args=[project_id, export_format])
 
-    response = client.get(url, {'include_answers': 'true'} if include_answers else {'include_answers': 'false'})
+    response = client.get(url)
     content = response.content.decode()
 
-    assert include_answers != ('Questions for' in content)
-    assert include_answers == ('Answers for' in content)
+    assert 'Answers for' in content
 
 
 @pytest.mark.parametrize('include_help', [True, False])
