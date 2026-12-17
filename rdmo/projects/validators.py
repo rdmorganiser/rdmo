@@ -1,5 +1,5 @@
 from datetime import datetime, timedelta
-from decimal import Decimal, InvalidOperation
+from math import isfinite
 
 from django.conf import settings
 from django.core.exceptions import MultipleObjectsReturned, ObjectDoesNotExist, ValidationError
@@ -23,6 +23,7 @@ from rdmo.core.constants import (
 from rdmo.core.utils import human2bytes
 from rdmo.core.validators import InstanceValidator
 from rdmo.questions.constants import WIDGET_TYPE_RANGE
+from rdmo.questions.models import QuestionSet
 
 
 class ProjectParentValidator(InstanceValidator):
@@ -99,55 +100,87 @@ class ValueQuotaValidator:
                 })
 
 
-class ValueTypeValidator:
+class ValueRangeValidator:
 
     requires_context = True
 
-    def __call__(self, data, serializer=None):
+    def __call__(self, data, serializer):
         text = data.get('text')
-        value_type = data.get('value_type')
+        view = serializer.context['view']
+        question_id = view.request.data.get('question_id')
+        if not text or question_id is None:
+            return
 
+        attribute = data.get('attribute') or getattr(serializer.instance, 'attribute', None)
         try:
-            self.validate(text, value_type)
-            if text and serializer is not None:
-                attribute = data.get('attribute') or getattr(serializer.instance, 'attribute', None)
-                self.validate_range(text, attribute, serializer.context['view'].project)
+            self.validate(text, attribute, view.project, question_id)
         except ValidationError as e:
             raise serializers.ValidationError({
                 'text': e.messages
             }) from e
 
-    def validate_range(self, text, attribute, project):
+    def validate(self, text, attribute, project, question_id):
         if attribute is None or not project.catalog_id:
-            return
-        if not attribute.questions.filter(widget_type=WIDGET_TYPE_RANGE).exists():
-            return
-
-        catalog = project.catalog
-        catalog.prefetch_elements()
-        bounds = {
-            (question.widget_type,
-             question.minimum if question.minimum is not None else 0,
-             question.maximum if question.maximum is not None else 100)
-            for question in catalog.questions if question.attribute_id == attribute.pk
-        }
-        # A value identifies its attribute, which may be shared by questions with different settings.
-        if len(bounds) != 1:
-            return
-
-        widget_type, minimum, maximum = bounds.pop()
-        if widget_type != WIDGET_TYPE_RANGE:
             return
 
         try:
-            number = Decimal(text)
-        except InvalidOperation as e:
+            question = attribute.questions.filter(pk=question_id).first()
+        except (TypeError, ValueError):
+            return
+
+        if question is None:
+            return
+
+        minimum, maximum = question.minimum, question.maximum
+        if question.widget_type == WIDGET_TYPE_RANGE:
+            minimum = 0 if minimum is None else minimum
+            maximum = 100 if maximum is None else maximum
+        if minimum is None and maximum is None:
+            return
+        if not self.question_in_catalog(question, project.catalog_id):
+            return
+
+        try:
+            number = float(text)
+        except ValueError as e:
             raise ValidationError(_('Enter a valid number.')) from e
-        if not number.is_finite():
+        if not isfinite(number):
             raise ValidationError(_('Enter a valid number.'))
 
-        MinValueValidator(Decimal(str(minimum)))(number)
-        MaxValueValidator(Decimal(str(maximum)))(number)
+        if minimum is not None:
+            MinValueValidator(minimum)(number)
+        if maximum is not None:
+            MaxValueValidator(maximum)(number)
+
+    def question_in_catalog(self, question, catalog_id):
+        if question.pages.filter(sections__catalogs=catalog_id).exists():
+            return True
+
+        # A question set can belong to a page through any of its parent sets.
+        questionset_ids = set(question.questionsets.values_list('pk', flat=True))
+        visited_ids = set()
+        while questionset_ids:
+            if QuestionSet.objects.filter(pk__in=questionset_ids, pages__sections__catalogs=catalog_id).exists():
+                return True
+            visited_ids.update(questionset_ids)
+            parents = QuestionSet.objects.filter(questionsets__in=questionset_ids).exclude(pk__in=visited_ids)
+            questionset_ids = set(parents.values_list('pk', flat=True))
+
+        return False
+
+
+class ValueTypeValidator:
+
+    def __call__(self, data):
+        text = data.get('text')
+        value_type = data.get('value_type')
+
+        try:
+            self.validate(text, value_type)
+        except ValidationError as e:
+            raise serializers.ValidationError({
+                'text': e.messages
+            }) from e
 
     def validate(self, text, value_type):
         if text and settings.PROJECT_VALUES_VALIDATION:

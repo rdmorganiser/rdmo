@@ -236,7 +236,7 @@ export function storeValue(value, refresh = true) {
       dispatch(addToPending(pendingId))
       dispatchOnPage(actions.storeValueInit(valueId))
 
-      return ValueApi.storeValue(projectId, { ...value, widget_type })
+      return ValueApi.storeValue(projectId, { ...value, widget_type, question_id: question?.id })
         .then((value) => {
           // if the value was updated while the request was running, store it again
           // (with the id from the response, so that a new value is not created twice)

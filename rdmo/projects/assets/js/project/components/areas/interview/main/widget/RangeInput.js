@@ -86,9 +86,9 @@ const RangeInput = ({ question, value, currentSet, buttons, disabled, onChange }
       />
       <div className="unit">
         <input
-          type="number"
+          type="text"
           className="form-control form-control-sm"
-          step="any"
+          inputMode="decimal"
           aria-labelledby={getQuestionTextId(question, currentSet)}
           aria-describedby={getQuestionHelpId(question, currentSet)}
           disabled={disabled}
