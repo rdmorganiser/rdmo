@@ -48,17 +48,16 @@ const NestedOptionSet = ({ optionset }) => {
         </div>
       </div>
 
-        <div className="card-body border-top pt-0">
-          {
-            optionset.elements.map((option, index) => (
-              <Option
-                key={index} option={option} parent={{ optionset }}
-                display="nested" filter="optionset" indent={1} />
-            ))
-          }
-        </div>
+      <div className="card-body border-top pt-0">
+        {
+          optionset.elements.map((option, index) => (
+            <Option
+              key={index} option={option} parent={{ optionset }}
+              display="nested" filter="optionset" indent={1} />
+          ))
+        }
       </div>
-    </>
+    </div>
   )
 }
 

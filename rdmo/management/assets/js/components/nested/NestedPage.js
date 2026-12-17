@@ -77,31 +77,30 @@ const NestedPage = ({ page }) => {
         </div>
       </div>
 
-        <div className="card-body border-top pt-0">
-          {
-            !isEmpty(page.elements) &&
+      <div className="card-body border-top pt-0">
+        {
+          !isEmpty(page.elements) &&
             <Drop element={page.elements[0]} indent={1} mode="before" />
-          }
-          {
-            page.elements.map((element, index) => {
-              if (element.model == 'questions.questionset') {
-                return (
-                  <QuestionSet
-                    key={index} questionset={element} parent={{ page }}
-                    display="nested" filter="page" indent={1} />
-                )
-              } else {
-                return (
-                  <Question
-                    key={index} question={element} parent={{ page }}
-                    display="nested" filter="page" indent={1} />
-                )
-              }
-            })
-          }
-        </div>
+        }
+        {
+          page.elements.map((element, index) => {
+            if (element.model == 'questions.questionset') {
+              return (
+                <QuestionSet
+                  key={index} questionset={element} parent={{ page }}
+                  display="nested" filter="page" indent={1} />
+              )
+            } else {
+              return (
+                <Question
+                  key={index} question={element} parent={{ page }}
+                  display="nested" filter="page" indent={1} />
+              )
+            }
+          })
+        }
       </div>
-    </>
+    </div>
   )
 }
 
