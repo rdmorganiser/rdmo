@@ -10,7 +10,12 @@ import { combineUploadAccept } from '../../../common/utils/transfer'
 import { downloadExport } from '../../actions/exportActions'
 import { uploadImport } from '../../actions/importActions'
 import { navigateDashboard } from '../../actions/navigationActions'
-import { selectProjectExports, selectUpdateImports, selectUploadImports } from '../../selectors/transfer'
+import {
+  selectProjectExports,
+  selectTransferLabel,
+  selectUpdateImports,
+  selectUploadImports
+} from '../../selectors/transfer'
 
 import Tile from '../../../common/components/Tile'
 
@@ -21,6 +26,7 @@ const Transfer = () => {
   const updateImports = useSelector(selectUpdateImports)
   const uploadImports = useSelector(selectUploadImports)
   const uploadError = useSelector((state) => state.import.uploadError)
+  const transferLabel = useSelector(selectTransferLabel)
 
   const formImports = updateImports.filter(([, { upload }]) => !upload)
 
@@ -46,13 +52,7 @@ const Transfer = () => {
 
   return (
     <div className="project-transfer">
-      <h1 className="mb-5">
-        {
-          (!isEmpty(projectExports) && !isEmpty(updateImports)) ? gettext('Export / Import') : (
-            !isEmpty(projectExports) ? gettext('Export') : gettext('Import')
-          )
-        }
-      </h1>
+      <h1 className="mb-5">{transferLabel}</h1>
 
       {
         !isEmpty(projectExports) && (
