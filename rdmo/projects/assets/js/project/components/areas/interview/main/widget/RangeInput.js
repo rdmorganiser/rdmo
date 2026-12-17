@@ -24,9 +24,6 @@ const RangeInput = ({ question, value, currentSet, buttons, disabled, onChange }
 
   useLayoutEffect(() => {
     if (ref.current) {
-      const unitElement = ref.current.nextElementSibling
-      const numberElement = unitElement.firstElementChild
-
       // Setup canvas for text measurement
       const canvas = document.createElement('canvas')
       const context = canvas.getContext('2d')
@@ -47,12 +44,8 @@ const RangeInput = ({ question, value, currentSet, buttons, disabled, onChange }
         context.measureText(toString(question.minimum)).width,
         context.measureText(toString(question.maximum)).width
       )
-      const unitWidth = context.measureText(question.unit ?? '').width
-      const inputWidth = Math.ceil(numberWidth) + 28 // padding and number controls
-      const totalWidth = Math.ceil(inputWidth + unitWidth + 8) // buffer
-
-      numberElement.style.width = `${inputWidth}px`
-      unitElement.style.flex = `0 0 ${totalWidth}px`
+      const inputWidth = Math.ceil(numberWidth) + 28 // padding and buffer
+      ref.current.style.width = `${inputWidth}px`
     }
   }, [question])
 
@@ -67,7 +60,6 @@ const RangeInput = ({ question, value, currentSet, buttons, disabled, onChange }
   return (
     <div className={classnames}>
       <input
-        ref={ref}
         type="range"
         min={isNil(question.minimum) ? '0' : question.minimum}
         max={isNil(question.maximum) ? '100' : question.maximum}
@@ -84,24 +76,23 @@ const RangeInput = ({ question, value, currentSet, buttons, disabled, onChange }
           }
         }
       />
-      <div className="unit">
-        <input
-          type="text"
-          className="form-control form-control-sm"
-          inputMode="decimal"
-          aria-labelledby={getQuestionTextId(question, currentSet)}
-          aria-describedby={getQuestionHelpId(question, currentSet)}
-          disabled={disabled}
-          value={inputValue}
-          onChange={
-            (event) => {
-              setInputValue(event.target.value)
-              handleChange(value, event.target.value)
-            }
+      <input
+        ref={ref}
+        type="text"
+        className="range-input-number form-control form-control-sm flex-shrink-0 align-self-center"
+        inputMode="decimal"
+        aria-labelledby={getQuestionTextId(question, currentSet)}
+        aria-describedby={getQuestionHelpId(question, currentSet)}
+        disabled={disabled}
+        value={inputValue}
+        onChange={
+          (event) => {
+            setInputValue(event.target.value)
+            handleChange(value, event.target.value)
           }
-        />
-        <Unit unit={question.unit} />
-      </div>
+        }
+      />
+      <Unit unit={question.unit} />
       {buttons}
     </div>
   )
