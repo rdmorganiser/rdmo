@@ -45,9 +45,9 @@ const ProjectField = ({ className, question, value, disabled = false, debounce =
 
     switch (question.widget_type) {
       case 'date':
-        return <DateInput {...props} />
+        return <DateInput {...props} debounce={debounce} />
       case 'radio':
-        return <RadioInput {...props} options={gatherOptions(question, currentSet)} />
+        return <RadioInput {...props} options={gatherOptions(question, currentSet)} debounce={debounce} />
       case 'range':
         return <RangeInput {...props} debounce={debounce} />
       case 'select':

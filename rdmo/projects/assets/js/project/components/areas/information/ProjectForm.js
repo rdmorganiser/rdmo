@@ -245,7 +245,7 @@ const ProjectForm = ({
         setParentOptions(options)
         callback(options)
       })
-  }, 500)
+  }, debounceDelayShort)
 
   // Load parent options near the selected parent when available.
   const handleMenuOpen = () => {

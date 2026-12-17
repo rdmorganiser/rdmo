@@ -6,12 +6,13 @@ import { format, isValid, parseISO } from 'date-fns'
 import { useDebouncedCallback } from 'use-debounce'
 import { isEmpty } from 'lodash'
 
+import { debounceDelayShort } from 'rdmo/core/assets/js/utils/constants'
 import { getDateFormat, getLocale, parseDate } from 'rdmo/core/assets/js/utils/date'
 
 import { getQuestionHelpId, getQuestionTextId } from '../../../../../utils/question'
 import { isDefaultValue } from '../../../../../utils/value'
 
-const DateInput = ({ question, value, currentSet, buttons, disabled, onChange }) => {
+const DateInput = ({ question, value, currentSet, buttons, disabled, onChange, debounce = true }) => {
   const handleChange = (date) => {
     const text = format(date, 'yyyy-MM-dd')
     onChange(value, { text, unit: question.unit, value_type: question.value_type })
@@ -22,7 +23,7 @@ const DateInput = ({ question, value, currentSet, buttons, disabled, onChange })
     if (isValid(date)) {
       handleChange(date)
     }
-  }, 500)
+  }, debounce ? debounceDelayShort : 0)
 
   const classnames = classNames({
     'form-control': true,
@@ -62,6 +63,7 @@ DateInput.propTypes = {
   buttons: PropTypes.node,
   disabled: PropTypes.bool.isRequired,
   onChange: PropTypes.func.isRequired,
+  debounce: PropTypes.bool,
 }
 
 export default DateInput
