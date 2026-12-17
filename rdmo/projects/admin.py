@@ -30,8 +30,7 @@ class ProjectAdminForm(forms.ModelForm):
             'site',
             'title',
             'description',
-            'catalog',
-            'views'
+            'catalog'
         ]
 
 
@@ -47,7 +46,7 @@ class ProjectAdmin(admin.ModelAdmin):
     search_fields = ('title', 'user__username')
     list_display = ('title', 'site', 'catalog', 'owners', 'updated', 'created')
     list_filter = ('site', 'catalog')
-    readonly_fields = ('progress_count', 'progress_total')
+    readonly_fields = ('views', 'progress_count', 'progress_total')
 
     def get_queryset(self, request):
         return Project.objects.select_related('site', 'catalog').prefetch_related(
@@ -118,11 +117,22 @@ class IssueAdmin(admin.ModelAdmin):
     list_display = ('project', 'task', 'status')
     list_filter = ('status', )
 
+    def get_queryset(self, request):
+        return super().get_queryset(request).active()
+
 
 @admin.register(IssueResource)
 class IssueResourceAdmin(admin.ModelAdmin):
     search_fields = ('issue__project__title', 'url')
     list_display = ('issue', 'url')
+
+    def get_queryset(self, request):
+        return super().get_queryset(request).filter(issue__in=Issue.objects.active())
+
+    def formfield_for_foreignkey(self, db_field, request, **kwargs):
+        if db_field.name == 'issue':
+            kwargs['queryset'] = Issue.objects.active()
+        return super().formfield_for_foreignkey(db_field, request, **kwargs)
 
 
 @admin.register(Snapshot)

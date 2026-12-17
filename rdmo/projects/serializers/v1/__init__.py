@@ -138,6 +138,11 @@ class ProjectSerializer(MarkdownSerializerMixin, serializers.ModelSerializer):
         def get_queryset(self):
             return Project.objects.filter_user(self.context['request'].user)
 
+    assignment_errors = {
+        'tasks': _('Editing tasks is disabled.'),
+        'views': _('Editing views is disabled.'),
+    }
+
     markdown_fields = ('catalog_help', )
 
     catalog = CatalogField(required=True)
@@ -190,6 +195,7 @@ class ProjectSerializer(MarkdownSerializerMixin, serializers.ModelSerializer):
         )
         read_only_fields = (
             'snapshots',
+            'views',
         )
         validators = [
             ProjectParentValidator()
@@ -206,11 +212,13 @@ class ProjectSerializer(MarkdownSerializerMixin, serializers.ModelSerializer):
             for project in projects:
                 project._cached_ancestors = prefetched[project.id]
 
-    def validate_views(self, value):
-        """Block updates to views if syncing is enabled."""
-        if settings.PROJECT_VIEWS_SYNC and value:
-            raise serializers.ValidationError(_('Editing views is disabled.'))
-        return value
+    def to_internal_value(self, data):
+        # Check the original input before DRF discards read-only and unknown fields.
+        if isinstance(data, Mapping):
+            errors = {field: [message] for field, message in self.assignment_errors.items() if field in data}
+            if errors:
+                raise serializers.ValidationError(errors)
+        return super().to_internal_value(data)
 
     def get_permissions(self, obj) -> dict[str, bool]:
         request = self.context.get('request')
@@ -304,6 +312,8 @@ class ProjectIndexSerializer(serializers.ModelSerializer):
 
 
 class ProjectCopySerializer(ProjectSerializer):
+    # Copies accept the source project payload and derive assignments for the new project.
+    assignment_errors = {}
 
     class Meta:
         model = Project

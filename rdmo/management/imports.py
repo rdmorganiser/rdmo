@@ -1,6 +1,7 @@
 import copy
 import logging
 from collections import OrderedDict
+from contextlib import nullcontext
 
 from django.conf import settings
 from django.contrib.sites.shortcuts import get_current_site
@@ -35,6 +36,8 @@ from rdmo.questions.imports import (
     import_helper_section,
 )
 from rdmo.tasks.imports import import_helper_task
+from rdmo.tasks.models import Task
+from rdmo.tasks.signals import batch_task_sync
 from rdmo.views.imports import import_helper_view
 
 logger = logging.getLogger(__name__)
@@ -148,12 +151,14 @@ def import_element(
 
     if save:
         logger.info(msg)
-        instance.save()
+        sync_batch = batch_task_sync() if isinstance(instance, Task) else nullcontext()
+        with sync_batch:
+            instance.save()
 
-        update_related_fields(instance, element, import_helper, original, save)
+            update_related_fields(instance, element, import_helper, original, save)
 
-        if created and settings.MULTISITE:
-            add_current_site_to_sites_and_editor(instance, current_site, import_helper)
+            if created and settings.MULTISITE:
+                add_current_site_to_sites_and_editor(instance, current_site, import_helper)
 
     elif not created:  # when an element will be updated but not saved
         update_related_fields(instance, element, import_helper, original, save)

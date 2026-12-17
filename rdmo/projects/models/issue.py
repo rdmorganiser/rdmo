@@ -28,7 +28,7 @@ class Issue(models.Model):
         help_text=_('The project for this issue.')
     )
     task = models.ForeignKey(
-        Task, on_delete=models.CASCADE, related_name='issues',
+        Task, on_delete=models.SET_NULL, null=True, related_name='issues',
         verbose_name=_('Task'),
         help_text=_('The task for this issue.')
     )
@@ -36,6 +36,11 @@ class Issue(models.Model):
         max_length=12, choices=ISSUE_STATUS_CHOICES, default=ISSUE_STATUS_OPEN,
         verbose_name=_('Status'),
         help_text=_('The status for this issue.')
+    )
+    available = models.BooleanField(
+        default=True,
+        verbose_name=_('Available'),
+        help_text=_('Whether the task currently applies to this project.')
     )
 
     objects = IssueManager()
@@ -52,6 +57,8 @@ class Issue(models.Model):
 
     @property
     def resolve(self):
+        if not self.available or self.task_id is None:
+            return False
         if self.task.task_type == TaskTypes.TASK:
             values = self.project.values.filter(snapshot=None)
             return any(condition.resolve(values) for condition in self.task.conditions.all())
@@ -59,6 +66,9 @@ class Issue(models.Model):
 
     @property
     def dates(self):
+        if self.task_id is None:
+            return []
+
         values = self.project.values.filter(snapshot=None)
 
         if self.task.start_attribute:
@@ -105,7 +115,7 @@ class Issue(models.Model):
 
     @property
     def questions(self):
-        if self.project.catalog is None:
+        if self.task_id is None or self.project.catalog is None:
             return []
 
         # collect all source_ids from all conditions of the task of this issue

@@ -9,6 +9,7 @@ from rdmo.core.serializers import (
 )
 
 from ..models import Task
+from ..signals import batch_task_sync
 from ..validators import TaskLockedValidator, TaskUniqueURIValidator
 
 
@@ -77,6 +78,14 @@ class TaskSerializer(TranslationSerializerMixin, ElementModelSerializerMixin,
         warning_fields = (
             'title',
         )
+
+    def create(self, validated_data):
+        with batch_task_sync():
+            return super().create(validated_data)
+
+    def update(self, instance, validated_data):
+        with batch_task_sync():
+            return super().update(instance, validated_data)
 
     def get_condition_uris(self, obj) -> list[str]:
         return [condition.uri for condition in obj.conditions.all()]

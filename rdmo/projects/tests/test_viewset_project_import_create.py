@@ -165,6 +165,10 @@ def test_import_post_submit_create(db, client, login, tmp_path):
     assert project.catalog is not None
     assert project.memberships.filter(user__username='user', role='owner').exists()
 
+    # The XML lists only task 1 and view 1. The imported project gets all eligible assignments.
+    assert set(project.active_tasks.values_list('pk', flat=True)) == {1, 2, 5, 6, 7, 8, 9}
+    assert set(project.views.values_list('pk', flat=True)) == {1, 2, 3}
+
     # the progress was computed
     assert (project.progress_count, project.progress_total) == progress
 

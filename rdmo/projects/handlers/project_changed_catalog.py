@@ -1,4 +1,3 @@
-from django.conf import settings
 from django.db.models.signals import post_save, pre_delete
 from django.dispatch import receiver
 
@@ -17,12 +16,7 @@ def clear_progress_for_deleted_catalog(sender, instance, **kwargs):
 
 
 @receiver(post_save, sender=Project)
-def post_save_project_sync_tasks_when_catalog_was_changed(sender, instance, created, raw, **kwargs):
-    if settings.PROJECT_TASKS_SYNC and not raw and (created or instance._catalog_changed):
+def post_save_project_sync_tasks_and_views(sender, instance, created, raw, **kwargs):
+    if not raw and (created or instance._catalog_changed):
         sync_tasks_or_views_for_project(Task, instance)
-
-
-@receiver(post_save, sender=Project)
-def post_save_project_sync_views_when_catalog_was_changed(sender, instance, created, raw, **kwargs):
-    if settings.PROJECT_VIEWS_SYNC and not raw and (created or instance._catalog_changed):
         sync_tasks_or_views_for_project(View, instance)

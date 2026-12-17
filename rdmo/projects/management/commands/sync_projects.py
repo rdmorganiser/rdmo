@@ -1,4 +1,3 @@
-from django.conf import settings
 from django.core.management.base import BaseCommand, CommandError
 
 from rdmo.projects.models import Project
@@ -16,28 +15,14 @@ class Command(BaseCommand):
         parser.add_argument('--show', action='store_true', help='Display tasks and views per project.')
 
     def handle(self, *args, **options):
-        show = options['show']
-        if not options['tasks'] and not options['views']:
-            if show:
-                self.show_project_tasks_and_views()
-            else:
-                raise CommandError('You must specify at least one of --tasks, --views or --show')
+        if not (options['tasks'] or options['views'] or options['show']):
+            raise CommandError('You must specify at least one of --tasks, --views or --show')
 
         if options['tasks']:
-            if not settings.PROJECT_TASKS_SYNC:
-                raise CommandError('PROJECT_TASKS_SYNC is disabled in settings.')
             self.sync_all_tasks_or_views_to_projects(Task)
-            if show and not options['views']:
-                self.show_project_tasks_and_views()
-
         if options['views']:
-            if not settings.PROJECT_VIEWS_SYNC:
-                raise CommandError('PROJECT_VIEWS_SYNC is disabled in settings.')
             self.sync_all_tasks_or_views_to_projects(View)
-            if show and not options['tasks']:
-                self.show_project_tasks_and_views()
-
-        if show and (options['tasks'] and options['views']):
+        if options['show']:
             self.show_project_tasks_and_views()
 
     def sync_all_tasks_or_views_to_projects(self, model):
@@ -56,7 +41,7 @@ class Command(BaseCommand):
         self.stdout.write(self.style.SUCCESS('Displaying tasks and views for each project...'))
 
         for project in Project.objects.all():
-            task_uris = sorted(project.tasks.values_list("uri", flat=True))
+            task_uris = sorted(project.active_tasks.values_list("uri", flat=True))
             view_uris = sorted(project.views.values_list("uri", flat=True))
 
             self.stdout.write(f'Project "{project.title}" [id={project.id}]:')
