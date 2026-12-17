@@ -76,15 +76,12 @@ export function updateProject(data) {
     dispatch(actions.updateProjectInit())
 
     return ProjectApi.updateProject(id, data)
-      .then(() =>
-        Promise.all([
-          ProjectApi.fetchProject(id),
-          ProjectApi.fetchProjectHierarchy(id),
-        ])
+      .then((project) =>
+        ProjectApi.fetchProjectHierarchy(id).then((hierarchy) => {
+          dispatch(actions.updateProjectSuccess({ project, hierarchy }))
+          return project
+        })
       )
-      .then(([project, hierarchy]) => {
-        dispatch(actions.updateProjectSuccess({ project, hierarchy }))
-      })
       .catch((error) => {
         dispatch(actions.updateProjectError(serializeError(error)))
         throw error

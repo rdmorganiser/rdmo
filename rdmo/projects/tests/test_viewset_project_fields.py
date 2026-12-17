@@ -1,6 +1,9 @@
+from datetime import timedelta
+
 import pytest
 
 from django.urls import reverse
+from django.utils.dateparse import parse_datetime
 
 from rdmo.domain.models import Attribute
 from rdmo.options.models import OptionSet
@@ -172,7 +175,10 @@ def test_detail_value(db, client, login, project_fields_settings):
     assert response.status_code == 200
 
     value = Value.objects.get(project_id=project_id, attribute__uri=attribute_uri)
-    assert response.json()['fields']['identifier'] == {
+    identifier = response.json()['fields']['identifier']
+    assert parse_datetime(identifier.pop('created')) == value.created
+    assert parse_datetime(identifier.pop('updated')) == value.updated
+    assert identifier == {
         'id': value.id,
         'text': value.text,
         'option': None,
@@ -358,6 +364,81 @@ def test_update_create_value(db, client, login, project_fields_settings):
     assert value.set_collection is False
 
 
+def test_update_updated(db, client, login, project_fields_settings):
+    login('owner')
+
+    url = reverse(urlnames['detail'], args=[project_id])
+    identifier = client.get(url).json()['fields']['identifier']
+
+    data = {
+        'fields': {
+            'identifier': {
+                **identifier,
+                'text': 'updated identifier'
+            }
+        }
+    }
+    response = client.patch(url, data, content_type='application/json')
+    assert response.status_code == 200
+
+    # the value is updated and the response contains the new timestamp
+    value = Value.objects.get(project_id=project_id, attribute__uri=attribute_uri)
+    assert value.text == 'updated identifier'
+    assert parse_datetime(response.json()['fields']['identifier']['updated']) == value.updated
+
+
+def test_update_conflict(db, client, login, project_fields_settings):
+    login('owner')
+
+    url = reverse(urlnames['detail'], args=[project_id])
+    identifier = client.get(url).json()['fields']['identifier']
+
+    # the value is updated by somebody else in the meantime
+    value = Value.objects.get(project_id=project_id, attribute__uri=attribute_uri)
+    Value.objects.filter(id=value.id).update(updated=value.updated + timedelta(seconds=1))
+
+    data = {
+        'fields': {
+            'identifier': {
+                **identifier,
+                'text': 'updated identifier'
+            }
+        }
+    }
+    response = client.patch(url, data, content_type='application/json')
+    assert response.status_code == 400
+    assert 'conflict' in response.json()['fields']['identifier']
+
+    # the value is not changed
+    value.refresh_from_db()
+    assert value.text == f'identifier-{project_id}'
+
+
+def test_update_conflict_deleted(db, client, login, project_fields_settings):
+    login('owner')
+
+    url = reverse(urlnames['detail'], args=[project_id])
+    identifier = client.get(url).json()['fields']['identifier']
+
+    # the value is deleted by somebody else in the meantime
+    Value.objects.filter(project_id=project_id, attribute__uri=attribute_uri).delete()
+
+    data = {
+        'fields': {
+            'identifier': {
+                **identifier,
+                'text': 'updated identifier'
+            }
+        }
+    }
+    response = client.patch(url, data, content_type='application/json')
+    assert response.status_code == 400
+    assert 'conflict' in response.json()['fields']['identifier']
+
+    # no value is created
+    assert not Value.objects.filter(project_id=project_id, attribute__uri=attribute_uri).exists()
+
+
 @pytest.mark.parametrize('username', users)
 @pytest.mark.parametrize('project_id', projects)
 def test_update_null(db, client, login, project_fields_settings, username, project_id):
@@ -534,3 +615,31 @@ def test_copy(db, files, client, login, project_fields_settings, username, proje
     # the original project is not changed
     original_value = Value.objects.get(project_id=project_id, snapshot=None, attribute__uri=attribute_uri)
     assert original_value.text == f'identifier-{project_id}'
+
+
+def test_copy_conflict(db, files, client, login, project_fields_settings):
+    login('owner')
+
+    identifier = client.get(reverse(urlnames['detail'], args=[project_id])).json()['fields']['identifier']
+
+    # the value in the original project is updated by somebody else in the meantime
+    value = Value.objects.get(project_id=project_id, snapshot=None, attribute__uri=attribute_uri)
+    Value.objects.filter(id=value.id).update(updated=value.updated + timedelta(seconds=1))
+
+    project = Project.objects.get(id=project_id)
+    data = {
+        'title': 'New title',
+        'catalog': project.catalog.id,
+        'fields': {
+            'identifier': {
+                **identifier,
+                'text': 'copied identifier'
+            }
+        }
+    }
+    response = client.post(reverse(urlnames['copy'], args=[project_id]), data, content_type='application/json')
+
+    # the copy is not checked for conflicts
+    assert response.status_code == 201
+    copied_value = Value.objects.get(project_id=response.json()['id'], snapshot=None, attribute__uri=attribute_uri)
+    assert copied_value.text == 'copied identifier'

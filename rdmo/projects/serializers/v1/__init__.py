@@ -35,6 +35,7 @@ from ...models import (
 )
 from ...utils import get_project_fields, save_project_fields
 from ...validators import (
+    ProjectFieldsConflictValidator,
     ProjectFieldsValidator,
     ProjectParentValidator,
     ValueConflictValidator,
@@ -137,10 +138,15 @@ class ProjectFieldSerializer(serializers.ModelSerializer):
 
     option = ProjectFieldOptionField(required=False, allow_null=True, default=None)
 
+    # updated is writable, so that the client can send it back to be checked for conflicts
+    updated = serializers.DateTimeField(required=False, allow_null=True)
+
     class Meta:
         model = Value
         fields = (
             'id',
+            'created',
+            'updated',
             'text',
             'option',
             'external_id',
@@ -148,6 +154,7 @@ class ProjectFieldSerializer(serializers.ModelSerializer):
             'value_type'
         )
         read_only_fields = (
+            'created',
             'value_type',
         )
 
@@ -156,7 +163,8 @@ class ProjectFieldsSerializer(serializers.Serializer):
 
     class Meta:
         validators = [
-            ProjectFieldsValidator()
+            ProjectFieldsValidator(),
+            ProjectFieldsConflictValidator()
         ]
 
     def __init__(self, *args, **kwargs):
@@ -179,6 +187,15 @@ class ProjectFieldsSerializer(serializers.Serializer):
             field: values_by_attribute.get(attribute_id)
             for field, attribute_id in self.attribute_ids.items()
         })
+
+
+class ProjectCopyFieldsSerializer(ProjectFieldsSerializer):
+
+    class Meta:
+        # the values are stored in the new project, so they are not checked for conflicts with the original
+        validators = [
+            ProjectFieldsValidator()
+        ]
 
 
 class ProjectSerializer(MarkdownSerializerMixin, serializers.ModelSerializer):
@@ -383,6 +400,8 @@ class ProjectIndexSerializer(serializers.ModelSerializer):
 
 
 class ProjectCopySerializer(ProjectSerializer):
+
+    fields = ProjectCopyFieldsSerializer(required=False)
 
     class Meta:
         model = Project

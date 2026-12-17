@@ -14,7 +14,12 @@ import Textarea from 'rdmo/core/assets/js/components/forms/Textarea'
 import Html from 'rdmo/core/assets/js/components/Html'
 import Template from 'rdmo/core/assets/js/components/Template'
 
-import { createFieldValue, flattenFieldErrors, isEmptyFieldValue } from '../../../../common/utils/projectFields'
+import {
+  createFieldValue,
+  flattenFieldErrors,
+  isEmptyFieldValue,
+  updateSavedFields
+} from '../../../../common/utils/projectFields'
 import { copyProject, createProject } from '../../../../projects/actions/projectsActions'
 import { updateProject } from '../../../actions/projectActions'
 import { useFieldErrors } from '../../../hooks'
@@ -173,7 +178,12 @@ const ProjectForm = ({
       delete changedFormData.parent
     }
 
-    return dispatch(updateProject(changedFormData))
+    return dispatch(updateProject(changedFormData))?.then((updatedProject) => {
+      setFormData(currentFormData => ({
+        ...currentFormData,
+        fields: updateSavedFields(currentFormData.fields, changedFormData.fields, updatedProject.fields)
+      }))
+    })
   }
 
   const handleSaveError = error => {
