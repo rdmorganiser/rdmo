@@ -2,7 +2,7 @@ import React from 'react'
 import { useDispatch, useSelector } from 'react-redux'
 import { isNil } from 'lodash'
 
-import { downloadAnswers, downloadView } from '../../actions/documentActions'
+import { downloadAnswers, downloadQuestions, downloadView } from '../../actions/documentActions'
 import { navigateDashboard } from '../../actions/navigationActions'
 
 import DocumentTile from './documents/DocumentTile'
@@ -53,7 +53,7 @@ const Documents = () => {
             title={gettext('List all questions')}
             help={gettext('Overview of all questions. Optionally with help texts.')}
             onClick={() => dispatch(navigateDashboard({ area, snapshotId, detail: 'questions' }))}
-            onExport={(format) => dispatch(downloadAnswers(snapshotId, format, {include_answers: 'false'}))}
+            onExport={(format) => dispatch(downloadQuestions(format, {}))}
           />
         </div>
         <div className="col-lg-6">
@@ -61,7 +61,7 @@ const Documents = () => {
             title={gettext('List all answers')}
             help={gettext('Overview of all questions and answers. Optionally with help texts.')}
             onClick={() => dispatch(navigateDashboard({ area, snapshotId, detail: 'answers' }))}
-            onExport={(format) => dispatch(downloadAnswers(snapshotId, format, {include_answers: 'true'}))}
+            onExport={(format) => dispatch(downloadAnswers(snapshotId, format, {}))}
           />
         </div>
       </div>

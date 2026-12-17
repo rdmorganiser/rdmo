@@ -6,7 +6,7 @@ import { useConfig } from 'rdmo/core/assets/js/hooks'
 
 import Html from 'rdmo/core/assets/js/components/Html'
 
-import { downloadAnswers, downloadView } from '../../../actions/documentActions'
+import { downloadAnswers, downloadQuestions, downloadView } from '../../../actions/documentActions'
 import { navigateDashboard } from '../../../actions/navigationActions'
 
 import DownloadDropdown from './DownloadDropdown'
@@ -34,10 +34,13 @@ const Document = () => {
   }
 
   const handleExport = (format) => {
-    if (['questions', 'answers'].includes(detail)) {
+    if ('questions' == detail) {
+      dispatch(downloadQuestions(format, {
+        include_help: includeHelp
+      }))
+    } else if ('answers' == detail) {
       dispatch(downloadAnswers(snapshotId, format, {
-        include_help: includeHelp,
-        include_answers: detail == 'answers' ? 'true' : 'false'
+        include_help: includeHelp
       }))
     } else if (!isNil(viewId)) {
       dispatch(downloadView(snapshotId, viewId, format))

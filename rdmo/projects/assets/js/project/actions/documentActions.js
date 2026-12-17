@@ -62,6 +62,26 @@ export function fetchAnswers(snapshotId, params = {}) {
   }
 }
 
+export function fetchQuestions(params = {}) {
+  const pendingId = 'fetchQuestions'
+
+  return function (dispatch) {
+    dispatch(addToPending(pendingId))
+    dispatch(actions.fetchQuestionsInit())
+
+    return ProjectApi.fetchProjectQuestions(projectId, params)
+      .then(view => {
+        dispatch(removeFromPending(pendingId))
+        dispatch(actions.fetchQuestionsSuccess(view))
+        return view
+      })
+      .catch(error => {
+        dispatch(removeFromPending(pendingId))
+        dispatch(actions.fetchQuestionsError(serializeError(error)))
+      })
+  }
+}
+
 export function fetchView(snapshotId, viewId) {
   const pendingId = isNil(snapshotId) ? `fetchView/${viewId}` : `fetchView/${snapshotId}/${viewId}`
 
@@ -111,6 +131,20 @@ export function downloadAnswers(snapshotId, format, params = {}) {
       .then(() => dispatch(actions.downloadAnswersSuccess()))
       .catch(error => dispatch(actions.downloadAnswersError(serializeError(error))))
       .finally(() => dispatch(removeFromPending('downloadAnswers')))
+  }
+}
+
+export function downloadQuestions(format, params = {}) {
+  return function (dispatch, getState) {
+    const display = (getState().settings.export_display ?? []).includes(format)
+
+    dispatch(addToPending('downloadQuestions'))
+    dispatch(actions.downloadQuestionsInit())
+
+    return ProjectApi.downloadProjectQuestions(projectId, format, params, display)
+      .then(() => dispatch(actions.downloadQuestionsSuccess()))
+      .catch(error => dispatch(actions.downloadQuestionsError(serializeError(error))))
+      .finally(() => dispatch(removeFromPending('downloadQuestions')))
   }
 }
 

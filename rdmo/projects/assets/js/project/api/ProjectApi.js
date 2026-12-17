@@ -148,6 +148,18 @@ export default class ProjectApi extends BaseApi {
     }
   }
 
+  static fetchProjectQuestions(projectId, params = {}) {
+    const query = encodeParams(params)
+
+    return this.get(`/api/v1/projects/projects/${projectId}/questions/?${query}`)
+  }
+
+  static downloadProjectQuestions(projectId, format, params = {}, display = false) {
+    const query = encodeParams(params)
+
+    return this.download(`/api/v1/projects/projects/${projectId}/questions/export/${format}/?${query}`, display)
+  }
+
   static fetchProjectViews(projectId) {
     return this.get(`/api/v1/projects/projects/${projectId}/views/`)
   }
