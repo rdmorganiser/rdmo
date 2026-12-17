@@ -6,9 +6,6 @@ from django.utils.functional import cached_property
 from rdmo.core.plugins import get_plugins
 from rdmo.questions.models import Question
 
-from .models import Project
-from .serializers.v1 import ProjectSerializer
-
 
 @register()
 def check_project_import_plugins(app_configs, **kwargs):
@@ -232,14 +229,6 @@ def check_project_fields(app_configs, **kwargs):
         )
         return errors
 
-    # the keys are added as fields to the ProjectSerializer and as annotations to the queryset
-    # of the ProjectViewSet, so they must not collide with existing serializer or model fields
-    reserved_keys = {'pk', *ProjectSerializer.Meta.fields}
-    for field in Project._meta.get_fields():
-        reserved_keys.add(field.name)
-        if getattr(field, 'attname', None):
-            reserved_keys.add(field.attname)
-
     for key, uri in project_fields.items():
         if not isinstance(key, str) or not key.isidentifier() or '__' in key:
             errors.append(
@@ -247,14 +236,6 @@ def check_project_fields(app_configs, **kwargs):
                     f'PROJECT_FIELDS key "{key}" is not a valid field name.',
                     hint='Use a valid Python identifier without "__", e.g. "identifier".',
                     id='projects.E302',
-                )
-            )
-        elif key in reserved_keys:
-            errors.append(
-                Error(
-                    f'PROJECT_FIELDS key "{key}" collides with an existing field of the project.',
-                    hint='Choose a different key.',
-                    id='projects.E303',
                 )
             )
 
