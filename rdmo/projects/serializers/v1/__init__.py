@@ -167,10 +167,11 @@ class ProjectFieldsSerializer(serializers.Serializer):
             ProjectFieldsConflictValidator()
         ]
 
-    def __init__(self, *args, **kwargs):
-        super().__init__(*args, **kwargs)
+    def get_fields(self):
+        fields = super().get_fields()
         for field in settings.PROJECT_FIELDS:
-            self.fields[field] = ProjectFieldSerializer(required=False, allow_null=True)
+            fields[field] = ProjectFieldSerializer(required=False, allow_null=True)
+        return fields
 
     @cached_property
     def attribute_ids(self):
