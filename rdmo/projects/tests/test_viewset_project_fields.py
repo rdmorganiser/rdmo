@@ -75,7 +75,7 @@ def test_list(db, client, login, project_fields_settings):
     results = response.json()['results']
     assert results
     for project in results:
-        assert project['identifier']['text'] == f"identifier-{project['id']}"
+        assert project['fields']['identifier']['text'] == f"identifier-{project['id']}"
 
 
 def test_user(db, client, login, project_fields_settings):
@@ -87,7 +87,7 @@ def test_user(db, client, login, project_fields_settings):
     results = response.json()['results']
     assert results
     for project in results:
-        assert project['identifier']['text'] == f"identifier-{project['id']}"
+        assert project['fields']['identifier']['text'] == f"identifier-{project['id']}"
 
 
 def test_detail(db, client, login, project_fields_settings):
@@ -95,7 +95,7 @@ def test_detail(db, client, login, project_fields_settings):
 
     response = client.get(reverse(urlnames['detail'], args=[project_id]))
     assert response.status_code == 200
-    assert response.json()['identifier']['text'] == f'identifier-{project_id}'
+    assert response.json()['fields']['identifier']['text'] == f'identifier-{project_id}'
 
 
 def test_detail_no_project_fields(db, client, login, identifier_values):
@@ -103,7 +103,7 @@ def test_detail_no_project_fields(db, client, login, identifier_values):
 
     response = client.get(reverse(urlnames['detail'], args=[project_id]))
     assert response.status_code == 200
-    assert 'identifier' not in response.json()
+    assert response.json()['fields'] == {}
 
 
 def test_detail_missing_question(db, client, login, settings, identifier_values):
@@ -117,8 +117,8 @@ def test_detail_missing_question(db, client, login, settings, identifier_values)
     assert response.status_code == 200
 
     response_data = response.json()
-    assert response_data['missing'] is None
-    assert response_data['identifier']['text'] == f'identifier-{project_id}'
+    assert response_data['fields']['missing'] is None
+    assert response_data['fields']['identifier']['text'] == f'identifier-{project_id}'
 
 
 def test_detail_question_without_attribute(db, client, login, project_fields_settings):
@@ -127,7 +127,7 @@ def test_detail_question_without_attribute(db, client, login, project_fields_set
 
     response = client.get(reverse(urlnames['detail'], args=[project_id]))
     assert response.status_code == 200
-    assert response.json()['identifier'] is None
+    assert response.json()['fields']['identifier'] is None
 
 
 def test_detail_no_value(db, client, login, project_fields_settings):
@@ -136,7 +136,7 @@ def test_detail_no_value(db, client, login, project_fields_settings):
 
     response = client.get(reverse(urlnames['detail'], args=[project_id]))
     assert response.status_code == 200
-    assert response.json()['identifier'] is None
+    assert response.json()['fields']['identifier'] is None
 
 
 def test_detail_snapshot_value(db, client, login, project_fields_settings):
@@ -148,7 +148,7 @@ def test_detail_snapshot_value(db, client, login, project_fields_settings):
 
     response = client.get(reverse(urlnames['detail'], args=[project_id]))
     assert response.status_code == 200
-    assert response.json()['identifier'] is None
+    assert response.json()['fields']['identifier'] is None
 
 
 @pytest.mark.parametrize('lookup', [
@@ -162,7 +162,7 @@ def test_detail_value_not_first(db, client, login, project_fields_settings, look
 
     response = client.get(reverse(urlnames['detail'], args=[project_id]))
     assert response.status_code == 200
-    assert response.json()['identifier'] is None
+    assert response.json()['fields']['identifier'] is None
 
 
 def test_detail_value(db, client, login, project_fields_settings):
@@ -172,7 +172,7 @@ def test_detail_value(db, client, login, project_fields_settings):
     assert response.status_code == 200
 
     value = Value.objects.get(project_id=project_id, attribute__uri=attribute_uri)
-    assert response.json()['identifier'] == {
+    assert response.json()['fields']['identifier'] == {
         'id': value.id,
         'text': value.text,
         'option': None,
@@ -223,8 +223,10 @@ def test_create(db, client, login, settings, username):
     data = {
         'title': 'Lorem ipsum dolor sit amet',
         'catalog': catalog_id,
-        'identifier': {
-            'text': 'new identifier'
+        'fields': {
+            'identifier': {
+                'text': 'new identifier'
+            }
         }
     }
     response = client.post(reverse(urlnames['list']), data, content_type='application/json')
@@ -239,8 +241,8 @@ def test_create(db, client, login, settings, username):
         value = Value.objects.get(project_id=response_data['id'], attribute__uri=attribute_uri)
         assert value.text == 'new identifier'
         assert value.value_type == 'text'
-        assert response_data['identifier']['id'] == value.id
-        assert response_data['identifier']['text'] == 'new identifier'
+        assert response_data['fields']['identifier']['id'] == value.id
+        assert response_data['fields']['identifier']['text'] == 'new identifier'
 
 
 def test_create_without_field(db, client, login, settings):
@@ -256,7 +258,7 @@ def test_create_without_field(db, client, login, settings):
 
     response_data = response.json()
     assert not Value.objects.filter(project_id=response_data['id'], attribute__uri=attribute_uri).exists()
-    assert response_data['identifier'] is None
+    assert response_data['fields']['identifier'] is None
 
 
 def test_create_value_type_invalid(db, client, login, settings):
@@ -271,14 +273,16 @@ def test_create_value_type_invalid(db, client, login, settings):
     data = {
         'title': 'Lorem ipsum dolor sit amet',
         'catalog': catalog_id,
-        'identifier': {
-            'text': 'not an integer',
-            'value_type': 'text'  # will be ignored, the value_type of the question is used
+        'fields': {
+            'identifier': {
+                'text': 'not an integer',
+                'value_type': 'text'  # will be ignored, the value_type of the question is used
+            }
         }
     }
     response = client.post(reverse(urlnames['list']), data, content_type='application/json')
     assert response.status_code == 400
-    assert 'text' in response.json()['identifier']
+    assert 'text' in response.json()['fields']['identifier']
 
     # the project is not created
     assert Project.objects.count() == project_count
@@ -293,8 +297,10 @@ def test_update(db, client, login, project_fields_settings, username, project_id
     login(username)
 
     data = {
-        'identifier': {
-            'text': 'updated identifier'
+        'fields': {
+            'identifier': {
+                'text': 'updated identifier'
+            }
         }
     }
     if method == 'put':
@@ -312,8 +318,8 @@ def test_update(db, client, login, project_fields_settings, username, project_id
 
         # the existing value is updated
         assert value.text == 'updated identifier'
-        assert response.json()['identifier']['id'] == value.id
-        assert response.json()['identifier']['text'] == 'updated identifier'
+        assert response.json()['fields']['identifier']['id'] == value.id
+        assert response.json()['fields']['identifier']['text'] == 'updated identifier'
         assert Value.objects.filter(project_id=project_id, attribute__uri=attribute_uri).count() == 1
     else:
         if project_id in view_project_permission_map.get(username, []):
@@ -332,8 +338,10 @@ def test_update_create_value(db, client, login, project_fields_settings):
     login('owner')
 
     data = {
-        'identifier': {
-            'text': 'new identifier'
+        'fields': {
+            'identifier': {
+                'text': 'new identifier'
+            }
         }
     }
     response = client.patch(reverse(urlnames['detail'], args=[project_id]), data, content_type='application/json')
@@ -353,14 +361,16 @@ def test_update_null(db, client, login, project_fields_settings, username, proje
     login(username)
 
     data = {
-        'identifier': None
+        'fields': {
+            'identifier': None
+        }
     }
     response = client.patch(reverse(urlnames['detail'], args=[project_id]), data, content_type='application/json')
 
     values = Value.objects.filter(project_id=project_id, snapshot=None, attribute__uri=attribute_uri)
     if project_id in change_project_permission_map.get(username, []):
         assert response.status_code == 200
-        assert response.json()['identifier'] is None
+        assert response.json()['fields']['identifier'] is None
         assert not values.exists()
     else:
         if project_id in view_project_permission_map.get(username, []):
@@ -382,7 +392,7 @@ def test_update_without_field(db, client, login, project_fields_settings):
     }
     response = client.patch(reverse(urlnames['detail'], args=[project_id]), data, content_type='application/json')
     assert response.status_code == 200
-    assert response.json()['identifier']['text'] == f'identifier-{project_id}'
+    assert response.json()['fields']['identifier']['text'] == f'identifier-{project_id}'
 
 
 def test_update_option(db, client, login, project_fields_settings):
@@ -392,13 +402,15 @@ def test_update_option(db, client, login, project_fields_settings):
     login('owner')
 
     data = {
-        'identifier': {
-            'option': option.id
+        'fields': {
+            'identifier': {
+                'option': option.id
+            }
         }
     }
     response = client.patch(reverse(urlnames['detail'], args=[project_id]), data, content_type='application/json')
     assert response.status_code == 200
-    assert response.json()['identifier']['option'] == option.id
+    assert response.json()['fields']['identifier']['option'] == option.id
 
     value = Value.objects.get(project_id=project_id, attribute__uri=attribute_uri)
     assert value.option == option
@@ -411,13 +423,15 @@ def test_update_option_invalid(db, client, login, project_fields_settings):
     login('owner')
 
     data = {
-        'identifier': {
-            'option': option.id
+        'fields': {
+            'identifier': {
+                'option': option.id
+            }
         }
     }
     response = client.patch(reverse(urlnames['detail'], args=[project_id]), data, content_type='application/json')
     assert response.status_code == 400
-    assert 'option' in response.json()['identifier']
+    assert 'option' in response.json()['fields']['identifier']
 
     value = Value.objects.get(project_id=project_id, attribute__uri=attribute_uri)
     assert value.option is None
@@ -427,13 +441,15 @@ def test_update_option_missing(db, client, login, project_fields_settings):
     login('owner')
 
     data = {
-        'identifier': {
-            'option': 999999
+        'fields': {
+            'identifier': {
+                'option': 999999
+            }
         }
     }
     response = client.patch(reverse(urlnames['detail'], args=[project_id]), data, content_type='application/json')
     assert response.status_code == 400
-    assert 'option' in response.json()['identifier']
+    assert 'option' in response.json()['fields']['identifier']
 
 
 def test_update_value_type_invalid(db, client, login, project_fields_settings):
@@ -443,13 +459,15 @@ def test_update_value_type_invalid(db, client, login, project_fields_settings):
     login('owner')
 
     data = {
-        'identifier': {
-            'text': 'not an integer'
+        'fields': {
+            'identifier': {
+                'text': 'not an integer'
+            }
         }
     }
     response = client.patch(reverse(urlnames['detail'], args=[project_id]), data, content_type='application/json')
     assert response.status_code == 400
-    assert 'text' in response.json()['identifier']
+    assert 'text' in response.json()['fields']['identifier']
 
     value = Value.objects.get(project_id=project_id, attribute__uri=attribute_uri)
     assert value.text == f'identifier-{project_id}'
@@ -463,13 +481,15 @@ def test_update_missing_question(db, client, login, settings, identifier_values)
     login('owner')
 
     data = {
-        'missing': {
-            'text': 'ignored'
+        'fields': {
+            'missing': {
+                'text': 'ignored'
+            }
         }
     }
     response = client.patch(reverse(urlnames['detail'], args=[project_id]), data, content_type='application/json')
     assert response.status_code == 200
-    assert response.json()['missing'] is None
+    assert response.json()['fields']['missing'] is None
 
 
 @pytest.mark.parametrize('username', users)
@@ -483,8 +503,10 @@ def test_copy(db, files, client, login, project_fields_settings, username, proje
     data = {
         'title': 'New title',
         'catalog': project.catalog.id,
-        'identifier': {
-            'text': 'copied identifier'
+        'fields': {
+            'identifier': {
+                'text': 'copied identifier'
+            }
         }
     }
     response = client.post(reverse(urlnames['copy'], args=[project_id]), data, content_type='application/json')
@@ -495,8 +517,8 @@ def test_copy(db, files, client, login, project_fields_settings, username, proje
         response_data = response.json()
         value = Value.objects.get(project_id=response_data['id'], snapshot=None, attribute__uri=attribute_uri)
         assert value.text == 'copied identifier'
-        assert response_data['identifier']['id'] == value.id
-        assert response_data['identifier']['text'] == 'copied identifier'
+        assert response_data['fields']['identifier']['id'] == value.id
+        assert response_data['fields']['identifier']['text'] == 'copied identifier'
     else:
         if username != 'anonymous':
             assert response.status_code == 404

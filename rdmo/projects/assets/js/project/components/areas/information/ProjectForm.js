@@ -3,7 +3,7 @@ import PropTypes from 'prop-types'
 import { useDispatch, useSelector } from 'react-redux'
 import AsyncSelect from 'react-select/async'
 import { useDebouncedCallback } from 'use-debounce'
-import { isNil, omit } from 'lodash'
+import { isNil, omitBy, pick } from 'lodash'
 
 import { Tooltip } from 'rdmo/core/assets/js/components'
 import { debounceDelayLong, debounceDelayShort } from 'rdmo/core/assets/js/utils/constants'
@@ -69,8 +69,11 @@ const ProjectForm = ({
     if (mode !== 'create') return
 
     setFormData(currentFormData => ({
-      ...Object.fromEntries(projectFields.map(({ key, question }) => [key, createFieldValue(question, true)])),
-      ...currentFormData
+      ...currentFormData,
+      fields: {
+        ...Object.fromEntries(projectFields.map(({ key, question }) => [key, createFieldValue(question, true)])),
+        ...currentFormData.fields
+      }
     }))
   }, [mode, projectFields])
 
@@ -145,17 +148,19 @@ const ProjectForm = ({
       const { importParent, ...data } = formData
 
       // when creating, only send the project fields which are not empty, so that no empty values are stored
-      const createFormData = omit(data, (
-        projectFields.map(({ key }) => key).filter(key => isEmptyFieldValue(formData[key]))
-      ))
+      const createFormData = {
+        ...data,
+        fields: omitBy(data.fields, isEmptyFieldValue)
+      }
 
       return dispatch(createProject(createFormData, importParent))
     }
 
     // for copy or update, only send the project fields which were actually changed in the form
-    const changedFormData = omit(formData, (
-      projectFields.map(({ key }) => key).filter(key => !changedFields.current.has(key))
-    ))
+    const changedFormData = {
+      ...formData,
+      fields: pick(formData.fields, [...changedFields.current])
+    }
 
     if (mode === 'copy') {
       return dispatch(copyProject(currentProject.id, changedFormData))
@@ -204,7 +209,10 @@ const ProjectForm = ({
   }
 
   const handleFieldChange = (key, value, attrs) => {
-    const updatedFormData = { ...formData, [key]: ValueFactory.update({ ...value }, attrs) }
+    const updatedFormData = {
+      ...formData,
+      fields: { ...formData.fields, [key]: ValueFactory.update({ ...value }, attrs) }
+    }
     setFormData(updatedFormData)
     changedFields.current.add(key)
 
@@ -288,10 +296,10 @@ const ProjectForm = ({
             key={key}
             className="mb-3"
             question={question}
-            value={formData[key] ?? createFieldValue(question)}
+            value={formData.fields?.[key] ?? createFieldValue(question)}
             disabled={!!disabled}
             debounce={submitMode === 'auto'}
-            errors={flattenFieldErrors(errors[key])}
+            errors={flattenFieldErrors(errors.fields?.[0]?.[key])}
             onChange={(value, attrs) => handleFieldChange(key, value, attrs)}
           />
         ))

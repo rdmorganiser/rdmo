@@ -1,4 +1,4 @@
-import { isEmpty, isNil, isPlainObject } from 'lodash'
+import { isEmpty, isNil } from 'lodash'
 
 import ValueFactory from '../../project/factories/ValueFactory'
 
@@ -17,10 +17,8 @@ const isEmptyFieldValue = (value) => (
   isNil(value) || (isEmpty(value.text) && isNil(value.option) && isEmpty(value.external_id))
 )
 
-// the errors for a project field are nested, e.g. [{ text: ['...'] }]
-const flattenFieldErrors = (errors = []) => errors.flatMap(error => (
-  isPlainObject(error) ? Object.values(error).flat() : error
-))
+// the errors for a project field are nested, e.g. { text: ['...'], option: ['...'] }
+const flattenFieldErrors = (errors) => Object.values(errors ?? {}).flat()
 
 export {
   createFieldValue,

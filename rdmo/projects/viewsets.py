@@ -3,8 +3,8 @@ from collections import defaultdict
 from django.conf import settings
 from django.contrib.sites.shortcuts import get_current_site
 from django.db import transaction
-from django.db.models import Case, F, IntegerField, JSONField, OuterRef, Prefetch, Q, Subquery, When
-from django.db.models.functions import Coalesce, Greatest, JSONObject
+from django.db.models import Case, F, IntegerField, OuterRef, Prefetch, Q, Subquery, When
+from django.db.models.functions import Coalesce, Greatest
 from django.http import Http404, HttpResponseRedirect
 from django.template import TemplateSyntaxError
 from django.template.loader import render_to_string
@@ -242,9 +242,9 @@ class ProjectViewSet(ModelViewSet):
             Value.objects.filter(project=OuterRef('pk')).order_by('-updated').values('updated')[:1]
         )
 
-        # prepare extra subqueries for project fields
-        extra_subqueries = {}
-        if settings.PROJECT_FIELDS and self.action in (
+        # prefetch the values for the project fields as a list in project.fields
+        # (without PROJECT_FIELDS, attribute_ids is empty and no query is performed)
+        if self.action in (
             'list',
             'user',
             'retrieve',
@@ -253,29 +253,20 @@ class ProjectViewSet(ModelViewSet):
             'partial_update',
             'copy',
         ):
-            extra_subqueries.update({
-                field: Subquery(
-                    Value.objects.filter(
-                        project=OuterRef('pk'),
+            attribute_ids = [question.attribute_id for question in get_project_fields().values()]
+            queryset = queryset.prefetch_related(
+                Prefetch(
+                    'values',
+                    queryset=Value.objects.filter(
                         snapshot=None,
-                        attribute_id=question.attribute_id,
+                        attribute_id__in=attribute_ids,
                         set_prefix='',
                         set_index=0,
                         collection_index=0
-                    ).annotate(
-                        field=JSONObject(
-                            id='id',
-                            text='text',
-                            option='option_id',
-                            external_id='external_id',
-                            unit='unit',
-                            value_type='value_type'
-                        )
-                    ).values('field')[:1],
-                    output_field=JSONField()
+                    ),
+                    to_attr='fields'
                 )
-                for field, question in get_project_fields().items()
-            })
+            )
 
         # annotate the queryset with the subqueries
         queryset = queryset.annotate(
@@ -289,9 +280,7 @@ class ProjectViewSet(ModelViewSet):
             # the 'updated' field from a Project always returns a valid DateTime value
             # when Greatest returns null, then Coalesce will return the value for 'updated' as a fall-back
             # when Greatest returns a value, then Coalesce will return this value
-            last_changed=Coalesce(Greatest(last_changed_subquery, 'updated'), 'updated'),
-            # add extra subqueries from project fields
-            **extra_subqueries
+            last_changed=Coalesce(Greatest(last_changed_subquery, 'updated'), 'updated')
         )
 
         # order queryset by last_changed by default
@@ -343,7 +332,7 @@ class ProjectViewSet(ModelViewSet):
         project_copy = copy_project(instance, site, owners)
 
         # store the values for the project fields in the copy
-        save_project_fields(project_copy, serializer.validated_data)
+        save_project_fields(project_copy, serializer.validated_data.get('fields', {}))
 
         # re-fetch the project to get all the fields from the subqueries
         project_copy = self.get_queryset().get(pk=project_copy.pk)
