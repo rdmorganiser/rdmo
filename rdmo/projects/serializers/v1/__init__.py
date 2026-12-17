@@ -133,13 +133,23 @@ class ProjectFieldOptionField(serializers.IntegerField):
         return instance.option_id
 
 
-class ProjectFieldSerializer(serializers.Serializer):
-    id = serializers.IntegerField(read_only=True)
-    text = serializers.CharField(required=False, allow_blank=True, default='')
+class ProjectFieldSerializer(serializers.ModelSerializer):
+
     option = ProjectFieldOptionField(required=False, allow_null=True, default=None)
-    external_id = serializers.CharField(required=False, allow_blank=True, default='')
-    unit = serializers.CharField(required=False, allow_blank=True, default='')
-    value_type = serializers.CharField(read_only=True)
+
+    class Meta:
+        model = Value
+        fields = (
+            'id',
+            'text',
+            'option',
+            'external_id',
+            'unit',
+            'value_type'
+        )
+        read_only_fields = (
+            'value_type',
+        )
 
 
 class ProjectFieldsSerializer(serializers.Serializer):
