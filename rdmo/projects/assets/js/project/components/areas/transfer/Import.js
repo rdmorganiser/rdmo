@@ -25,7 +25,7 @@ const Import = () => {
   const handleResponse = (response) => {
     if (response?.success || response?.cancel || response?.location) {
       dispatch(fetchProject()).catch(() => {})
-      dispatch(navigateDashboard(response.location ?? previousLocation ?? { area: 'transfer' }))
+      dispatch(navigateDashboard(response.location ?? previousLocation ?? { area: 'dashboard' }))
     }
   }
 
