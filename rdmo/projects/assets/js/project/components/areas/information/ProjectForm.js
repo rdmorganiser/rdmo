@@ -56,6 +56,16 @@ const ProjectForm = ({
     mode === 'create' ? { catalog: catalogs?.find(catalog => catalog.available)?.id } : project
   ))
 
+  // the latest form data, so that a save which is started later (e.g. after a debounce or after a running
+  // request) uses the current input and not the one from the render when the save was triggered
+  const formDataRef = useRef(formData)
+
+  // update the form data (in the state and in the ref)
+  const updateFormData = (getFormData) => {
+    formDataRef.current = getFormData(formDataRef.current)
+    setFormData(formDataRef.current)
+  }
+
   const [enableParent, setEnableParent] = useState(!!project.parent)
   const [parentOptions, setParentOptions] = useState(() => {
     if (mode === 'edit' && project.parent) {
@@ -69,11 +79,16 @@ const ProjectForm = ({
   // so that values changed elsewhere (e.g. in the interview) are not overwritten
   const changedFields = useRef(new Set())
 
+  // in the auto submit mode, the project is pending while it is saved and dirty if the form was changed
+  // in the meantime, in which case it is saved again with the id and updated timestamps from the response
+  const isPending = useRef(false)
+  const isDirty = useRef(false)
+
   // when creating a project, the fields are initialized with the defaults of the questions
   useEffect(() => {
     if (mode !== 'create') return
 
-    setFormData(currentFormData => ({
+    updateFormData(currentFormData => ({
       ...currentFormData,
       fields: {
         ...Object.fromEntries(projectFields.map(({ key, question }) => [key, createFieldValue(question, true)])),
@@ -179,7 +194,7 @@ const ProjectForm = ({
     }
 
     return dispatch(updateProject(changedFormData))?.then((updatedProject) => {
-      setFormData(currentFormData => ({
+      updateFormData(currentFormData => ({
         ...currentFormData,
         fields: updateSavedFields(currentFormData.fields, changedFormData.fields, updatedProject.fields)
       }))
@@ -190,49 +205,78 @@ const ProjectForm = ({
     setBackendErrors(error?.errors ?? {})
   }
 
-  const debouncedSaveShort = useDebouncedCallback(
-    data => saveProject(data)?.catch(handleSaveError),
-    debounceDelayShort
-  )
-  const debouncedSaveLong = useDebouncedCallback(
-    data => saveProject(data)?.catch(handleSaveError),
-    debounceDelayLong
-  )
+  // save the project (in the auto submit mode), but only one request at a time
+  const storeProject = () => {
+    // if the project is currently saved, mark it as dirty, so that it is saved again when the request is done
+    if (isPending.current) {
+      isDirty.current = true
+      return
+    }
+
+    const request = saveProject(formDataRef.current)
+    if (!request) return
+
+    isPending.current = true
+
+    request
+      .then(() => {
+        // if the form was changed while the request was running, save it again
+        isPending.current = false
+        if (isDirty.current) {
+          isDirty.current = false
+          storeProject()
+        }
+      })
+      .catch((error) => {
+        isPending.current = false
+        isDirty.current = false
+        handleSaveError(error)
+      })
+  }
+
+  const debouncedStoreShort = useDebouncedCallback(storeProject, debounceDelayShort)
+  const debouncedStoreLong = useDebouncedCallback(storeProject, debounceDelayLong)
 
   const handleChange = (key, value) => {
-    const updatedFormData = { ...formData, [key]: value }
-    if (mode === 'create' && key === 'parent' && isNil(value)) {
-      updatedFormData.importParent = false
-    }
-    setFormData(updatedFormData)
+    updateFormData(currentFormData => {
+      const updatedFormData = { ...currentFormData, [key]: value }
+      if (mode === 'create' && key === 'parent' && isNil(value)) {
+        updatedFormData.importParent = false
+      }
+      return updatedFormData
+    })
 
     if (submitMode !== 'auto') return
 
-    // the payload contains the whole form, so a pending save with older data can be dropped
+    // the payload contains the whole form, so a debounced save can be dropped
     if (key === 'description') {
-      debouncedSaveShort.cancel()
-      debouncedSaveLong(updatedFormData)
+      debouncedStoreShort.cancel()
+      debouncedStoreLong()
     } else {
-      debouncedSaveLong.cancel()
-      debouncedSaveShort(updatedFormData)
+      debouncedStoreLong.cancel()
+      debouncedStoreShort()
     }
   }
 
   const handleFieldChange = (key, value, attrs) => {
-    const updatedFormData = {
-      ...formData,
-      fields: { ...formData.fields, [key]: ValueFactory.update({ ...value }, attrs) }
-    }
-    setFormData(updatedFormData)
+    // the value from the component might be outdated (e.g. from a debounced input), so the current value
+    // is taken from the form data (with the id and updated timestamp of the last save) and only the attrs are used
+    updateFormData(currentFormData => ({
+      ...currentFormData,
+      fields: {
+        ...currentFormData.fields,
+        [key]: ValueFactory.update({ ...(currentFormData.fields?.[key] ?? value) }, attrs)
+      }
+    }))
     changedFields.current.add(key)
 
     if (submitMode !== 'auto') return
 
     // in the auto submit mode, the inputs from the interview are debounced, so the project is saved right away,
-    // the payload contains the whole form, so pending saves with older data can be dropped
-    debouncedSaveShort.cancel()
-    debouncedSaveLong.cancel()
-    saveProject(updatedFormData)?.catch(handleSaveError)
+    // the payload contains the whole form, so debounced saves can be dropped
+    debouncedStoreShort.cancel()
+    debouncedStoreLong.cancel()
+    storeProject()
   }
 
   const handleSubmit = (e) => {
