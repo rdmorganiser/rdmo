@@ -1,7 +1,10 @@
+from django.conf import settings
 from django.core.checks import Error, Warning, register
+from django.db import DatabaseError
 from django.utils.functional import cached_property
 
 from rdmo.core.plugins import get_plugins
+from rdmo.questions.models import Question
 
 
 @register()
@@ -205,6 +208,98 @@ def check_project_export_plugins(app_configs, **kwargs):
                     f'handle the form of the export.',
                     hint='Either remove the "render" method or add a "submit" method to the plugin.',
                     id='projects.E103',
+                )
+            )
+
+    return errors
+
+
+@register()
+def check_project_fields(app_configs, **kwargs):
+    errors = []
+
+    project_fields = settings.PROJECT_FIELDS
+    if not isinstance(project_fields, dict):
+        errors.append(
+            Error(
+                'PROJECT_FIELDS is not a dict.',
+                hint='Set PROJECT_FIELDS to a dict which maps field keys to question URIs.',
+                id='projects.E301',
+            )
+        )
+        return errors
+
+    keys_by_uri = {}
+    for key, uri in project_fields.items():
+        if not isinstance(key, str) or not key.isidentifier() or '__' in key:
+            errors.append(
+                Error(
+                    f'PROJECT_FIELDS key "{key}" is not a valid field name.',
+                    hint='Use a valid Python identifier without "__", e.g. "identifier".',
+                    id='projects.E302',
+                )
+            )
+
+        if not isinstance(uri, str) or not uri:
+            errors.append(
+                Error(
+                    f'PROJECT_FIELDS key "{key}" does not map to a question URI.',
+                    hint='Set the value to the URI of a question, which has an attribute.',
+                    id='projects.E303',
+                )
+            )
+        else:
+            keys_by_uri.setdefault(uri, []).append(key)
+
+    for uri, keys in keys_by_uri.items():
+        if len(keys) > 1:
+            keys_str = ', '.join(f'"{key}"' for key in keys)
+            errors.append(
+                Warning(
+                    f'PROJECT_FIELDS keys {keys_str} map to the same question URI "{uri}".',
+                    hint='Use a different question for each key, otherwise the fields store the same value.',
+                    id='projects.W306',
+                )
+            )
+
+    return errors
+
+
+@register()
+def check_project_fields_questions(app_configs, **kwargs):
+    errors = []
+
+    project_fields = settings.PROJECT_FIELDS
+    if not isinstance(project_fields, dict) or not project_fields:
+        return errors  # an invalid setting is reported by check_project_fields
+
+    uris = [uri for uri in project_fields.values() if isinstance(uri, str) and uri]
+
+    try:
+        attribute_ids = dict(Question.objects.filter(uri__in=uris).values_list('uri', 'attribute_id'))
+    except DatabaseError:
+        return errors  # the database is not available or not migrated yet, e.g. during the first migrate
+
+    for key, uri in project_fields.items():
+        if uri not in uris:
+            continue  # an invalid uri is reported by check_project_fields
+
+        if uri not in attribute_ids:
+            errors.append(
+                Warning(
+                    f'PROJECT_FIELDS key "{key}": no question with the URI "{uri}" could be found, '
+                    f'the field is not displayed.',
+                    hint='Check the URI or import the question.',
+                    id='projects.W304',
+                )
+            )
+        elif attribute_ids[uri] is None:
+            errors.append(
+                Warning(
+                    f'PROJECT_FIELDS key "{key}": the question "{uri}" has no attribute, '
+                    f'the field is not displayed.',
+                    hint='Add an attribute to the question.',
+                    id='projects.W305',
                 )
             )
 

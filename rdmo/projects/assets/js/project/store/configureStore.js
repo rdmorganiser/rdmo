@@ -17,6 +17,7 @@ import userReducer from 'rdmo/core/assets/js/reducers/userSlice'
 import { getConfigFromLocalStorage } from 'rdmo/core/assets/js/utils/config'
 import { checkStoreId, configureLeaveWarning, configureStaleRefresh } from 'rdmo/core/assets/js/utils/store'
 
+import projectFieldsReducer from '../../common/reducers/projectFieldsSlice'
 import rolesReducer from '../../common/reducers/rolesSlice'
 import { selectPermissions } from '../../common/selectors/permissions'
 import * as exportActions from '../actions/exportActions'
@@ -81,6 +82,7 @@ export default function configureStore() {
       templates: templateReducer,
       user: userReducer,
       roles: rolesReducer,
+      projectFields: projectFieldsReducer,
       sites: sitesReducer,
       groups: groupsReducer,
       stale: staleReducer,

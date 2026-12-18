@@ -1,4 +1,5 @@
 from collections import defaultdict
+from functools import cached_property
 
 from django.conf import settings
 from django.contrib.sites.shortcuts import get_current_site
@@ -117,7 +118,7 @@ from .serializers.v1 import (
     ValueSerializer,
 )
 from .serializers.v1.overview import CatalogSerializer, ProjectOverviewSerializer
-from .serializers.v1.page import PageSerializer
+from .serializers.v1.page import PageSerializer, QuestionSerializer
 from .signals import value_created, value_deleted, value_updated
 from .sync import filter_tasks_or_views_for_project
 from .utils import (
@@ -128,8 +129,10 @@ from .utils import (
     compute_value_maps,
     get_contact_message,
     get_issue_send_content,
+    get_project_fields,
     get_value_path,
     render_attachments,
+    save_project_fields,
     send_contact_message,
     send_invite_email,
 )
@@ -168,6 +171,10 @@ class ProjectViewSet(ModelViewSet):
         'created',
         'last_changed'
     )
+
+    @cached_property
+    def project_fields(self):
+        return get_project_fields()
 
     def get_queryset(self):
         if hasattr(self, '_cached_queryset'):
@@ -240,6 +247,32 @@ class ProjectViewSet(ModelViewSet):
             Value.objects.filter(project=OuterRef('pk')).order_by('-updated').values('updated')[:1]
         )
 
+        # prefetch the values for the project fields as a list in project.fields
+        # (without PROJECT_FIELDS, attribute_ids is empty and no query is performed)
+        if self.action in (
+            'list',
+            'user',
+            'retrieve',
+            'create',
+            'update',
+            'partial_update',
+            'copy',
+        ):
+            attribute_ids = [question.attribute_id for question in self.project_fields.values()]
+            queryset = queryset.prefetch_related(
+                Prefetch(
+                    'values',
+                    queryset=Value.objects.filter(
+                        snapshot=None,
+                        attribute_id__in=attribute_ids,
+                        set_prefix='',
+                        set_index=0,
+                        collection_index=0
+                    ),
+                    to_attr='fields'
+                )
+            )
+
         # annotate the queryset with the subqueries
         queryset = queryset.annotate(
             current_role=current_role_subquery,
@@ -269,6 +302,11 @@ class ProjectViewSet(ModelViewSet):
             return ProjectIndexSerializer
         else:
             return ProjectSerializer
+
+    def get_serializer_context(self):
+        context = super().get_serializer_context()
+        context['project_fields'] = self.project_fields
+        return context
 
     @action(detail=False, filter_backends=(ProjectSearchFilterBackend, ), pagination_class=None)
     def index(self, request):
@@ -302,6 +340,12 @@ class ProjectViewSet(ModelViewSet):
         site = get_current_site(self.request)
         owners = [self.request.user]
         project_copy = copy_project(instance, site, owners)
+
+        # store the values for the project fields in the copy
+        save_project_fields(self.project_fields, project_copy, serializer.validated_data.get('fields', {}))
+
+        # re-fetch the project to get all the fields from the subqueries
+        project_copy = self.get_queryset().get(pk=project_copy.pk)
 
         serializer = self.get_serializer(project_copy)
         headers = self.get_success_headers(serializer.data)
@@ -973,6 +1017,16 @@ class ProjectViewSet(ModelViewSet):
             }
             for key, plugin in get_plugins('PROJECT_ISSUE_PROVIDERS').items()
         })
+
+    @action(detail=False, permission_classes=(IsAuthenticated, ))
+    def fields(self, request):
+        return Response([
+            {
+                'key': field,
+                'question': QuestionSerializer(question, context={'request': request}).data
+            }
+            for field, question in self.project_fields.items()
+        ])
 
     def create(self, request, *args, **kwargs):
         response = super().create(request, *args, **kwargs)

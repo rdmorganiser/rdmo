@@ -1,4 +1,5 @@
 from collections.abc import Mapping
+from functools import cached_property
 from typing import Any
 
 from django.conf import settings
@@ -32,7 +33,10 @@ from ...models import (
     Value,
     Visibility,
 )
+from ...utils import save_project_fields
 from ...validators import (
+    ProjectFieldsConflictValidator,
+    ProjectFieldsValidator,
     ProjectParentValidator,
     ValueConflictValidator,
     ValueQuotaValidator,
@@ -123,6 +127,78 @@ class ProjectHierarchySerializer(serializers.ModelSerializer):
         return serializer.data
 
 
+class ProjectFieldOptionField(serializers.IntegerField):
+
+    def get_attribute(self, instance):
+        # use option_id, so that the option does not need to be fetched from the database
+        return instance.option_id
+
+
+class ProjectFieldSerializer(serializers.ModelSerializer):
+
+    option = ProjectFieldOptionField(required=False, allow_null=True, default=None)
+
+    # updated is writable, so that the client can send it back to be checked for conflicts
+    updated = serializers.DateTimeField(required=False, allow_null=True)
+
+    class Meta:
+        model = Value
+        fields = (
+            'id',
+            'created',
+            'updated',
+            'text',
+            'option',
+            'external_id',
+            'unit',
+            'value_type'
+        )
+        read_only_fields = (
+            'created',
+            'value_type',
+        )
+
+
+class ProjectFieldsSerializer(serializers.Serializer):
+
+    class Meta:
+        validators = [
+            ProjectFieldsValidator(),
+            ProjectFieldsConflictValidator()
+        ]
+
+    def get_fields(self):
+        fields = super().get_fields()
+        for field in settings.PROJECT_FIELDS:
+            fields[field] = ProjectFieldSerializer(required=False, allow_null=True)
+        return fields
+
+    @cached_property
+    def attribute_ids(self):
+        return {field: question.attribute_id for field, question in self.context['project_fields'].items()}
+
+    def to_representation(self, values):
+        # the values of the project fields are prefetched as a list into project.fields by the viewset,
+        # map them to the keys of the PROJECT_FIELDS (if there are more than one, use the first)
+        values_by_attribute = {}
+        for value in values:
+            values_by_attribute.setdefault(value.attribute_id, value)
+
+        return super().to_representation({
+            field: values_by_attribute.get(attribute_id)
+            for field, attribute_id in self.attribute_ids.items()
+        })
+
+
+class ProjectCopyFieldsSerializer(ProjectFieldsSerializer):
+
+    class Meta:
+        # the values are stored in the new project, so they are not checked for conflicts with the original
+        validators = [
+            ProjectFieldsValidator()
+        ]
+
+
 class ProjectSerializer(MarkdownSerializerMixin, serializers.ModelSerializer):
 
     class CatalogField(serializers.PrimaryKeyRelatedField):
@@ -165,12 +241,15 @@ class ProjectSerializer(MarkdownSerializerMixin, serializers.ModelSerializer):
 
     visibility = serializers.SerializerMethodField()
 
+    fields = ProjectFieldsSerializer(required=False)
+
     class Meta:
         model = Project
         fields = (
             'id',
             'title',
             'description',
+            'fields',
             'catalog',
             'catalog_uri',
             'catalog_title',
@@ -211,6 +290,18 @@ class ProjectSerializer(MarkdownSerializerMixin, serializers.ModelSerializer):
             prefetched = Project.objects.prefetch_ancestors(projects)
             for project in projects:
                 project._cached_ancestors = prefetched[project.id]
+
+    def create(self, validated_data):
+        project_fields_data = validated_data.pop('fields', {})
+        project = super().create(validated_data)
+        save_project_fields(self.context['project_fields'], project, project_fields_data)
+        return project
+
+    def update(self, instance, validated_data):
+        project_fields_data = validated_data.pop('fields', {})
+        project = super().update(instance, validated_data)
+        save_project_fields(self.context['project_fields'], project, project_fields_data)
+        return project
 
     def validate_views(self, value):
         """Block updates to views if syncing is enabled."""
@@ -310,6 +401,8 @@ class ProjectIndexSerializer(serializers.ModelSerializer):
 
 
 class ProjectCopySerializer(ProjectSerializer):
+
+    fields = ProjectCopyFieldsSerializer(required=False)
 
     class Meta:
         model = Project

@@ -80,7 +80,7 @@ YesNoInput.propTypes = {
   question: PropTypes.object.isRequired,
   value: PropTypes.object.isRequired,
   currentSet: PropTypes.object.isRequired,
-  buttons: PropTypes.node.isRequired,
+  buttons: PropTypes.node,
   disabled: PropTypes.bool.isRequired,
   onChange: PropTypes.func.isRequired,
 }

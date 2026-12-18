@@ -1,0 +1,29 @@
+.project-interview-input {
+    &.range-input {
+        display: flex;
+        align-items: center;
+        gap: 0.5rem;
+
+        // extend range input width to the width of the widget
+        input[type='range'] {
+            flex-grow: 1;
+            max-width: 100%;
+        }
+
+        .unit {
+            display: flex;
+            align-items: center;
+            gap: 0.5rem;
+
+            justify-content: center;
+            min-height: 1.5em;
+        }
+    }
+
+    &.date-input {
+        // extend the date picker to the width of the widget
+        .react-datepicker-wrapper {
+            width: 100%;
+        }
+    }
+}

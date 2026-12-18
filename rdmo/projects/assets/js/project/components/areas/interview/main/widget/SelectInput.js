@@ -9,6 +9,8 @@ import classNames from 'classnames'
 import { useDebouncedCallback } from 'use-debounce'
 import { isEmpty, isNil } from 'lodash'
 
+import { debounceDelayShort } from 'rdmo/core/assets/js/utils/constants'
+
 import { updateValue } from '../../../../../actions/interviewActions'
 import { projectId } from '../../../../../utils/meta'
 import { getValueOption } from '../../../../../utils/options'
@@ -81,7 +83,7 @@ const SelectInput = ({ question, value, currentSet, options, buttons, creatable,
     // for when the select is opened.
     const search = searchText || value.text
     loadOptions(search, callback)
-  }, 500)
+  }, debounceDelayShort)
 
   // handle default external ids by loading the options and setting a default value option
   useEffect(() => {
@@ -180,7 +182,7 @@ SelectInput.propTypes = {
   value: PropTypes.object.isRequired,
   currentSet: PropTypes.object.isRequired,
   options: PropTypes.array.isRequired,
-  buttons: PropTypes.node.isRequired,
+  buttons: PropTypes.node,
   creatable: PropTypes.bool,
   disabled: PropTypes.bool.isRequired,
   onChange: PropTypes.func.isRequired,

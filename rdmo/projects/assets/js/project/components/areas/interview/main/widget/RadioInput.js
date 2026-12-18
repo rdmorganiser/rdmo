@@ -4,6 +4,8 @@ import classNames from 'classnames'
 import { useDebouncedCallback } from 'use-debounce'
 import { isEmpty } from 'lodash'
 
+import { debounceDelayShort } from 'rdmo/core/assets/js/utils/constants'
+
 import useAdditionalInputs from '../../../../../hooks/useAdditionalInputs'
 import { getQuestionHelpId, getQuestionTextId } from '../../../../../utils/question'
 import { isDefaultValue } from '../../../../../utils/value'
@@ -13,7 +15,7 @@ import AdditionalTextInput from './common/AdditionalTextInput'
 import OptionHelp from './common/OptionHelp'
 import OptionText from './common/OptionText'
 
-const RadioInput = ({ question, value, currentSet, options, buttons, disabled, onChange }) => {
+const RadioInput = ({ question, value, currentSet, options, buttons, disabled, onChange, debounce = true }) => {
   const [getAdditionalInput, setAdditionalInput] = useAdditionalInputs(value, options)
 
   const handleChange = (option) => {
@@ -43,7 +45,7 @@ const RadioInput = ({ question, value, currentSet, options, buttons, disabled, o
       unit: question.unit,
       value_type: question.value_type
     })
-  }, 500)
+  }, debounce ? debounceDelayShort : 0)
 
   const classnames = classNames('options flex-grow-1', {
     'text-muted': disabled,
@@ -124,9 +126,10 @@ RadioInput.propTypes = {
   value: PropTypes.object.isRequired,
   currentSet: PropTypes.object.isRequired,
   options: PropTypes.array.isRequired,
-  buttons: PropTypes.node.isRequired,
+  buttons: PropTypes.node,
   disabled: PropTypes.bool.isRequired,
   onChange: PropTypes.func.isRequired,
+  debounce: PropTypes.bool,
 }
 
 export default RadioInput

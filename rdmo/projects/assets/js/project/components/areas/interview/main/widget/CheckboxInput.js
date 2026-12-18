@@ -4,6 +4,8 @@ import classNames from 'classnames'
 import { useDebouncedCallback } from 'use-debounce'
 import { isNil } from 'lodash'
 
+import { debounceDelayShort } from 'rdmo/core/assets/js/utils/constants'
+
 import useAdditionalInputs from '../../../../../hooks/useAdditionalInputs'
 import useIdle from '../../../../../hooks/useIdle'
 import { getQuestionCheckboxId } from '../../../../../utils/question'
@@ -76,7 +78,7 @@ const CheckboxInput = ({
     } else {
       handleCreate(option, optionIndex, additionalInput)
     }
-  }, 500)
+  }, debounceDelayShort)
 
   return (
     <div className={classnames}>

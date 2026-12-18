@@ -5,6 +5,7 @@ import * as sitesActions from 'rdmo/core/assets/js/actions/sitesActions'
 import { selectConfig } from 'rdmo/core/assets/js/reducers/configSlice'
 import { decodeParams } from 'rdmo/core/assets/js/utils/api'
 
+import * as projectFieldsActions from '../../common/actions/projectFieldsActions'
 import * as rolesActions from '../../common/actions/rolesActions'
 import { selectPermissions } from '../../common/selectors/permissions'
 
@@ -16,7 +17,7 @@ import { fetchProjectIssues } from './issueActions'
 import { setLocation, setPreviousLocation } from './locationActions'
 import { fetchProjectInvites, fetchProjectMemberships } from './membershipActions'
 import { fetchNavigation, fetchProgress } from './progressActions'
-import { fetchCatalogs, fetchProjectHierarchy } from './projectActions'
+import { fetchCatalogs, fetchProject, fetchProjectHierarchy } from './projectActions'
 import { fetchProjectSnapshots } from './snapshotActions'
 
 export function navigateDashboard(location, back = null) {
@@ -33,7 +34,17 @@ export function navigateDashboard(location, back = null) {
       )
     )
 
-    return storeDefaults().then(() => {
+    // re-fetch the project before showing the information, since the values of the project fields
+    // might have changed in the interview (the form copies the project into its state when it is shown)
+    const refetchProject = () => (
+      (location.area == 'information') ? (
+        dispatch(fetchProject()).catch(() => {})
+      ) : (
+        Promise.resolve()
+      )
+    )
+
+    return storeDefaults().then(refetchProject).then(() => {
       // for the interview, the location and store are updated after the page is fetched, since pages might be skipped
       if (location.area == 'interview') {
         if (isNil(location.pageId)) {
@@ -71,6 +82,7 @@ export function navigateDashboard(location, back = null) {
         case 'information':
           dispatch(fetchProjectHierarchy())
           dispatch(fetchCatalogs())
+          dispatch(projectFieldsActions.fetchProjectFields())
           if (permissions.can_view_visibility) {
             if (state.settings.multisite && permissions.can_view_site) {
               dispatch(sitesActions.fetchSites()).catch(() => {})

@@ -6,6 +6,8 @@ import classNames from 'classnames'
 import { useDebouncedCallback } from 'use-debounce'
 import { isEmpty, isNil, pick, truncate, uniqueId } from 'lodash'
 
+import { debounceDelayShort } from 'rdmo/core/assets/js/utils/constants'
+
 import ProjectApi from '../../../../api/ProjectApi'
 import ValueApi from '../../../../api/ValueApi'
 
@@ -62,12 +64,12 @@ const Search = ({ question, attribute, values, errors, setValues, collection = f
         callback(response)
       }
     })
-  }, 500)
+  }, debounceDelayShort)
 
   const handleLoadProjects = useDebouncedCallback((search, callback) => {
     ProjectApi.fetchProjects({ search })
       .then(response => callback(response.results.map(project => pick(project, 'id', 'title'))))
-  }, 500)
+  }, debounceDelayShort)
 
   return (
     <div className="d-flex flex-column justify-content-between gap-2 mb-2">

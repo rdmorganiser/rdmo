@@ -2,8 +2,10 @@ import React from 'react'
 import PropTypes from 'prop-types'
 import { useDebouncedCallback } from 'use-debounce'
 
+import { debounceDelayShort } from 'rdmo/core/assets/js/utils/constants'
+
 const SearchField = ({ value, onChange, onSearch, placeholder }) => {
-  const debouncedSearch = useDebouncedCallback(onSearch, 500)
+  const debouncedSearch = useDebouncedCallback(onSearch, debounceDelayShort)
 
   const handleSearch = () => {
     debouncedSearch.cancel()

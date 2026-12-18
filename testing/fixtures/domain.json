@@ -1892,5 +1892,23 @@
       "level": 1,
       "editors": []
     }
+  },
+  {
+    "model": "domain.attribute",
+    "pk": 141,
+    "fields": {
+      "uri": "http://example.com/terms/domain/identifier",
+      "uri_prefix": "http://example.com/terms",
+      "key": "identifier",
+      "path": "identifier",
+      "comment": "",
+      "locked": false,
+      "parent": null,
+      "lft": 1,
+      "rght": 2,
+      "tree_id": 11,
+      "level": 0,
+      "editors": []
+    }
   }
 ]

@@ -1,11 +1,12 @@
-import React, { useEffect, useMemo, useState } from 'react'
+import React, { useEffect, useMemo, useRef, useState } from 'react'
 import PropTypes from 'prop-types'
 import { useDispatch, useSelector } from 'react-redux'
 import AsyncSelect from 'react-select/async'
 import { useDebouncedCallback } from 'use-debounce'
-import { isNil } from 'lodash'
+import { isNil, omitBy } from 'lodash'
 
 import { Tooltip } from 'rdmo/core/assets/js/components'
+import { debounceDelayLong, debounceDelayShort } from 'rdmo/core/assets/js/utils/constants'
 
 import Input from 'rdmo/core/assets/js/components/forms/Input'
 import Select from 'rdmo/core/assets/js/components/forms/Select'
@@ -13,11 +14,20 @@ import Textarea from 'rdmo/core/assets/js/components/forms/Textarea'
 import Html from 'rdmo/core/assets/js/components/Html'
 import Template from 'rdmo/core/assets/js/components/Template'
 
+import {
+  createFieldValue,
+  flattenFieldErrors,
+  isEmptyFieldValue,
+  updateSavedFields
+} from '../../../../common/utils/projectFields'
 import { copyProject, createProject } from '../../../../projects/actions/projectsActions'
 import { updateProject } from '../../../actions/projectActions'
 import { useFieldErrors } from '../../../hooks'
 
 import ProjectApi from '../../../api/ProjectApi'
+import ValueFactory from '../../../factories/ValueFactory'
+
+import ProjectField from './ProjectField'
 
 const ProjectForm = ({
   catalogs: catalogsProp = null,
@@ -34,6 +44,7 @@ const ProjectForm = ({
   const errors = useFieldErrors(backendErrors)
   const selectCatalog = useSelector((state) => state.settings?.project_select_catalog)
   const storeData = useSelector((state) => state.project)
+  const projectFields = useSelector((state) => state.projectFields.projectFields)
   const parentImport = useSelector((state) => 'parent' in (state.import?.importList ?? {}))
 
   const project = mode === 'create' ? {} : currentProject ?? storeData?.project
@@ -45,6 +56,16 @@ const ProjectForm = ({
     mode === 'create' ? { catalog: catalogs?.find(catalog => catalog.available)?.id } : project
   ))
 
+  // the latest form data, so that a save which is started later (e.g. after a debounce or after a running
+  // request) uses the current input and not the one from the render when the save was triggered
+  const formDataRef = useRef(formData)
+
+  // update the form data (in the state and in the ref)
+  const updateFormData = (getFormData) => {
+    formDataRef.current = getFormData(formDataRef.current)
+    setFormData(formDataRef.current)
+  }
+
   const [enableParent, setEnableParent] = useState(!!project.parent)
   const [parentOptions, setParentOptions] = useState(() => {
     if (mode === 'edit' && project.parent) {
@@ -53,6 +74,24 @@ const ProjectForm = ({
     return []
   })
   const [parentFetchError, setParentFetchError] = useState(null)
+
+  // in the auto submit mode, the project is pending while it is saved and dirty if the form was changed
+  // in the meantime, in which case it is saved again with the id and updated timestamps from the response
+  const isPending = useRef(false)
+  const isDirty = useRef(false)
+
+  // when creating a project, the fields are initialized with the defaults of the questions
+  useEffect(() => {
+    if (mode !== 'create') return
+
+    updateFormData(currentFormData => ({
+      ...currentFormData,
+      fields: {
+        ...Object.fromEntries(projectFields.map(({ key, question }) => [key, createFieldValue(question, true)])),
+        ...currentFormData.fields
+      }
+    }))
+  }, [mode, projectFields])
 
   useEffect(() => {
     if (mode !== 'copy') return
@@ -118,57 +157,122 @@ const ProjectForm = ({
     }
   })
 
-  const saveProject = (currentFormData) => {
+  const saveProject = (formData) => {
     setBackendErrors({})
 
     if (mode === 'create') {
-      const { importParent, ...data } = currentFormData
-      return dispatch(createProject(data, importParent))
+      const { importParent, ...data } = formData
+
+      // when creating, only send the project fields which are not empty, so that no empty values are stored
+      const createFormData = {
+        ...data,
+        fields: omitBy(data.fields, isEmptyFieldValue)
+      }
+
+      return dispatch(createProject(createFormData, importParent))
+    }
+
+    // for copy or update, send all project fields, except the ones which had no value when the form was
+    // loaded and were not changed (null), since null would delete a value which was created elsewhere
+    const currentFormData = {
+      ...formData,
+      fields: omitBy(formData.fields, isNil)
     }
 
     if (mode === 'copy') {
       return dispatch(copyProject(currentProject.id, currentFormData))
     }
 
-    const currentProjectParent = project.parent ?? null
-    const currentFormDataParent = currentFormData.parent ?? null
+    const projectParent = project.parent ?? null
+    const formDataParent = currentFormData.parent ?? null
 
-    const payload = { ...currentFormData }
-
-    if (currentProjectParent === currentFormDataParent) {
-      delete payload.parent
+    if (projectParent === formDataParent) {
+      delete currentFormData.parent
     }
 
-    return dispatch(updateProject(payload))
+    return dispatch(updateProject(currentFormData))?.then((updatedProject) => {
+      updateFormData(prevFormData => ({
+        ...prevFormData,
+        fields: updateSavedFields(prevFormData.fields, currentFormData.fields, updatedProject.fields)
+      }))
+    })
   }
 
   const handleSaveError = error => {
     setBackendErrors(error?.errors ?? {})
   }
 
-  const debouncedSaveShort = useDebouncedCallback(
-    data => saveProject(data)?.catch(handleSaveError),
-    500
-  )
-  const debouncedSaveLong = useDebouncedCallback(
-    data => saveProject(data)?.catch(handleSaveError),
-    1500
-  )
+  // save the project (in the auto submit mode), but only one request at a time
+  const storeProject = () => {
+    // if the project is currently saved, mark it as dirty, so that it is saved again when the request is done
+    if (isPending.current) {
+      isDirty.current = true
+      return
+    }
+
+    const request = saveProject(formDataRef.current)
+    if (!request) return
+
+    isPending.current = true
+
+    request
+      .then(() => {
+        // if the form was changed while the request was running, save it again
+        isPending.current = false
+        if (isDirty.current) {
+          isDirty.current = false
+          storeProject()
+        }
+      })
+      .catch((error) => {
+        isPending.current = false
+        isDirty.current = false
+        handleSaveError(error)
+      })
+  }
+
+  const debouncedStoreShort = useDebouncedCallback(storeProject, debounceDelayShort)
+  const debouncedStoreLong = useDebouncedCallback(storeProject, debounceDelayLong)
 
   const handleChange = (key, value) => {
-    const updatedFormData = { ...formData, [key]: value }
-    if (mode === 'create' && key === 'parent' && isNil(value)) {
-      updatedFormData.importParent = false
-    }
-    setFormData(updatedFormData)
+    updateFormData(currentFormData => {
+      const updatedFormData = { ...currentFormData, [key]: value }
+      if (mode === 'create' && key === 'parent' && isNil(value)) {
+        updatedFormData.importParent = false
+      }
+      return updatedFormData
+    })
 
     if (submitMode !== 'auto') return
 
+    // the payload contains the whole form, so a debounced save can be dropped
     if (key === 'description') {
-      debouncedSaveLong(updatedFormData)
+      debouncedStoreShort.cancel()
+      debouncedStoreLong()
     } else {
-      debouncedSaveShort(updatedFormData)
+      debouncedStoreLong.cancel()
+      debouncedStoreShort()
     }
+  }
+
+  const handleFieldChange = (key, value, attrs) => {
+    // the value from the component might be outdated (e.g. from a debounced input), so the current value
+    // is taken from the form data (with the id and updated timestamp of the last save) and only the attrs are used
+    updateFormData(currentFormData => ({
+      ...currentFormData,
+      fields: {
+        ...currentFormData.fields,
+        [key]: ValueFactory.update({ ...(currentFormData.fields?.[key] ?? value) }, attrs)
+      }
+    }))
+
+    if (submitMode !== 'auto') return
+
+    // in the auto submit mode, the inputs from the interview are debounced, so the project is saved right away,
+    // the payload contains the whole form, so debounced saves can be dropped
+    debouncedStoreShort.cancel()
+    debouncedStoreLong.cancel()
+    storeProject()
   }
 
   const handleSubmit = (e) => {
@@ -191,7 +295,7 @@ const ProjectForm = ({
         setParentOptions(options)
         callback(options)
       })
-  }, 500)
+  }, debounceDelayShort)
 
   // Load parent options near the selected parent when available.
   const handleMenuOpen = () => {
@@ -236,25 +340,20 @@ const ProjectForm = ({
         isDisabled={disabled}
       />
 
-      {/* TODO feature project phase */}
-      {/*
-      <Select
-        className="mb-3 form-label fw-bold"
-        label={gettext('Project phase')}
-        help={gettext('The phase of the project at this time.')}
-        // "Die Phase, in der sich Ihr Projekt zum aktuellen Zeitpunkt befindet."
-        isClearable={true}
-        options={[
-          { value: 'antragstellung', label: 'Antragstellung' },
-          { value: 'durchführung', label: 'Durchführung' },
-          { value: 'abschluss', label: 'Abschluss' }
-        ]}
-        value={formData.phase || ''}
-        onChange={(value) => handleChange('phase', value)}
-        errors={errors.phase}
-        placeholder={gettext('Select project phase')}
-      />
-      */}
+      {
+        projectFields.map(({ key, question }) => (
+          <ProjectField
+            key={key}
+            className="mb-3"
+            question={question}
+            value={formData.fields?.[key] ?? createFieldValue(question)}
+            disabled={!!disabled}
+            debounce={submitMode === 'auto'}
+            errors={flattenFieldErrors(errors.fields?.[0]?.[key])}
+            onChange={(value, attrs) => handleFieldChange(key, value, attrs)}
+          />
+        ))
+      }
 
       <div className="mb-3">
         <label>{gettext('Catalog')}</label>
