@@ -7,7 +7,7 @@ on:
     tags:
       - '*'
   pull_request:
-    # run CI only if files in these whitelisted paths are changed
+    # run CI only if files in these allowlisted paths are changed
     paths:
       - '.github/workflows/**'
       - 'rdmo/**'
