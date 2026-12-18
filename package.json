@@ -17,6 +17,9 @@
     "node": "26.15.x",
     "npm": "11.x"
   },
+  "allowScripts": {
+    "@parcel/watcher": false
+  },
   "dependencies": {
     "@codemirror/lang-html": "^6.4.2",
     "@codemirror/lang-javascript": "^6.2.2",
