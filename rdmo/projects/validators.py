@@ -1,8 +1,10 @@
 from datetime import datetime, timedelta
+from math import isfinite
 
 from django.conf import settings
 from django.core.exceptions import MultipleObjectsReturned, ObjectDoesNotExist, ValidationError
-from django.core.validators import EmailValidator, RegexValidator, URLValidator
+from django.core.validators import EmailValidator, MaxValueValidator, MinValueValidator, RegexValidator, URLValidator
+from django.db.models import Q
 from django.utils.dateparse import parse_datetime
 from django.utils.translation import gettext_lazy as _
 
@@ -21,6 +23,8 @@ from rdmo.core.constants import (
 )
 from rdmo.core.utils import human2bytes
 from rdmo.core.validators import InstanceValidator
+from rdmo.questions.constants import WIDGET_TYPE_RANGE
+from rdmo.questions.models import Question
 
 
 class ProjectParentValidator(InstanceValidator):
@@ -95,6 +99,62 @@ class ValueQuotaValidator:
                 raise serializers.ValidationError({
                     'quota': [_('The file quota for this project has been reached.')]
                 })
+
+
+class ValueRangeValidator:
+
+    requires_context = True
+
+    def __call__(self, data, serializer):
+        text = data.get('text')
+        if not text:
+            return
+
+        try:
+            number = float(text)
+        except ValueError:
+            return
+        if not isfinite(number):
+            return
+
+        attribute = data.get('attribute') or getattr(serializer.instance, 'attribute', None)
+        try:
+            self.validate(number, attribute, serializer.context['view'].project)
+        except ValidationError as e:
+            raise serializers.ValidationError({
+                'text': e.messages
+            }) from e
+
+    def validate(self, number, attribute, project):
+        if attribute is None or not project.catalog_id:
+            return
+        if not attribute.questions.filter(
+            Q(widget_type=WIDGET_TYPE_RANGE) | Q(minimum__isnull=False) | Q(maximum__isnull=False)
+        ).exists():
+            return
+
+        project.prefetch_catalog()
+        questions = Question.objects.filter_by_catalog(project.catalog).filter(attribute=attribute)
+        bounds = set()
+        for question in questions:
+            minimum, maximum = question.minimum, question.maximum
+            if question.widget_type == WIDGET_TYPE_RANGE:
+                minimum = 0 if minimum is None else minimum
+                maximum = 100 if maximum is None else maximum
+            bounds.add((minimum, maximum))
+
+        # A value identifies its attribute, which may be shared by questions with different settings.
+        if len(bounds) != 1:
+            return
+
+        minimum, maximum = bounds.pop()
+        if minimum is None and maximum is None:
+            return
+
+        if minimum is not None:
+            MinValueValidator(minimum)(number)
+        if maximum is not None:
+            MaxValueValidator(maximum)(number)
 
 
 class ValueTypeValidator:

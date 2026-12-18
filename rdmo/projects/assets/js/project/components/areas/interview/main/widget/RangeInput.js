@@ -11,15 +11,20 @@ import Unit from './common/Unit'
 
 const RangeInput = ({ question, value, currentSet, buttons, disabled, onChange }) => {
   const ref = useRef(null)
+  const sliderRef = useRef(null)
 
   const [inputValue, setInputValue] = useState('')
+  const [sliderValue, setSliderValue] = useState('')
 
   useEffect(() => setInputValue(value.text), [value.text])
+  useEffect(() => {
+    if (!value.pending && !value.error) {
+      setSliderValue(value.text)
+    }
+  }, [value.text, value.pending, value.error])
 
   useLayoutEffect(() => {
     if (ref.current) {
-      const unitElement = ref.current.nextElementSibling
-
       // Setup canvas for text measurement
       const canvas = document.createElement('canvas')
       const context = canvas.getContext('2d')
@@ -35,15 +40,38 @@ const RangeInput = ({ question, value, currentSet, buttons, disabled, onChange }
         numberWidth = context.measureText(maxString).width
       }
 
-      const unitWidth = context.measureText(question.unit ?? '').width
-      const totalWidth = Math.ceil(numberWidth + unitWidth + 8) // buffer
-
-      unitElement.style.flex = `0 0 ${totalWidth}px`
+      numberWidth = Math.max(
+        numberWidth,
+        context.measureText(toString(question.minimum)).width,
+        context.measureText(toString(question.maximum)).width
+      )
+      const inputWidth = Math.ceil(numberWidth) + 28 // padding and buffer
+      ref.current.style.width = `${inputWidth}px`
     }
   }, [question])
 
-  const handleChange = useDebouncedCallback((value, text) => {
-    onChange(value, { text, unit: question.unit, value_type: question.value_type })
+  const handleChange = useDebouncedCallback((value, text, fromNumberInput = false) => {
+    let savedText = text
+
+    if (fromNumberInput) {
+      if (ref.current?.value !== text) {
+        return
+      }
+
+      const slider = sliderRef.current
+      const number = Number(text)
+      if (number >= Number(slider.min) && number <= Number(slider.max)) {
+        // Use the browser's step rounding without moving the slider before the save succeeds.
+        const snappedSlider = slider.cloneNode()
+        snappedSlider.value = text
+        if (snappedSlider.valueAsNumber !== number) {
+          savedText = snappedSlider.value
+          setInputValue(savedText)
+        }
+      }
+    }
+
+    onChange(value, { text: savedText, unit: question.unit, value_type: question.value_type })
   }, 500)
 
   const classnames = classNames('project-interview-input range-input', {
@@ -53,7 +81,7 @@ const RangeInput = ({ question, value, currentSet, buttons, disabled, onChange }
   return (
     <div className={classnames}>
       <input
-        ref={ref}
+        ref={sliderRef}
         type="range"
         min={isNil(question.minimum) ? '0' : question.minimum}
         max={isNil(question.maximum) ? '100' : question.maximum}
@@ -61,15 +89,47 @@ const RangeInput = ({ question, value, currentSet, buttons, disabled, onChange }
         aria-labelledby={getQuestionTextId(question, currentSet)}
         aria-describedby={getQuestionHelpId(question, currentSet)}
         disabled={disabled}
-        value={inputValue}
+        value={sliderValue}
         onChange={
           (event) => {
+            setSliderValue(event.target.value)
             setInputValue(event.target.value)
             handleChange(value, event.target.value)
           }
         }
       />
-      <Unit unit={question.unit} inputValue={inputValue} />
+      <input
+        ref={ref}
+        type="number"
+        className="range-input-number form-control form-control-sm flex-shrink-0 align-self-center"
+        step="any"
+        aria-labelledby={getQuestionTextId(question, currentSet)}
+        aria-describedby={getQuestionHelpId(question, currentSet)}
+        disabled={disabled}
+        value={inputValue}
+        onChange={
+          (event) => {
+            const text = event.target.value
+            setInputValue(text)
+            // Browsers can expose an incomplete number as empty, which would clear the saved answer.
+            if (text !== '') {
+              handleChange(value, text, true)
+            }
+          }
+        }
+        onBlur={
+          (event) => {
+            if (event.target.value === '') {
+              setInputValue(sliderValue)
+              if (value.error?.errorType === 'ValidationError' && value.error.errors?.text) {
+                handleChange.cancel()
+                onChange(value, { text: sliderValue, error: null }, false)
+              }
+            }
+          }
+        }
+      />
+      <Unit unit={question.unit} />
       {buttons}
     </div>
   )
