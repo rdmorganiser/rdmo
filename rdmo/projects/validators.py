@@ -110,15 +110,22 @@ class ValueRangeValidator:
         if not text:
             return
 
+        try:
+            number = float(text)
+        except ValueError:
+            return
+        if not isfinite(number):
+            return
+
         attribute = data.get('attribute') or getattr(serializer.instance, 'attribute', None)
         try:
-            self.validate(text, attribute, serializer.context['view'].project)
+            self.validate(number, attribute, serializer.context['view'].project)
         except ValidationError as e:
             raise serializers.ValidationError({
                 'text': e.messages
             }) from e
 
-    def validate(self, text, attribute, project):
+    def validate(self, number, attribute, project):
         if attribute is None or not project.catalog_id:
             return
         if not attribute.questions.filter(
@@ -143,13 +150,6 @@ class ValueRangeValidator:
         minimum, maximum = bounds.pop()
         if minimum is None and maximum is None:
             return
-
-        try:
-            number = float(text)
-        except ValueError as e:
-            raise ValidationError(_('Enter a valid number.')) from e
-        if not isfinite(number):
-            raise ValidationError(_('Enter a valid number.'))
 
         if minimum is not None:
             MinValueValidator(minimum)(number)

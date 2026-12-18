@@ -11,6 +11,7 @@ import Unit from './common/Unit'
 
 const RangeInput = ({ question, value, currentSet, buttons, disabled, onChange }) => {
   const ref = useRef(null)
+  const sliderRef = useRef(null)
 
   const [inputValue, setInputValue] = useState('')
   const [sliderValue, setSliderValue] = useState('')
@@ -49,8 +50,28 @@ const RangeInput = ({ question, value, currentSet, buttons, disabled, onChange }
     }
   }, [question])
 
-  const handleChange = useDebouncedCallback((value, text) => {
-    onChange(value, { text, unit: question.unit, value_type: question.value_type })
+  const handleChange = useDebouncedCallback((value, text, fromNumberInput = false) => {
+    let savedText = text
+
+    if (fromNumberInput) {
+      if (ref.current?.value !== text) {
+        return
+      }
+
+      const slider = sliderRef.current
+      const number = Number(text)
+      if (number >= Number(slider.min) && number <= Number(slider.max)) {
+        // Use the browser's step rounding without moving the slider before the save succeeds.
+        const snappedSlider = slider.cloneNode()
+        snappedSlider.value = text
+        if (snappedSlider.valueAsNumber !== number) {
+          savedText = snappedSlider.value
+          setInputValue(savedText)
+        }
+      }
+    }
+
+    onChange(value, { text: savedText, unit: question.unit, value_type: question.value_type })
   }, 500)
 
   const classnames = classNames('project-interview-input range-input', {
@@ -60,6 +81,7 @@ const RangeInput = ({ question, value, currentSet, buttons, disabled, onChange }
   return (
     <div className={classnames}>
       <input
+        ref={sliderRef}
         type="range"
         min={isNil(question.minimum) ? '0' : question.minimum}
         max={isNil(question.maximum) ? '100' : question.maximum}
@@ -91,7 +113,7 @@ const RangeInput = ({ question, value, currentSet, buttons, disabled, onChange }
             setInputValue(text)
             // Browsers can expose an incomplete number as empty, which would clear the saved answer.
             if (text !== '') {
-              handleChange(value, text)
+              handleChange(value, text, true)
             }
           }
         }
