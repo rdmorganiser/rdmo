@@ -785,6 +785,11 @@ class ProjectAnswersSerializer(serializers.Serializer):
     attachments = ProjectAttachmentSerializer(many=True, read_only=True)
 
 
+class ProjectQuestionsSerializer(serializers.Serializer):
+
+    html = serializers.CharField(read_only=True)
+
+
 class ProjectFileSerializer(serializers.ModelSerializer):
 
     file_name = serializers.ReadOnlyField()

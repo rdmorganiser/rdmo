@@ -1,17 +1,36 @@
 {% load i18n %}
+{% load view_tags %}
 
-{% if hide_answers %}
-    <h1>{% blocktrans with title=project.title %}Questions for <em>{{ title }}</em>{% endblocktrans %}</h1>
-{% else %}
-    <h1>{% blocktrans with title=project.title %}Answers for <em>{{ title }}</em>{% endblocktrans %}</h1>
+{% if not project.catalog %}
+    {% include 'projects/project_view_missing_catalog_info.html' %}
 {% endif %}
 
-<p>
-    {% if not hide_answers %}
-    {% trans 'In the following, we have summarized the information about the project as given by you and your collaborators.' %}
-    {% else %}
-    {% trans 'In the following, you can find all questions from the current questionnaire for this project.' %}
-    {% endif %}
-</p>
+{% for node in answer_tree_nodes %}
+    {% if node.model and node.model != "questions.catalog" %}
+        {% if node.model == "questions.section" %}
+            <h2>{{ node.title|safe }}</h2>
+        {% elif node.model == "questions.page" %}
+            <h3>{{ node.title|safe }}</h3>
+        {% elif node.model == "set" %}
+            <h4>{{ node.name|default:_('Set')|capfirst }}: {{ node.label }}</h4>
+        {% elif node.model == "questions.questionset" %}
+            <h5>{{ node.title|safe }}</h5>
+        {% elif node.model == "questions.question" %}
+            <p><strong>{{ node.text|safe }}</strong></p>
+        {% endif %}
 
-{% include 'projects/project_answers_tree.html' %}
+        {% if include_help and "help" in node and node.help %}
+            <div class="help-text">{{ node.help|safe }}</div>
+        {% endif %}
+
+        {% if include_answers and node.model == "questions.question" %}
+            {% if node.values|is_not_empty|length == 1 %}
+                <div class="answer">{% include 'views/tags/value.html' with value=node.values|is_not_empty|first %}</div>
+            {% elif node.values|is_not_empty|length > 1 %}
+            <ul class="answer">
+                {% include 'views/tags/value_list.html' with values=node.values|is_not_empty %}
+            </ul>
+            {% endif %}
+        {% endif %}
+    {% endif %}
+{% endfor %}

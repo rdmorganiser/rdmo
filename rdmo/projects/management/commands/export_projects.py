@@ -8,7 +8,7 @@ from django.db.models import Prefetch
 from rdmo.core.plugins import get_plugin
 from rdmo.core.utils import render_to_format
 from rdmo.projects.models import Project
-from rdmo.projects.utils import get_value_path
+from rdmo.projects.utils import flatten_answer_tree_data, get_answer_tree_verbose, get_value_path
 from rdmo.questions.models import Question, QuestionSet
 from rdmo.views.models import View
 from rdmo.views.utils import ProjectWrapper
@@ -54,10 +54,17 @@ class Command(BaseCommand):
             raise CommandError(f'Format "{self.format}" is not supported for answers.')
 
         for project in self.get_queryset():
+            nodes = []
+            project.prefetch_catalog()
+            if project.catalog:
+                nodes = flatten_answer_tree_data(project.get_answer_tree(
+                    snapshot=current_snapshot, verbose=get_answer_tree_verbose(include_answers=True)))
+
             context = {
                 'project': project,
-                'current_snapshot': current_snapshot,
-                'project_wrapper': ProjectWrapper(project, current_snapshot),
+                'snapshot': current_snapshot,
+                'answer_tree_nodes': nodes,
+                'include_answers': True,
                 'title': project.title,
                 'format': self.format,
                 'resource_path': get_value_path(project, current_snapshot)

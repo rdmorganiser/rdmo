@@ -6,8 +6,9 @@ import { useConfig } from 'rdmo/core/assets/js/hooks'
 
 import Html from 'rdmo/core/assets/js/components/Html'
 
-import { downloadAnswers, downloadView } from '../../../actions/documentActions'
+import { downloadAnswers, downloadQuestions, downloadView } from '../../../actions/documentActions'
 import { navigateDashboard } from '../../../actions/navigationActions'
+import { documentLabels } from '../../../constants/documents'
 
 import DownloadDropdown from './DownloadDropdown'
 import HelpTextToggle from './HelpTextToggle'
@@ -34,16 +35,21 @@ const Document = () => {
   }
 
   const handleExport = (format) => {
-    if (detail == 'questions') {
-      dispatch(downloadAnswers(snapshotId, format,
-        {'include_help': includeHelp, 'hide_answers': 'true'}))
-    } else if (detail == 'answers') {
-      dispatch(downloadAnswers(snapshotId, format,
-        {'include_help': includeHelp, 'hide_answers': 'false'}))
+    if ('questions' == detail) {
+      dispatch(downloadQuestions(format, {
+        include_help: includeHelp
+      }))
+    } else if ('answers' == detail) {
+      dispatch(downloadAnswers(snapshotId, format, {
+        include_help: includeHelp
+      }))
     } else if (!isNil(viewId)) {
       dispatch(downloadView(snapshotId, viewId, format))
     }
   }
+
+  // the title and help for questions and answers are set here, for views they come from the api
+  const { title, help } = documentLabels[detail] ?? current ?? {}
 
   const handleBack = () => {
     if (isNil(snapshotId)) {
@@ -54,10 +60,10 @@ const Document = () => {
   }
 
   return current && (
-    <div className="project-view">
+    <div className="project-document">
       <div className="d-lg-flex justify-content-between align-items-center gap-3 mb-5">
         <h1 className="flex-grow-1 mb-lg-0">
-          <Html html={current.title} />
+          <Html html={title} />
         </h1>
         <button className="link" onClick={handleBack}>
           <i className="bi bi-arrow-left"></i> {gettext('Back')}
@@ -71,9 +77,9 @@ const Document = () => {
         <DownloadDropdown onExport={handleExport} />
       </div>
       {
-        current.help && (
+        help && (
           <div className="help-text mb-3">
-            <Html html={current.help} />
+            <Html html={help} />
           </div>
         )
       }

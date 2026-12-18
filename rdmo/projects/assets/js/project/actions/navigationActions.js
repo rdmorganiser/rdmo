@@ -8,7 +8,7 @@ import { decodeParams } from 'rdmo/core/assets/js/utils/api'
 import * as rolesActions from '../../common/actions/rolesActions'
 import { selectPermissions } from '../../common/selectors/permissions'
 
-import { clearCurrentView, fetchAnswers, fetchProjectViews, fetchView } from './documentActions'
+import { clearCurrentView, fetchAnswers, fetchProjectViews, fetchQuestions, fetchView } from './documentActions'
 import { fetchExport, fetchExports } from './exportActions'
 import { clearUploadError, fetchImport, fetchImports } from './importActions'
 import { fetchContinue, fetchPage, storeDefaultValues } from './interviewActions'
@@ -142,11 +142,15 @@ export function navigateDashboard(location, back = null) {
       if (!isNil(location.viewId)) {
         // /documents/views/
         dispatch(fetchView(location.snapshotId, location.viewId))
-      } else if (['questions', 'answers'].includes(location.detail)) {
-        // /documents/questions/ and /documents/answers/
+      } else if ('questions' == location.detail) {
+        // /documents/questions/
+        dispatch(fetchQuestions({
+          include_help: selectConfig(getState(), 'document.includeHelp', false)
+        }))
+      } else if ( 'answers' == location.detail) {
+        // /documents/answers/
         dispatch(fetchAnswers(location.snapshotId, {
-          include_help: selectConfig(getState(), 'document.includeHelp', false),
-          hide_answers: location.detail == 'questions' ? 'true' : 'false'
+          include_help: selectConfig(getState(), 'document.includeHelp', false)
         }))
       } else {
         dispatch(clearCurrentView())

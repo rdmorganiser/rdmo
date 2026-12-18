@@ -19,9 +19,9 @@ from django.utils.translation import gettext_lazy as _
 
 import nh3
 from defusedcsv import csv
-from markdown import markdown
 
 from .constants import EXPORT_CONTENT_TYPES, HUMAN2BYTES_MAPPER
+from .markdown import markdown
 from .pandoc import get_pandoc_content
 
 log = logging.getLogger(__name__)
@@ -247,7 +247,6 @@ def is_truthy(value):
 
 
 def markdown2html(markdown_string):
-    # adoption of the normal markdown function
     html = markdown(force_str(markdown_string)).strip()
 
     # strip the outer paragraph

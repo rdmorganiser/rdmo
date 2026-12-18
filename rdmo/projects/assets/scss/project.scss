@@ -61,6 +61,21 @@
     }
 }
 
+.project-document {
+    h3, h4, h5 {
+        margin-top: 1.5rem;
+        margin-bottom: 1.5rem;
+    }
+
+    .help-text {
+        margin-bottom: 1rem;
+    }
+
+    .answer {
+        margin-bottom: 1.5rem;
+    }
+}
+
 .project-interview-overview {
     .card-tile {
         &.card-tile-border:hover {
