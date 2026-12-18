@@ -104,7 +104,8 @@ def flatten_answer_tree_data(node):
             if 'set_title' in child_node:
                 yield {
                     'model': '--dataset--',
-                    'title': child_node['set_title']
+                    'title': child_node['set_title'],
+                    'verbose_name': child_node.get('set_verbose_name', '')
                 }
             yield from flatten_answer_tree_data(child_node)
 

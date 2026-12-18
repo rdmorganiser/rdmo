@@ -293,6 +293,29 @@ def test_answer_tree_collection_name(db, verbose):
     assert has_set_name == ('set' in verbose)
 
 
+def test_answer_tree_collection_verbose_name(db):
+    project = Project.objects.get(pk=1)
+    answer_tree = project.get_answer_tree(verbose=('set',))
+
+    element_models = {
+        'questions.page': Page,
+        'questions.questionset': QuestionSet,
+    }
+
+    checked = 0
+    for node in iter_answer_tree_nodes(answer_tree):
+        if node.get('model') not in element_models:
+            continue
+
+        element = element_models[node['model']].objects.get(pk=node['id'])
+        for set_node in node.get('sets', ()):
+            if 'set_title' in set_node:
+                assert set_node['set_verbose_name'] == element.verbose_name
+                checked += 1
+
+    assert checked > 0
+
+
 @pytest.mark.parametrize('parent_set, set_level', [
     (None, 0),
     (('0', 0), 1),
