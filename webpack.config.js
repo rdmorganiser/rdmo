@@ -81,7 +81,7 @@ const configList = [
 ]
 
 // base config for all endpoints
-const baseConfig = {
+const getBaseConfig = (mode) => ({
   resolve: {
     alias: {
       rdmo: path.resolve(__dirname, './rdmo/')
@@ -108,7 +108,10 @@ const baseConfig = {
         exclude: /(node_modules|bower_components)/,
         loader: 'babel-loader',
         options: {
-          presets: ['@babel/env', ['@babel/preset-react', { runtime: 'automatic' }]]
+          presets: ['@babel/env', ['@babel/preset-react', {
+            runtime: 'automatic',
+            development: mode === 'development'
+          }]]
         }
       },
       {
@@ -144,7 +147,7 @@ const baseConfig = {
       }
     ]
   }
-}
+})
 
 // special config for development
 const developmentConfig = {
@@ -190,6 +193,8 @@ const ignoreKnownDependencyWarnings = {
 
 // combine config depending on the provided --mode command line option
 module.exports = (env, argv) => {
+  const baseConfig = getBaseConfig(argv.mode)
+
   return configList.map(config => {
     switch (argv.mode) {
 
