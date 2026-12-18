@@ -3,13 +3,14 @@ import { isNil } from 'lodash'
 import * as groupsActions from 'rdmo/core/assets/js/actions/groupsActions'
 import * as sitesActions from 'rdmo/core/assets/js/actions/sitesActions'
 import { selectConfig } from 'rdmo/core/assets/js/reducers/configSlice'
+import { decodeParams } from 'rdmo/core/assets/js/utils/api'
 
 import * as rolesActions from '../../common/actions/rolesActions'
 import { selectPermissions } from '../../common/selectors/permissions'
 
 import { clearCurrentView, fetchAnswers, fetchProjectViews, fetchView } from './documentActions'
 import { fetchExport, fetchExports } from './exportActions'
-import { clearUploadError, fetchImport, fetchImports, submitImport } from './importActions'
+import { clearUploadError, fetchImport, fetchImports } from './importActions'
 import { fetchContinue, fetchPage, storeDefaultValues } from './interviewActions'
 import { fetchProjectIssues } from './issueActions'
 import { setLocation, setPreviousLocation } from './locationActions'
@@ -60,6 +61,9 @@ export function navigateDashboard(location, back = null) {
       const state = getState()
       const permissions = selectPermissions(state)
 
+      // the query string is passed on to export and import plugins
+      const params = decodeParams(window.location.search)
+
       switch (location.area) {
         case 'dashboard':
           dispatch(fetchProjectIssues()).catch(() => {})
@@ -98,7 +102,7 @@ export function navigateDashboard(location, back = null) {
             // /snapshots/1/exports/xml/
             dispatch(fetchExports())
             dispatch(setPreviousLocation(currentLocation))
-            dispatch(fetchExport(location.exportKey, location.snapshotId)).then((response) => {
+            dispatch(fetchExport(location.exportKey, location.snapshotId, params)).then((response) => {
               if (response?.location) {
                 dispatch(navigateDashboard(response.location))
               }
@@ -120,19 +124,13 @@ export function navigateDashboard(location, back = null) {
           }
 
           if (!isNil(location.exportKey)) {
-            dispatch(fetchExport(location.exportKey)).then((response) => {
+            dispatch(fetchExport(location.exportKey, null, params)).then((response) => {
               if (response?.location) {
                 dispatch(navigateDashboard(response.location))
               }
             })
-          } else if (location.previewParent && !isNil(state.project.project?.parent)) {
-            // Submit the ancestor selection to open the preview for the newly created project.
-            const formData = new FormData()
-            formData.set('select', '1')
-            formData.set('ancestor', state.project.project.parent)
-            dispatch(submitImport('parent', formData))
           } else if (!isNil(location.importKey)) {
-            dispatch(fetchImport(location.importKey)).then((response) => {
+            dispatch(fetchImport(location.importKey, params)).then((response) => {
               if (response?.location) {
                 dispatch(navigateDashboard(response.location))
               }

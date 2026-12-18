@@ -39,13 +39,13 @@ export function uploadImport(file) {
   }
 }
 
-export function fetchImport(key) {
+export function fetchImport(key, params = {}) {
   return function (dispatch, getState) {
     dispatch(addToPending('fetchImport'))
     dispatch(errorActions.clearError('import'))
     dispatch(actions.fetchImportInit())
 
-    return ProjectApi.fetchProjectImport(projectId, key)
+    return ProjectApi.fetchProjectImport(projectId, key, params)
       .then(response => {
         if (!isCurrentImport(getState().location, key)) {
           return

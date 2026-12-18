@@ -3,7 +3,6 @@
 
 <form method="post" class="mb-5">
     {% csrf_token %}
-    <input type="hidden" name="select" value="1" />
 
     {% for error in form.non_field_errors %}
     <div class="alert alert-danger">{{ error }}</div>

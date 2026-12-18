@@ -80,6 +80,35 @@ def test_parent_get_create(db, client, login):
     assert response.status_code == 404
 
 
+@pytest.mark.parametrize('ancestor_id', [3, 2])
+def test_parent_get_ancestor(db, client, login, ancestor_id):
+    login('owner')
+
+    url = reverse(urlnames['import'], args=[5, 'parent'])
+    response = client.get(url, {'ancestor': ancestor_id})
+
+    assert response.status_code == 200
+    assert client.session[session_key] == ancestor_id
+
+    # the preview is shown directly
+    data = response.json()
+    assert data['file_name'] == Project.objects.get(id=ancestor_id).title
+    assert 'values' in data
+
+
+@pytest.mark.parametrize('ancestor_id', ['', '1', '4', 'foo'])
+def test_parent_get_ancestor_invalid(db, client, login, ancestor_id):
+    login('owner')
+
+    url = reverse(urlnames['import'], args=[3, 'parent'])
+    response = client.get(url, {'ancestor': ancestor_id})
+
+    # the form is shown with errors
+    assert response.status_code == 200
+    assert 'html' in response.json()
+    assert session_key not in client.session
+
+
 @pytest.mark.parametrize('ancestor_id,current_id', [(3, 249), (2, 249)])
 def test_parent_post_form(db, client, login, ancestor_id, current_id):
     login('owner')
@@ -87,7 +116,7 @@ def test_parent_post_form(db, client, login, ancestor_id, current_id):
     Value.objects.filter(project_id=ancestor_id, snapshot=None).update(text='Imported from the ancestor')
 
     url = reverse(urlnames['import'], args=[5, 'parent'])
-    response = client.post(url, {'select': 1, 'ancestor': ancestor_id})
+    response = client.post(url, {'ancestor': ancestor_id})
 
     assert response.status_code == 200
     assert client.session[session_key] == ancestor_id
@@ -110,7 +139,7 @@ def test_parent_post_form_invalid(db, client, login, ancestor_id):
     login('owner')
 
     url = reverse(urlnames['import'], args=[3, 'parent'])
-    data = {'select': 1} if ancestor_id is None else {'select': 1, 'ancestor': ancestor_id}
+    data = {} if ancestor_id is None else {'ancestor': ancestor_id}
     response = client.post(url, data)
 
     assert response.status_code == 200
@@ -122,7 +151,7 @@ def test_parent_post_form_not_visible(db, client, login):
     login('manager')  # the manager is no member of the parent project 2 of project 3
 
     url = reverse(urlnames['import'], args=[3, 'parent'])
-    response = client.post(url, {'select': 1, 'ancestor': 2})
+    response = client.post(url, {'ancestor': 2})
 
     assert response.status_code == 404
     assert session_key not in client.session
@@ -141,7 +170,7 @@ def test_parent_post_preview(db, client, login):
     value_count = project.values.count()
 
     url = reverse(urlnames['import'], args=[3, 'parent'])
-    response = client.post(url, {'fields': ['values.0']})
+    response = client.post(url, {'import': '', 'fields': ['values.0']})
 
     assert response.status_code == 200
     assert response.json() == {'success': True}
@@ -166,7 +195,7 @@ def test_parent_post_preview_not_included(db, client, login):
     Value.objects.filter(id=242).update(text='Imported from the parent')
 
     url = reverse(urlnames['import'], args=[3, 'parent'])
-    response = client.post(url, {'fields': []})
+    response = client.post(url, {'import': '', 'fields': []})
 
     assert response.status_code == 200
     assert response.json() == {'success': True}
@@ -177,7 +206,7 @@ def test_parent_post_preview_no_session(db, client, login):
     login('owner')
 
     url = reverse(urlnames['import'], args=[3, 'parent'])
-    response = client.post(url, {'fields': ['values.0']})
+    response = client.post(url, {'import': '', 'fields': ['values.0']})
 
     assert response.status_code == 404
 
@@ -189,7 +218,7 @@ def test_parent_post_preview_no_ancestor(db, client, login):
     session.save()
 
     url = reverse(urlnames['import'], args=[3, 'parent'])
-    response = client.post(url, {'fields': ['values.0']})
+    response = client.post(url, {'import': '', 'fields': ['values.0']})
 
     assert response.status_code == 404
 

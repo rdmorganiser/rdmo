@@ -65,6 +65,11 @@ class ParentImport(Import):
 
     def render(self):
         self.session.drop()
+
+        if 'ancestor' in self.request.GET:
+            # the ancestor is given in the query string (e.g. after the project was created with a parent)
+            return self.select_ancestor(ParentImportForm(self.request.GET, ancestors=self.ancestors))
+
         return self.render_form(ParentImportForm(ancestors=self.ancestors))
 
     def submit(self):
@@ -72,43 +77,46 @@ class ParentImport(Import):
             self.session.drop()
             return self.response.cancel()
 
-        if 'select' in self.request.POST:
-            # the form was submitted (it contains the hidden select input), the selected project
-            # is stored in the session and the preview is shown
-            form = ParentImportForm(self.request.POST, ancestors=self.ancestors)
-            if not form.is_valid():
-                return self.render_form(form)
-
-            self.session.set('ancestor', form.cleaned_data['ancestor'])
+        if 'import' in self.request.POST:
+            # the preview was confirmed (with the import button), the checked fields
+            # are imported from the selected project
             ancestor = self.get_ancestor()
+            if ancestor is None:
+                raise Http404
 
             self.project = self.get_project(ancestor)
 
             fetch_current_project(self.project, self.current_project)
-            fetch_labels(self.project)
 
-            return self.render_preview(ancestor)
+            fields = self.request.POST.getlist('fields')
 
-        # the preview was confirmed, the checked fields are imported from the selected project
+            if not validate_project(self.project, self.current_project, include=fields):
+                fetch_labels(self.project)
+                return self.render_preview(ancestor)
+
+            save_project(self.project, self.current_project, include=fields)
+
+            self.session.drop()
+
+            return self.response.success()
+
+        # the form was submitted, the ancestor is selected and the preview is shown
+        return self.select_ancestor(ParentImportForm(self.request.POST, ancestors=self.ancestors))
+
+    def select_ancestor(self, form):
+        # the selected project is stored in the session and the preview is shown
+        if not form.is_valid():
+            return self.render_form(form)
+
+        self.session.set('ancestor', form.cleaned_data['ancestor'])
         ancestor = self.get_ancestor()
-        if ancestor is None:
-            raise Http404
 
         self.project = self.get_project(ancestor)
 
         fetch_current_project(self.project, self.current_project)
+        fetch_labels(self.project)
 
-        fields = self.request.POST.getlist('fields')
-
-        if not validate_project(self.project, self.current_project, include=fields):
-            fetch_labels(self.project)
-            return self.render_preview(ancestor)
-
-        save_project(self.project, self.current_project, include=fields)
-
-        self.session.drop()
-
-        return self.response.success()
+        return self.render_preview(ancestor)
 
     def render_form(self, form):
         return self.response.html(self.template_name, {

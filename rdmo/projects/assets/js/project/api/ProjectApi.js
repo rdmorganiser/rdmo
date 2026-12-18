@@ -182,11 +182,13 @@ export default class ProjectApi extends BaseApi {
     return this.get(`/api/v1/projects/projects/${projectId}/exports/`)
   }
 
-  static fetchProjectExport(projectId, key, snapshotId) {
+  static fetchProjectExport(projectId, key, snapshotId, params = {}) {
+    const query = encodeParams(params)
+
     if (isNil(snapshotId)) {
-      return this.get(`/api/v1/projects/projects/${projectId}/exports/${key}/`)
+      return this.get(`/api/v1/projects/projects/${projectId}/exports/${key}/?${query}`)
     } else {
-      return this.get(`/api/v1/projects/projects/${projectId}/snapshots/${snapshotId}/exports/${key}/`)
+      return this.get(`/api/v1/projects/projects/${projectId}/snapshots/${snapshotId}/exports/${key}/?${query}`)
     }
   }
 
@@ -218,8 +220,8 @@ export default class ProjectApi extends BaseApi {
     return this.postFormData(`/api/v1/projects/projects/${projectId}/imports/`, formData)
   }
 
-  static fetchProjectImport(projectId, key) {
-    return this.get(`/api/v1/projects/projects/${projectId}/imports/${key}/`)
+  static fetchProjectImport(projectId, key, params = {}) {
+    return this.get(`/api/v1/projects/projects/${projectId}/imports/${key}/?${encodeParams(params)}`)
   }
 
   static submitProjectImport(projectId, key, formData) {
