@@ -3,7 +3,7 @@ import PropTypes from 'prop-types'
 import { useDispatch, useSelector } from 'react-redux'
 import AsyncSelect from 'react-select/async'
 import { useDebouncedCallback } from 'use-debounce'
-import { isNil, omitBy, pick } from 'lodash'
+import { isNil, omitBy } from 'lodash'
 
 import { Tooltip } from 'rdmo/core/assets/js/components'
 import { debounceDelayLong, debounceDelayShort } from 'rdmo/core/assets/js/utils/constants'
@@ -74,10 +74,6 @@ const ProjectForm = ({
     return []
   })
   const [parentFetchError, setParentFetchError] = useState(null)
-
-  // the project fields which were changed in this form, only those are sent to the server,
-  // so that values changed elsewhere (e.g. in the interview) are not overwritten
-  const changedFields = useRef(new Set())
 
   // in the auto submit mode, the project is pending while it is saved and dirty if the form was changed
   // in the meantime, in which case it is saved again with the id and updated timestamps from the response
@@ -176,27 +172,28 @@ const ProjectForm = ({
       return dispatch(createProject(createFormData, importParent))
     }
 
-    // for copy or update, only send the project fields which were actually changed in the form
-    const changedFormData = {
+    // for copy or update, send all project fields, except the ones which had no value when the form was
+    // loaded and were not changed (null), since null would delete a value which was created elsewhere
+    const currentFormData = {
       ...formData,
-      fields: pick(formData.fields, [...changedFields.current])
+      fields: omitBy(formData.fields, isNil)
     }
 
     if (mode === 'copy') {
-      return dispatch(copyProject(currentProject.id, changedFormData))
+      return dispatch(copyProject(currentProject.id, currentFormData))
     }
 
     const projectParent = project.parent ?? null
-    const formDataParent = changedFormData.parent ?? null
+    const formDataParent = currentFormData.parent ?? null
 
     if (projectParent === formDataParent) {
-      delete changedFormData.parent
+      delete currentFormData.parent
     }
 
-    return dispatch(updateProject(changedFormData))?.then((updatedProject) => {
-      updateFormData(currentFormData => ({
-        ...currentFormData,
-        fields: updateSavedFields(currentFormData.fields, changedFormData.fields, updatedProject.fields)
+    return dispatch(updateProject(currentFormData))?.then((updatedProject) => {
+      updateFormData(prevFormData => ({
+        ...prevFormData,
+        fields: updateSavedFields(prevFormData.fields, currentFormData.fields, updatedProject.fields)
       }))
     })
   }
@@ -268,7 +265,6 @@ const ProjectForm = ({
         [key]: ValueFactory.update({ ...(currentFormData.fields?.[key] ?? value) }, attrs)
       }
     }))
-    changedFields.current.add(key)
 
     if (submitMode !== 'auto') return
 
