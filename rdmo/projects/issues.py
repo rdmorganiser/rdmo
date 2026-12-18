@@ -23,9 +23,7 @@ def compute_issues_list(project, issues):
     ).select_related('option')
     attribute_values_map, _, _ = compute_value_maps(values)
 
-    # assign the project instance so Issue.questions can reuse the prefetched catalog
     for issue in issues:
-        issue.project = project
         issue.prepared_resolve = issue.compute_resolve(attribute_values_map)
         issue.prepared_dates = issue.compute_dates(
             attribute_values_map.get(issue.task.start_attribute_id, ()),
