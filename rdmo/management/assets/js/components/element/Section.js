@@ -26,6 +26,7 @@ import Page from './Page'
 
 const Section = ({
   section,
+  parent,
   display = 'list',
   indent = 0,
   filter = false,
@@ -39,12 +40,11 @@ const Section = ({
   const [showElements] = useConfig(`display.elements.sections.${section.id}`, true)
 
   const editUrl = buildPath('sections', section.id)
-  const copyUrl = buildPath('sections', section.id, 'copy')
   const nestedUrl = buildPath('sections', section.id, 'nested')
   const exportUrl = buildApiPath('questions', 'sections', section.id, 'export')
 
   const fetchEdit = () => dispatch(fetchElement('sections', section.id))
-  const fetchCopy = () => dispatch(fetchElement('sections', section.id, 'copy'))
+  const fetchCopy = () => dispatch(fetchElement('sections', section.id, 'copy', parent))
   const fetchNested = () => dispatch(fetchElement('sections', section.id, 'nested'))
   const toggleLocked = () => dispatch(patchElement('sections', { id: section.id, locked: !section.locked }))
   const toggleShowElements = () => dispatch(toggleElements(section))
@@ -70,7 +70,7 @@ const Section = ({
           />
           <ShowElementsLink showElements={showElements} show={display == 'nested'} onClick={toggleShowElements} />
           <EditLink title={gettext('Edit section')} href={editUrl} onClick={fetchEdit} />
-          <CopyLink title={gettext('Copy section')} href={copyUrl} onClick={fetchCopy} />
+          <CopyLink title={gettext('Copy section')} onClick={fetchCopy} />
           <AddLink title={gettext('Add page')} onClick={createPage} disabled={section.read_only} />
           <LockedLink
             title={
@@ -130,6 +130,7 @@ const Section = ({
                 <Page
                   key={index}
                   page={page}
+                  parent={{ section }}
                   display="nested"
                   filter={filter}
                   indent={indent + 1}
@@ -148,6 +149,7 @@ const Section = ({
 
 Section.propTypes = {
   section: PropTypes.object.isRequired,
+  parent: PropTypes.object,
   display: PropTypes.string,
   indent: PropTypes.number,
   filter: PropTypes.string,

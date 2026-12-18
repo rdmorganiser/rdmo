@@ -153,9 +153,13 @@ const EditTask = ({ task }) => {
         </div>
       </div>
 
-      <DeleteTaskModal
-        task={task} info={info} show={showDeleteModal}
-        onClose={closeDeleteModal} onDelete={deleteTask} />
+      {
+        task.id && (
+          <DeleteTaskModal
+            task={task} info={info} show={showDeleteModal}
+            onClose={closeDeleteModal} onDelete={deleteTask} />
+        )
+      }
     </div>
   )
 }

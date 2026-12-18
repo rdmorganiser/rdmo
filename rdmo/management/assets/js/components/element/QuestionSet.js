@@ -25,6 +25,7 @@ import Question from './Question'
 
 const QuestionSet = ({
   questionset,
+  parent,
   display = 'list',
   indent = 0,
   filter = false,
@@ -38,7 +39,6 @@ const QuestionSet = ({
   const [showElements] = useConfig(`display.elements.questionsets.${questionset.id}`, true)
 
   const editUrl = buildPath('questionsets', questionset.id)
-  const copyUrl = buildPath('questionsets', questionset.id, 'copy')
   const nestedUrl = buildPath('questionsets', questionset.id, 'nested')
   const exportUrl = buildApiPath('questions', 'questionsets', questionset.id, 'export')
   const attributeUrl = buildPath('attributes', questionset.attribute)
@@ -46,7 +46,7 @@ const QuestionSet = ({
   const getConditionUrl = (index) => buildPath('conditions', questionset.conditions[index])
 
   const fetchEdit = () => dispatch(fetchElement('questionsets', questionset.id))
-  const fetchCopy = () => dispatch(fetchElement('questionsets', questionset.id, 'copy'))
+  const fetchCopy = () => dispatch(fetchElement('questionsets', questionset.id, 'copy', parent))
   const fetchNested = () => dispatch(fetchElement('questionsets', questionset.id, 'nested'))
   const toggleLocked = () => dispatch(patchElement('questionsets', { id: questionset.id, locked: !questionset.locked }))
   const toggleShowElements = () => dispatch(toggleElements(questionset))
@@ -79,7 +79,7 @@ const QuestionSet = ({
           />
           <ShowElementsLink showElements={showElements} show={display == 'nested'} onClick={toggleShowElements} />
           <EditLink title={gettext('Edit question set')} href={editUrl} onClick={fetchEdit} />
-          <CopyLink title={gettext('Copy question set')} href={copyUrl} onClick={fetchCopy} />
+          <CopyLink title={gettext('Copy question set')} onClick={fetchCopy} />
           <AddLink
             title={gettext('Add question')} altTitle={gettext('Add question set')}
             onClick={createQuestion} onAltClick={createQuestionSet} disabled={questionset.read_only} />
@@ -165,7 +165,7 @@ const QuestionSet = ({
                 const questionSetOrder = questionSetInfo ? questionSetInfo.order : undefined
                 return (
                   <QuestionSet
-                    key={index} questionset={element}
+                    key={index} questionset={element} parent={{ questionset }}
                     display="nested" filter={filter} indent={indent + 1} order={questionSetOrder} />
                 )
               } else {
@@ -173,7 +173,7 @@ const QuestionSet = ({
                 const questionOrder = questionInfo ? questionInfo.order : undefined
                 return (
                   <Question
-                    key={index} question={element}
+                    key={index} question={element} parent={{ questionset }}
                     display="nested" filter={filter} indent={indent + 1} order={questionOrder} />
                 )
               }
@@ -189,6 +189,7 @@ const QuestionSet = ({
 
 QuestionSet.propTypes = {
   questionset: PropTypes.object.isRequired,
+  parent: PropTypes.object,
   display: PropTypes.string,
   indent: PropTypes.number,
   filter: PropTypes.string,

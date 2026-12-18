@@ -157,9 +157,13 @@ const EditAttribute = ({ attribute }) => {
         </div>
       </div>
 
-      <DeleteAttributeModal
-        attribute={attribute} info={info} show={showDeleteModal}
-        onClose={closeDeleteModal} onDelete={deleteAttribute} />
+      {
+        attribute.id && (
+          <DeleteAttributeModal
+            attribute={attribute} info={info} show={showDeleteModal}
+            onClose={closeDeleteModal} onDelete={deleteAttribute} />
+        )
+      }
     </div>
   )
 }

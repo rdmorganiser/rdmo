@@ -30,7 +30,6 @@ const Catalog = ({
   const showElement = useFilterElement(filter, filterSites, filterEditors, catalog)
 
   const editUrl = buildPath('catalogs', catalog.id)
-  const copyUrl = buildPath('catalogs', catalog.id, 'copy')
   const nestedUrl = buildPath('catalogs', catalog.id, 'nested')
   const exportUrl = buildApiPath('questions', 'catalogs', catalog.id, 'export')
 
@@ -59,7 +58,7 @@ const Catalog = ({
           <ReadOnlyIcon title={gettext('This catalog is read only')} show={catalog.read_only} />
           <NestedLink title={gettext('View catalog nested')} href={nestedUrl} onClick={fetchNested} />
           <EditLink title={gettext('Edit catalog')} href={editUrl} onClick={fetchEdit} />
-          <CopyLink title={gettext('Copy catalog')} href={copyUrl} onClick={fetchCopy} />
+          <CopyLink title={gettext('Copy catalog')} onClick={fetchCopy} />
           <AddLink title={gettext('Add section')} onClick={createSection} disabled={catalog.read_only} />
           <AvailableLink
             title={

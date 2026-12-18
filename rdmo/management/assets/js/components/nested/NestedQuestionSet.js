@@ -79,17 +79,21 @@ const NestedQuestionSet = ({ questionset }) => {
       <div className="card-body border-top pt-0">
         {
           !isEmpty(questionset.elements) &&
-          <Drop element={questionset.elements[0]} indent={1} mode="before" />
+            <Drop element={questionset.elements[0]} indent={1} mode="before" />
         }
         {
           questionset.elements.map((element, index) => {
             if (element.model == 'questions.questionset') {
               return (
-                <QuestionSet key={index} questionset={element} display="nested" filter="questionset" indent={1} />
+                <QuestionSet
+                  key={index} questionset={element} parent={{ questionset }}
+                  display="nested" filter="questionset" indent={1} />
               )
             } else {
               return (
-                <Question key={index} question={element} display="nested" filter="questionset" indent={1} />
+                <Question
+                  key={index} question={element} parent={{ questionset }}
+                  display="nested" filter="questionset" indent={1} />
               )
             }
           })

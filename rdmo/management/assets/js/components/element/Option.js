@@ -14,17 +14,16 @@ import { ElementErrors } from '../common/Errors'
 import { ReadOnlyIcon } from '../common/Icons'
 import { CodeLink, CopyLink, EditLink, ExportLink, LockedLink } from '../common/Links'
 
-const Option = ({ option, display = 'list', indent = 0, filter = false, filterEditors = false }) => {
+const Option = ({ option, parent, display = 'list', indent = 0, filter = false, filterEditors = false }) => {
   const dispatch = useDispatch()
 
   const showElement = useFilterElement(filter, false, filterEditors, option)
 
   const editUrl = buildPath('options', option.id)
-  const copyUrl = buildPath('options', option.id, 'copy')
   const exportUrl = buildApiPath('options', 'options', option.id, 'export')
 
   const fetchEdit = () => dispatch(fetchElement('options', option.id))
-  const fetchCopy = () => dispatch(fetchElement('options', option.id, 'copy'))
+  const fetchCopy = () => dispatch(fetchElement('options', option.id, 'copy', parent))
   const toggleLocked = () => dispatch(patchElement('options', { id: option.id, locked: !option.locked }))
 
   const [displayUriOptions] = useConfig('display.uri.options', true)
@@ -40,7 +39,7 @@ const Option = ({ option, display = 'list', indent = 0, filter = false, filterEd
         <div className="d-flex align-items-center gap-1">
           <ReadOnlyIcon title={gettext('This option is read only')} show={option.read_only} />
           <EditLink title={gettext('Edit option')} href={editUrl} onClick={fetchEdit} />
-          <CopyLink title={gettext('Copy option')} href={copyUrl} onClick={fetchCopy} />
+          <CopyLink title={gettext('Copy option')} onClick={fetchCopy} />
           <LockedLink
             title={option.locked ? gettext('Unlock option') : gettext('Lock option')}
             locked={option.locked} onClick={toggleLocked} disabled={option.read_only} />
@@ -76,6 +75,7 @@ const Option = ({ option, display = 'list', indent = 0, filter = false, filterEd
 
 Option.propTypes = {
   option: PropTypes.object.isRequired,
+  parent: PropTypes.object,
   display: PropTypes.string,
   indent: PropTypes.number,
   filter: PropTypes.string,

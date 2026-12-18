@@ -16,7 +16,6 @@ const Condition = ({ condition, filter = false, filterEditors = false }) => {
   const showElement = useFilterElement(filter, false, filterEditors, condition)
 
   const editUrl = buildPath('conditions', condition.id)
-  const copyUrl = buildPath('conditions', condition.id, 'copy')
   const exportUrl = buildApiPath('conditions', 'conditions', condition.id, 'export')
 
   const fetchEdit = () => dispatch(fetchElement('conditions', condition.id))
@@ -35,7 +34,7 @@ const Condition = ({ condition, filter = false, filterEditors = false }) => {
           <div className="d-flex align-items-center gap-1">
             <ReadOnlyIcon title={gettext('This condition is read only')} show={condition.read_only} />
             <EditLink title={gettext('Edit condition')} href={editUrl} onClick={fetchEdit} />
-            <CopyLink title={gettext('Copy condition')} href={copyUrl} onClick={fetchCopy} />
+            <CopyLink title={gettext('Copy condition')} onClick={fetchCopy} />
             <LockedLink
               title={condition.locked ? gettext('Unlock condition') : gettext('Lock condition')}
               locked={condition.locked} onClick={toggleLocked} disabled={condition.read_only} />

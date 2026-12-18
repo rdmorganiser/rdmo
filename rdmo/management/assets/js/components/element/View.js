@@ -31,7 +31,6 @@ const View = ({ view, filter = false, filterSites = false, filterEditors = false
   const showElement = useFilterElement(filter, filterSites, filterEditors, view)
 
   const editUrl = buildPath('views', view.id)
-  const copyUrl = buildPath('views', view.id, 'copy')
   const exportUrl = buildApiPath('views', 'views', view.id, 'export')
 
   const fetchEdit = () => dispatch(fetchElement('views', view.id))
@@ -54,7 +53,7 @@ const View = ({ view, filter = false, filterSites = false, filterEditors = false
           <div className="d-flex align-items-center gap-1">
             <ReadOnlyIcon title={gettext('This view is read only')} show={view.read_only} />
             <EditLink title={gettext('Edit view')} href={editUrl} onClick={fetchEdit} />
-            <CopyLink title={gettext('Copy view')} href={copyUrl} onClick={fetchCopy} />
+            <CopyLink title={gettext('Copy view')} onClick={fetchCopy} />
             <AvailableLink
               title={
                 view.available ? gettext('Make view unavailable') : gettext('Make view available')

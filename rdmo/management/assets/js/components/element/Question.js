@@ -16,13 +16,12 @@ import { ElementErrors } from '../common/Errors'
 import { ReadOnlyIcon } from '../common/Icons'
 import { CodeLink, CopyLink, EditLink, ExportLink, LockedLink } from '../common/Links'
 
-const Question = ({ question, display = 'list', indent = 0, filter = false, filterEditors = false, order }) => {
+const Question = ({ question, parent, display = 'list', indent = 0, filter = false, filterEditors = false, order }) => {
   const dispatch = useDispatch()
 
   const showElement = useFilterElement(filter, false, filterEditors, question)
 
   const editUrl = buildPath('questions', question.id)
-  const copyUrl = buildPath('questions', question.id, 'copy')
   const exportUrl = buildApiPath('questions', 'questions', question.id, 'export')
   const attributeUrl = buildPath('attributes', question.attribute)
 
@@ -30,7 +29,7 @@ const Question = ({ question, display = 'list', indent = 0, filter = false, filt
   const getOptionSetUrl = (index) => buildPath('optionsets', question.optionsets[index])
 
   const fetchEdit = () => dispatch(fetchElement('questions', question.id))
-  const fetchCopy = () => dispatch(fetchElement('questions', question.id, 'copy'))
+  const fetchCopy = () => dispatch(fetchElement('questions', question.id, 'copy', parent))
   const toggleLocked = () => dispatch(patchElement('questions', { id: question.id, locked: !question.locked }))
 
   const fetchAttribute = () => dispatch(fetchElement('attributes', question.attribute))
@@ -70,7 +69,7 @@ const Question = ({ question, display = 'list', indent = 0, filter = false, filt
         <div className="d-flex align-items-center gap-1">
           <ReadOnlyIcon title={gettext('This question is read only')} show={question.read_only} />
           <EditLink title={gettext('Edit question')} href={editUrl} onClick={fetchEdit} />
-          <CopyLink title={gettext('Copy question')} href={copyUrl} onClick={fetchCopy} />
+          <CopyLink title={gettext('Copy question')} onClick={fetchCopy} />
           <LockedLink
             title={question.locked ? gettext('Unlock question') : gettext('Lock question')}
             locked={question.locked} onClick={toggleLocked} disabled={question.read_only} />
@@ -176,6 +175,7 @@ const Question = ({ question, display = 'list', indent = 0, filter = false, filt
 
 Question.propTypes = {
   question: PropTypes.object.isRequired,
+  parent: PropTypes.object,
   display: PropTypes.string,
   indent: PropTypes.number,
   filter: PropTypes.string,

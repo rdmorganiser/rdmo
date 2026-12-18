@@ -25,7 +25,6 @@ const Attribute = ({
   const showElement = useFilterElement(filter, false, filterEditors, attribute)
 
   const editUrl = buildPath('attributes', attribute.id)
-  const copyUrl = buildPath('attributes', attribute.id, 'copy')
   const nestedUrl = buildPath('attributes', attribute.id, 'nested')
   const exportUrl = buildApiPath('domain', 'attributes', attribute.id, 'export')
 
@@ -50,7 +49,7 @@ const Attribute = ({
             title={gettext('View attribute nested')} href={nestedUrl} onClick={fetchNested}
             show={!attribute.is_leaf_node} />
           <EditLink title={gettext('Edit attribute')} href={editUrl} onClick={fetchEdit} />
-          <CopyLink title={gettext('Copy attribute')} href={copyUrl} onClick={fetchCopy} />
+          <CopyLink title={gettext('Copy attribute')} onClick={fetchCopy} />
           <AddLink title={gettext('Add attribute')} onClick={createAttribute} disabled={attribute.read_only} />
           <LockedLink
             title={attribute.locked ? gettext('Unlock attribute') : gettext('Lock attribute')}

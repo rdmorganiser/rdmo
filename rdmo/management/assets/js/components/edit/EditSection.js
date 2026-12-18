@@ -120,9 +120,13 @@ const EditSection = ({ section }) => {
         </div>
       </div>
 
-      <DeleteSectionModal
-        section={section} info={info} show={showDeleteModal}
-        onClose={closeDeleteModal} onDelete={deleteSection} />
+      {
+        section.id && (
+          <DeleteSectionModal
+            section={section} info={info} show={showDeleteModal}
+            onClose={closeDeleteModal} onDelete={deleteSection} />
+        )
+      }
     </div>
   )
 }

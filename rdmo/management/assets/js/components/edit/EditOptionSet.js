@@ -138,9 +138,13 @@ const EditOptionSet = ({ optionset }) => {
         </div>
       </div>
 
-      <DeleteOptionSetModal
-        optionset={optionset} info={info} show={showDeleteModal}
-        onClose={closeDeleteModal} onDelete={deleteOptionSet} />
+      {
+        optionset.id && (
+          <DeleteOptionSetModal
+            optionset={optionset} info={info} show={showDeleteModal}
+            onClose={closeDeleteModal} onDelete={deleteOptionSet} />
+        )
+      }
     </div>
   )
 }

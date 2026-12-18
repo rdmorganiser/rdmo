@@ -26,6 +26,7 @@ import QuestionSet from './QuestionSet'
 
 const Page = ({
   page,
+  parent,
   display = 'list',
   indent = 0,
   filter = false,
@@ -39,7 +40,6 @@ const Page = ({
   const [showElements] = useConfig(`display.elements.pages.${page.id}`, true)
 
   const editUrl = buildPath('pages', page.id)
-  const copyUrl = buildPath('pages', page.id, 'copy')
   const nestedUrl = buildPath('pages', page.id, 'nested')
   const exportUrl = buildApiPath('questions', 'pages', page.id, 'export')
   const attributeUrl = buildPath('attributes', page.attribute)
@@ -47,7 +47,7 @@ const Page = ({
   const getConditionUrl = (index) => buildPath('conditions', page.conditions[index])
 
   const fetchEdit = () => dispatch(fetchElement('pages', page.id))
-  const fetchCopy = () => dispatch(fetchElement('pages', page.id, 'copy'))
+  const fetchCopy = () => dispatch(fetchElement('pages', page.id, 'copy', parent))
   const fetchNested = () => dispatch(fetchElement('pages', page.id, 'nested'))
   const toggleLocked = () => dispatch(patchElement('pages', { id: page.id, locked: !page.locked }))
   const toggleShowElements = () => dispatch(toggleElements(page))
@@ -80,7 +80,7 @@ const Page = ({
           />
           <ShowElementsLink showElements={showElements} show={display == 'nested'} onClick={toggleShowElements} />
           <EditLink title={gettext('Edit page')} href={editUrl} onClick={fetchEdit} />
-          <CopyLink title={gettext('Copy page')} href={copyUrl} onClick={fetchCopy} />
+          <CopyLink title={gettext('Copy page')} onClick={fetchCopy} />
           <AddLink
             title={gettext('Add question')} altTitle={gettext('Add question set')}
             onClick={createQuestion} onAltClick={createQuestionSet} disabled={page.read_only} />
@@ -162,7 +162,7 @@ const Page = ({
                 const questionSetOrder = questionSetInfo ? questionSetInfo.order : undefined
                 return (
                   <QuestionSet
-                    key={index} questionset={element}
+                    key={index} questionset={element} parent={{ page }}
                     display="nested" filter={filter} indent={indent + 1} order={questionSetOrder} />
                 )
               } else {
@@ -170,7 +170,7 @@ const Page = ({
                 const questionOrder = questionInfo ? questionInfo.order : undefined
                 return (
                   <Question
-                    key={index} question={element}
+                    key={index} question={element} parent={{ page }}
                     display="nested" filter={filter} indent={indent + 1} order={questionOrder} />
                 )
               }
@@ -186,6 +186,7 @@ const Page = ({
 
 Page.propTypes = {
   page: PropTypes.object.isRequired,
+  parent: PropTypes.object,
   display: PropTypes.string,
   indent: PropTypes.number,
   filter: PropTypes.string,
