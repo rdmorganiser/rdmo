@@ -2,8 +2,6 @@ import pytest
 
 from django.urls import reverse
 
-from rdmo.core.constants import VALUE_TYPE_FILE
-
 from ..models import Project
 
 users = (
@@ -105,20 +103,12 @@ def test_delete_preserves_project_questions(db, client):
     assert 'This project has no catalog.' in response.json()['html']
 
 
-def test_view_without_catalog_attachments(db, client):
-    project = Project.objects.get(pk=1)
-    project.catalog.delete()
-    project.refresh_from_db()
-
+def test_view_has_no_attachments(db, client):
     client.login(username='owner', password='owner')
 
-    response = client.get(reverse(urlnames['questions'], args=[project.pk]))
+    response = client.get(reverse(urlnames['questions'], args=[projects[0]]))
     assert response.status_code == 200
-    data = response.json()
-    assert 'This project has no catalog.' in data['html']
-    assert {attachment['id'] for attachment in data['attachments']} == set(
-        project.values.filter(snapshot=None, value_type=VALUE_TYPE_FILE).values_list('id', flat=True)
-    )
+    assert 'attachments' not in response.json()
 
 
 @pytest.mark.parametrize('unavailable_on_site', [False, True])

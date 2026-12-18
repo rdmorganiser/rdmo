@@ -103,6 +103,7 @@ from .serializers.v1 import (
     ProjectMembershipHierarchySerializer,
     ProjectMembershipSerializer,
     ProjectMembershipUpdateSerializer,
+    ProjectQuestionsSerializer,
     ProjectResolveSerializer,
     ProjectSerializer,
     ProjectSnapshotSerializer,
@@ -717,15 +718,14 @@ class ProjectViewSet(ModelViewSet):
 
         nodes = compute_answers_document_nodes(project, None, False, include_help)
 
-        serializer = ProjectAnswersSerializer({
+        serializer = ProjectQuestionsSerializer({
             'html': render_to_string('projects/project_answers.html', {
                 'project': project,
                 'snapshot': None,
                 'answer_tree_nodes': nodes,
                 'include_help': include_help,
                 'include_answers': False,
-            }),
-            'attachments': project.values.filter(snapshot=None).filter(value_type=VALUE_TYPE_FILE).order_by('file')
+            })
         })
         return Response(serializer.data)
 
