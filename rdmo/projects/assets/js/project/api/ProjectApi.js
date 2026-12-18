@@ -1,4 +1,4 @@
-import { isNil } from 'lodash'
+import { isEmpty, isNil } from 'lodash'
 
 import { encodeParams } from 'rdmo/core/assets/js/utils/api'
 
@@ -183,12 +183,12 @@ export default class ProjectApi extends BaseApi {
   }
 
   static fetchProjectExport(projectId, key, snapshotId, params = {}) {
-    const query = encodeParams(params)
+    const query = isEmpty(params) ? '' : `?${encodeParams(params)}`
 
     if (isNil(snapshotId)) {
-      return this.get(`/api/v1/projects/projects/${projectId}/exports/${key}/?${query}`)
+      return this.get(`/api/v1/projects/projects/${projectId}/exports/${key}/${query}`)
     } else {
-      return this.get(`/api/v1/projects/projects/${projectId}/snapshots/${snapshotId}/exports/${key}/?${query}`)
+      return this.get(`/api/v1/projects/projects/${projectId}/snapshots/${snapshotId}/exports/${key}/${query}`)
     }
   }
 
@@ -221,7 +221,9 @@ export default class ProjectApi extends BaseApi {
   }
 
   static fetchProjectImport(projectId, key, params = {}) {
-    return this.get(`/api/v1/projects/projects/${projectId}/imports/${key}/?${encodeParams(params)}`)
+    const query = isEmpty(params) ? '' : `?${encodeParams(params)}`
+
+    return this.get(`/api/v1/projects/projects/${projectId}/imports/${key}/${query}`)
   }
 
   static submitProjectImport(projectId, key, formData) {

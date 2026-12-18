@@ -109,6 +109,47 @@ def test_parent_get_ancestor_invalid(db, client, login, ancestor_id):
     assert session_key not in client.session
 
 
+@pytest.mark.parametrize('username', users)
+@pytest.mark.parametrize('project_id', projects)
+def test_parent_get_ancestor_permissions(db, client, login, username, project_id):
+    login(username)
+
+    # use the parent of the project as ancestor, like after the project was created with a parent,
+    # projects without a parent use project 2, which is never an ancestor of them
+    ancestor_id = Project.objects.get(id=project_id).parent_id or 2
+
+    url = reverse(urlnames['import'], args=[project_id, 'parent'])
+    response = client.get(url, {'ancestor': ancestor_id})
+
+    if username == 'anonymous':
+        assert response.status_code == 401
+        assert session_key not in client.session
+    elif (
+        project_id in import_project_permission_map.get(username, [])
+        and ancestor_id in ancestors_map.get(username, {}).get(project_id, [])
+    ):
+        # the preview is shown directly
+        assert response.status_code == 200
+        assert response.json()['file_name'] == Project.objects.get(id=ancestor_id).title
+        assert client.session[session_key] == ancestor_id
+    else:
+        # the import is not available for projects without a (visible) parent
+        assert response.status_code == 404
+        assert session_key not in client.session
+
+
+def test_parent_get_ancestor_not_visible(db, client, login):
+    login('manager')  # the manager is a member of project 5 and its parent 3, but not of project 2
+
+    url = reverse(urlnames['import'], args=[5, 'parent'])
+    response = client.get(url, {'ancestor': 2})
+
+    # the import is available (project 3 is visible), but project 2 is no valid choice
+    assert response.status_code == 200
+    assert 'html' in response.json()
+    assert session_key not in client.session
+
+
 @pytest.mark.parametrize('ancestor_id,current_id', [(3, 249), (2, 249)])
 def test_parent_post_form(db, client, login, ancestor_id, current_id):
     login('owner')

@@ -121,8 +121,8 @@ const ProjectForm = ({
     setBackendErrors({})
 
     if (mode === 'create') {
-      const { inheritDefaults, ...data } = currentFormData
-      return dispatch(createProject(data, inheritDefaults))
+      const { importParent, ...data } = currentFormData
+      return dispatch(createProject(data, importParent))
     }
 
     if (mode === 'copy') {
@@ -157,7 +157,7 @@ const ProjectForm = ({
   const handleChange = (key, value) => {
     const updatedFormData = { ...formData, [key]: value }
     if (mode === 'create' && key === 'parent' && isNil(value)) {
-      updatedFormData.inheritDefaults = false
+      updatedFormData.importParent = false
     }
     setFormData(updatedFormData)
 
@@ -379,16 +379,16 @@ const ProjectForm = ({
               <input
                 type="checkbox"
                 className="form-check-input"
-                id={`${formId}-inheritDefaults`}
-                checked={!!formData.inheritDefaults}
-                onChange={(e) => handleChange('inheritDefaults', e.target.checked)}
+                id={`${formId}-importParent`}
+                checked={!!formData.importParent}
+                onChange={(e) => handleChange('importParent', e.target.checked)}
                 disabled={disabled || isNil(formData.parent)}
               />
               <label
                 className={`form-check-label ${isNil(formData.parent) ? 'text-muted' : ''}`}
-                htmlFor={`${formId}-inheritDefaults`}
+                htmlFor={`${formId}-importParent`}
               >
-                {gettext('Import default values from parent project')}
+                {gettext('Import answers from parent project')}
               </label>
             </div>
           )

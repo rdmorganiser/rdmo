@@ -44,7 +44,6 @@ const Main = () => {
   const { show: showEdit, open: openEdit, close: closeEdit } = useModal()
   const { show: showCreate, open: openCreate, close: closeCreate } = useModal()
   const { show: showDelete, open: openDelete, close: closeDelete } = useModal()
-  const createTitleInputRef = useRef(null)
   const { show: showCopy, open: openCopy, close: closeCopy } = useModal()
   const { show: showImport, open: openImport, close: closeImport } = useModal()
 
@@ -53,6 +52,8 @@ const Main = () => {
   const [searchString, setSearchString] = useConfig('params.search', '')
   const [ordering, setOrdering] = useConfig('params.ordering')
   const [page, setPage] = useConfig('params.page', 1)
+
+  const titleInputRef = useRef(null)
 
   const headline = myProjects ? gettext('My projects') : gettext('All projects')
 
@@ -93,7 +94,7 @@ const Main = () => {
   const createModalProps = {
     title: gettext('Create new project'),
     show: showCreate,
-    onShown: () => createTitleInputRef.current?.focus(),
+    onShown: () => titleInputRef.current?.focus(),
     onClose: closeCreate,
     submitLabel: gettext('Create project'),
     formId: 'project-create-form'
@@ -459,7 +460,7 @@ const Main = () => {
               mode="create"
               catalogs={catalogs ?? []}
               onSave={closeCreate}
-              titleInputRef={createTitleInputRef}
+              titleInputRef={titleInputRef}
             />
           </Modal>
           <ProjectDeleteModal
