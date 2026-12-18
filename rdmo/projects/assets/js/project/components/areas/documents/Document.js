@@ -8,6 +8,7 @@ import Html from 'rdmo/core/assets/js/components/Html'
 
 import { downloadAnswers, downloadQuestions, downloadView } from '../../../actions/documentActions'
 import { navigateDashboard } from '../../../actions/navigationActions'
+import { documentLabels } from '../../../constants/documents'
 
 import DownloadDropdown from './DownloadDropdown'
 import HelpTextToggle from './HelpTextToggle'
@@ -47,6 +48,9 @@ const Document = () => {
     }
   }
 
+  // the title and help for questions and answers are set here, for views they come from the api
+  const { title, help } = documentLabels[detail] ?? current ?? {}
+
   const handleBack = () => {
     if (isNil(snapshotId)) {
       dispatch(navigateDashboard({ area: 'documents' }))
@@ -56,10 +60,10 @@ const Document = () => {
   }
 
   return current && (
-    <div className="project-view">
+    <div className="project-document">
       <div className="d-lg-flex justify-content-between align-items-center gap-3 mb-5">
         <h1 className="flex-grow-1 mb-lg-0">
-          <Html html={current.title} />
+          <Html html={title} />
         </h1>
         <button className="link" onClick={handleBack}>
           <i className="bi bi-arrow-left"></i> {gettext('Back')}
@@ -73,9 +77,9 @@ const Document = () => {
         <DownloadDropdown onExport={handleExport} />
       </div>
       {
-        current.help && (
+        help && (
           <div className="help-text mb-3">
-            <Html html={current.help} />
+            <Html html={help} />
           </div>
         )
       }

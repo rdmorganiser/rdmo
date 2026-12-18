@@ -264,9 +264,13 @@ def test_view_includes_answers(db, client):
     url = reverse(urlnames['answers'], args=[project_id])
 
     response = client.get(url)
-    content = response.data["html"]
+    data = response.json()
 
-    assert 'Answers for' in content
+    # title and help are set in the frontend, the html contains only the document itself
+    assert 'title' not in data
+    assert 'help' not in data
+    assert 'Answers for' not in data['html']
+    assert 'we have summarized the information' not in data['html']
 
 
 @pytest.mark.parametrize('export_format', export_formats)
@@ -281,7 +285,9 @@ def test_view_export_includes_answers(db, client, export_format):
     response = client.get(url)
     content = response.content.decode()
 
-    assert 'Answers for' in content
+    # the export still contains the title, the description is only shown with include_help
+    assert 'Answers to' in content
+    assert 'we have summarized the information' not in content
 
 
 @pytest.mark.parametrize('include_help', [True, False])
@@ -313,6 +319,7 @@ def test_view_export_includes_help_text(db, client, export_format, include_help)
     content = response.content.decode()
 
     assert include_help == ('class="help-text' in content)
+    assert include_help == ('we have summarized the information' in content)
 
 
 @pytest.mark.parametrize('snapshot_id', snapshots)

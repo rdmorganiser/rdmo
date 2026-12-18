@@ -6,16 +6,8 @@
 {% endif %}
 
 {% for node in answer_tree_nodes %}
-    {% if node.model %}
-        {% if node.model == "questions.catalog" %}
-            <h1>{{ node.title|safe }}<br />
-            {% if include_answers %}
-                {% blocktrans with title=project.title %}Answers for <em>{{ title }}</em>{% endblocktrans %}
-            {% else %}
-                {% blocktrans with title=project.title %}Questions for <em>{{ title }}</em>{% endblocktrans %}
-            {% endif %}
-            </h1>
-        {% elif node.model == "questions.section" %}
+    {% if node.model and node.model != "questions.catalog" %}
+        {% if node.model == "questions.section" %}
             <h2>{{ node.title|safe }}</h2>
         {% elif node.model == "questions.page" %}
             <h3>{{ node.title|safe }}</h3>
@@ -24,20 +16,18 @@
         {% elif node.model == "questions.questionset" %}
             <h5>{{ node.title|safe }}</h5>
         {% elif node.model == "questions.question" %}
-            <h6>{{ node.text|safe }}</h6>
+            <p><strong>{{ node.text|safe }}</strong></p>
         {% endif %}
 
         {% if include_help and "help" in node and node.help %}
-            <div class="help-text text-muted mb-3">
-                {{node.help|safe}}
-            </div>
+            <div class="help-text">{{ node.help|safe }}</div>
         {% endif %}
 
         {% if include_answers and node.model == "questions.question" %}
             {% if node.values|is_not_empty|length == 1 %}
-                {% include 'views/tags/value.html' with value=node.values|is_not_empty|first %}
+                <div class="answer">{% include 'views/tags/value.html' with value=node.values|is_not_empty|first %}</div>
             {% elif node.values|is_not_empty|length > 1 %}
-            <ul>
+            <ul class="answer">
                 {% include 'views/tags/value_list.html' with values=node.values|is_not_empty %}
             </ul>
             {% endif %}

@@ -4,6 +4,7 @@ import { isNil } from 'lodash'
 
 import { downloadAnswers, downloadQuestions, downloadView } from '../../actions/documentActions'
 import { navigateDashboard } from '../../actions/navigationActions'
+import { documentLabels } from '../../constants/documents'
 
 import DocumentTile from './documents/DocumentTile'
 import SnapshotsDropdown from './documents/SnapshotsDropdown'
@@ -50,16 +51,16 @@ const Documents = () => {
       <div className="row mb-4">
         <div className="col-lg-6">
           <DocumentTile
-            title={gettext('List all questions')}
-            help={gettext('Overview of all questions. Optionally with help texts.')}
+            title={documentLabels.questions.title}
+            help={documentLabels.questions.help}
             onClick={() => dispatch(navigateDashboard({ area, snapshotId, detail: 'questions' }))}
             onExport={(format) => dispatch(downloadQuestions(format, {}))}
           />
         </div>
         <div className="col-lg-6">
           <DocumentTile
-            title={gettext('List all answers')}
-            help={gettext('Overview of all questions and answers. Optionally with help texts.')}
+            title={documentLabels.answers.title}
+            help={documentLabels.answers.help}
             onClick={() => dispatch(navigateDashboard({ area, snapshotId, detail: 'answers' }))}
             onExport={(format) => dispatch(downloadAnswers(snapshotId, format, {}))}
           />
