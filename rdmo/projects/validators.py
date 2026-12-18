@@ -4,6 +4,7 @@ from math import isfinite
 from django.conf import settings
 from django.core.exceptions import MultipleObjectsReturned, ObjectDoesNotExist, ValidationError
 from django.core.validators import EmailValidator, MaxValueValidator, MinValueValidator, RegexValidator, URLValidator
+from django.db.models import Q
 from django.utils.dateparse import parse_datetime
 from django.utils.translation import gettext_lazy as _
 
@@ -23,7 +24,7 @@ from rdmo.core.constants import (
 from rdmo.core.utils import human2bytes
 from rdmo.core.validators import InstanceValidator
 from rdmo.questions.constants import WIDGET_TYPE_RANGE
-from rdmo.questions.models import QuestionSet
+from rdmo.questions.models import Question
 
 
 class ProjectParentValidator(InstanceValidator):
@@ -106,38 +107,41 @@ class ValueRangeValidator:
 
     def __call__(self, data, serializer):
         text = data.get('text')
-        view = serializer.context['view']
-        question_id = view.request.data.get('question_id')
-        if not text or question_id is None:
+        if not text:
             return
 
         attribute = data.get('attribute') or getattr(serializer.instance, 'attribute', None)
         try:
-            self.validate(text, attribute, view.project, question_id)
+            self.validate(text, attribute, serializer.context['view'].project)
         except ValidationError as e:
             raise serializers.ValidationError({
                 'text': e.messages
             }) from e
 
-    def validate(self, text, attribute, project, question_id):
+    def validate(self, text, attribute, project):
         if attribute is None or not project.catalog_id:
             return
-
-        try:
-            question = attribute.questions.filter(pk=question_id).first()
-        except (TypeError, ValueError):
+        if not attribute.questions.filter(
+            Q(widget_type=WIDGET_TYPE_RANGE) | Q(minimum__isnull=False) | Q(maximum__isnull=False)
+        ).exists():
             return
 
-        if question is None:
+        project.prefetch_catalog()
+        questions = Question.objects.filter_by_catalog(project.catalog).filter(attribute=attribute)
+        bounds = set()
+        for question in questions:
+            minimum, maximum = question.minimum, question.maximum
+            if question.widget_type == WIDGET_TYPE_RANGE:
+                minimum = 0 if minimum is None else minimum
+                maximum = 100 if maximum is None else maximum
+            bounds.add((minimum, maximum))
+
+        # A value identifies its attribute, which may be shared by questions with different settings.
+        if len(bounds) != 1:
             return
 
-        minimum, maximum = question.minimum, question.maximum
-        if question.widget_type == WIDGET_TYPE_RANGE:
-            minimum = 0 if minimum is None else minimum
-            maximum = 100 if maximum is None else maximum
+        minimum, maximum = bounds.pop()
         if minimum is None and maximum is None:
-            return
-        if not self.question_in_catalog(question, project.catalog_id):
             return
 
         try:
@@ -151,22 +155,6 @@ class ValueRangeValidator:
             MinValueValidator(minimum)(number)
         if maximum is not None:
             MaxValueValidator(maximum)(number)
-
-    def question_in_catalog(self, question, catalog_id):
-        if question.pages.filter(sections__catalogs=catalog_id).exists():
-            return True
-
-        # A question set can belong to a page through any of its parent sets.
-        questionset_ids = set(question.questionsets.values_list('pk', flat=True))
-        visited_ids = set()
-        while questionset_ids:
-            if QuestionSet.objects.filter(pk__in=questionset_ids, pages__sections__catalogs=catalog_id).exists():
-                return True
-            visited_ids.update(questionset_ids)
-            parents = QuestionSet.objects.filter(questionsets__in=questionset_ids).exclude(pk__in=visited_ids)
-            questionset_ids = set(parents.values_list('pk', flat=True))
-
-        return False
 
 
 class ValueTypeValidator:
