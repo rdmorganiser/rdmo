@@ -78,17 +78,28 @@ const RangeInput = ({ question, value, currentSet, buttons, disabled, onChange }
       />
       <input
         ref={ref}
-        type="text"
+        type="number"
         className="range-input-number form-control form-control-sm flex-shrink-0 align-self-center"
-        inputMode="decimal"
+        step="any"
         aria-labelledby={getQuestionTextId(question, currentSet)}
         aria-describedby={getQuestionHelpId(question, currentSet)}
         disabled={disabled}
         value={inputValue}
         onChange={
           (event) => {
-            setInputValue(event.target.value)
-            handleChange(value, event.target.value)
+            const text = event.target.value
+            setInputValue(text)
+            // Browsers can expose an incomplete number as empty, which would clear the saved answer.
+            if (text !== '') {
+              handleChange(value, text)
+            }
+          }
+        }
+        onBlur={
+          (event) => {
+            if (event.target.value === '') {
+              setInputValue(sliderValue)
+            }
           }
         }
       />
