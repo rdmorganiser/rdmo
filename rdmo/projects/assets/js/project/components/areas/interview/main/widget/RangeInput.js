@@ -99,6 +99,10 @@ const RangeInput = ({ question, value, currentSet, buttons, disabled, onChange }
           (event) => {
             if (event.target.value === '') {
               setInputValue(sliderValue)
+              if (value.error?.errorType === 'ValidationError' && value.error.errors?.text) {
+                handleChange.cancel()
+                onChange(value, { text: sliderValue, error: null }, false)
+              }
             }
           }
         }

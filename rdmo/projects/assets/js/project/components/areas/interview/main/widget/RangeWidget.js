@@ -34,7 +34,7 @@ const RangeWidget = ({ question, sets, values, siblings, currentSet }) => {
                   value={value}
                   currentSet={currentSet}
                   disabled={readOnly}
-                  onChange={(value, attr) => dispatch(updateValue(value, attr))}
+                  onChange={(value, attr, store) => dispatch(updateValue(value, attr, store))}
                   buttons={
                     (
                       <div className="buttons">
