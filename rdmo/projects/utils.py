@@ -124,7 +124,7 @@ def render_attachments(request, project, data):
         project.prefetch_catalog()
 
     if data['attachments_answers']:
-        nodes = compute_answers_document_nodes(project, snapshot, include_answers=True, include_help=False),
+        nodes = compute_answers_document_nodes(project, snapshot, include_answers=True, include_help=False)
         response = render_to_format(
             request, attachments_format, project.title, 'projects/project_answers_export.html', {
                 'project': project,
