@@ -1141,11 +1141,16 @@ class ProjectIssueViewSet(ProjectNestedViewSetMixin, ListModelMixin, RetrieveMod
             queryset = queryset.prefetch_related(condition_prefetch('task__conditions'))
         return queryset
 
+    def get_serializer_class(self):
+        if self.action == 'list':
+            return ProjectIssueListSerializer
+        return super().get_serializer_class()
+
     def list(self, request, *args, **kwargs):
         issues = list(self.filter_queryset(self.get_queryset()))
         issues = compute_issues_list(self.project, issues)
 
-        serializer = ProjectIssueListSerializer(issues, many=True, context=self.get_serializer_context())
+        serializer = self.get_serializer(issues, many=True)
         return Response(serializer.data)
 
     @action(
