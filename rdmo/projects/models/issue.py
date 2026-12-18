@@ -115,8 +115,11 @@ class Issue(models.Model):
         if self.project.catalog is None:
             return []
 
-        # collect all source_ids from all conditions of the task of this issue
-        source_ids = {condition.source_id for condition in self.task.conditions.all()}
+        source_ids = {
+            condition.source_id
+            for condition in self.task.conditions.all()
+            if condition.source_id is not None
+        }
         if not source_ids:
             return []
 

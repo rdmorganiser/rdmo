@@ -201,7 +201,7 @@ def test_list_preserves_question_and_page_occurrences(db, client):
     direct = (direct_question.id, [first_page.id, second_page.id, first_page.id])
     nested = (nested_question.id, [])
     assert [(question['id'], [page['id'] for page in question['pages']]) for question in item['questions']] == [
-        nested, direct, direct, direct, (null_attribute_question.id, [second_page.id]), nested, direct, direct,
+        nested, direct, direct, direct, nested, direct, direct,
     ]
     assert client.get(reverse(urlnames['detail'], args=[issue.project_id, issue.id])).json() == item
 
@@ -230,7 +230,9 @@ def test_list_resolves_conditions_without_live_values(client, issue_with_dates_a
     assert client.login(username='owner', password='owner')
     response = client.get(reverse(urlnames['list'], args=[issue.project_id]), {'status': Issue.ISSUE_STATUS_OPEN})
     assert response.status_code == 200
-    assert {item['id']: item['resolve'] for item in response.json()} == expected
+    items = {item['id']: item for item in response.json()}
+    assert {issue_id: item['resolve'] for issue_id, item in items.items()} == expected
+    assert items[other_issues[1].id]['questions'] == []
 
 
 @pytest.mark.performance
