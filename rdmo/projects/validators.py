@@ -45,6 +45,8 @@ class ValueConflictValidator:
 
     requires_context = True
 
+    existing_message = _('An existing value for this attribute/set_prefix/set_index/collection_index was found.')
+
     def __call__(self, data, serializer):
         if serializer.instance:
             # for an update, check if the value was updated in the meantime
@@ -86,8 +88,7 @@ class ValueConflictValidator:
                 pass
 
             raise serializers.ValidationError({
-                'conflict': [_('An existing value for this attribute/set_prefix/set_index/collection_index'
-                              ' was found.')]
+                'conflict': [self.existing_message]
             })
 
     def validate(self, value, updated):
@@ -269,8 +270,10 @@ class ProjectFieldsConflictValidator:
 
         errors = {}
         for field, question in serializer.context['project_fields'].items():
+            # without updated, the client expects that no value exists yet,
+            # otherwise the timestamp is checked against the existing value
             field_data = data.get(field)
-            if field_data is None or field_data.get('updated') is None:
+            if field_data is None:
                 continue
 
             value = Value.objects.filter(
@@ -281,6 +284,11 @@ class ProjectFieldsConflictValidator:
                 set_index=0,
                 collection_index=0
             ).first()
+
+            if field_data.get('updated') is None:
+                if value is not None:
+                    errors[field] = {'conflict': [ValueConflictValidator.existing_message]}
+                continue
 
             try:
                 ValueConflictValidator().validate(value, field_data['updated'])

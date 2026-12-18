@@ -306,7 +306,8 @@ def test_update(db, client, login, project_fields_settings, username, project_id
     data = {
         'fields': {
             'identifier': {
-                'text': 'updated identifier'
+                'text': 'updated identifier',
+                'updated': value.updated.isoformat()
             }
         }
     }
@@ -362,6 +363,32 @@ def test_update_create_value(db, client, login, project_fields_settings):
     assert value.set_index == 0
     assert value.collection_index == 0
     assert value.set_collection is False
+
+
+@pytest.mark.parametrize('updated', [{}, {'updated': None}])
+def test_update_conflict_created(db, client, login, project_fields_settings, updated):
+    login('owner')
+
+    # the value was created by somebody else, after the client opened the form without a value,
+    # so the client sends no (or a null) updated timestamp
+    value = Value.objects.get(project_id=project_id, attribute__uri=attribute_uri)
+
+    data = {
+        'fields': {
+            'identifier': {
+                'text': 'new identifier',
+                **updated
+            }
+        }
+    }
+    response = client.patch(reverse(urlnames['detail'], args=[project_id]), data, content_type='application/json')
+    assert response.status_code == 400
+    assert 'conflict' in response.json()['fields']['identifier']
+
+    # the value is not changed
+    value.refresh_from_db()
+    assert value.text == f'identifier-{project_id}'
+    assert Value.objects.filter(project_id=project_id, attribute__uri=attribute_uri).count() == 1
 
 
 def test_update_updated(db, client, login, project_fields_settings):
@@ -483,12 +510,14 @@ def test_update_option(db, client, login, project_fields_settings):
     optionset = OptionSet.objects.get(id=1)
     option = optionset.elements[0]
     Question.objects.get(uri=question_uri).optionsets.add(optionset)
+    value = Value.objects.get(project_id=project_id, attribute__uri=attribute_uri)
     login('owner')
 
     data = {
         'fields': {
             'identifier': {
-                'option': option.id
+                'option': option.id,
+                'updated': value.updated.isoformat()
             }
         }
     }
@@ -496,7 +525,7 @@ def test_update_option(db, client, login, project_fields_settings):
     assert response.status_code == 200
     assert response.json()['fields']['identifier']['option'] == option.id
 
-    value = Value.objects.get(project_id=project_id, attribute__uri=attribute_uri)
+    value.refresh_from_db()
     assert value.option == option
     assert value.text == ''
 
