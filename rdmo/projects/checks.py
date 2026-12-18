@@ -229,6 +229,7 @@ def check_project_fields(app_configs, **kwargs):
         )
         return errors
 
+    keys_by_uri = {}
     for key, uri in project_fields.items():
         if not isinstance(key, str) or not key.isidentifier() or '__' in key:
             errors.append(
@@ -244,7 +245,20 @@ def check_project_fields(app_configs, **kwargs):
                 Error(
                     f'PROJECT_FIELDS key "{key}" does not map to a question URI.',
                     hint='Set the value to the URI of a question, which has an attribute.',
-                    id='projects.E304',
+                    id='projects.E303',
+                )
+            )
+        else:
+            keys_by_uri.setdefault(uri, []).append(key)
+
+    for uri, keys in keys_by_uri.items():
+        if len(keys) > 1:
+            keys_str = ', '.join(f'"{key}"' for key in keys)
+            errors.append(
+                Warning(
+                    f'PROJECT_FIELDS keys {keys_str} map to the same question URI "{uri}".',
+                    hint='Use a different question for each key, otherwise the fields store the same value.',
+                    id='projects.W306',
                 )
             )
 
@@ -276,7 +290,7 @@ def check_project_fields_questions(app_configs, **kwargs):
                     f'PROJECT_FIELDS key "{key}": no question with the URI "{uri}" could be found, '
                     f'the field is not displayed.',
                     hint='Check the URI or import the question.',
-                    id='projects.W305',
+                    id='projects.W304',
                 )
             )
         elif attribute_ids[uri] is None:
@@ -285,7 +299,7 @@ def check_project_fields_questions(app_configs, **kwargs):
                     f'PROJECT_FIELDS key "{key}": the question "{uri}" has no attribute, '
                     f'the field is not displayed.',
                     hint='Add an attribute to the question.',
-                    id='projects.W306',
+                    id='projects.W305',
                 )
             )
 
