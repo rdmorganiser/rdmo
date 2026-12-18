@@ -1,6 +1,3 @@
-from datetime import date, timedelta
-from itertools import zip_longest
-
 from django.db import models
 from django.urls import reverse
 from django.utils.translation import gettext_lazy as _
@@ -8,6 +5,7 @@ from django.utils.translation import gettext_lazy as _
 from rdmo.tasks.constants import TaskTypes
 from rdmo.tasks.models import Task
 
+from ..issues import compute_dates, compute_resolve
 from ..managers import IssueManager
 from ..utils import compute_value_maps
 
@@ -53,26 +51,15 @@ class Issue(models.Model):
 
     @property
     def resolve(self):
-        return self.compute_resolve()
-
-    def compute_resolve(self, attribute_values_map=None):
-        if self.task.task_type != TaskTypes.TASK:
-            return True
-
-        # an ordinary task needs at least one matching condition to resolve
-        conditions = list(self.task.conditions.all())
-        if not conditions:
-            return False
-
-        if attribute_values_map is None:
-            source_ids = {condition.source_id for condition in conditions} - {None}
+        # skip fetching conditions for task types that always resolve.
+        conditions = list(self.task.conditions.all()) if self.task.task_type == TaskTypes.TASK else ()
+        attribute_values_map = {}
+        if conditions:
+            source_ids = {condition.source_id for condition in conditions if condition.source_id is not None}
             values = self.project.values.filter(snapshot=None, attribute_id__in=source_ids)
             attribute_values_map, _, _ = compute_value_maps(values)
 
-        return any(
-            condition.resolve(attribute_values_map.get(condition.source_id, ()))
-            for condition in conditions
-        )
+        return compute_resolve(self.task.task_type, conditions, attribute_values_map)
 
     @property
     def dates(self):
@@ -81,34 +68,12 @@ class Issue(models.Model):
         end_attribute_id = self.task.end_attribute_id
         start_values = values.filter(attribute_id=start_attribute_id) if start_attribute_id is not None else ()
         end_values = values.filter(attribute_id=end_attribute_id) if end_attribute_id is not None else ()
-        return self.compute_dates(start_values, end_values)
-
-    def compute_dates(self, start_values, end_values):
-        days_before = timedelta(self.task.days_before) if self.task.days_before else timedelta()
-        days_after = timedelta(self.task.days_after) if self.task.days_after else timedelta()
-
-        dates = []
-        for start_value, end_value in zip_longest(start_values, end_values):
-            start_date = start_value.value if start_value is not None else None
-            end_date = end_value.value if end_value is not None else None
-            has_start_date = isinstance(start_date, date)
-            has_end_date = isinstance(end_date, date)
-
-            if has_start_date and has_end_date:
-                dates.append({
-                    'start_date': start_date - days_before,
-                    'end_date': end_date + days_after,
-                })
-            elif has_start_date:
-                dates.append({
-                    'start_date': start_date - days_before + days_after,
-                })
-            elif has_end_date:
-                dates.append({
-                    'end_date': end_date - days_before + days_after,
-                })
-
-        return dates
+        return compute_dates(
+            [value.value for value in start_values],
+            [value.value for value in end_values],
+            days_before=self.task.days_before,
+            days_after=self.task.days_after,
+        )
 
     @property
     def questions(self):
