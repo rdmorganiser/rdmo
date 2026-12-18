@@ -285,15 +285,15 @@ def test_answer_tree_help(db, verbose):
     (),
     ('set',),
 ])
-def test_answer_tree_collection_name(db, verbose):
+def test_answer_tree_collection_label(db, verbose):
     project = Project.objects.get(pk=1)
     answer_tree = project.get_answer_tree(verbose=verbose)
 
-    has_set_name = any('set_title' in node for node in iter_answer_tree_nodes(answer_tree))
-    assert has_set_name == ('set' in verbose)
+    has_set_label = any('set_label' in node for node in iter_answer_tree_nodes(answer_tree))
+    assert has_set_label == ('set' in verbose)
 
 
-def test_answer_tree_collection_verbose_name(db):
+def test_answer_tree_collection_set_name(db):
     project = Project.objects.get(pk=1)
     answer_tree = project.get_answer_tree(verbose=('set',))
 
@@ -309,8 +309,8 @@ def test_answer_tree_collection_verbose_name(db):
 
         element = element_models[node['model']].objects.get(pk=node['id'])
         for set_node in node.get('sets', ()):
-            if 'set_title' in set_node:
-                assert set_node['set_verbose_name'] == element.verbose_name
+            if 'set_label' in set_node:
+                assert set_node['set_name'] == element.verbose_name
                 checked += 1
 
     assert checked > 0

@@ -159,8 +159,8 @@ class AnswerTree:
             if key in self.attribute_set_values_map:
                 if value := self.attribute_set_values_map[key]:
                     set_node.update({
-                        'set_title': value[0].value,
-                        'set_verbose_name': element.verbose_name
+                        'set_label': value[0].value,
+                        'set_name': element.verbose_name
                     })
 
         # compute the next level of nodes

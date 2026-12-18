@@ -11,8 +11,8 @@
             <h2>{{ node.title|safe }}</h2>
         {% elif node.model == "questions.page" %}
             <h3>{{ node.title|safe }}</h3>
-        {% elif node.model == "--dataset--" %}
-            <h4>{{ node.verbose_name|default:_('Set')|capfirst }}: {{ node.title }}</h4>
+        {% elif node.model == "set" %}
+            <h4>{{ node.name|default:_('Set')|capfirst }}: {{ node.label }}</h4>
         {% elif node.model == "questions.questionset" %}
             <h5>{{ node.title|safe }}</h5>
         {% elif node.model == "questions.question" %}

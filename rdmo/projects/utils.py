@@ -101,11 +101,11 @@ def flatten_answer_tree_data(node):
     if 'sets' in node:
         for child_node in node['sets']:
             # add name to data for named collections
-            if 'set_title' in child_node:
+            if 'set_label' in child_node:
                 yield {
-                    'model': '--dataset--',
-                    'title': child_node['set_title'],
-                    'verbose_name': child_node.get('set_verbose_name', '')
+                    'model': 'set',
+                    'label': child_node['set_label'],
+                    'name': child_node.get('set_name', '')
                 }
             yield from flatten_answer_tree_data(child_node)
 
