@@ -1,4 +1,4 @@
-import React, { useState } from 'react'
+import React, { useRef, useState } from 'react'
 import { useDispatch, useSelector } from 'react-redux'
 import { isEmpty } from 'lodash'
 
@@ -53,6 +53,8 @@ const Main = () => {
   const [ordering, setOrdering] = useConfig('params.ordering')
   const [page, setPage] = useConfig('params.page', 1)
 
+  const titleInputRef = useRef(null)
+
   const headline = myProjects ? gettext('My projects') : gettext('All projects')
 
   useHtmlTitle(headline)
@@ -92,6 +94,7 @@ const Main = () => {
   const createModalProps = {
     title: gettext('Create new project'),
     show: showCreate,
+    onShown: () => titleInputRef.current?.focus(),
     onClose: closeCreate,
     submitLabel: gettext('Create project'),
     formId: 'project-create-form'
@@ -457,6 +460,7 @@ const Main = () => {
               mode="create"
               catalogs={catalogs ?? []}
               onSave={closeCreate}
+              titleInputRef={titleInputRef}
             />
           </Modal>
           <ProjectDeleteModal

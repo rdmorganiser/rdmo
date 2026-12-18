@@ -14,6 +14,17 @@ const encodeParams = params => {
   }).join('&')
 }
 
+// decode a url query string to an object, repeated keys are decoded as arrays (the reverse of encodeParams),
+// e.g. ?search=a%20b&id=1&id=2 becomes { search: 'a b', id: ['1', '2'] }
+const decodeParams = search => {
+  const searchParams = new URLSearchParams(search)
+
+  return Object.fromEntries([...new Set(searchParams.keys())].map(key => {
+    const values = searchParams.getAll(key)
+    return [key, values.length > 1 ? values : values[0]]
+  }))
+}
+
 // get the file name from a Content-Disposition header, as created by django.utils.http.content_disposition_header:
 // non-ascii names are percent-encoded in filename*=utf-8''..., other names are quoted (with escaped quotes)
 const getFilename = (contentDisposition) => {
@@ -40,4 +51,4 @@ const handleRedirect = (redirectUrl) => {
   return false
 }
 
-export { encodeParams, getFilename, handleRedirect }
+export { decodeParams, encodeParams, getFilename, handleRedirect }

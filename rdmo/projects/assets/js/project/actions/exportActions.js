@@ -21,13 +21,13 @@ export function fetchExports() {
   }
 }
 
-export function fetchExport(key, snapshotId = null) {
+export function fetchExport(key, snapshotId = null, params = {}) {
   return function (dispatch, getState) {
     dispatch(addToPending('fetchExport'))
     dispatch(errorActions.clearError('export'))
     dispatch(actions.fetchExportInit())
 
-    return ProjectApi.fetchProjectExport(projectId, key, snapshotId)
+    return ProjectApi.fetchProjectExport(projectId, key, snapshotId, params)
       .then(response => {
         if (!isCurrentExport(getState().location, key, snapshotId)) {
           return

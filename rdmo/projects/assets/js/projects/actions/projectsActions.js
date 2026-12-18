@@ -54,7 +54,7 @@ export function fetchProjectsError(error) {
   }
 }
 
-export function createProject(data) {
+export function createProject(data, importParent = false) {
   return function (dispatch) {
     dispatch(addToPending('createProject'))
     dispatch(actions.createProjectInit())
@@ -64,7 +64,8 @@ export function createProject(data) {
         dispatch(removeFromPending('createProject'))
         dispatch(actions.createProjectSuccess(project))
 
-        window.location.href = `${baseUrl}/projects/${project.id}/`
+        const path = (importParent && project.parent) ? `transfer/imports/parent/?ancestor=${project.parent}` : ''
+        window.location.href = `${baseUrl}/projects/${project.id}/${path}`
       })
       .catch(error => {
         dispatch(removeFromPending('createProject'))

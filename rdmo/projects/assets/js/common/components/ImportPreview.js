@@ -35,7 +35,7 @@ const ImportPreview = ({ project, onSubmit }) => {
     }
 
     // the form data contains the ids of all checked fields as "fields", and the submitter adds
-    // the name of the clicked button, i.e. cancel, so that the plugin can clean up
+    // the name of the clicked button, i.e. import or cancel, so that the plugin knows what to do
     onSubmit(new FormData(event.target, event.nativeEvent.submitter))
   }
 
@@ -68,7 +68,7 @@ const ImportPreview = ({ project, onSubmit }) => {
             <button type="submit" name="cancel" className="btn btn-sm btn-light">
               {gettext('Cancel')}
             </button>
-            <button type="submit" className="btn btn-sm btn-primary">
+            <button type="submit" name="import" className="btn btn-sm btn-primary">
               {gettext('Import')}
             </button>
           </div>

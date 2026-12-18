@@ -26,20 +26,24 @@ const ProjectForm = ({
   currentProject = null,
   mode = 'edit',
   onSave,
-  submitMode = 'auto'
+  submitMode = 'auto',
+  titleInputRef
 }) => {
   const dispatch = useDispatch()
   const [backendErrors, setBackendErrors] = useState({})
   const errors = useFieldErrors(backendErrors)
   const selectCatalog = useSelector((state) => state.settings?.project_select_catalog)
   const storeData = useSelector((state) => state.project)
+  const parentImport = useSelector((state) => 'parent' in (state.import?.importList ?? {}))
 
   const project = mode === 'create' ? {} : currentProject ?? storeData?.project
   const catalogs = catalogsProp ?? storeData?.catalogs
 
   if (!project) return null
 
-  const [formData, setFormData] = useState(project || {})
+  const [formData, setFormData] = useState(() => (
+    mode === 'create' ? { catalog: catalogs?.find(catalog => catalog.available)?.id } : project
+  ))
 
   const [enableParent, setEnableParent] = useState(!!project.parent)
   const [parentOptions, setParentOptions] = useState(() => {
@@ -118,7 +122,8 @@ const ProjectForm = ({
     setBackendErrors({})
 
     if (mode === 'create') {
-      return dispatch(createProject(currentFormData))
+      const { importParent, ...data } = currentFormData
+      return dispatch(createProject(data, importParent))
     }
 
     if (mode === 'copy') {
@@ -152,6 +157,9 @@ const ProjectForm = ({
 
   const handleChange = (key, value) => {
     const updatedFormData = { ...formData, [key]: value }
+    if (mode === 'create' && key === 'parent' && isNil(value)) {
+      updatedFormData.importParent = false
+    }
     setFormData(updatedFormData)
 
     if (submitMode !== 'auto') return
@@ -208,6 +216,7 @@ const ProjectForm = ({
     <form id={formId} onSubmit={submitMode === 'submit' ? handleSubmit : undefined}>
       <Input
         className="mb-3"
+        inputRef={titleInputRef}
         label={gettext('Title')}
         help={<Template template="project_view_title_help" />}
         value={formData.title || ''}
@@ -365,23 +374,26 @@ const ProjectForm = ({
             </div>
           )
         }
-        {/* TODO feature inherit parent defaults / mode create */}
-        {/* <div className="form-check mt-2">
-          <input
-            type="checkbox"
-            className="form-check-input"
-            id="inheritDefaults"
-            checked={!!formData.inheritDefaults}
-            onChange={(e) => handleChange('inheritDefaults', e.target.checked)}
-            disabled={!enableParent}
-          />
-          <label
-            className={`form-check-label ${!enableParent ? 'text-muted' : ''}`}
-            htmlFor="inheritDefaults"
-          >
-            Default-Werte aus übergeordnetem Projekt übernehmen
-          </label>
-        </div> */}
+        {
+          mode === 'create' && parentImport && (
+            <div className="form-check mt-2">
+              <input
+                type="checkbox"
+                className="form-check-input"
+                id={`${formId}-importParent`}
+                checked={!!formData.importParent}
+                onChange={(e) => handleChange('importParent', e.target.checked)}
+                disabled={disabled || isNil(formData.parent)}
+              />
+              <label
+                className={`form-check-label ${isNil(formData.parent) ? 'text-muted' : ''}`}
+                htmlFor={`${formId}-importParent`}
+              >
+                {gettext('Import answers from parent project')}
+              </label>
+            </div>
+          )
+        }
       </div>
     </form >
   )
@@ -395,6 +407,7 @@ ProjectForm.propTypes = {
   mode: PropTypes.oneOf(['edit', 'copy', 'create']),
   onSave: PropTypes.func,
   submitMode: PropTypes.oneOf(['auto', 'submit']),
+  titleInputRef: PropTypes.object,
 }
 
 export default ProjectForm
