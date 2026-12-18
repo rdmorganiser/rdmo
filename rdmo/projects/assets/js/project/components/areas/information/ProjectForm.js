@@ -34,6 +34,7 @@ const ProjectForm = ({
   const errors = useFieldErrors(backendErrors)
   const selectCatalog = useSelector((state) => state.settings?.project_select_catalog)
   const storeData = useSelector((state) => state.project)
+  const parentImport = useSelector((state) => 'parent' in (state.import?.importList ?? {}))
 
   const project = mode === 'create' ? {} : currentProject ?? storeData?.project
   const catalogs = catalogsProp ?? storeData?.catalogs
@@ -374,7 +375,7 @@ const ProjectForm = ({
           )
         }
         {
-          mode === 'create' && (
+          mode === 'create' && parentImport && (
             <div className="form-check mt-2">
               <input
                 type="checkbox"
