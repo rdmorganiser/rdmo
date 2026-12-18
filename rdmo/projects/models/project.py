@@ -123,6 +123,10 @@ class Project(MPTTModel, Model):
         if self.catalog is not None:
             return self.catalog.help
 
+    @property
+    def active_tasks(self):
+        return Task.objects.filter(issues__project=self, issues__available=True).distinct()
+
     @cached_property
     def member(self) -> list:
         return self.get_prefetched_members()

@@ -309,7 +309,8 @@ def test_send_email_snapshot_file(db, client, settings, files):
 @pytest.mark.parametrize('data,error_field', [
     ({}, 'recipients'),
     ({'attachments_answers': ['project_answers']}, 'attachments_format'),
-    ({'attachments_views': [2], 'attachments_format': 'html'}, 'attachments_views'),
+    # View 4 belongs to another site. View 2 is now assigned automatically.
+    ({'attachments_views': [4], 'attachments_format': 'html'}, 'attachments_views'),
     ({'attachments_files': [338], 'attachments_snapshot': 'current'}, 'attachments_files')
 ])
 def test_send_email_error(db, client, settings, data, error_field):

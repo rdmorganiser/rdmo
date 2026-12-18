@@ -66,7 +66,7 @@ class SnapshotSerializer(serializers.ModelSerializer):
         return serializer.data
 
     def get_tasks(self, obj):
-        return [task.uri for task in obj.project.tasks.all()]
+        return list(obj.project.active_tasks.values_list('uri', flat=True))
 
     def get_views(self, obj):
         return [view.uri for view in obj.project.views.all()]
@@ -121,7 +121,7 @@ class ProjectSerializer(serializers.ModelSerializer):
         return serializer.data
 
     def get_tasks(self, obj):
-        return [task.uri for task in obj.tasks.all()]
+        return list(obj.active_tasks.values_list('uri', flat=True))
 
     def get_views(self, obj):
         return [view.uri for view in obj.views.all()]

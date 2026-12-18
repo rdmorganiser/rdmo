@@ -36,7 +36,6 @@ from rdmo.core.views import ChoicesViewSet
 from rdmo.options.models import OptionSet
 from rdmo.questions.models import Catalog, Page, Question, QuestionSet
 from rdmo.questions.prefetch import get_page_prefetch_lookups
-from rdmo.tasks.models import Task
 from rdmo.views.models import View
 from rdmo.views.utils import ProjectWrapper
 
@@ -119,7 +118,6 @@ from .serializers.v1 import (
 from .serializers.v1.overview import CatalogSerializer, ProjectOverviewSerializer
 from .serializers.v1.page import PageSerializer
 from .signals import value_created, value_deleted, value_updated
-from .sync import filter_tasks_or_views_for_project
 from .utils import (
     check_conditions,
     check_options,
@@ -952,18 +950,6 @@ class ProjectViewSet(ModelViewSet):
         membership = Membership(project=project, user=self.request.user, role='owner')
         membership.save()
 
-        # add all tasks to project
-        if self.request.data.get('tasks') is None:
-            if not settings.PROJECT_TASKS_SYNC:
-                for task in filter_tasks_or_views_for_project(Task, project):
-                    project.tasks.add(task)
-
-        if self.request.data.get('views') is None:
-            # add all views to project
-            if not settings.PROJECT_VIEWS_SYNC:
-                for view in filter_tasks_or_views_for_project(View, project):
-                    project.views.add(view)
-
 
 class ProjectNestedViewSetMixin(NestedViewSetMixin):
 
@@ -1130,7 +1116,7 @@ class ProjectIssueViewSet(ProjectNestedViewSetMixin, ListModelMixin, RetrieveMod
     )
 
     def get_queryset(self):
-        return Issue.objects.filter(project=self.project).prefetch_related('resources').select_related('task')
+        return Issue.objects.active().filter(project=self.project).prefetch_related('resources').select_related('task')
 
     @action(
         detail=True,
@@ -1575,7 +1561,10 @@ class IssueViewSet(ReadOnlyModelViewSet):
     )
 
     def get_queryset(self):
-        return Issue.objects.filter_user(self.request.user).prefetch_related('resources').select_related('task')
+        return (
+            Issue.objects.filter_user(self.request.user).active()
+            .prefetch_related('resources').select_related('task')
+        )
 
 
 class SnapshotViewSet(ReadOnlyModelViewSet):

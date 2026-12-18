@@ -429,11 +429,7 @@ def test_create_parent(db, client, username, password, project_id):
 
 
 @pytest.mark.parametrize('username,password', users)
-@pytest.mark.parametrize('project_id', projects)
-@pytest.mark.parametrize('sync', [True, False])
-def test_create_tasks(db, client, settings, username, password, project_id, sync):
-    settings.PROJECT_TASKS_SYNC = sync
-
+def test_create_tasks(db, client, username, password):
     client.login(username=username, password=password)
 
     task = Task.objects.get(id=task_id)
@@ -458,17 +454,13 @@ def test_create_tasks(db, client, settings, username, password, project_id, sync
         else:
             available_tasks = Task.objects.filter(sites=site_id).exclude(id=task_id)
 
-        assert {t.id for t in available_tasks} == {t.id for t in project.tasks.all()}
+        assert {t.id for t in available_tasks} == {t.id for t in project.active_tasks}
     else:
         assert response.status_code == 401
 
 
 @pytest.mark.parametrize('username,password', users)
-@pytest.mark.parametrize('project_id', projects)
-@pytest.mark.parametrize('sync', [True, False])
-def test_create_views(db, client, settings, username, password, project_id, sync):
-    settings.PROJECT_VIEWS_SYNC = sync
-
+def test_create_views(db, client, username, password):
     client.login(username=username, password=password)
 
     view = View.objects.get(id=view_id)
@@ -528,11 +520,10 @@ def test_copy(db, files, client, username, password, project_id):
             if key in ['title', 'description', 'catalog']:
                 assert value == data[key]
 
-            # TODO: add checks once rdmo.project.handlers is rebased
-            # elif key == 'tasks':
-            #     assert value == list(project.tasks.values_list('id', flat=True))
-            # elif key == 'views':
-            #     assert value == list(project.views.values_list('id', flat=True))
+        project_copy = Project.objects.get(pk=response.json()['id'])
+        assert set(project_copy.active_tasks) == set(Task.objects.filter(sites=site_id))
+        assert set(project_copy.views.all()) == set(View.objects.filter(sites=site_id))
+        assert set(response.json()['views']) == set(project_copy.views.values_list('pk', flat=True))
 
         assert Project.objects.count() == project_count + 1
         assert Snapshot.objects.count() == snapshot_count + project_snapshots_count
@@ -775,18 +766,21 @@ def test_update_parent(db, client, username, password, project_id):
         assert Project.objects.get(pk=project_id).parent == project.parent
 
 
-def test_update_project_views_not_allowed(db, client, settings):
-    settings.PROJECT_VIEWS_SYNC = True
-
+@pytest.mark.parametrize('method', ['post', 'put', 'patch'])
+@pytest.mark.parametrize('fields', [('tasks',), ('views',), ('tasks', 'views')])
+@pytest.mark.parametrize('value', [[1], [], None])
+def test_project_assignments_not_allowed(db, client, method, fields, value):
     client.login(username='owner', password='owner')
-    url = reverse(urlnames['detail'], args=[project_id])
-    data = {
-        'views': [1]
-    }
-    response = client.put(url, data, content_type='application/json')
+    project = Project.objects.get(pk=project_id)
+    count = Project.objects.count()
+    url = reverse(urlnames['list']) if method == 'post' else reverse(urlnames['detail'], args=[project_id])
+    data = {'title': 'Changed title', 'catalog': catalog_id, **dict.fromkeys(fields, value)}
+    response = getattr(client, method)(url, data, content_type='application/json')
 
     assert response.status_code == 400
-    assert 'Editing views is disabled' in ' '.join(response.json()['views'])
+    assert response.json() == {field: [f'Editing {field} is disabled.'] for field in fields}
+    assert Project.objects.count() == count
+    assert Project.objects.get(pk=project_id).title == project.title
 
 
 @pytest.mark.parametrize('username,password', users)

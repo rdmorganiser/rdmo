@@ -92,6 +92,9 @@ class MembershipQuerySet(models.QuerySet):
 
 class IssueQuerySet(models.QuerySet):
 
+    def active(self):
+        return self.filter(available=True, task__isnull=False)
+
     def filter_current_site(self):
         return self.filter(project__site=settings.SITE_ID)
 

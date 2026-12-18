@@ -117,18 +117,20 @@ const ProjectForm = ({
   const saveProject = (currentFormData) => {
     setBackendErrors({})
 
-    if (mode === 'create') {
-      return dispatch(createProject(currentFormData))
-    }
-
     if (mode === 'copy') {
       return dispatch(copyProject(currentProject.id, currentFormData))
     }
 
-    const currentProjectParent = project.parent ?? null
-    const currentFormDataParent = currentFormData.parent ?? null
-
     const payload = { ...currentFormData }
+    delete payload.tasks
+    delete payload.views
+
+    if (mode === 'create') {
+      return dispatch(createProject(payload))
+    }
+
+    const currentProjectParent = project.parent ?? null
+    const currentFormDataParent = payload.parent ?? null
 
     if (currentProjectParent === currentFormDataParent) {
       delete payload.parent
