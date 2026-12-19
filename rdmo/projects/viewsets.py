@@ -27,6 +27,7 @@ from django_filters.rest_framework import DjangoFilterBackend
 from rest_framework_extensions.mixins import NestedViewSetMixin
 
 from rdmo.conditions.models import Condition
+from rdmo.conditions.prefetch import condition_prefetch
 from rdmo.core.constants import VALUE_TYPE_FILE
 from rdmo.core.exceptions import SendMailException
 from rdmo.core.mail import send_mail
@@ -55,6 +56,7 @@ from .filters import (
 )
 from .imports.copy import copy_project
 from .imports.utils import get_imports, handle_import, handle_upload
+from .issues import compute_issues_list
 from .models import Continuation, Integration, Invite, Issue, Membership, Project, Snapshot, Value, Visibility
 from .permissions import (
     HasProjectCreateImportsModelPermission,
@@ -96,6 +98,7 @@ from .serializers.v1 import (
     ProjectInviteCreateSerializer,
     ProjectInviteSerializer,
     ProjectInviteUpdateSerializer,
+    ProjectIssueListSerializer,
     ProjectIssueSendEmailSerializer,
     ProjectIssueSendIntegrationSerializer,
     ProjectIssueSerializer,
@@ -1181,7 +1184,10 @@ class ProjectIntegrationViewSet(ProjectNestedViewSetMixin, ModelViewSet):
     )
 
     def get_queryset(self):
-        return Integration.objects.filter(project=self.project)
+        queryset = Integration.objects.filter(project=self.project)
+        if self.action == 'list':
+            queryset = queryset.prefetch_related('options')
+        return queryset
 
 
 class ProjectInviteViewSet(ProjectNestedViewSetMixin, ProjectUserViewSetMixin, ModelViewSet):
@@ -1233,7 +1239,22 @@ class ProjectIssueViewSet(ProjectNestedViewSetMixin, ListModelMixin, RetrieveMod
     )
 
     def get_queryset(self):
-        return Issue.objects.filter(project=self.project).prefetch_related('resources').select_related('task')
+        queryset = self.project.issues.select_related('task').prefetch_related('resources')
+        if self.action == 'list':
+            queryset = queryset.prefetch_related(condition_prefetch('task__conditions'))
+        return queryset
+
+    def get_serializer_class(self):
+        if self.action == 'list':
+            return ProjectIssueListSerializer
+        return super().get_serializer_class()
+
+    def list(self, request, *args, **kwargs):
+        issues = list(self.filter_queryset(self.get_queryset()))
+        issues = compute_issues_list(self.project, issues)
+
+        serializer = self.get_serializer(issues, many=True)
+        return Response(serializer.data)
 
     @action(
         detail=True,

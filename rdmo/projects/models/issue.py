@@ -1,6 +1,3 @@
-from datetime import date, timedelta
-from itertools import zip_longest
-
 from django.db import models
 from django.urls import reverse
 from django.utils.translation import gettext_lazy as _
@@ -8,7 +5,9 @@ from django.utils.translation import gettext_lazy as _
 from rdmo.tasks.constants import TaskTypes
 from rdmo.tasks.models import Task
 
+from ..issues import compute_dates, compute_resolve
 from ..managers import IssueManager
+from ..utils import compute_value_maps
 
 
 class Issue(models.Model):
@@ -52,73 +51,48 @@ class Issue(models.Model):
 
     @property
     def resolve(self):
-        if self.task.task_type == TaskTypes.TASK:
-            values = self.project.values.filter(snapshot=None)
-            return any(condition.resolve(values) for condition in self.task.conditions.all())
-        return True
+        # skip fetching conditions for task types that always resolve.
+        conditions = list(self.task.conditions.all()) if self.task.task_type == TaskTypes.TASK else ()
+        attribute_values_map = {}
+        if conditions:
+            source_ids = {condition.source_id for condition in conditions if condition.source_id is not None}
+            values = self.project.values.filter(snapshot=None, attribute_id__in=source_ids)
+            attribute_values_map, _, _ = compute_value_maps(values)
+
+        return compute_resolve(self.task.task_type, conditions, attribute_values_map)
 
     @property
     def dates(self):
         values = self.project.values.filter(snapshot=None)
-
-        if self.task.start_attribute:
-            start_values = values.filter(attribute=self.task.start_attribute)
-        else:
-            start_values = []
-
-        if self.task.end_attribute:
-            end_values = values.filter(attribute=self.task.end_attribute)
-        else:
-            end_values = []
-
-        days_before = timedelta(self.task.days_before) if self.task.days_before else timedelta()
-        days_after = timedelta(self.task.days_after) if self.task.days_after else timedelta()
-
-        dates = []
-        for start_value, end_value in zip_longest(start_values, end_values):
-
-            if start_value and start_value.value and isinstance(start_value.value, date):
-                start_date = start_value.value
-            else:
-                start_date = None
-
-            if end_value and end_value.value and isinstance(end_value.value, date):
-                end_date = end_value.value
-            else:
-                end_date = None
-
-            if start_date and end_date:
-                dates.append({
-                    "start_date": start_date - days_before,
-                    "end_date": end_date + days_after,
-                })
-            elif start_date:
-                dates.append({
-                    "start_date": start_date - days_before + days_after,
-                })
-            elif end_date:
-                dates.append({
-                    "end_date": end_date - days_before + days_after,
-                })
-
-        return dates
+        start_attribute_id = self.task.start_attribute_id
+        end_attribute_id = self.task.end_attribute_id
+        start_values = values.filter(attribute_id=start_attribute_id) if start_attribute_id is not None else ()
+        end_values = values.filter(attribute_id=end_attribute_id) if end_attribute_id is not None else ()
+        return compute_dates(
+            [value.value for value in start_values],
+            [value.value for value in end_values],
+            days_before=self.task.days_before,
+            days_after=self.task.days_after,
+        )
 
     @property
     def questions(self):
         if self.project.catalog is None:
             return []
 
-        # collect all source_ids from all conditions of the task of this issue
         source_ids = {
             condition.source_id
             for condition in self.task.conditions.all()
+            if condition.source_id is not None
         }
+        if not source_ids:
+            return []
 
         # prefetch the catalog and filter all questions for the source_ids and all pages for those questions
         self.project.catalog.prefetch_elements()
-        questions = list(filter(lambda q: q.attribute_id in source_ids, self.project.catalog.questions))
+        questions = [question for question in self.project.catalog.questions if question.attribute_id in source_ids]
         for question in questions:
-            question.page_list = list(filter(lambda p: question in p.elements, self.project.catalog.pages))
+            question.page_list = [page for page in self.project.catalog.pages if question in page.elements]
 
         return questions
 
