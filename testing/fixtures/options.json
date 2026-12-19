@@ -65,8 +65,8 @@
     "model": "options.optionset",
     "pk": 5,
     "fields": {
-      "uri": "https://foo.com/terms/options/foo-optionset",
-      "uri_prefix": "https://foo.com/terms",
+      "uri": "https://foo.example.com/terms/options/foo-optionset",
+      "uri_prefix": "https://foo.example.com/terms",
       "uri_path": "foo-optionset",
       "comment": "",
       "locked": false,
@@ -82,8 +82,8 @@
     "model": "options.optionset",
     "pk": 6,
     "fields": {
-      "uri": "https://bar.com/terms/options/bar-optionset",
-      "uri_prefix": "https://bar.com/terms",
+      "uri": "https://bar.example.com/terms/options/bar-optionset",
+      "uri_prefix": "https://bar.example.com/terms",
       "uri_path": "bar-optionset",
       "comment": "",
       "locked": false,
@@ -226,6 +226,11 @@
       "text_lang3": "",
       "text_lang4": "",
       "text_lang5": "",
+      "help_lang1": "This is the first option.",
+      "help_lang2": "Dies ist die erste Option.",
+      "help_lang3": "",
+      "help_lang4": "",
+      "help_lang5": "",
       "additional_input": "",
       "editors": []
     }
@@ -244,6 +249,11 @@
       "text_lang3": "",
       "text_lang4": "",
       "text_lang5": "",
+      "help_lang1": "This is the second option.",
+      "help_lang2": "Dies ist die zweite Option.",
+      "help_lang3": "",
+      "help_lang4": "",
+      "help_lang5": "",
       "additional_input": "",
       "editors": []
     }
@@ -262,6 +272,11 @@
       "text_lang3": "",
       "text_lang4": "",
       "text_lang5": "",
+      "help_lang1": "This is the third option.",
+      "help_lang2": "Dies ist die dritte Option.",
+      "help_lang3": "",
+      "help_lang4": "",
+      "help_lang5": "",
       "additional_input": "",
       "editors": []
     }
@@ -280,6 +295,11 @@
       "text_lang3": "",
       "text_lang4": "",
       "text_lang5": "",
+      "help_lang1": "This is the first option.",
+      "help_lang2": "Dies ist die erste Option.",
+      "help_lang3": "",
+      "help_lang4": "",
+      "help_lang5": "",
       "additional_input": "",
       "editors": []
     }
@@ -298,6 +318,11 @@
       "text_lang3": "",
       "text_lang4": "",
       "text_lang5": "",
+      "help_lang1": "This is the second option.",
+      "help_lang2": "Dies ist die zweite Option.",
+      "help_lang3": "",
+      "help_lang4": "",
+      "help_lang5": "",
       "additional_input": "",
       "editors": []
     }
@@ -316,6 +341,11 @@
       "text_lang3": "",
       "text_lang4": "",
       "text_lang5": "",
+      "help_lang1": "This is the third option.",
+      "help_lang2": "Dies ist die dritte Option.",
+      "help_lang3": "",
+      "help_lang4": "",
+      "help_lang5": "",
       "additional_input": "",
       "editors": []
     }
@@ -334,6 +364,11 @@
       "text_lang3": "",
       "text_lang4": "",
       "text_lang5": "",
+      "help_lang1": "This option has an additional text input.",
+      "help_lang2": "Diese Option hat eine zusätzliche Texteingabe.",
+      "help_lang3": "",
+      "help_lang4": "",
+      "help_lang5": "",
       "additional_input": "text",
       "editors": []
     }
@@ -352,6 +387,11 @@
       "text_lang3": "",
       "text_lang4": "",
       "text_lang5": "",
+      "help_lang1": "This option has an additional textarea input.",
+      "help_lang2": "Diese Option hat ein zusätzliches Textfeld.",
+      "help_lang3": "",
+      "help_lang4": "",
+      "help_lang5": "",
       "additional_input": "textarea",
       "editors": []
     }
@@ -378,8 +418,8 @@
     "model": "options.option",
     "pk": 10,
     "fields": {
-      "uri": "https://foo.com/terms/options/foo-option-1",
-      "uri_prefix": "https://foo.com/terms",
+      "uri": "https://foo.example.com/terms/options/foo-option-1",
+      "uri_prefix": "https://foo.example.com/terms",
       "uri_path": "foo-option-1",
       "comment": "",
       "locked": false,
@@ -398,8 +438,8 @@
     "model": "options.option",
     "pk": 11,
     "fields": {
-      "uri": "https://foo.com/terms/options/foo-option-2",
-      "uri_prefix": "https://foo.com/terms",
+      "uri": "https://foo.example.com/terms/options/foo-option-2",
+      "uri_prefix": "https://foo.example.com/terms",
       "uri_path": "foo-option-2",
       "comment": "",
       "locked": false,
@@ -418,8 +458,8 @@
     "model": "options.option",
     "pk": 12,
     "fields": {
-      "uri": "https://bar.com/terms/options/bar-option-1",
-      "uri_prefix": "https://bar.com/terms",
+      "uri": "https://bar.example.com/terms/options/bar-option-1",
+      "uri_prefix": "https://bar.example.com/terms",
       "uri_path": "bar-option-1",
       "comment": "",
       "locked": false,
@@ -438,8 +478,8 @@
     "model": "options.option",
     "pk": 13,
     "fields": {
-      "uri": "https://bar.com/terms/options/bar-option-2",
-      "uri_prefix": "https://bar.com/terms",
+      "uri": "https://bar.example.com/terms/options/bar-option-2",
+      "uri_prefix": "https://bar.example.com/terms",
       "uri_path": "bar-option-2",
       "comment": "",
       "locked": false,

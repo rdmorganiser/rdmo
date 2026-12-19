@@ -1,0 +1,28 @@
+<?xml version="1.0" ?>
+<project xmlns:dc="http://purl.org/dc/elements/1.1/">
+	<title>Test</title>
+	<description>This is a test!</description>
+	<catalog dc:uri="http://example.com/terms/questions/catalog"/>
+	<tasks>
+		<task dc:uri="http://example.com/terms/tasks/text_equal_test"/>
+	</tasks>
+	<views>
+		<view dc:uri="http://example.com/terms/views/view_a"/>
+	</views>
+	<values>
+		<value>
+			<attribute dc:uri="http://example.com/terms/domain/individual/collection/file"/>
+			<set_index>0</set_index>
+			<collection_index>1</collection_index>
+			<text/>
+			<option/>
+			<file name="test.txt">TG9yZW0gaXBzdW0gZG9sb3Igc2l0IGFtZXQsIGNvbnNldGV0dXIgc2FkaXBzY2luZyBlbGl0ciwgc2VkIGRpYW0gbm9udW15IGVpcm1vZCB0ZW1wb3IgaW52aWR1bnQgdXQgbGFib3JlIGV0IGRvbG9yZSBtYWduYSBhbGlxdXlhbSBlcmF0LCBzZWQgZGlhbSB2b2x1cHR1YS4gQXQgdmVybyBlb3MgZXQgYWNjdXNhbSBldCBqdXN0byBkdW8gZG9sb3JlcyBldCBlYSByZWJ1bS4gU3RldCBjbGl0YSBrYXNkIGd1YmVyZ3Jlbiwgbm8gc2VhIHRha2ltYXRhIHNhbmN0dXMgZXN0LiBMb3JlbSBpcHN1bSBkb2xvciBzaXQgYW1ldC4KTG9yZW0gaXBzdW0gZG9sb3Igc2l0IGFtZXQsIGNvbnNldGV0dXIgc2FkaXBzY2luZyBlbGl0ciwgc2VkIGRpYW0gbm9udW15IGVpcm1vZCB0ZW1wb3IgaW52aWR1bnQgdXQgbGFib3JlIGV0IGRvbG9yZSBtYWduYSBhbGlxdXlhbSBlcmF0LCBzZWQgZGlhbSB2b2x1cHR1YS4gQXQgdmVybyBlb3MgZXQgYWNjdXNhbSBldCBqdXN0byBkdW8gZG9sb3JlcyBldCBlYSByZWJ1bS4gU3RldCBjbGl0YSBrYXNkIGd1YmVyZ3Jlbiwgbm8gc2VhIHRha2ltYXRhIHNhbmN0dXMgZXN0LiBMb3JlbSBpcHN1bSBkb2xvciBzaXQgYW1ldC4KTG9yZW0gaXBzdW0gZG9sb3Igc2l0IGFtZXQsIGNvbnNldGV0dXIgc2FkaXBzY2luZyBlbGl0ciwgc2VkIGRpYW0gbm9udW15IGVpcm1vZCB0ZW1wb3IgaW52aWR1bnQgdXQgbGFib3JlIGV0IGRvbG9yZSBtYWduYSBhbGlxdXlhbSBlcmF0LCBzZWQgZGlhbSB2b2x1cHR1YS4gQXQgdmVybyBlb3MgZXQgYWNjdXNhbSBldCBqdXN0byBkdW8gZG9sb3JlcyBldCBlYSByZWJ1bS4gU3RldCBjbGl0YSBrYXNkIGd1YmVyZ3Jlbiwgbm8gc2VhIHRha2ltYXRhIHNhbmN0dXMgZXN0LiBMb3JlbSBpcHN1bSBkb2xvciBzaXQgYW1ldC4K</file>
+			<value_type>file</value_type>
+			<unit/>
+			<external_id/>
+			<created>2020-11-12T14:22:54.747000+01:00</created>
+			<updated>2020-11-17T15:47:25.398000+01:00</updated>
+		</value>
+	</values>
+	<created>2017-01-30T08:55:13.007000+01:00</created>
+</project>

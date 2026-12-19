@@ -17,20 +17,20 @@ users = (
 
 view_progress_permission_map = {
     'owner': [1, 2, 3, 4, 5, 10, 12],
-    'manager': [1, 3, 5, 7, 12],
-    'author': [1, 3, 5, 8, 12],
-    'guest': [1, 3, 5, 9, 12],
+    'manager': [1, 3, 5, 12],
+    'author': [1, 3, 5, 12],
+    'guest': [1, 3, 5, 12],
     'user': [12],
-    'api': [1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12],
-    'site': [1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12]
+    'api': [1, 2, 3, 4, 5, 10, 11, 12],
+    'site': [1, 2, 3, 4, 5, 10, 11, 12]
 }
 
 change_progress_permission_map = {
     'owner': [1, 2, 3, 4, 5, 10, 12],
-    'manager': [1, 3, 5, 7],
-    'author': [1, 3, 5, 7],
-    'api': [1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12],
-    'site': [1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12]
+    'manager': [1, 3, 5],
+    'author': [1, 3, 5],
+    'api': [1, 2, 3, 4, 5, 10, 11, 12],
+    'site': [1, 2, 3, 4, 5, 10, 11, 12]
 }
 
 urlnames = {
@@ -60,6 +60,34 @@ def test_progress_get(db, client, username, password, project_id):
             assert response.status_code == 404
         else:
             assert response.status_code == 401
+
+
+def test_progress_get_without_catalog(db, client):
+    project = Project.objects.get(pk=1)
+    project.catalog.delete()
+    project.refresh_from_db()
+
+    Project.objects.filter(pk=project.pk).update(progress_count=37, progress_total=50)
+    client.login(username='owner', password='owner')
+    response = client.get(reverse(urlnames['progress'], args=[project.pk]))
+    assert response.status_code == 200
+    assert response.json() == {}
+
+
+@pytest.mark.parametrize('username,password', [('user', 'user'), ('anonymous', None)])
+def test_progress_get_without_catalog_forbidden(db, client, username, password):
+    project = Project.objects.get(pk=1)
+    project.catalog.delete()
+    project.refresh_from_db()
+
+    client.login(username=username, password=password)
+    url = reverse(urlnames['progress'], args=[project.pk])
+    response = client.get(url)
+
+    if password:
+        assert response.status_code == 404
+    else:
+        assert response.status_code == 401
 
 
 @pytest.mark.parametrize('username,password', users)
@@ -94,6 +122,18 @@ def test_progress_post(db, client, username, password, project_id):
             assert response.status_code == 401
 
 
+def test_progress_post_without_catalog(db, client):
+    project = Project.objects.get(pk=1)
+    project.catalog.delete()
+    project.refresh_from_db()
+
+    Project.objects.filter(pk=project.pk).update(progress_count=37, progress_total=50)
+    client.login(username='owner', password='owner')
+    response = client.post(reverse(urlnames['progress'], args=[project.pk]))
+    assert response.status_code == 200
+    assert response.json() == {}
+
+
 def test_progress_post_changed(db, client):
     client.login(username='owner', password='owner')
 
@@ -113,6 +153,11 @@ def test_progress_post_changed(db, client):
     assert project.updated > project_updated
     assert project.progress_count > progress_count
     assert project.progress_total > progress_total
+    assert response.json() == {
+        'count': project.progress_count,
+        'total': project.progress_total,
+        'ratio': project.progress_count / project.progress_total,
+    }
 
 
 def test_progress_post_unchanged(db, client):

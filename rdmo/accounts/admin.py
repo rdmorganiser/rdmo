@@ -2,17 +2,7 @@ from django.contrib import admin
 from django.contrib.sites.models import Site
 from django.db.models import Count, Value
 
-from .models import AdditionalField, AdditionalFieldValue, ConsentFieldValue, Role
-
-
-@admin.register(AdditionalField)
-class AdditionalFieldAdmin(admin.ModelAdmin):
-    pass
-
-
-@admin.register(AdditionalFieldValue)
-class AdditionalFieldValueAdmin(admin.ModelAdmin):
-    readonly_fields = ('user', )
+from .models import ConsentFieldValue, Role
 
 
 @admin.register(ConsentFieldValue)

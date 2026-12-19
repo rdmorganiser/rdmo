@@ -63,14 +63,6 @@ def get_pandoc_content(html, metadata, export_format, context):
     return pandoc_content
 
 
-def get_pandoc_content_disposition(export_format, title):
-    if export_format == 'pdf':
-        # display pdf in browser
-        return f'filename="{title}.{export_format}"'
-    else:
-        return f'attachment; filename="{title}.{export_format}"'
-
-
 def get_pandoc_args(export_format, context):
     pandoc_version = get_pandoc_version()
     pandoc_args = list(settings.EXPORT_PANDOC_ARGS.get(export_format, []))  # without list(), settings would be changed

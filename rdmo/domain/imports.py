@@ -9,11 +9,12 @@ logger = logging.getLogger(__name__)
 
 
 def build_attribute_path(instance: Attribute | None=None):
-    if instance is not None:
+    # without a key, no path can be built, the missing key is reported by AttributeUniqueURIValidator
+    if instance is not None and instance.key:
         return instance.build_path(instance.key, instance.parent)
 
 def build_attribute_uri(instance: Attribute | None=None):
-    if instance is not None:
+    if instance is not None and instance.path:
         return instance.build_uri(instance.uri_prefix, instance.path)
 
 

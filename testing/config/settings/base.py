@@ -79,28 +79,42 @@ PROJECT_SEND_ISSUE = True
 
 PROJECT_SEND_INVITE = True
 
-PROJECT_SNAPSHOT_EXPORTS = [
-    ('xml', _('RDMO XML'), 'rdmo.projects.exports.RDMOXMLExport'),
-]
-
 EMAIL_RECIPIENTS_CHOICES = [
     ('email@example.com', 'Emmi Email <email@example.com>'),
 ]
+
 EMAIL_RECIPIENTS_INPUT = True
 
-OPTIONSET_PROVIDERS = [
-    ('simple', _('Simple provider'), 'rdmo.options.providers.SimpleProvider')
-]
+INSTALLED_APPS += ['plugins']
 
-PROJECT_ISSUE_PROVIDERS = [
-    ('simple', _('Simple provider'), 'rdmo.projects.providers.SimpleIssueProvider')
-]
+OPTIONSET_PROVIDERS = {
+    'simple': 'plugins.options.providers.SimpleProvider'
+}
 
-PROJECT_IMPORTS += [
-    ('url', _('from URL'), 'rdmo.projects.imports.URLImport'),
-]
+PROJECT_ISSUE_PROVIDERS = {
+    'oauth': 'plugins.projects.providers.OauthIssueProvider'
+}
 
-PROJECT_IMPORTS_LIST = ['url']
+PROJECT_EXPORTS.update({
+    'set': 'plugins.projects.exports.SetExport',
+    'script': 'plugins.projects.exports.ScriptExport',
+    'oauth': 'plugins.projects.exports.OAuthExport',
+})
+
+PROJECT_IMPORTS.update({
+    'set': 'plugins.projects.imports.SetImport',
+    'url': 'plugins.projects.imports.URLImport',
+    'oauth': 'plugins.projects.imports.OAuthImport',
+})
+
+OAUTH_PROVIDER = {
+    'authorize_url': 'http://example.com/default/authorize',
+    'token_url': 'http://example.com/default/token',
+    'client_id': 'rdmo',
+    'client_secret': 'secret',
+    'scope': 'openid',
+}
+OAUTH_PROVIDER_URL = 'http://example.com/api/v1'
 
 PROJECT_VALUES_VALIDATION = True
 

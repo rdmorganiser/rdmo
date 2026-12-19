@@ -17,10 +17,23 @@ const configList = [
   {
     name: 'core',
     entry: {
-      base: [
+      'bootstrap': [
+        './rdmo/core/assets/js/bootstrap.js',
+        './rdmo/core/assets/scss/bootstrap.scss'
+      ],
+      'base': [
         './rdmo/core/assets/js/base.js',
         './rdmo/core/assets/scss/base.scss'
-      ]
+      ],
+      'home': [
+        './rdmo/core/assets/js/home.js',
+        './rdmo/core/assets/scss/home.scss'
+      ],
+      'app': [
+        './rdmo/core/assets/js/app.js',
+        './rdmo/core/assets/scss/app.scss'
+      ],
+      'shibboleth-logout': './rdmo/core/assets/js/shibboleth-logout.js'
     },
     output: {
       path: path.resolve(__dirname, './rdmo/core/static/core/'),
@@ -30,8 +43,8 @@ const configList = [
         patterns: [
           {
             from: '**/*',
-            to: './/fonts/',
-            context: './rdmo/core/assets/fonts/'
+            to: './/img/',
+            context: './rdmo/core/assets/img/'
           }
         ]
       })
@@ -56,10 +69,10 @@ const configList = [
         './rdmo/projects/assets/js/projects.js',
         './rdmo/projects/assets/scss/projects.scss'
       ],
-      interview: [
-        './rdmo/projects/assets/js/interview.js',
-        './rdmo/projects/assets/scss/interview.scss'
-      ]
+      project: [
+        './rdmo/projects/assets/js/project.js',
+        './rdmo/projects/assets/scss/project.scss'
+      ],
     },
     output: {
       path: path.resolve(__dirname, './rdmo/projects/static/projects/'),
@@ -68,7 +81,7 @@ const configList = [
 ]
 
 // base config for all endpoints
-const baseConfig = {
+const getBaseConfig = (mode) => ({
   resolve: {
     alias: {
       rdmo: path.resolve(__dirname, './rdmo/')
@@ -82,10 +95,6 @@ const baseConfig = {
     new MiniCssExtractPlugin({
       filename: 'css/[name].css',
       chunkFilename: 'css/[id].css'
-    }),
-    new webpack.ProvidePlugin({
-      $: 'jquery',
-      jQuery: 'jquery'
     })
   ],
   module: {
@@ -94,7 +103,12 @@ const baseConfig = {
         test: /\.(js|jsx)$/,
         exclude: /(node_modules|bower_components)/,
         loader: 'babel-loader',
-        options: { presets: ['@babel/env','@babel/preset-react'] }
+        options: {
+          presets: ['@babel/env', ['@babel/preset-react', {
+            runtime: 'automatic',
+            development: mode === 'development'
+          }]]
+        }
       },
       {
         test: /\.s?css$/,
@@ -118,18 +132,15 @@ const baseConfig = {
       },
       {
         test: /(fonts|files)[\\/].*\.(svg|woff2?|ttf|eot|otf)(\?.*)?$/,
-        loader: 'file-loader',
-        type: 'javascript/auto',
-        options: {
-          name: '[name].[ext]',
-          outputPath: 'fonts',
-          postTransformPublicPath: (p) => `'../' + ${p}`,
-          esModule: false,
+        type: 'asset/resource',
+        generator: {
+          filename: 'fonts/[name][ext]',
+          publicPath: '../'  // urls are relative to css/[name].css, i.e. ../fonts/[name][ext]
         }
       }
     ]
   }
-}
+})
 
 // special config for development
 const developmentConfig = {
@@ -175,6 +186,8 @@ const ignoreKnownDependencyWarnings = {
 
 // combine config depending on the provided --mode command line option
 module.exports = (env, argv) => {
+  const baseConfig = getBaseConfig(argv.mode)
+
   return configList.map(config => {
     switch (argv.mode) {
 

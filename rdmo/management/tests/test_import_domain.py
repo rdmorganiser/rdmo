@@ -83,3 +83,25 @@ def test_update_legacy_domain(db, settings):
     assert len(root) == len(imported_elements) == 86
     assert all(element['created'] is False for element in imported_elements)
     assert all(element['updated'] is True for element in imported_elements)
+
+
+@pytest.mark.parametrize('key', ['', None])
+def test_create_attribute_without_key(db, key):
+    uri = 'http://example.com/terms/domain/without_key'
+    elements = {
+        uri: {
+            'model': 'domain.attribute',
+            'uri': uri,
+            'uri_prefix': 'http://example.com/terms',
+            'key': key,
+            'comment': '',
+            'parent': None,
+        }
+    }
+
+    imported_elements = import_elements(elements, save=True)
+
+    assert len(imported_elements) == 1
+    assert imported_elements[0]['errors']
+    assert imported_elements[0]['created'] is False
+    assert not Attribute.objects.filter(uri=uri).exists()

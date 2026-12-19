@@ -166,7 +166,8 @@ class ThroughModelSerializerMixin:
                 continue
 
             for parent in parents:
-                order = (getattr(parent, through_name).aggregate(order=Max('order')).get('order') or 0) + 1
+                max_order = getattr(parent, through_name).aggregate(order=Max('order'))['order']
+                order = 0 if max_order is None else max_order + 1
                 through_model(**{
                     source_name: parent,
                     target_name: instance,
@@ -230,9 +231,13 @@ class ElementModelSerializerMixin(serializers.ModelSerializer):
 class ElementWarningSerializerMixin(serializers.ModelSerializer):
 
     def get_warning(self, obj) -> str:
-        return {
-            'missing_languages': any(get_language_warning(obj, field_name) for field_name in self.Meta.warning_fields)
-        }
+        missing_languages = any(get_language_warning(obj, field_name) for field_name in self.Meta.warning_fields)
+        if missing_languages:
+            return {
+                'missing_languages': missing_languages
+            }
+        else:
+            return {}
 
 
 class ReadOnlyObjectPermissionSerializerMixin:

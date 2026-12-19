@@ -1,8 +1,10 @@
 from datetime import datetime, timedelta
+from math import isfinite
 
 from django.conf import settings
 from django.core.exceptions import MultipleObjectsReturned, ObjectDoesNotExist, ValidationError
-from django.core.validators import EmailValidator, RegexValidator, URLValidator
+from django.core.validators import EmailValidator, MaxValueValidator, MinValueValidator, RegexValidator, URLValidator
+from django.db.models import Q
 from django.utils.dateparse import parse_datetime
 from django.utils.translation import gettext_lazy as _
 
@@ -21,6 +23,10 @@ from rdmo.core.constants import (
 )
 from rdmo.core.utils import human2bytes
 from rdmo.core.validators import InstanceValidator
+from rdmo.questions.constants import WIDGET_TYPE_RANGE
+from rdmo.questions.models import Question
+
+from .models import Value
 
 
 class ProjectParentValidator(InstanceValidator):
@@ -39,17 +45,20 @@ class ValueConflictValidator:
 
     requires_context = True
 
+    existing_message = _('An existing value for this attribute/set_prefix/set_index/collection_index was found.')
+
     def __call__(self, data, serializer):
         if serializer.instance:
             # for an update, check if the value was updated in the meantime
             updated = serializer.context['view'].request.data.get('updated')
 
             if updated is not None:
-                delta = abs(parse_datetime(updated) - serializer.instance.updated)
-                if delta > timedelta(seconds=settings.PROJECT_VALUES_CONFLICT_THRESHOLD):
+                try:
+                    self.validate(serializer.instance, parse_datetime(updated))
+                except ValidationError as e:
                     raise serializers.ValidationError({
-                        'conflict': [_('A newer version of this value was found.')]
-                    })
+                        'conflict': e.messages
+                    }) from e
         else:
             # for a new value, check if there is already a value with the same attribute and indexes
             get_kwargs = {
@@ -79,9 +88,15 @@ class ValueConflictValidator:
                 pass
 
             raise serializers.ValidationError({
-                'conflict': [_('An existing value for this attribute/set_prefix/set_index/collection_index'
-                              ' was found.')]
+                'conflict': [self.existing_message]
             })
+
+    def validate(self, value, updated):
+        # the value was removed or updated (beyond the threshold) since the given updated timestamp
+        if value is None or (
+            abs(updated - value.updated) > timedelta(seconds=settings.PROJECT_VALUES_CONFLICT_THRESHOLD)
+        ):
+            raise ValidationError(_('A newer version of this value was found.'))
 
 
 class ValueQuotaValidator:
@@ -97,6 +112,62 @@ class ValueQuotaValidator:
                 })
 
 
+class ValueRangeValidator:
+
+    requires_context = True
+
+    def __call__(self, data, serializer):
+        text = data.get('text')
+        if not text:
+            return
+
+        try:
+            number = float(text)
+        except ValueError:
+            return
+        if not isfinite(number):
+            return
+
+        attribute = data.get('attribute') or getattr(serializer.instance, 'attribute', None)
+        try:
+            self.validate(number, attribute, serializer.context['view'].project)
+        except ValidationError as e:
+            raise serializers.ValidationError({
+                'text': e.messages
+            }) from e
+
+    def validate(self, number, attribute, project):
+        if attribute is None or not project.catalog_id:
+            return
+        if not attribute.questions.filter(
+            Q(widget_type=WIDGET_TYPE_RANGE) | Q(minimum__isnull=False) | Q(maximum__isnull=False)
+        ).exists():
+            return
+
+        project.prefetch_catalog()
+        questions = Question.objects.filter_by_catalog(project.catalog).filter(attribute=attribute)
+        bounds = set()
+        for question in questions:
+            minimum, maximum = question.minimum, question.maximum
+            if question.widget_type == WIDGET_TYPE_RANGE:
+                minimum = 0 if minimum is None else minimum
+                maximum = 100 if maximum is None else maximum
+            bounds.add((minimum, maximum))
+
+        # A value identifies its attribute, which may be shared by questions with different settings.
+        if len(bounds) != 1:
+            return
+
+        minimum, maximum = bounds.pop()
+        if minimum is None and maximum is None:
+            return
+
+        if minimum is not None:
+            MinValueValidator(minimum)(number)
+        if maximum is not None:
+            MaxValueValidator(maximum)(number)
+
+
 class ValueTypeValidator:
 
     def __call__(self, data):
@@ -107,7 +178,7 @@ class ValueTypeValidator:
             self.validate(text, value_type)
         except ValidationError as e:
             raise serializers.ValidationError({
-                'text': [e.message]
+                'text': e.messages
             }) from e
 
     def validate(self, text, value_type):
@@ -153,3 +224,76 @@ class ValueTypeValidator:
                     settings.PROJECT_VALUES_VALIDATION_PHONE_REGEX,
                     settings.PROJECT_VALUES_VALIDATION_PHONE_MESSAGE
                 )(text)
+
+
+class ProjectFieldsValidator:
+
+    requires_context = True
+
+    def __call__(self, data, serializer):
+        errors = {}
+        for field, question in serializer.context['project_fields'].items():
+            field_data = data.get(field)
+            if field_data is None:
+                continue
+
+            # the option needs to belong to an optionset of the question
+            option = field_data.get('option')
+            if option is not None and not any(
+                option == optionset_option.option_id
+                for optionset in question.optionsets.all()
+                for optionset_option in optionset.optionset_options.all()
+            ):
+                errors[field] = {'option': [_('This option is not available for this question.')]}
+                continue
+
+            # the text needs to match the value_type of the question
+            try:
+                ValueTypeValidator().validate(field_data.get('text'), question.value_type)
+            except ValidationError as e:
+                errors[field] = {'text': e.messages}
+
+        if errors:
+            raise serializers.ValidationError(errors)
+
+
+class ProjectFieldsConflictValidator:
+
+    requires_context = True
+
+    def __call__(self, data, serializer):
+        # the validator is used for the nested fields of the project, so the project is the instance of the parent
+        project = serializer.parent.instance if serializer.parent else None
+        if project is None:
+            # a new project has no values, which could be outdated
+            return
+
+        errors = {}
+        for field, question in serializer.context['project_fields'].items():
+            # without updated, the client expects that no value exists yet,
+            # otherwise the timestamp is checked against the existing value
+            field_data = data.get(field)
+            if field_data is None:
+                continue
+
+            value = Value.objects.filter(
+                project=project,
+                snapshot=None,
+                attribute=question.attribute,
+                set_prefix='',
+                set_index=0,
+                collection_index=0
+            ).first()
+
+            if field_data.get('updated') is None:
+                if value is not None:
+                    errors[field] = {'conflict': [ValueConflictValidator.existing_message]}
+                continue
+
+            try:
+                ValueConflictValidator().validate(value, field_data['updated'])
+            except ValidationError as e:
+                errors[field] = {'conflict': e.messages}
+
+        if errors:
+            raise serializers.ValidationError(errors)

@@ -82,8 +82,11 @@ class OptionSet(models.Model):
         return self.uri
 
     @property
-    def provider(self) -> list:
-        return get_plugin('OPTIONSET_PROVIDERS', self.provider_key)
+    def provider(self):
+        return self.get_provider()
+
+    def get_provider(self, request=None):
+        return get_plugin('OPTIONSET_PROVIDERS', self.provider_key, request=request)
 
     @property
     def has_provider(self) -> bool:

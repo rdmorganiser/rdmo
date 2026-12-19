@@ -37,8 +37,6 @@ class SocialSignupForm(AllauthSocialSignupForm, ProfileForm):
             self.fields['consent'] = BooleanField(required=True)
 
     def signup(self, request, user):
-        self._save_additional_values(user)
-
         # store the consent field
         if settings.ACCOUNT_TERMS_OF_USE:
             if self.cleaned_data['consent']:
