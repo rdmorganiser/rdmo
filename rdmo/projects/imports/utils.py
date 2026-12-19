@@ -358,6 +358,7 @@ def value_has_changed(import_value, current_value=None):
             for field in ('text', 'external_id', 'value_type', 'unit')
         )
         or import_value.option_id != current_value.option_id
+        or import_value.disabled != current_value.disabled
         or file_has_changed(import_value, current_value)
     )
 
@@ -635,6 +636,7 @@ def save_value(import_value, project, snapshot=None):
     value.external_id = import_value.external_id
     value.value_type = import_value.value_type
     value.unit = import_value.unit
+    value.disabled = import_value.disabled
 
     # save the value
     value.save()

@@ -34,7 +34,7 @@ const AddValue = ({ question, values, currentSet }) => {
     dispatch(createValue(value))
   }
 
-  return !readOnly && question.is_collection && (
+  return !readOnly && !values.some((value) => value.disabled) && question.is_collection && (
     <button
       type="button"
       className="btn btn-outline-success btn-sm question-add-value-button"
