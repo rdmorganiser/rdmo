@@ -34,11 +34,12 @@ repos:
     hooks:
       - id: eslint
         args: [--fix, --color]
+        language_version: 26.15.1
         additional_dependencies:
-          - eslint@8.56.0
-          - eslint-plugin-react@7.37.0
+          - eslint@8.57.1
+          - eslint-plugin-react@7.37.5
           - eslint-plugin-simple-import-sort@12.1.1
-          - react@18.3.1
+          - react@19.3.1
   - repo: https://github.com/rdmorganiser/mirrors-typos
     rev: b272b97b0cff36ebb2d788e8bb52d4f42303e485  # frozen: v1.53.0
     hooks:
