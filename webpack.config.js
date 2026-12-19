@@ -132,13 +132,10 @@ const getBaseConfig = (mode) => ({
       },
       {
         test: /(fonts|files)[\\/].*\.(svg|woff2?|ttf|eot|otf)(\?.*)?$/,
-        loader: 'file-loader',
-        type: 'javascript/auto',
-        options: {
-          name: '[name].[ext]',
-          outputPath: 'fonts',
-          postTransformPublicPath: (p) => `'../' + ${p}`,
-          esModule: false,
+        type: 'asset/resource',
+        generator: {
+          filename: 'fonts/[name][ext]',
+          publicPath: '../'  // urls are relative to css/[name].css, i.e. ../fonts/[name][ext]
         }
       }
     ]

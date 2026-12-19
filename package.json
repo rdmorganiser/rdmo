@@ -22,7 +22,7 @@
   },
   "dependencies": {
     "@codemirror/lang-html": "^6.4.2",
-    "@codemirror/lang-javascript": "^6.2.2",
+    "@codemirror/view": "^6.43.0",
     "@fontsource/roboto": "^5.3.1",
     "@fontsource/roboto-slab": "^5.3.1",
     "@popperjs/core": "^2.11.8",
@@ -56,7 +56,6 @@
     "eslint": "^8.56.0",
     "eslint-plugin-react": "^7.37.2",
     "eslint-plugin-simple-import-sort": "^12.1.1",
-    "file-loader": "^6.2.0",
     "mini-css-extract-plugin": "^2.10.2",
     "sass": "^1.108.2",
     "sass-loader": "^17.1.1",
