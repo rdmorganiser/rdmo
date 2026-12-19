@@ -107,7 +107,7 @@ class PluginResponse:
 
     def html(self, template_name, context=None):
         return Response({
-            'html': render_to_string(template_name, context, request=self.plugin.request)
+            'html': render_to_string(template_name, context, request=self.plugin.request),
         })
 
     def success(self):

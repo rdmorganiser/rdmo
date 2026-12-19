@@ -17,23 +17,23 @@ users = (
 
 status_map = {
     'list': {
-        'editor': 200, 'reviewer': 200, 'api': 200, 'user': 403, 'anonymous': 401
+        'editor': 200, 'reviewer': 200, 'api': 200, 'user': 403, 'anonymous': 401,
     },
     'detail': {
-        'editor': 200, 'reviewer': 200, 'api': 200, 'user': 404, 'anonymous': 401
+        'editor': 200, 'reviewer': 200, 'api': 200, 'user': 404, 'anonymous': 401,
     },
     'nested': {
-        'editor': 200, 'reviewer': 200, 'api': 200, 'user': 404, 'anonymous': 401
+        'editor': 200, 'reviewer': 200, 'api': 200, 'user': 404, 'anonymous': 401,
     },
     'create': {
-        'editor': 201, 'reviewer': 403, 'api': 201, 'user': 403, 'anonymous': 401
+        'editor': 201, 'reviewer': 403, 'api': 201, 'user': 403, 'anonymous': 401,
     },
     'update': {
-        'editor': 200, 'reviewer': 403, 'api': 200, 'user': 404, 'anonymous': 401
+        'editor': 200, 'reviewer': 403, 'api': 200, 'user': 404, 'anonymous': 401,
     },
     'delete': {
-        'editor': 204, 'reviewer': 403, 'api': 204, 'user': 404, 'anonymous': 401
-    }
+        'editor': 204, 'reviewer': 403, 'api': 204, 'user': 404, 'anonymous': 401,
+    },
 }
 
 urlnames = {
@@ -43,7 +43,7 @@ urlnames = {
     'export': 'v1-questions:page-export',
     'detail': 'v1-questions:page-detail',
     'detail_export': 'v1-questions:page-detail-export',
-    'copy': 'v1-questions:page-copy'
+    'copy': 'v1-questions:page-copy',
 }
 
 export_formats = ('xml', 'html')
@@ -131,7 +131,7 @@ def test_create(db, client, username, password):
             'help_en': instance.help_lang1,
             'help_de': instance.help_lang2,
             'verbose_name_en': instance.verbose_name_lang1,
-            'verbose_name_de': instance.verbose_name_lang2
+            'verbose_name_de': instance.verbose_name_lang2,
         }
         response = client.post(url, data, content_type='application/json')
         assert response.status_code == status_map['create'][username], response.json()
@@ -161,7 +161,7 @@ def test_create_section(db, client, username, password):
                 'help_de': instance.help_lang2,
                 'verbose_name_en': instance.verbose_name_lang1,
                 'verbose_name_de': instance.verbose_name_lang2,
-                'sections': [section.id]
+                'sections': [section.id],
             }
             response = client.post(url, data, content_type='application/json')
             assert response.status_code == status_map['create'][username], response.json()
@@ -181,11 +181,11 @@ def test_create_m2m(db, client, username, password):
     for instance in instances:
         page_questionsets = [{
             'questionset': page_questionset.questionset.id,
-            'order': page_questionset.order
+            'order': page_questionset.order,
         } for page_questionset in instance.page_questionsets.all()[:1]]
         page_questions = [{
             'question': page_question.question.id,
-            'order': page_question.order
+            'order': page_question.order,
         } for page_question in instance.page_questions.all()[:1]]
         conditions = [condition.pk for condition in instance.conditions.all()[:1]]
 
@@ -204,7 +204,7 @@ def test_create_m2m(db, client, username, password):
             'verbose_name_de': instance.verbose_name_lang2,
             'questionsets': page_questionsets,
             'questions': page_questions,
-            'conditions': conditions
+            'conditions': conditions,
         }
         response = client.post(url, data, content_type='application/json')
         assert response.status_code == status_map['create'][username], response.json()
@@ -213,11 +213,11 @@ def test_create_m2m(db, client, username, password):
             new_instance = Page.objects.get(id=response.json().get('id'))
             assert page_questionsets == [{
                 'questionset': page_questionset.questionset.id,
-                'order': page_questionset.order
+                'order': page_questionset.order,
             } for page_questionset in new_instance.page_questionsets.all()]
             assert page_questions == [{
                 'question': page_question.question.id,
-                'order': page_question.order
+                'order': page_question.order,
             } for page_question in new_instance.page_questions.all()]
             assert conditions == [condition.pk for condition in new_instance.conditions.all()]
 
@@ -244,7 +244,7 @@ def test_update(db, client, username, password):
             'help_en': instance.help_lang1,
             'help_de': instance.help_lang2,
             'verbose_name_en': instance.verbose_name_lang1,
-            'verbose_name_de': instance.verbose_name_lang2
+            'verbose_name_de': instance.verbose_name_lang2,
         }
         response = client.put(url, data, content_type='application/json')
         assert response.status_code == status_map['update'][username], response.json()
@@ -263,11 +263,11 @@ def test_update_m2m(db, client, username, password):
     for instance in instances:
         page_questionsets = [{
             'questionset': page_questionset.questionset.id,
-            'order': page_questionset.order
+            'order': page_questionset.order,
         } for page_questionset in instance.page_questionsets.all()[:1]]
         page_questions = [{
             'question': page_question.question.id,
-            'order': page_question.order
+            'order': page_question.order,
         } for page_question in instance.page_questions.all()[:1]]
         conditions = [condition.pk for condition in instance.conditions.all()[:1]]
 
@@ -286,7 +286,7 @@ def test_update_m2m(db, client, username, password):
             'verbose_name_de': instance.verbose_name_lang2,
             'questionsets': page_questionsets,
             'questions': page_questions,
-            'conditions': conditions
+            'conditions': conditions,
         }
         response = client.put(url, data, content_type='application/json')
         assert response.status_code == status_map['update'][username], response.json()
@@ -295,11 +295,11 @@ def test_update_m2m(db, client, username, password):
             instance.refresh_from_db()
             assert page_questionsets == [{
                 'questionset': page_questionset.questionset.id,
-                'order': page_questionset.order
+                'order': page_questionset.order,
             } for page_questionset in instance.page_questionsets.all()]
             assert page_questions == [{
                 'question': page_question.question.id,
-                'order': page_question.order
+                'order': page_question.order,
             } for page_question in instance.page_questions.all()]
             assert conditions == [condition.pk for condition in instance.conditions.all()]
 

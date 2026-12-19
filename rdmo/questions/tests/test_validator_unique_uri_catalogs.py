@@ -13,7 +13,7 @@ from ..validators import CatalogUniqueURIValidator
 def test_unique_uri_validator_create(db):
     CatalogUniqueURIValidator()({
         'uri_prefix': settings.DEFAULT_URI_PREFIX,
-        'uri_path': 'test'
+        'uri_path': 'test',
     })
 
 
@@ -21,7 +21,7 @@ def test_unique_uri_validator_create_error_question(db):
     with pytest.raises(ValidationError):
         CatalogUniqueURIValidator()({
             'uri_prefix': settings.DEFAULT_URI_PREFIX,
-            'uri_path': Question.objects.first().uri_path
+            'uri_path': Question.objects.first().uri_path,
         })
 
 
@@ -29,7 +29,7 @@ def test_unique_uri_validator_create_error_questionset(db):
     with pytest.raises(ValidationError):
         CatalogUniqueURIValidator()({
             'uri_prefix': settings.DEFAULT_URI_PREFIX,
-            'uri_path': QuestionSet.objects.first().uri_path
+            'uri_path': QuestionSet.objects.first().uri_path,
         })
 
 
@@ -37,7 +37,7 @@ def test_unique_uri_validator_create_error_page(db):
     with pytest.raises(ValidationError):
         CatalogUniqueURIValidator()({
             'uri_prefix': settings.DEFAULT_URI_PREFIX,
-            'uri_path': Page.objects.first().uri_path
+            'uri_path': Page.objects.first().uri_path,
         })
 
 
@@ -45,7 +45,7 @@ def test_unique_uri_validator_create_error_section(db):
     with pytest.raises(ValidationError):
         CatalogUniqueURIValidator()({
             'uri_prefix': settings.DEFAULT_URI_PREFIX,
-            'uri_path': Section.objects.first().uri_path
+            'uri_path': Section.objects.first().uri_path,
         })
 
 
@@ -53,7 +53,7 @@ def test_unique_uri_validator_create_error_catalog(db):
     with pytest.raises(ValidationError):
         CatalogUniqueURIValidator()({
             'uri_prefix': settings.DEFAULT_URI_PREFIX,
-            'uri_path': Catalog.objects.first().uri_path
+            'uri_path': Catalog.objects.first().uri_path,
         })
 
 
@@ -62,7 +62,7 @@ def test_unique_uri_validator_update(db):
 
     CatalogUniqueURIValidator(instance)({
         'uri_prefix': instance.uri_prefix,
-        'uri_path': instance.uri_path
+        'uri_path': instance.uri_path,
     })
 
 
@@ -72,7 +72,7 @@ def test_unique_uri_validator_update_error_question(db):
     with pytest.raises(ValidationError):
         CatalogUniqueURIValidator(instance)({
             'uri_prefix': instance.uri_prefix,
-            'uri_path': Question.objects.first().uri_path
+            'uri_path': Question.objects.first().uri_path,
         })
 
 
@@ -82,7 +82,7 @@ def test_unique_uri_validator_update_error_questionset(db):
     with pytest.raises(ValidationError):
         CatalogUniqueURIValidator(instance)({
             'uri_prefix': instance.uri_prefix,
-            'uri_path': QuestionSet.objects.first().uri_path
+            'uri_path': QuestionSet.objects.first().uri_path,
         })
 
 
@@ -92,7 +92,7 @@ def test_unique_uri_validator_update_error_page(db):
     with pytest.raises(ValidationError):
         CatalogUniqueURIValidator(instance)({
             'uri_prefix': settings.DEFAULT_URI_PREFIX,
-            'uri_path': Page.objects.first().uri_path
+            'uri_path': Page.objects.first().uri_path,
         })
 
 
@@ -102,7 +102,7 @@ def test_unique_uri_validator_update_error_section(db):
     with pytest.raises(ValidationError):
         CatalogUniqueURIValidator(instance)({
             'uri_prefix': settings.DEFAULT_URI_PREFIX,
-            'uri_path': Section.objects.first().uri_path
+            'uri_path': Section.objects.first().uri_path,
         })
 
 
@@ -112,7 +112,7 @@ def test_unique_uri_validator_update_error_catalog(db):
     with pytest.raises(ValidationError):
         CatalogUniqueURIValidator(instance)({
             'uri_prefix': settings.DEFAULT_URI_PREFIX,
-            'uri_path': Catalog.objects.exclude(id=instance.id).first().uri_path
+            'uri_path': Catalog.objects.exclude(id=instance.id).first().uri_path,
         })
 
 
@@ -122,7 +122,7 @@ def test_unique_uri_validator_serializer_create(db):
 
     validator({
         'uri_prefix': settings.DEFAULT_URI_PREFIX,
-        'uri_path': 'test'
+        'uri_path': 'test',
     }, serializer)
 
 
@@ -133,7 +133,7 @@ def test_unique_uri_validator_serializer_create_error(db):
     with pytest.raises(RestFrameworkValidationError):
         validator({
             'uri_prefix': settings.DEFAULT_URI_PREFIX,
-            'uri_path': Section.objects.first().uri_path
+            'uri_path': Section.objects.first().uri_path,
         }, serializer)
 
 
@@ -145,7 +145,7 @@ def test_unique_uri_validator_serializer_update(db):
 
     validator({
         'uri_prefix': instance.uri_prefix,
-        'uri_path': instance.uri_path
+        'uri_path': instance.uri_path,
     }, serializer)
 
 
@@ -158,5 +158,5 @@ def test_unique_uri_validator_serializer_update_error(db):
     with pytest.raises(RestFrameworkValidationError):
         validator({
             'uri_prefix': instance.uri_prefix,
-            'uri_path': Section.objects.exclude(id=instance.id).first().uri_path
+            'uri_path': Section.objects.exclude(id=instance.id).first().uri_path,
         }, serializer)

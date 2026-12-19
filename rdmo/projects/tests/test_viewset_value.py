@@ -24,14 +24,14 @@ view_value_permission_map = {
     'guest': [1, 3, 5, 12],
     'user': [12],
     'api': [1, 2, 3, 4, 5, 12],
-    'site': [1, 2, 3, 4, 5, 12]
+    'site': [1, 2, 3, 4, 5, 12],
 }
 
 urlnames = {
     'list': 'v1-projects:value-list',
     'detail': 'v1-projects:value-detail',
     'file': 'v1-projects:value-file',
-    'search': 'v1-projects:value-search'
+    'search': 'v1-projects:value-search',
 }
 
 values = [
@@ -40,7 +40,7 @@ values = [
     247,                       # from Child1 <3>
     248,                       # from Child2 <4>
     249,                       # from Child11 <5>
-    456, 457                   # from Internal <12>
+    456, 457,                   # from Internal <12>
 ]
 values_visible = [456]
 values_snapshot_visible = [457]

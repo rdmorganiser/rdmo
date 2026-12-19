@@ -91,7 +91,7 @@ catalog_uri_paths = [
 ]
 
 urlnames = {
-    'list': 'v1-management:import-list'
+    'list': 'v1-management:import-list',
 }
 
 
@@ -141,7 +141,7 @@ def test_create_update(db, client, username, password, json_data):
         for element in response.json():
             assert element.get('created') is False
             obj_perm_status_code = STATUS_CODES['upload-import'].get(
-                element['uri_path'], status_map['upload-import']
+                element['uri_path'], status_map['upload-import'],
             )[username]
             if obj_perm_status_code == 200:
                 assert element.get('updated') is True
@@ -165,7 +165,7 @@ def test_create_update_certain_catalog(db, client, username, password, catalog_u
     assert response.status_code == status_map['upload-import'].get(username), response.json()
     if response.status_code == 200:
         obj_perm_status_code = STATUS_CODES['upload-import'].get(
-            catalog_uri_path, status_map['upload-import']
+            catalog_uri_path, status_map['upload-import'],
         )[username]
         for element in response.json():
             assert element.get('created') is False

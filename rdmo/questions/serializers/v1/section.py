@@ -20,7 +20,7 @@ class SectionPageSerializer(serializers.ModelSerializer):
         model = SectionPage
         fields = (
             'page',
-            'order'
+            'order',
         )
 
 
@@ -55,11 +55,11 @@ class SectionSerializer(ThroughModelSerializerMixin, TranslationSerializerMixin,
             'pages',
             'editors',
             'warning',
-            'read_only'
+            'read_only',
         )
         trans_fields = (
             'title',
-            'short_title'
+            'short_title',
         )
         parent_fields = (
             ('catalogs', 'catalog', 'section', 'catalog_sections'),
@@ -68,11 +68,11 @@ class SectionSerializer(ThroughModelSerializerMixin, TranslationSerializerMixin,
             ('pages', 'section', 'page', 'section_pages'),
         )
         extra_kwargs = {
-            'uri_path': {'required': True}
+            'uri_path': {'required': True},
         }
         validators = (
             SectionUniqueURIValidator(),
-            SectionLockedValidator()
+            SectionLockedValidator(),
         )
         warning_fields = (
             'title',
@@ -84,7 +84,7 @@ class SectionNestedSerializer(
     ElementWarningSerializerMixin,
     ReadOnlyObjectPermissionSerializerMixin,
     MarkdownSerializerMixin,
-    serializers.ModelSerializer
+    serializers.ModelSerializer,
 ):
     markdown_fields = ('title',)
 
@@ -128,5 +128,5 @@ class SectionIndexSerializer(ElementModelSerializerMixin, serializers.ModelSeria
         fields = (
             'id',
             'model',
-            'uri'
+            'uri',
         )

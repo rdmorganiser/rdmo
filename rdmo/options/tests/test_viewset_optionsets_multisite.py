@@ -156,7 +156,7 @@ def test_create_m2m(db, client, username, password):
     for instance in instances:
         optionset_options = [{
             'option': optionset_option.option.id,
-            'order': optionset_option.order
+            'order': optionset_option.order,
         } for optionset_option in instance.optionset_options.all()[:1]]
         conditions = [condition.pk for condition in instance.conditions.all()[:1]]
 
@@ -176,7 +176,7 @@ def test_create_m2m(db, client, username, password):
             new_instance = OptionSet.objects.get(id=response.json().get('id'))
             assert optionset_options == [{
                 'option': optionset_option.option.id,
-                'order': optionset_option.order
+                'order': optionset_option.order,
             } for optionset_option in new_instance.optionset_options.all()]
             assert conditions == [condition.pk for condition in new_instance.conditions.all()]
 
@@ -189,7 +189,7 @@ def test_update_m2m_multisite(db, client, username, password):
     for instance in instances:
         optionset_options = [{
             'option': optionset_option.option.id,
-            'order': optionset_option.order
+            'order': optionset_option.order,
         } for optionset_option in instance.optionset_options.all()[:1]]
         conditions = [condition.pk for condition in instance.conditions.all()[:1]]
 
@@ -211,7 +211,7 @@ def test_update_m2m_multisite(db, client, username, password):
             instance.refresh_from_db()
             assert optionset_options == [{
                 'option': optionset_option.option.id,
-                'order': optionset_option.order
+                'order': optionset_option.order,
             } for optionset_option in instance.optionset_options.all()]
             assert conditions == [condition.pk for condition in instance.conditions.all()]
 

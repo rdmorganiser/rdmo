@@ -8,7 +8,7 @@ class XMLRenderer(BaseXMLRenderer):
             'xmlns:dc': 'http://purl.org/dc/elements/1.1/',
             'version': self.version,
             'required': self.required,
-            'created': self.created
+            'created': self.created,
         })
         self.render_text_element(xml, 'title', {}, project['title'])
         self.render_text_element(xml, 'description', {}, project['description'])

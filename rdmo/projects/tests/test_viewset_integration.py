@@ -21,19 +21,19 @@ view_integration_permission_map = {
     'author': [1, 3, 5],
     'guest': [1, 3, 5],
     'api': [1, 2, 3, 4, 5],
-    'site': [1, 2, 3, 4, 5]
+    'site': [1, 2, 3, 4, 5],
 }
 
 add_integration_permission_map = {
     'owner': [1, 2, 3, 4, 5],
     'manager': [1, 3, 5],
     'api': [1, 2, 3, 4, 5],
-    'site': [1, 2, 3, 4, 5]
+    'site': [1, 2, 3, 4, 5],
 }
 
 urlnames = {
     'list': 'v1-projects:integration-list',
-    'detail': 'v1-projects:integration-detail'
+    'detail': 'v1-projects:integration-detail',
 }
 
 integrations = [1, 2]

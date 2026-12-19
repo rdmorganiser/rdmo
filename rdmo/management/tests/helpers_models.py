@@ -43,7 +43,7 @@ model_helpers = (
     ModelHelper(QuestionSet, has_nested=True),
     ModelHelper(Question),
     ModelHelper(
-        Attribute, has_nested=True, form_field="Key", db_field="key"
+        Attribute, has_nested=True, form_field="Key", db_field="key",
     ),
     ModelHelper(OptionSet, has_nested=True),
     ModelHelper(Option),

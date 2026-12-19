@@ -18,32 +18,32 @@ class Command(BaseCommand):
         parser.add_argument(
             '--source',
             required=True,
-            help='The URI of the source attribute that will be replaced by the target and will be deleted'
+            help='The URI of the source attribute that will be replaced by the target and will be deleted',
         )
         parser.add_argument(
             '--target',
             required=True,
-            help='The URI of the target attribute that will be used to replace the source'
+            help='The URI of the target attribute that will be used to replace the source',
         )
         parser.add_argument(
             '--save',
             action='store_true',
             default=False,
             help='''If specified, the changes will be saved.\
-                    If not specified, the command will not make any changes in the database.'''
+                    If not specified, the command will not make any changes in the database.''',
             )
         parser.add_argument(
             '--delete',
             action='store_true',
             default=False,
             help='''If specified, the source attribute will be deleted.\
-                    If not specified, the command will not delete the source attribute.'''
+                    If not specified, the command will not delete the source attribute.''',
             )
         parser.add_argument(
             '--view',
             action='store_true',
             default=False,
-            help='If specified, the changes will be applied to the affected Views as well.'
+            help='If specified, the changes will be applied to the affected Views as well.',
         )
 
     def handle(self, *args, **options):
@@ -95,21 +95,21 @@ class Command(BaseCommand):
 
             if delete_source:
                 self.stdout.write(self.style.SUCCESS(
-                    f"Source attribute {source.uri} was deleted.\n"
+                    f"Source attribute {source.uri} was deleted.\n",
                 ))
                 if not all_instances_were_updated:
                     self.stdout.write(
-                        self.style.NOTICE(f"Source attribute {source.uri} was deleted without moving affected elements to the target attribute.")  # noqa: E501
+                        self.style.NOTICE(f"Source attribute {source.uri} was deleted without moving affected elements to the target attribute."),  # noqa: E501
                     )
             if not save_changes and not delete_source:
                 self.stdout.write(self.style.SUCCESS(
-                    f"Nothing was changed. Displaying affected elements for replacement of source attribute {source.uri} with target {target.uri}."  # noqa: E501
+                    f"Nothing was changed. Displaying affected elements for replacement of source attribute {source.uri} with target {target.uri}.",  # noqa: E501
                 ))
 
             self.stdout.write(self.style.SUCCESS(
                 f"{affect_elements_msg}\n"
                 f"{affected_projects_msg}\n"
-                f"{affected_views_msg}"
+                f"{affected_views_msg}",
             ))
 
             if verbosity >= 2:
@@ -163,7 +163,7 @@ def replace_attribute_on_related_model_instances(related_field, source=None, tar
             instance.save()
             logger.info(
                 "Attribute %s on %s(id=%s) was replaced with %s.",
-                source.uri, model._meta.verbose_name_raw, instance.id, target.uri
+                source.uri, model._meta.verbose_name_raw, instance.id, target.uri,
             )
 
         replacement_results.append({
@@ -188,7 +188,7 @@ def replace_attribute_in_view_template(source=None, target=None, save_changes=Fa
             instance.save()
             logger.info(
                 "Attribute %s in %s(id=%s) template was replaced with target %s.",
-                source.uri, View._meta.verbose_name_raw, instance.id, target.uri
+                source.uri, View._meta.verbose_name_raw, instance.id, target.uri,
             )
 
         replacement_results.append({

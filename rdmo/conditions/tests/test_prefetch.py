@@ -35,7 +35,7 @@ def test_prefetch_many_conditions(db, django_assert_num_queries):
 def test_prefetch_shared_conditions(db, django_assert_num_queries):
     first, second = create_conditions(2, 'shared')
     questions = [Question.objects.create(
-        uri_prefix=URI_PREFIX, uri_path=f'shared-{index}', text_lang1=f'Question {index}'
+        uri_prefix=URI_PREFIX, uri_path=f'shared-{index}', text_lang1=f'Question {index}',
     ) for index in range(3)]
     questions[0].conditions.set([first, second])
     questions[1].conditions.add(second)

@@ -25,24 +25,24 @@ view_project_permission_map = {
     'guest': [1, 3, 5, 12],
     'user': [12],
     'api': [1, 2, 3, 4, 5, 10, 11, 12],
-    'site': [1, 2, 3, 4, 5, 10, 11, 12]
+    'site': [1, 2, 3, 4, 5, 10, 11, 12],
 }
 
 change_project_permission_map = {
     'owner': [1, 2, 3, 4, 5, 10, 12],
     'manager': [1, 3, 5],
     'api': [1, 2, 3, 4, 5, 10, 12],
-    'site': [1, 2, 3, 4, 5, 10, 12]
+    'site': [1, 2, 3, 4, 5, 10, 12],
 }
 
 delete_project_permission_map = {
     'owner': [1, 2, 3, 4, 5, 10, 12],
     'api': [1, 2, 3, 4, 5, 10, 12],
-    'site': [1, 2, 3, 4, 5, 10, 12]
+    'site': [1, 2, 3, 4, 5, 10, 12],
 }
 
 urlnames = {
-    'contact': 'v1-projects:project-contact'
+    'contact': 'v1-projects:project-contact',
 }
 
 projects = [1, 2, 3, 4, 5, 12]
@@ -174,7 +174,7 @@ def test_contact_post(db, client, username, password, project_id):
     url = reverse(urlnames['contact'], args=[project_id])
     response = client.post(url, {
         'subject': 'Test subject',
-        'message': 'Test message'
+        'message': 'Test message',
     })
 
     if project_id in view_project_permission_map.get(username, []):
@@ -217,13 +217,13 @@ def test_contact_post_mail_send_error(db, client, mocker):
     reason = "{'name@non-existent-domain.abc': (550, b'Domain not found')}"
     mocker.patch(
         'rdmo.projects.utils.send_mail',
-        side_effect=SendMailException(reason)
+        side_effect=SendMailException(reason),
     )
 
     url = reverse(urlnames['contact'], args=[1])
     response = client.post(url, {
         'subject': 'Test subject',
-        'message': 'Test message'
+        'message': 'Test message',
     })
 
     assert response.status_code == 400

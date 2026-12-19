@@ -28,7 +28,7 @@ class ValueSerializer(serializers.ModelSerializer):
             'external_id',
             'disabled',
             'created',
-            'updated'
+            'updated',
         )
 
     def get_file_content(self, obj):
@@ -57,7 +57,7 @@ class SnapshotSerializer(serializers.ModelSerializer):
             'views',
             'values',
             'created',
-            'updated'
+            'updated',
         )
 
     def get_values(self, obj):
@@ -84,7 +84,7 @@ class ProjectSnapshotSerializer(serializers.ModelSerializer):
             'description',
             'values',
             'created',
-            'updated'
+            'updated',
         )
 
     def get_values(self, obj):
@@ -113,7 +113,7 @@ class ProjectSerializer(serializers.ModelSerializer):
             'snapshots',
             'values',
             'created',
-            'updated'
+            'updated',
         )
 
     def get_values(self, obj):

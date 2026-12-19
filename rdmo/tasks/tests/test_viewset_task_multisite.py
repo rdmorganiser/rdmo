@@ -142,7 +142,7 @@ def test_create(db, client, username, password):
             'end_attribute': instance.end_attribute.pk if instance.end_attribute else '',
             'days_before': instance.days_before or 0,
             'days_after': instance.days_after or 0,
-            'conditions': [condition.pk for condition in instance.conditions.all()]
+            'conditions': [condition.pk for condition in instance.conditions.all()],
         }
         response = client.post(url, data)
         assert response.status_code == status_map['create'][username], response.json()
@@ -167,7 +167,7 @@ def test_update(db, client, username, password):
             'end_attribute': instance.end_attribute.pk if instance.end_attribute else '',
             'days_before': instance.days_before,
             'days_after': instance.days_after,
-            'conditions': [condition.pk for condition in instance.conditions.all()]
+            'conditions': [condition.pk for condition in instance.conditions.all()],
         }
         response = client.put(url, data, content_type='application/json')
         assert response.status_code == (

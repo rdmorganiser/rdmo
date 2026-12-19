@@ -12,7 +12,7 @@ class Command(BaseCommand):
             help='required list of project ids to delete in plain text format, ' +
             'project ids have to be at the beginning of the line, ' +
             'supports commenting lines out: if a line does ' +
-            'not start with an integer it will be skipped'
+            'not start with an integer it will be skipped',
         )
 
     def handle(self, *args, **options):

@@ -41,7 +41,7 @@ def test_copy(db, client):
         'attribute': set_value.attribute.id,
         'set_prefix': set_value.set_prefix,
         'set_index': 0,
-        'text': 'new'
+        'text': 'new',
     }
     response = client.post(url, data=json.dumps(dict(**data, copy_set_value=set_value_id)),
                                 content_type="application/json")
@@ -49,7 +49,7 @@ def test_copy(db, client):
     assert Value.objects.get(
         project=other_project_id,
         snapshot=None,
-        **data
+        **data,
     )
     assert Value.objects.count() == values_count + set_values_count + 1  # one is for set/id
 
@@ -73,7 +73,7 @@ def test_forbidden(db, client):
         'attribute': set_value.attribute.id,
         'set_prefix': set_value.set_prefix,
         'set_index': 0,
-        'text': 'new'
+        'text': 'new',
     }
     response = client.post(url, data=json.dumps(dict(**data, copy_set_value=set_value_id)),
                                 content_type="application/json")
@@ -101,7 +101,7 @@ def test_not_found(db, client, missing_id):
         'attribute': set_value.attribute.id,
         'set_prefix': set_value.set_prefix,
         'set_index': 0,
-        'text': 'new'
+        'text': 'new',
     }
     response = client.post(url, data=json.dumps(dict(**data, copy_set_value=missing_id)),
                                 content_type="application/json")
@@ -129,7 +129,7 @@ def test_invalid(db, client, invalid_id):
         'attribute': set_value.attribute.id,
         'set_prefix': set_value.set_prefix,
         'set_index': 0,
-        'text': 'new'
+        'text': 'new',
     }
     response = client.post(url, data=json.dumps(dict(**data, copy_set_value=invalid_id)),
                                 content_type="application/json")
@@ -156,7 +156,7 @@ def test_missing(db, client):
         'attribute': set_value.attribute.id,
         'set_prefix': set_value.set_prefix,
         'set_index': 0,
-        'text': 'new'
+        'text': 'new',
     }
     response = client.post(url, data=json.dumps(data),
                                 content_type="application/json")
@@ -200,7 +200,7 @@ def test_reuse(db, client):
 
     url = reverse(urlnames['copy-set'], args=[other_project_id])
     data = {
-        'id': set_value.id
+        'id': set_value.id,
     }
 
     response = client.post(url, data=json.dumps(dict(**data, copy_set_value=copy_set_value.id)),
@@ -255,7 +255,7 @@ def test_reuse_preserve_values(db, client):
 
     url = reverse(urlnames['copy-set'], args=[other_project_id])
     data = {
-        'id': set_value.id
+        'id': set_value.id,
     }
 
     response = client.post(url, data=json.dumps(dict(**data, copy_set_value=copy_set_value.id)),
@@ -298,7 +298,7 @@ def test_reuse_not_found(db, client, missing_id):
 
     url = reverse(urlnames['copy-set'], args=[other_project_id])
     data = {
-        'id': set_value.id
+        'id': set_value.id,
     }
 
     response = client.post(url, data=json.dumps(dict(**data, copy_set_value=missing_id)),
@@ -329,7 +329,7 @@ def test_reuse_invalid(db, client, invalid_id):
 
     url = reverse(urlnames['copy-set'], args=[other_project_id])
     data = {
-        'id': set_value.id
+        'id': set_value.id,
     }
 
     response = client.post(url, data=json.dumps(dict(**data, copy_set_value=invalid_id)),
@@ -357,7 +357,7 @@ def test_reuse_set_value_not_found(db, client, missing_id):
 
     url = reverse(urlnames['copy-set'], args=[other_project_id])
     data = {
-        'id': missing_id
+        'id': missing_id,
     }
 
     response = client.post(url, data=json.dumps(dict(**data, copy_set_value=copy_set_value.id)),
@@ -394,7 +394,7 @@ def test_reuse_filter(db, client):
         'attribute': set_value.attribute.id,
         'set_prefix': set_value.set_prefix,
         'set_index': 0,
-        'text': 'new'
+        'text': 'new',
     }
     response = client.post(url, data=json.dumps(dict(**data, copy_set_value=set_value_id)),
                                 content_type="application/json")
@@ -402,7 +402,7 @@ def test_reuse_filter(db, client):
     assert Value.objects.get(
         project=other_project_id,
         snapshot=None,
-        **data
+        **data,
     )
     assert Value.objects.count() == values_count + set_values_count + 1 - 2 # one is for set/id and two are skipped
 
@@ -508,7 +508,7 @@ def test_cross_project(db, client):
         attribute=set_value.attribute,
         set_prefix=set_value.set_prefix,
         set_index=set_value.set_index,
-        text='other'
+        text='other',
     )
 
     values_count = Value.objects.count()

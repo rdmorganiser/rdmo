@@ -436,13 +436,13 @@ def test_get_project_changes_same(db):
     import_project = Project(
         title=current_project.title,
         description=current_project.description,
-        catalog=current_project.catalog
+        catalog=current_project.catalog,
     )
 
     assert get_project_changes(import_project, current_project) == {
         'title': False,
         'description': False,
-        'catalog': False
+        'catalog': False,
     }
 
 
@@ -451,13 +451,13 @@ def test_get_project_changes(db):
     import_project = Project(
         title='Other',
         description=current_project.description,
-        catalog=Catalog.objects.exclude(id=current_project.catalog_id).first()
+        catalog=Catalog.objects.exclude(id=current_project.catalog_id).first(),
     )
 
     assert get_project_changes(import_project, current_project) == {
         'title': True,
         'description': False,
-        'catalog': True
+        'catalog': True,
     }
 
 
@@ -467,7 +467,7 @@ def test_get_project_changes_no_current_project(db):
     assert get_project_changes(import_project) == {
         'title': True,
         'description': False,
-        'catalog': True
+        'catalog': True,
     }
 
 
@@ -477,7 +477,7 @@ def test_get_snapshot_changes_same(db):
 
     assert get_snapshot_changes(import_snapshot, current_snapshot) == {
         'title': False,
-        'description': False
+        'description': False,
     }
 
 
@@ -487,7 +487,7 @@ def test_get_snapshot_changes(db):
 
     assert get_snapshot_changes(import_snapshot, current_snapshot) == {
         'title': True,
-        'description': False
+        'description': False,
     }
 
 
@@ -496,7 +496,7 @@ def test_get_snapshot_changes_no_current_snapshot(db):
 
     assert get_snapshot_changes(import_snapshot) == {
         'title': True,
-        'description': False
+        'description': False,
     }
 
 
@@ -520,7 +520,7 @@ def test_fetch_current_snapshots_by_index(db, files):
     fetch_current_project(import_project, current_project)
 
     assert [snapshot._current.id for snapshot in import_project._snapshots] == [
-        first_snapshot.id, second_snapshot.id
+        first_snapshot.id, second_snapshot.id,
     ]
     assert import_project._snapshots[0]._changed['title'] is False
     assert import_project._snapshots[1]._changed['title'] is False
@@ -553,7 +553,7 @@ def test_fetch_current_snapshots_by_index_new_snapshot(db):
     fetch_current_project(import_project, current_project)
 
     assert [getattr(snapshot._current, 'id', None) for snapshot in import_project._snapshots] == [
-        first_snapshot.id, second_snapshot.id, None
+        first_snapshot.id, second_snapshot.id, None,
     ]
     assert import_project._snapshots[2]._changed['title'] is True
 
@@ -573,7 +573,7 @@ def test_import_values_without_file_attributes(db):
 
     import_project = Project(title=current_project.title, catalog=current_project.catalog)
     import_project._values = [
-        Value(attribute=attribute, set_prefix='', set_index=0, collection_index=0, text='Imported', value_type='text')
+        Value(attribute=attribute, set_prefix='', set_index=0, collection_index=0, text='Imported', value_type='text'),
     ]
     import_project._snapshots = []
 

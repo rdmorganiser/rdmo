@@ -55,8 +55,8 @@ valid_date_strings = [
 invalid_date_strings = [
     ("2025-02-31", (
         "day is out of range for month",  # Python 3.10
-        "day 31 must be in range 1..28 for month 2 in year 2025"  # Python 3.14
-        )
+        "day 31 must be in range 1..28 for month 2 in year 2025",  # Python 3.14
+        ),
      ),
     ("2025-17-02", "month must be in 1..12"),
     ("99/99/9999", "Invalid date format"),
@@ -64,13 +64,13 @@ invalid_date_strings = [
     ("32-13-2024", "Invalid date format"),
     ("", "Invalid date format"),
     (None, "date must be provided as string"),
-    (datetime.date(2025, 2, 17), "date must be provided as string")
+    (datetime.date(2025, 2, 17), "date must be provided as string"),
 ]
 
 metadata_html = [
     ('<html><metadata>{"foo": "bar"}</metadata></html>', {'foo': 'bar'}, '<html></html>'),
     ('<html><metadata>{"f</metadata></html>', None, '<html><metadata>{"f</metadata></html>'),
-    ('<html></html>', None, '<html></html>')
+    ('<html></html>', None, '<html></html>'),
 ]
 
 double_newline_strings = [

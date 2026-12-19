@@ -20,7 +20,7 @@ TEST_CATALOG_SECTIONS_URIS = {
     "http://example.com/terms/questions/catalog/set",
     "http://example.com/terms/questions/catalog/conditions",
     "http://example.com/terms/questions/catalog/options",
-    "http://example.com/terms/questions/catalog/blocks"
+    "http://example.com/terms/questions/catalog/blocks",
 }
 
 

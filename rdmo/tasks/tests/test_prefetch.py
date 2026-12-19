@@ -12,10 +12,10 @@ from .factories import create_tasks_with_conditions
     ('detail_export', 1),
 ])
 def test_task_export_prefetch(
-    db, django_assert_num_queries, action, task_count
+    db, django_assert_num_queries, action, task_count,
 ):
     created_tasks, attributes, conditions = create_tasks_with_conditions(
-        task_count, 'query-safety-task-export'
+        task_count, 'query-safety-task-export',
     )
     task_ids = [task.pk for task in created_tasks]
     expected_conditions = [

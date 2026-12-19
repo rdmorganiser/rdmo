@@ -35,7 +35,7 @@ def test_catalog_descendants(db):
 
                 page_elements = sorted([
                     *page.page_questionsets.all(),
-                    *page.page_questions.all()
+                    *page.page_questions.all(),
                 ], key=lambda e: e.order)
                 for page_element in page_elements:
                     element = page_element.element
@@ -44,7 +44,7 @@ def test_catalog_descendants(db):
                     try:
                         element_elements = sorted([
                             *element.questionset_questionsets.all(),
-                            *element.questionset_questions.all()
+                            *element.questionset_questions.all(),
                         ], key=lambda e: e.order)
                     except AttributeError:
                         element_elements = []
@@ -56,7 +56,7 @@ def test_catalog_descendants(db):
                         try:
                             element_elements2 = sorted([
                                 *element2.questionset_questionsets.all(),
-                                *element2.questionset_questions.all()
+                                *element2.questionset_questions.all(),
                             ], key=lambda e: e.order)
                         except AttributeError:
                             element_elements2 = []
@@ -97,7 +97,7 @@ def test_section_descendants(db):
 
             page_elements = sorted([
                 *page.page_questionsets.all(),
-                *page.page_questions.all()
+                *page.page_questions.all(),
             ], key=lambda e: e.order)
             for page_element in page_elements:
                 element = page_element.element
@@ -106,7 +106,7 @@ def test_section_descendants(db):
                 try:
                     element_elements = sorted([
                         *element.questionset_questionsets.all(),
-                        *element.questionset_questions.all()
+                        *element.questionset_questions.all(),
                     ], key=lambda e: e.order)
                 except AttributeError:
                     element_elements = []
@@ -118,7 +118,7 @@ def test_section_descendants(db):
                     try:
                         element_elements2 = sorted([
                             *element2.questionset_questionsets.all(),
-                            *element2.questionset_questions.all()
+                            *element2.questionset_questions.all(),
                         ], key=lambda e: e.order)
                     except AttributeError:
                         element_elements2 = []
@@ -148,7 +148,7 @@ def test_page_descendants(db):
 
         page_elements = sorted([
             *instance.page_questionsets.all(),
-            *instance.page_questions.all()
+            *instance.page_questions.all(),
         ], key=lambda e: e.order)
         for page_element in page_elements:
             element = page_element.element
@@ -157,7 +157,7 @@ def test_page_descendants(db):
             try:
                 element_elements = sorted([
                     *element.questionset_questionsets.all(),
-                    *element.questionset_questions.all()
+                    *element.questionset_questions.all(),
                 ], key=lambda e: e.order)
             except AttributeError:
                 element_elements = []
@@ -169,7 +169,7 @@ def test_page_descendants(db):
                 try:
                     element_elements2 = sorted([
                         *element2.questionset_questionsets.all(),
-                        *element2.questionset_questions.all()
+                        *element2.questionset_questions.all(),
                     ], key=lambda e: e.order)
                 except AttributeError:
                     element_elements2 = []
@@ -207,7 +207,7 @@ def test_questionset_descendants(db):
         try:
             element_elements = sorted([
                 *instance.questionset_questionsets.all(),
-                *instance.questionset_questions.all()
+                *instance.questionset_questions.all(),
             ], key=lambda e: e.order)
         except AttributeError:
             element_elements = []
@@ -219,7 +219,7 @@ def test_questionset_descendants(db):
             try:
                 element_elements2 = sorted([
                     *element2.questionset_questionsets.all(),
-                    *element2.questionset_questions.all()
+                    *element2.questionset_questions.all(),
                 ], key=lambda e: e.order)
             except AttributeError:
                 element_elements2 = []

@@ -43,7 +43,7 @@ class ProjectJoinView(LoginRequiredMixin, RedirectViewMixin, TemplateView):
                 Membership.objects.create(
                     project=invite.project,
                     user=request.user,
-                    role=invite.role
+                    role=invite.role,
                 )
                 invite.delete()
                 return redirect(invite.project.get_absolute_url())
@@ -53,7 +53,7 @@ class ProjectJoinView(LoginRequiredMixin, RedirectViewMixin, TemplateView):
 
         return self.render_to_response({
             'title': _('Error'),
-            'errors': [error]
+            'errors': [error],
         })
 
 

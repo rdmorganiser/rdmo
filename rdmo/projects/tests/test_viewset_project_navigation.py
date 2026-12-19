@@ -21,7 +21,7 @@ view_progress_permission_map = {
     'author': [1, 3, 5],
     'guest': [1, 3, 5],
     'api': [1, 2, 3, 4, 5, 10, 11],
-    'site': [1, 2, 3, 4, 5, 10, 11]
+    'site': [1, 2, 3, 4, 5, 10, 11],
 }
 
 change_progress_permission_map = {
@@ -29,11 +29,11 @@ change_progress_permission_map = {
     'manager': [1, 3, 5],
     'author': [1, 3, 5],
     'api': [1, 2, 3, 4, 5, 10, 11],
-    'site': [1, 2, 3, 4, 5, 10, 11]
+    'site': [1, 2, 3, 4, 5, 10, 11],
 }
 
 urlnames = {
-    'navigation': 'v1-projects:project-navigation'
+    'navigation': 'v1-projects:project-navigation',
 }
 
 projects = [1, 2, 3, 4, 5]

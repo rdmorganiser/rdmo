@@ -17,7 +17,7 @@ class AttributeSerializer(serializers.ModelSerializer):
         model = Attribute
         fields = (
             'id',
-            'uri'
+            'uri',
         )
 
 
@@ -33,7 +33,7 @@ class OptionSerializer(MarkdownSerializerMixin, serializers.ModelSerializer):
             'help',
             'text_and_help',
             'additional_input',
-            'default_text'
+            'default_text',
         )
 
 
@@ -52,7 +52,7 @@ class OptionSetSerializer(ElementModelSerializerMixin, serializers.ModelSerializ
             'has_provider',
             'has_search',
             'has_refresh',
-            'has_conditions'
+            'has_conditions',
         )
 
 
@@ -68,7 +68,7 @@ class ConditionSerializer(serializers.ModelSerializer):
             'source',
             'relation',
             'target_text',
-            'target_option'
+            'target_option',
         )
 
 
@@ -109,7 +109,7 @@ class QuestionSerializer(ElementModelSerializerMixin, MarkdownSerializerMixin, s
             'optionsets',
             'is_collection',
             'is_optional',
-            'has_conditions'
+            'has_conditions',
         )
 
     def get_optionsets(self, obj) -> dict:
@@ -145,7 +145,7 @@ class QuestionSetSerializer(ElementModelSerializerMixin, MarkdownSerializerMixin
             'is_collection',
             'conditions',
             'elements',
-            'has_conditions'
+            'has_conditions',
         )
 
     def get_elements(self, obj) -> list[dict]:
@@ -192,7 +192,7 @@ class PageSerializer(ElementModelSerializerMixin, MarkdownSerializerMixin, seria
             'section',
             'prev_page',
             'next_page',
-            'has_conditions'
+            'has_conditions',
         )
 
     def get_elements(self, obj) -> list[dict]:
@@ -207,7 +207,7 @@ class PageSerializer(ElementModelSerializerMixin, MarkdownSerializerMixin, seria
         return {
            'id': section.id,
            'title': markdown2html(section.title),
-           'first': section.elements[0].id if section.elements else None
+           'first': section.elements[0].id if section.elements else None,
         } if section else {}
 
     def get_prev_page(self, obj) -> int | None:

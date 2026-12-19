@@ -17,7 +17,7 @@ class OptionSetRendererMixin:
             for optionset_option in optionset['optionset_options']:
                 self.render_text_element(xml, 'option', {
                     'dc:uri': optionset_option['option']['uri'],
-                    'order': str(optionset_option['order'])
+                    'order': str(optionset_option['order']),
                 }, None)
             xml.endElement('options')
 

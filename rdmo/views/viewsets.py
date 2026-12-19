@@ -30,7 +30,7 @@ class ViewViewSet(ElementToggleCurrentSiteViewSetMixin, ModelViewSet):
         'uri_path',
         'comment',
         'sites',
-        'editors'
+        'editors',
     )
 
     def get_queryset(self):
@@ -42,9 +42,9 @@ class ViewViewSet(ElementToggleCurrentSiteViewSetMixin, ModelViewSet):
                 'catalogs',
                 'sites',
                 'editors',
-                'groups'
+                'groups',
             ).annotate(
-                projects_count=models.Count('projects')
+                projects_count=models.Count('projects'),
             )
 
     @action(detail=False)
@@ -62,7 +62,7 @@ class ViewViewSet(ElementToggleCurrentSiteViewSetMixin, ModelViewSet):
             return XMLResponse(xml, name='views')
         else:
             return render_to_format(self.request, export_format, 'views', 'views/export/views.html', {
-                'views': queryset
+                'views': queryset,
             })
 
     @action(detail=True, url_path=r'export(?:/(?P<export_format>[a-z]+))?')
@@ -75,6 +75,6 @@ class ViewViewSet(ElementToggleCurrentSiteViewSetMixin, ModelViewSet):
         else:
             return render_to_format(
                 self.request, export_format, instance.uri_path, 'views/export/views.html', {
-                    'views': [instance]
-                }
+                    'views': [instance],
+                },
             )

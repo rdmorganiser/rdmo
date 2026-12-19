@@ -17,7 +17,7 @@ class ParentImportForm(forms.Form):
     ancestor = forms.TypedChoiceField(
         label=_('Import answers from'),
         coerce=int,
-        widget=forms.RadioSelect
+        widget=forms.RadioSelect,
     )
 
     def __init__(self, *args, ancestors=None, **kwargs):
@@ -127,7 +127,7 @@ class ParentImport(Import):
     def render_preview(self, ancestor):
         return self.response.json({
             'file_name': ancestor.title,
-            **ProjectSerializer(self.project).data
+            **ProjectSerializer(self.project).data,
         })
 
     def get_ancestor(self):
@@ -155,7 +155,7 @@ class ParentImport(Import):
             project._warnings = {
                 'non_field_warnings': [
                     _('The selected project uses a different catalog, some answers might not be shown.'),
-                ]
+                ],
             }
 
         return project

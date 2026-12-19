@@ -166,7 +166,7 @@ def test_create(db, client, username, password):
             'uri_path': f'{instance.uri_path}_new_{username}',
             'comment': instance.comment,
             'text_en': instance.text_lang1,
-            'text_de': instance.text_lang2
+            'text_de': instance.text_lang2,
         }
         response = client.post(url, data, content_type='application/json')
         assert response.status_code == status_map['create'][username], response.json()
@@ -190,12 +190,12 @@ def test_create_optionset(db, client, username, password):
                 'comment': instance.comment,
                 'text_en': instance.text_lang1,
                 'text_de': instance.text_lang2,
-                'optionsets': [optionset.id]
+                'optionsets': [optionset.id],
             }
             response = client.post(url, data, content_type='application/json')
             assert response.status_code == (
                 STATUS_CODES['create-with-parent'].get(
-                    optionset.uri, status_map['create-with-parent']
+                    optionset.uri, status_map['create-with-parent'],
                 )[username]
             ), response.json()
 
@@ -219,14 +219,14 @@ def test_create_optionset_rejects_foreign_site_parent(db, client, sites):
         'uri_prefix': 'https://bar.example.com/terms',
         'uri_path': 'bar-option-with-foo-optionset-denied',
         'text_en': 'Bar option with foo optionset denied',
-        'optionsets': [optionset.id]
+        'optionsets': [optionset.id],
     }
 
     response = client.post(url, data, content_type='application/json')
 
     assert response.status_code == (
         STATUS_CODES['create-with-parent'].get(
-            optionset.uri, status_map['create-with-parent']
+            optionset.uri, status_map['create-with-parent'],
         )['bar-editor']
     ), response.json()
 
@@ -248,7 +248,7 @@ def test_update_multisite(db, client, username, password):
             'uri_path': instance.uri_path,
             'comment': instance.comment,
             'text_en': instance.text_lang1,
-            'text_de': instance.text_lang2
+            'text_de': instance.text_lang2,
         }
         response = client.put(url, data, content_type='application/json')
         assert response.status_code == (

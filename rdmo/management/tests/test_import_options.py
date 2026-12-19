@@ -29,7 +29,7 @@ test_optionset = {
 
 OPTIONSET_URIS = {
     "http://example.com/terms/options/condition": [
-        "http://example.com/terms/options/condition/other"
+        "http://example.com/terms/options/condition/other",
     ],
     "http://example.com/terms/options/one_two_three": [
         "http://example.com/terms/options/one_two_three/one",
@@ -41,12 +41,12 @@ OPTIONSET_URIS = {
         "http://example.com/terms/options/one_two_three_other/two",
         "http://example.com/terms/options/one_two_three_other/three",
         "http://example.com/terms/options/one_two_three_other/text",
-        "http://example.com/terms/options/one_two_three_other/textarea"
+        "http://example.com/terms/options/one_two_three_other/textarea",
     ],
-    "http://example.com/terms/options/plugin": []
+    "http://example.com/terms/options/plugin": [],
 }
 LEGACY_SKIP_URIS = [
-    "http://example.com/terms/options/one_two_three_other/textarea"
+    "http://example.com/terms/options/one_two_three_other/textarea",
 ]
 
 

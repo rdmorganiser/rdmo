@@ -10,7 +10,7 @@ class ViewRenderer(ViewsRendererMixin, BaseXMLRenderer):
             'xmlns:dc': 'http://purl.org/dc/elements/1.1/',
             'version': self.version,
             'required': self.required,
-            'created': self.created
+            'created': self.created,
         })
         for view in views:
             self.render_view(xml, view)

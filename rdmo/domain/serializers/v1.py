@@ -29,7 +29,7 @@ class BaseAttributeSerializer(ElementModelSerializerMixin, ReadOnlyObjectPermiss
             'comment',
             'locked',
             'read_only',
-            'parent'
+            'parent',
         )
 
 
@@ -61,12 +61,12 @@ class AttributeSerializer(BaseAttributeSerializer):
             'editors',
         )
         extra_kwargs = {
-            'key': {'required': True}
+            'key': {'required': True},
         }
         validators = (
             AttributeUniqueURIValidator(),
             AttributeParentValidator(),
-            AttributeLockedValidator()
+            AttributeLockedValidator(),
         )
 
     def get_tasks(self, obj) -> list[int]:
@@ -81,7 +81,7 @@ class AttributeListSerializer(BaseAttributeSerializer):
     class Meta(BaseAttributeSerializer.Meta):
         fields = (
             *BaseAttributeSerializer.Meta.fields,
-            'is_leaf_node'
+            'is_leaf_node',
         )
 
 class AttributeNestedSerializer(AttributeListSerializer):
@@ -91,7 +91,7 @@ class AttributeNestedSerializer(AttributeListSerializer):
     class Meta(AttributeListSerializer.Meta):
         fields = (
             *AttributeListSerializer.Meta.fields,
-            'elements'
+            'elements',
         )
 
     def get_elements(self, obj):
@@ -109,5 +109,5 @@ class AttributeIndexSerializer(ElementModelSerializerMixin, serializers.ModelSer
         fields = (
             'id',
             'model',
-            'uri'
+            'uri',
         )

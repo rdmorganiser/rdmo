@@ -85,7 +85,7 @@ def test_project(db, permission, username):
         'projects.add_visibility_object',
         'projects.add_membership_object',
         'projects.change_visibility_object',
-        'projects.delete_visibility_object'
+        'projects.delete_visibility_object',
     ):
         # all users who act as site managers
         allowed = ('admin', 'api', 'site', 'example-manager')
@@ -125,7 +125,7 @@ def test_project(db, permission, username):
         'projects.add_value_object',
         'projects.change_value_object',
         'projects.delete_value_object',
-        'projects.change_issue_object'
+        'projects.change_issue_object',
     ):
         # all users who act as authors of the project
         allowed = ('owner', 'manager', 'author', 'admin', 'api', 'site', 'example-manager')
@@ -163,7 +163,7 @@ def test_visible_project(db, sites, permission, username):
         'projects.add_visibility_object',
         'projects.add_membership_object',
         'projects.change_visibility_object',
-        'projects.delete_visibility_object'
+        'projects.delete_visibility_object',
     ):
         # all users who act as site managers
         allowed = ('admin', 'api', 'site', 'example-manager')
@@ -203,7 +203,7 @@ def test_visible_project(db, sites, permission, username):
         'projects.add_value_object',
         'projects.change_value_object',
         'projects.delete_value_object',
-        'projects.change_issue_object'
+        'projects.change_issue_object',
     ):
         # all users who act as authors of the project
         allowed = ('owner', 'admin', 'api', 'site', 'example-manager')

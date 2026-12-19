@@ -161,7 +161,7 @@ class ProjectViewSet(ModelViewSet):
         'title',
         # user is part of ProjectUserFilterBackend
         'catalog',
-        'catalog__uri'
+        'catalog__uri',
     )
     ordering_fields = (
         'title',
@@ -172,7 +172,7 @@ class ProjectViewSet(ModelViewSet):
         'owner',
         'updated',
         'created',
-        'last_changed'
+        'last_changed',
     )
 
     @cached_property
@@ -219,18 +219,18 @@ class ProjectViewSet(ModelViewSet):
         queryset = queryset.prefetch_related(
             'snapshots',
             'views',
-            Prefetch('memberships', queryset=membership_queryset, to_attr='prefetched_memberships')
+            Prefetch('memberships', queryset=membership_queryset, to_attr='prefetched_memberships'),
         ).select_related('catalog', 'visibility')
 
 
         # prepare subquery for the role of the current user
         current_role_subquery = Subquery(
-            Membership.objects.filter(project=OuterRef('pk'), user=self.request.user).values('role')
+            Membership.objects.filter(project=OuterRef('pk'), user=self.request.user).values('role'),
         )
 
         # create a case for the highest role in the hierarchy, and the other way around
         role_rank_case = Case(
-            *[When(role=role, then=rank) for role, rank in ROLE_RANKS.items()], output_field=IntegerField()
+            *[When(role=role, then=rank) for role, rank in ROLE_RANKS.items()], output_field=IntegerField(),
         )
 
         # prepare subquery for the highest role in the hierarchy for the current user
@@ -247,7 +247,7 @@ class ProjectViewSet(ModelViewSet):
 
         # prepare subquery for last_changed
         last_changed_subquery = Subquery(
-            Value.objects.filter(project=OuterRef('pk')).order_by('-updated').values('updated')[:1]
+            Value.objects.filter(project=OuterRef('pk')).order_by('-updated').values('updated')[:1],
         )
 
         # prefetch the values for the project fields as a list in project.fields
@@ -270,10 +270,10 @@ class ProjectViewSet(ModelViewSet):
                         attribute_id__in=attribute_ids,
                         set_prefix='',
                         set_index=0,
-                        collection_index=0
+                        collection_index=0,
                     ),
-                    to_attr='fields'
-                )
+                    to_attr='fields',
+                ),
             )
 
         # annotate the queryset with the subqueries
@@ -288,7 +288,7 @@ class ProjectViewSet(ModelViewSet):
             # the 'updated' field from a Project always returns a valid DateTime value
             # when Greatest returns null, then Coalesce will return the value for 'updated' as a fall-back
             # when Greatest returns a value, then Coalesce will return this value
-            last_changed=Coalesce(Greatest(last_changed_subquery, 'updated'), 'updated')
+            last_changed=Coalesce(Greatest(last_changed_subquery, 'updated'), 'updated'),
         )
 
         # order queryset by last_changed by default
@@ -477,7 +477,7 @@ class ProjectViewSet(ModelViewSet):
 
             element_conditions = [condition_map[condition_id] for condition_id in element_condition_ids]
             params['result'] = check_conditions(
-                element_conditions, attribute_values_map, set_prefix, set_index, resolved_conditions
+                element_conditions, attribute_values_map, set_prefix, set_index, resolved_conditions,
             )
 
         return Response(validated_data)
@@ -546,7 +546,7 @@ class ProjectViewSet(ModelViewSet):
         return Response({
             'count': project.progress_count,
             'total': project.progress_total,
-            'ratio': ratio
+            'ratio': ratio,
         })
 
     @action(detail=True, methods=['get', 'post', 'delete'],
@@ -569,7 +569,7 @@ class ProjectViewSet(ModelViewSet):
                     site_ids = instance.sites.values_list('id', flat=True) if instance is not None else []
                     data['sites'] = list({
                         *site_ids,
-                        get_current_site(self.request).id
+                        get_current_site(self.request).id,
                     })
 
             if settings.GROUPS:
@@ -610,13 +610,13 @@ class ProjectViewSet(ModelViewSet):
                         send_contact_message(request, subject, message)
                     except SendMailException as e:
                         raise ValidationError({'non_field_errors': [
-                            _('Could not send e-mail: %(reason)s') % {'reason': str(e)}
+                            _('Could not send e-mail: %(reason)s') % {'reason': str(e)},
                         ]}) from e
                     return Response(status=status.HTTP_204_NO_CONTENT)
                 else:
                     raise ValidationError({
                         'subject': [_('This field may not be blank.')] if not subject else [],
-                        'message': [_('This field may not be blank.')] if not message else []
+                        'message': [_('This field may not be blank.')] if not message else [],
                     })
             else:
                 project.prefetch_catalog()
@@ -638,8 +638,8 @@ class ProjectViewSet(ModelViewSet):
             Prefetch(
                 'memberships',
                 queryset=Membership.objects.select_related('user'),
-                to_attr='prefetched_memberships'
-            )
+                to_attr='prefetched_memberships',
+            ),
         )
 
         cached_trees = queryset.get_cached_trees()
@@ -651,7 +651,7 @@ class ProjectViewSet(ModelViewSet):
     @action(
         detail=True,
         url_path=r'answers-tree',
-        permission_classes=(HasModelPermission | HasProjectPermission, )
+        permission_classes=(HasModelPermission | HasProjectPermission, ),
     )
     def answers_tree(self, request, pk, snapshot_id=None):
         project = self.get_object()
@@ -667,7 +667,7 @@ class ProjectViewSet(ModelViewSet):
     @action(
         detail=True,
         url_path=r'snapshots/(?P<snapshot_id>\d+)/answers-tree',
-        permission_classes=(HasModelPermission | HasProjectPermission, )
+        permission_classes=(HasModelPermission | HasProjectPermission, ),
     )
     def answers_tree_snapshot(self, request, pk, snapshot_id):
         # extra method since DRF does not officially support optional named parameters inside url_path
@@ -677,7 +677,7 @@ class ProjectViewSet(ModelViewSet):
         detail=True,
         methods=['get'],
         url_path=r'answers',
-        permission_classes=(HasModelPermission | HasProjectPermission, )
+        permission_classes=(HasModelPermission | HasProjectPermission, ),
     )
     def answers(self, request, pk, snapshot_id=None):
         project = self.get_object()
@@ -700,7 +700,7 @@ class ProjectViewSet(ModelViewSet):
                 'include_help': include_help,
                 'include_answers': True,
             }),
-            'attachments': project.values.filter(snapshot=snapshot).filter(value_type=VALUE_TYPE_FILE).order_by('file')
+            'attachments': project.values.filter(snapshot=snapshot).filter(value_type=VALUE_TYPE_FILE).order_by('file'),
         })
         return Response(serializer.data)
 
@@ -708,7 +708,7 @@ class ProjectViewSet(ModelViewSet):
         detail=True,
         methods=['get'],
         url_path=r'snapshots/(?P<snapshot_id>\d+)/answers',
-        permission_classes=(HasModelPermission | HasProjectPermission, )
+        permission_classes=(HasModelPermission | HasProjectPermission, ),
     )
     def answers_snapshot(self, request, pk, snapshot_id):
         # extra method since DRF does not officially support optional named parameters inside url_path
@@ -718,7 +718,7 @@ class ProjectViewSet(ModelViewSet):
         detail=True,
         methods=['get'],
         url_path=r'answers/export/(?P<export_format>[a-z]+)',
-        permission_classes=(HasModelPermission | HasProjectPermission, )
+        permission_classes=(HasModelPermission | HasProjectPermission, ),
     )
     def answers_export(self, request, pk, export_format, snapshot_id=None):
         project = self.get_object()
@@ -745,7 +745,7 @@ class ProjectViewSet(ModelViewSet):
         detail=True,
         methods=['get'],
         url_path=r'snapshots/(?P<snapshot_id>\d+)/answers/export/(?P<export_format>[a-z]+)',
-        permission_classes=(HasModelPermission | HasProjectPermission, )
+        permission_classes=(HasModelPermission | HasProjectPermission, ),
     )
     def answers_export_snapshot(self, request, pk, export_format, snapshot_id):
         # extra method since DRF does not officially support optional named parameters inside url_path
@@ -755,7 +755,7 @@ class ProjectViewSet(ModelViewSet):
         detail=True,
         methods=['get'],
         url_path=r'questions',
-        permission_classes=(HasModelPermission | HasProjectPermission, )
+        permission_classes=(HasModelPermission | HasProjectPermission, ),
     )
     def questions(self, request, pk):
         project = self.get_object()
@@ -772,7 +772,7 @@ class ProjectViewSet(ModelViewSet):
                 'answer_tree_nodes': nodes,
                 'include_help': include_help,
                 'include_answers': False,
-            })
+            }),
         })
         return Response(serializer.data)
 
@@ -780,7 +780,7 @@ class ProjectViewSet(ModelViewSet):
         detail=True,
         methods=['get'],
         url_path=r'questions/export/(?P<export_format>[a-z]+)',
-        permission_classes=(HasModelPermission | HasProjectPermission, )
+        permission_classes=(HasModelPermission | HasProjectPermission, ),
     )
     def questions_export(self, request, pk, export_format):
         project = self.get_object()
@@ -823,7 +823,7 @@ class ProjectViewSet(ModelViewSet):
 
         serializer = ProjectViewSerializer(view, context={
             'html': view.render(project, snapshot),
-            'attachments': project.values.filter(snapshot=snapshot).filter(value_type=VALUE_TYPE_FILE).order_by('file')
+            'attachments': project.values.filter(snapshot=snapshot).filter(value_type=VALUE_TYPE_FILE).order_by('file'),
         })
         return Response(serializer.data)
 
@@ -853,7 +853,7 @@ class ProjectViewSet(ModelViewSet):
             'project': project,
             'snapshot': snapshot,
             'html': view.render(project, snapshot),
-            'resource_path': get_value_path(project, snapshot)
+            'resource_path': get_value_path(project, snapshot),
         })
 
     @action(detail=True, methods=['get'], permission_classes=(HasModelPermission | HasProjectPermission, ),
@@ -883,7 +883,7 @@ class ProjectViewSet(ModelViewSet):
         detail=True,
         methods=['get'],
         url_path=r'snapshots/(?P<snapshot_id>\d+)/files',
-        permission_classes=(HasModelPermission | HasProjectPermission, )
+        permission_classes=(HasModelPermission | HasProjectPermission, ),
     )
     def files_snapshot(self, request, pk, snapshot_id):
         # extra method since DRF does not officially support optional named parameters inside url_path
@@ -894,7 +894,7 @@ class ProjectViewSet(ModelViewSet):
         methods=['get'],
         url_path=r'exports',
         url_name='exports',
-        permission_classes=(HasModelPermission | HasProjectPermission, )
+        permission_classes=(HasModelPermission | HasProjectPermission, ),
     )
     def exports(self, request, pk):
         return Response(get_exports(request, self.get_object()))
@@ -903,7 +903,7 @@ class ProjectViewSet(ModelViewSet):
         detail=True,
         methods=['get', 'post'],
         url_path=r'exports/(?P<key>[^/]+)',
-        permission_classes=(HasProjectExportModelPermission | HasProjectExportObjectPermission, )
+        permission_classes=(HasProjectExportModelPermission | HasProjectExportObjectPermission, ),
     )
     def export(self, request, pk, key, snapshot_id=None):
         project = self.get_object()
@@ -919,7 +919,7 @@ class ProjectViewSet(ModelViewSet):
         detail=True,
         methods=['get', 'post'],
         url_path=r'snapshots/(?P<snapshot_id>\d+)/exports/(?P<key>[^/]+)',
-        permission_classes=(HasProjectExportModelPermission | HasProjectSnapshotExportObjectPermission, )
+        permission_classes=(HasProjectExportModelPermission | HasProjectSnapshotExportObjectPermission, ),
     )
     def export_snapshot(self, request, pk, key, snapshot_id):
         # extra method since DRF does not officially support optional named parameters inside url_path
@@ -929,7 +929,7 @@ class ProjectViewSet(ModelViewSet):
         detail=True,
         methods=['get'],
         url_path=r'exports/(?P<key>[^/]+)/download',
-        permission_classes=(HasProjectExportModelPermission | HasProjectExportObjectPermission, )
+        permission_classes=(HasProjectExportModelPermission | HasProjectExportObjectPermission, ),
     )
     def export_download(self, request, pk, key, snapshot_id=None):
         project = self.get_object()
@@ -945,7 +945,7 @@ class ProjectViewSet(ModelViewSet):
         detail=True,
         methods=['get'],
         url_path=r'snapshots/(?P<snapshot_id>\d+)/exports/(?P<key>[^/]+)/download',
-        permission_classes=(HasProjectExportModelPermission | HasProjectSnapshotExportObjectPermission, )
+        permission_classes=(HasProjectExportModelPermission | HasProjectSnapshotExportObjectPermission, ),
     )
     def export_snapshot_download(self, request, pk, key, snapshot_id):
         # extra method since DRF does not officially support optional named parameters inside url_path
@@ -956,7 +956,7 @@ class ProjectViewSet(ModelViewSet):
         methods=['get', 'post'],
         url_path=r'imports/(?P<key>[^/]+)',
         url_name='create-import',
-        permission_classes=(HasProjectCreatePermission, )
+        permission_classes=(HasProjectCreatePermission, ),
     )
     def create_import(self, request, key):
         return handle_import(request, key)
@@ -966,7 +966,7 @@ class ProjectViewSet(ModelViewSet):
         methods=['get'],
         url_path=r'imports',
         url_name='create-imports',
-        permission_classes=(HasProjectCreateImportsModelPermission, )
+        permission_classes=(HasProjectCreateImportsModelPermission, ),
     )
     def create_imports(self, request):
         return Response(get_imports(request))
@@ -980,7 +980,7 @@ class ProjectViewSet(ModelViewSet):
         methods=['get', 'post'],
         url_path=r'imports/(?P<key>[^/]+)',
         url_name='update-import',
-        permission_classes=(HasProjectImportModelPermission | HasProjectImportObjectPermission, )
+        permission_classes=(HasProjectImportModelPermission | HasProjectImportObjectPermission, ),
     )
     def update_import(self, request, pk, key):
         return handle_import(request, key, self.get_object())
@@ -990,7 +990,7 @@ class ProjectViewSet(ModelViewSet):
         methods=['get'],
         url_path=r'imports',
         url_name='update-imports',
-        permission_classes=(HasProjectImportsModelPermission | HasProjectImportsObjectPermission, )
+        permission_classes=(HasProjectImportsModelPermission | HasProjectImportsObjectPermission, ),
     )
     def update_imports(self, request, pk):
         return Response(get_imports(request, self.get_object()))
@@ -1026,7 +1026,7 @@ class ProjectViewSet(ModelViewSet):
         return Response([
             {
                 'key': field,
-                'question': QuestionSerializer(question, context={'request': request}).data
+                'question': QuestionSerializer(question, context={'request': request}).data,
             }
             for field, question in self.project_fields.items()
         ])
@@ -1094,7 +1094,7 @@ class ProjectUserViewSetMixin:
         # use serializer_class_create to create the user
         serializer_create = self.serializer_class_create(
             data=request.data,
-            context=self.get_serializer_context()
+            context=self.get_serializer_context(),
         )
         serializer_create.is_valid(raise_exception=True)
         self.perform_create(serializer_create)
@@ -1112,7 +1112,7 @@ class ProjectUserViewSetMixin:
             instance,
             data=request.data,
             partial=partial,
-            context=self.get_serializer_context()
+            context=self.get_serializer_context(),
         )
         serializer_update.is_valid(raise_exception=True)
         self.perform_update(serializer_update)
@@ -1133,7 +1133,7 @@ class ProjectMembershipViewSet(ProjectNestedViewSetMixin, ProjectUserViewSetMixi
     filterset_fields = (
         'user',
         'user__username',
-        'role'
+        'role',
     )
 
     def get_queryset(self):
@@ -1149,7 +1149,7 @@ class ProjectMembershipViewSet(ProjectNestedViewSetMixin, ProjectUserViewSetMixi
 
         # add a subquery to find the highest occurrence of a user in the project hierarchy
         highest_project = Membership.objects.filter(
-            project__in=ancestors, user_id=OuterRef('user_id')
+            project__in=ancestors, user_id=OuterRef('user_id'),
         ).order_by('-project__level')
 
         # query memberships for all ancestors, but only the highest level
@@ -1163,7 +1163,7 @@ class ProjectMembershipViewSet(ProjectNestedViewSetMixin, ProjectUserViewSetMixi
             memberships = memberships.prefetch_related('user__socialaccount_set')
 
         serializer = ProjectMembershipHierarchySerializer(memberships, many=True, context={
-            'request': request, 'view': self
+            'request': request, 'view': self,
         })
         return Response(serializer.data)
 
@@ -1202,7 +1202,7 @@ class ProjectInviteViewSet(ProjectNestedViewSetMixin, ProjectUserViewSetMixin, M
         'user',
         'user__username',
         'email',
-        'role'
+        'role',
     )
 
     def get_queryset(self):
@@ -1221,7 +1221,7 @@ class ProjectInviteViewSet(ProjectNestedViewSetMixin, ProjectUserViewSetMixin, M
                     send_invite_email(self.request, serializer.instance)
         except SendMailException as e:
             raise ValidationError({'non_field_errors': [
-                _('Could not send e-mail: %(reason)s') % {'reason': str(e)}
+                _('Could not send e-mail: %(reason)s') % {'reason': str(e)},
             ]}) from e
 
 
@@ -1235,7 +1235,7 @@ class ProjectIssueViewSet(ProjectNestedViewSetMixin, ListModelMixin, RetrieveMod
         'task',
         'task__uri',
         'task__task_type',
-        'status'
+        'status',
     )
 
     def get_queryset(self):
@@ -1260,7 +1260,7 @@ class ProjectIssueViewSet(ProjectNestedViewSetMixin, ListModelMixin, RetrieveMod
         detail=True,
         methods=['GET'],
         url_path='send-content',
-        permission_classes=(HasProjectIssueSendModelPermission | HasProjectIssueSendObjectPermission, )
+        permission_classes=(HasProjectIssueSendModelPermission | HasProjectIssueSendObjectPermission, ),
     )
     def send_content(self, request, parent_lookup_project, pk=None):
         if not settings.PROJECT_SEND_ISSUE:
@@ -1272,7 +1272,7 @@ class ProjectIssueViewSet(ProjectNestedViewSetMixin, ListModelMixin, RetrieveMod
         detail=True,
         methods=['POST'],
         url_path='send-email',
-        permission_classes=(HasProjectIssueSendModelPermission | HasProjectIssueSendObjectPermission, )
+        permission_classes=(HasProjectIssueSendModelPermission | HasProjectIssueSendObjectPermission, ),
     )
     def send_email(self, request, parent_lookup_project, pk=None):
         if not settings.PROJECT_SEND_ISSUE:
@@ -1288,8 +1288,8 @@ class ProjectIssueViewSet(ProjectNestedViewSetMixin, ListModelMixin, RetrieveMod
             data=data,
             context={
                 **self.get_serializer_context(),
-                'project': project
-            }
+                'project': project,
+            },
         )
         serializer.is_valid(raise_exception=True)
         data = serializer.validated_data
@@ -1297,7 +1297,7 @@ class ProjectIssueViewSet(ProjectNestedViewSetMixin, ListModelMixin, RetrieveMod
             attachments = render_attachments(request, project, data)
         except TemplateSyntaxError as e:
             raise serializers.ValidationError({
-                'non_field_errors': [_('Could not render attachment: %(reason)s') % {'reason': str(e)}]
+                'non_field_errors': [_('Could not render attachment: %(reason)s') % {'reason': str(e)}],
             }) from e
 
         recipients = data['recipients'] + data['recipients_input']
@@ -1310,11 +1310,11 @@ class ProjectIssueViewSet(ProjectNestedViewSetMixin, ListModelMixin, RetrieveMod
                 to=recipients,
                 cc=sender,
                 reply_to=sender,
-                attachments=attachments
+                attachments=attachments,
             )
         except SendMailException as e:
             raise serializers.ValidationError({
-                'non_field_errors': [_('Could not send e-mail: %(reason)s') % {'reason': str(e)}]
+                'non_field_errors': [_('Could not send e-mail: %(reason)s') % {'reason': str(e)}],
             }) from e
 
         issue.status = Issue.ISSUE_STATUS_IN_PROGRESS
@@ -1326,7 +1326,7 @@ class ProjectIssueViewSet(ProjectNestedViewSetMixin, ListModelMixin, RetrieveMod
         detail=True,
         methods=['POST'],
         url_path='send-integration',
-        permission_classes=(HasProjectIssueSendModelPermission | HasProjectIssueSendObjectPermission, )
+        permission_classes=(HasProjectIssueSendModelPermission | HasProjectIssueSendObjectPermission, ),
     )
     def send_integration(self, request, parent_lookup_project, pk=None):
         if not settings.PROJECT_SEND_ISSUE:
@@ -1342,8 +1342,8 @@ class ProjectIssueViewSet(ProjectNestedViewSetMixin, ListModelMixin, RetrieveMod
             data=data,
             context={
                 **self.get_serializer_context(),
-                'project': project
-            }
+                'project': project,
+            },
         )
         serializer.is_valid(raise_exception=True)
         data = serializer.validated_data
@@ -1351,7 +1351,7 @@ class ProjectIssueViewSet(ProjectNestedViewSetMixin, ListModelMixin, RetrieveMod
             attachments = render_attachments(request, project, data)
         except TemplateSyntaxError as e:
             raise serializers.ValidationError({
-                'non_field_errors': [_('Could not render attachment: %(reason)s') % {'reason': str(e)}]
+                'non_field_errors': [_('Could not render attachment: %(reason)s') % {'reason': str(e)}],
             }) from e
 
         integration = data['integration']
@@ -1363,7 +1363,7 @@ class ProjectIssueViewSet(ProjectNestedViewSetMixin, ListModelMixin, RetrieveMod
             return Response({'redirect_url': response.url})
 
         raise serializers.ValidationError({
-            'integration': [_('The integration could not send this task.')]
+            'integration': [_('The integration could not send this task.')],
         })
 
 
@@ -1450,7 +1450,7 @@ class ProjectValueViewSet(ProjectNestedViewSetMixin, ModelViewSet):
             set_values = self.get_queryset().filter_set(set_value, catalog)
             set_values_list = set_values.exclude_empty().values_list('attribute', 'set_prefix', 'set_index')
             set_empty_values_list = set_values.filter_empty().values_list(
-                'attribute', 'set_prefix', 'set_index', 'collection_index'
+                'attribute', 'set_prefix', 'set_index', 'collection_index',
             )
         else:
             # otherwise, we want to create a new set and need to create a new set value,
@@ -1539,7 +1539,7 @@ class ProjectValueViewSet(ProjectNestedViewSetMixin, ModelViewSet):
             file_quota = human2bytes(settings.PROJECT_FILE_QUOTA)
             if value.file and get_file_size(value.file, default=0) + value.project.file_size > file_quota:
                 raise serializers.ValidationError({
-                    'value': [_('You reached the file quota for this project.')]
+                    'value': [_('You reached the file quota for this project.')],
                 })
 
             value.save()
@@ -1604,7 +1604,7 @@ class ProjectPageViewSet(ProjectNestedViewSetMixin, RetrieveModelMixin, GenericV
             # if no page was found, we are probably at the end of the catalog
             return Response({
                 'detail': 'No Page matches the given query.',
-                'done': True
+                'done': True,
             }, status=status.HTTP_404_NOT_FOUND)
 
 
@@ -1640,7 +1640,7 @@ class MembershipViewSet(ReadOnlyModelViewSet):
     filterset_fields = (
         'user',
         'user__username',
-        'role'
+        'role',
     )
 
     def get_queryset(self):
@@ -1654,7 +1654,7 @@ class IntegrationViewSet(ReadOnlyModelViewSet):
     filter_backends = (DjangoFilterBackend, )
     filterset_fields = (
         'project',
-        'provider_key'
+        'provider_key',
     )
 
     def get_queryset(self):
@@ -1670,7 +1670,7 @@ class InviteViewSet(ReadOnlyModelViewSet):
         'user',
         'user__username',
         'email',
-        'role'
+        'role',
     )
 
     def get_queryset(self):
@@ -1695,7 +1695,7 @@ class IssueViewSet(ReadOnlyModelViewSet):
         'task',
         'task__uri',
         'task__task_type',
-        'status'
+        'status',
     )
 
     def get_queryset(self):
@@ -1709,7 +1709,7 @@ class SnapshotViewSet(ReadOnlyModelViewSet):
     filter_backends = (DjangoFilterBackend,)
     filterset_fields = (
         'title',
-        'project'
+        'project',
     )
 
     def get_queryset(self):
@@ -1725,7 +1725,7 @@ class ValueViewSet(ReadOnlyModelViewSet):
         SnapshotFilterBackend,
         OptionFilterBackend,
         DjangoFilterBackend,
-        SearchFilter
+        SearchFilter,
     )
     filterset_fields = (
         'project',
@@ -1755,9 +1755,9 @@ class ValueViewSet(ReadOnlyModelViewSet):
                     project_id=OuterRef('project_id'),
                     attribute=set_attribute,
                     set_prefix='',
-                    set_index=OuterRef('set_index')
+                    set_index=OuterRef('set_index'),
                 )
-                .values('text')[:1]
+                .values('text')[:1],
             )
             queryset = queryset.annotate(set_label=set_label_subquery)
         except (ValueError, TypeError):
@@ -1811,7 +1811,7 @@ class CatalogViewSet(ListModelMixin, GenericViewSet):
             Catalog.objects.filter_current_site().filter_group(self.request.user)
         )
         availability_subquery = Subquery(
-            queryset.filter_availability(self.request.user).values('pk')
+            queryset.filter_availability(self.request.user).values('pk'),
         )
         return (
             queryset.filter(Q(pk__in=availability_subquery) | Q(projects__user=self.request.user))

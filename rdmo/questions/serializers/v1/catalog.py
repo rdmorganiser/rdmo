@@ -20,7 +20,7 @@ class CatalogSectionSerializer(serializers.ModelSerializer):
         model = CatalogSection
         fields = (
             'section',
-            'order'
+            'order',
         )
 
 
@@ -64,13 +64,13 @@ class CatalogSerializer(ThroughModelSerializerMixin, TranslationSerializerMixin,
         )
         trans_fields = (
             'title',
-            'help'
+            'help',
         )
         through_fields = (
             ('sections', 'catalog', 'section', 'catalog_sections'),
         )
         extra_kwargs = {
-            'uri_path': {'required': True}
+            'uri_path': {'required': True},
         }
         validators = (
             CatalogUniqueURIValidator(),
@@ -86,7 +86,7 @@ class CatalogNestedSerializer(
     ElementWarningSerializerMixin,
     ReadOnlyObjectPermissionSerializerMixin,
     MarkdownSerializerMixin,
-    serializers.ModelSerializer
+    serializers.ModelSerializer,
 ):
     markdown_fields = ('title',)
 
@@ -132,5 +132,5 @@ class CatalogIndexSerializer(ElementModelSerializerMixin, serializers.ModelSeria
         fields = (
             'id',
             'model',
-            'uri'
+            'uri',
         )

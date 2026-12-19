@@ -100,7 +100,7 @@ def test_detail(db, client, username, password):
         url = reverse(urlnames['detail'], args=[instance.pk])
         response = client.get(url)
         assert response.status_code == STATUS_CODES['detail'].get(instance.uri, status_map['detail'])[username], (
-            response.json(), instance.editors.all()
+            response.json(), instance.editors.all(),
         )
 
 
@@ -118,7 +118,7 @@ def test_create(db, client, username, password):
             'source': instance.source.pk,
             'relation': instance.relation,
             'target_text': instance.target_text,
-            'target_option': instance.target_option.pk if instance.target_option else ''
+            'target_option': instance.target_option.pk if instance.target_option else '',
         }
         response = client.post(url, data)
         assert response.status_code == status_map['create'][username], response.json()
@@ -141,7 +141,7 @@ def test_create_optionset(db, client, username, password):
                 'relation': instance.relation,
                 'target_text': instance.target_text,
                 'target_option': instance.target_option.pk if instance.target_option else '',
-                'optionsets': [optionset.id]
+                'optionsets': [optionset.id],
             }
             response = client.post(url, data)
             assert response.status_code == status_map['create'][username], response.json()
@@ -168,7 +168,7 @@ def test_create_page(db, client, username, password):
                 'relation': instance.relation,
                 'target_text': instance.target_text,
                 'target_option': instance.target_option.pk if instance.target_option else '',
-                'pages': [page.id]
+                'pages': [page.id],
             }
             response = client.post(url, data)
             assert response.status_code == status_map['create'][username], response.json()
@@ -195,7 +195,7 @@ def test_create_questionset(db, client, username, password):
                 'relation': instance.relation,
                 'target_text': instance.target_text,
                 'target_option': instance.target_option.pk if instance.target_option else '',
-                'questionsets': [questionset.id]
+                'questionsets': [questionset.id],
             }
             response = client.post(url, data)
             assert response.status_code == status_map['create'][username], response.json()
@@ -222,7 +222,7 @@ def test_create_question(db, client, username, password):
                 'relation': instance.relation,
                 'target_text': instance.target_text,
                 'target_option': instance.target_option.pk if instance.target_option else '',
-                'questions': [question.id]
+                'questions': [question.id],
             }
             response = client.post(url, data)
             assert response.status_code == status_map['create'][username], response.json()
@@ -249,7 +249,7 @@ def test_create_task(db, client, username, password):
                 'relation': instance.relation,
                 'target_text': instance.target_text,
                 'target_option': instance.target_option.pk if instance.target_option else '',
-                'tasks': [task.id]
+                'tasks': [task.id],
             }
             response = client.post(url, data)
             assert response.status_code == status_map['create'][username], response.json()
@@ -273,11 +273,11 @@ def test_update(db, client, username, password):
             'source': instance.source.pk,
             'relation': instance.relation,
             'target_text': instance.target_text,
-            'target_option': instance.target_option.pk if instance.target_option else None
+            'target_option': instance.target_option.pk if instance.target_option else None,
         }
         response = client.put(url, data, content_type='application/json')
         assert response.status_code == STATUS_CODES['update'].get(instance.uri, status_map['update'])[username], (
-            response.json(), instance.editors.all()
+            response.json(), instance.editors.all(),
         )
 
 

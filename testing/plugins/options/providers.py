@@ -12,16 +12,16 @@ class SimpleProvider(Provider):
             {
                 'id': 'simple_1',
                 'text': 'Simple answer 1',
-                'help': 'One'
+                'help': 'One',
             },
             {
                 'id': 'simple_2',
                 'text': 'Simple answer 2',
-                'help': 'Two'
+                'help': 'Two',
             },
             {
                 'id': 'simple_3',
                 'text': 'Simple answer 3',
-                'help': 'Three'
-            }
+                'help': 'Three',
+            },
         ]

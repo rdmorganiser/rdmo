@@ -11,13 +11,13 @@ from ..validators import CatalogLockedValidator
 
 def test_create(db):
     CatalogLockedValidator()({
-        'locked': False
+        'locked': False,
     })
 
 
 def test_create_locked(db):
     CatalogLockedValidator()({
-        'locked': True
+        'locked': True,
     })
 
 
@@ -25,7 +25,7 @@ def test_update(db):
     catalog = Catalog.objects.first()
 
     CatalogLockedValidator(catalog)({
-        'locked': False
+        'locked': False,
     })
 
 
@@ -36,7 +36,7 @@ def test_update_error(db):
 
     with pytest.raises(ValidationError):
         CatalogLockedValidator(catalog)({
-            'locked': True
+            'locked': True,
         })
 
 
@@ -44,7 +44,7 @@ def test_update_lock(db):
     catalog = Catalog.objects.first()
 
     CatalogLockedValidator(catalog)({
-        'locked': True
+        'locked': True,
     })
 
 
@@ -54,7 +54,7 @@ def test_update_unlock(db):
     catalog.save()
 
     CatalogLockedValidator(catalog)({
-        'locked': False
+        'locked': False,
     })
 
 
@@ -63,7 +63,7 @@ def test_serializer_create(db):
     serializer = CatalogSerializer()
 
     validator({
-        'locked': False
+        'locked': False,
     }, serializer)
 
 
@@ -72,7 +72,7 @@ def test_serializer_create_locked(db):
     serializer = CatalogSerializer()
 
     validator({
-        'locked': True
+        'locked': True,
     }, serializer)
 
 
@@ -95,5 +95,5 @@ def test_serializer_update_error(db):
 
     with pytest.raises(RestFrameworkValidationError):
         validator({
-            'locked': True
+            'locked': True,
         }, serializer)

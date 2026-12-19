@@ -11,13 +11,13 @@ from ..validators import ConditionLockedValidator
 
 def test_create(db):
     ConditionLockedValidator()({
-        'locked': False
+        'locked': False,
     })
 
 
 def test_create_locked(db):
     ConditionLockedValidator()({
-        'locked': True
+        'locked': True,
     })
 
 
@@ -25,7 +25,7 @@ def test_update(db):
     condition = Condition.objects.first()
 
     ConditionLockedValidator(condition)({
-        'locked': False
+        'locked': False,
     })
 
 
@@ -36,7 +36,7 @@ def test_update_error(db):
 
     with pytest.raises(ValidationError):
         ConditionLockedValidator(condition)({
-            'locked': True
+            'locked': True,
         })
 
 
@@ -44,7 +44,7 @@ def test_update_lock(db):
     condition = Condition.objects.first()
 
     ConditionLockedValidator(condition)({
-        'locked': True
+        'locked': True,
     })
 
 
@@ -54,7 +54,7 @@ def test_update_unlock(db):
     condition.save()
 
     ConditionLockedValidator(condition)({
-        'locked': False
+        'locked': False,
     })
 
 
@@ -63,7 +63,7 @@ def test_serializer_create(db):
     serializer = ConditionSerializer()
 
     validator({
-        'locked': False
+        'locked': False,
     }, serializer)
 
 
@@ -72,7 +72,7 @@ def test_serializer_create_locked(db):
     serializer = ConditionSerializer()
 
     validator({
-        'locked': True
+        'locked': True,
     }, serializer)
 
 
@@ -95,7 +95,7 @@ def test_serializer_update_error(db):
 
     with pytest.raises(RestFrameworkValidationError):
         validator({
-            'locked': True
+            'locked': True,
         }, serializer)
 
 
@@ -106,7 +106,7 @@ def test_serializer_update_lock(db):
     serializer = ConditionSerializer(instance=condition)
 
     validator({
-        'locked': True
+        'locked': True,
     }, serializer)
 
 
@@ -119,5 +119,5 @@ def test_serializer_update_unlock(db):
     serializer = ConditionSerializer(instance=condition)
 
     validator({
-        'locked': False
+        'locked': False,
     }, serializer)

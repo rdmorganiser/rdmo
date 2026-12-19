@@ -31,7 +31,7 @@ class ProjectAdminForm(forms.ModelForm):
             'title',
             'description',
             'catalog',
-            'views'
+            'views',
         ]
 
 
@@ -54,8 +54,8 @@ class ProjectAdmin(admin.ModelAdmin):
             Prefetch(
                 'memberships',
                 queryset=Membership.objects.filter(role='owner').select_related('user'),
-                to_attr='owner_memberships'
-            )
+                to_attr='owner_memberships',
+            ),
         )
 
     def owners(self, obj):
@@ -135,8 +135,8 @@ class SnapshotAdmin(admin.ModelAdmin):
             Prefetch(
                 'project__memberships',
                 queryset=Membership.objects.filter(role='owner').select_related('user'),
-                to_attr='owner_memberships'
-            )
+                to_attr='owner_memberships',
+            ),
         ).select_related('project')
 
     def project_title(self, obj):
@@ -160,8 +160,8 @@ class ValueAdmin(admin.ModelAdmin):
             Prefetch(
                 'project__memberships',
                 queryset=Membership.objects.filter(role='owner').select_related('user'),
-                to_attr='owner_memberships'
-            )
+                to_attr='owner_memberships',
+            ),
         ).select_related('attribute', 'project', 'snapshot')
 
     def snapshot_title(self, obj):

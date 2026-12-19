@@ -11,13 +11,13 @@ from ..validators import PageLockedValidator
 
 def test_create(db):
     PageLockedValidator()({
-        'locked': False
+        'locked': False,
     })
 
 
 def test_create_lock(db):
     PageLockedValidator()({
-        'locked': True
+        'locked': True,
     })
 
 
@@ -26,7 +26,7 @@ def test_create_section(db):
 
     PageLockedValidator()({
         'sections': [section],
-        'locked': False
+        'locked': False,
     })
 
 
@@ -38,7 +38,7 @@ def test_create_section_error(db):
     with pytest.raises(ValidationError):
         PageLockedValidator()({
             'sections': [section],
-            'locked': False
+            'locked': False,
         })
 
 
@@ -51,7 +51,7 @@ def test_create_section_error_catalog(db):
     with pytest.raises(ValidationError):
         PageLockedValidator()({
             'sections': [section],
-            'locked': False
+            'locked': False,
         })
 
 
@@ -59,7 +59,7 @@ def test_update(db):
     page = Page.objects.first()
 
     PageLockedValidator(page)({
-        'locked': False
+        'locked': False,
     })
 
 
@@ -67,7 +67,7 @@ def test_update_lock(db):
     page = Page.objects.first()
 
     PageLockedValidator(page)({
-        'locked': True
+        'locked': True,
     })
 
 
@@ -77,7 +77,7 @@ def test_update_unlock(db):
     page.save()
 
     PageLockedValidator(page)({
-        'locked': False
+        'locked': False,
     })
 
 
@@ -88,7 +88,7 @@ def test_update_error(db):
 
     with pytest.raises(ValidationError):
         PageLockedValidator(page)({
-            'locked': True
+            'locked': True,
         })
 
 
@@ -100,7 +100,7 @@ def test_update_error_section(db):
 
     with pytest.raises(ValidationError):
         PageLockedValidator(page)({
-            'locked': False
+            'locked': False,
         })
 
 
@@ -113,7 +113,7 @@ def test_update_error_catalog(db):
 
     with pytest.raises(ValidationError):
         PageLockedValidator(page)({
-            'locked': False
+            'locked': False,
         })
 
 
@@ -123,7 +123,7 @@ def test_update_section(db):
 
     PageLockedValidator(page)({
         'sections': [section],
-        'locked': False
+        'locked': False,
     })
 
 
@@ -136,7 +136,7 @@ def test_update_section_error(db):
     with pytest.raises(ValidationError):
         PageLockedValidator(page)({
             'sections': [section],
-            'locked': False
+            'locked': False,
         })
 
 
@@ -150,7 +150,7 @@ def test_update_section_error_catalog(db):
     with pytest.raises(ValidationError):
         PageLockedValidator(page)({
             'sections': [section],
-            'locked': False
+            'locked': False,
         })
 
 
@@ -159,7 +159,7 @@ def test_serializer_create(db):
     serializer = PageSerializer()
 
     validator({
-        'locked': False
+        'locked': False,
     }, serializer)
 
 
@@ -168,7 +168,7 @@ def test_serializer_create_locked(db):
     serializer = PageSerializer()
 
     validator({
-        'locked': True
+        'locked': True,
     }, serializer)
 
 
@@ -179,7 +179,7 @@ def test_serializer_update(db):
     serializer = PageSerializer(instance=page)
 
     validator({
-        'locked': False
+        'locked': False,
     }, serializer)
 
 
@@ -193,5 +193,5 @@ def test_serializer_update_error(db):
 
     with pytest.raises(RestFrameworkValidationError):
         validator({
-            'locked': True
+            'locked': True,
         }, serializer)

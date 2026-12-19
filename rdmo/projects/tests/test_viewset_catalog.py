@@ -24,7 +24,7 @@ view_project_catalog_permission_map = {  # id, available
     'editor': [(1, True)],
     'reviewer': [(1, True)],
     'api': [(1, True),(2, False)],
-    'site': [(1, True)]
+    'site': [(1, True)],
 }
 
 urlnames = {

@@ -96,7 +96,7 @@ def test_create_attribute_without_key(db, key):
             'key': key,
             'comment': '',
             'parent': None,
-        }
+        },
     }
 
     imported_elements = import_elements(elements, save=True)

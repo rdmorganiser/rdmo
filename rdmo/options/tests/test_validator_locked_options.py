@@ -11,13 +11,13 @@ from ..validators import OptionLockedValidator
 
 def test_create(db):
     OptionLockedValidator()({
-        'locked': False
+        'locked': False,
     })
 
 
 def test_create_locked(db):
     OptionLockedValidator()({
-        'locked': True
+        'locked': True,
     })
 
 
@@ -26,7 +26,7 @@ def test_create_optionset(db):
 
     OptionLockedValidator()({
         'optionsets': [optionset],
-        'locked': False
+        'locked': False,
     })
 
 
@@ -38,7 +38,7 @@ def test_create_optionset_error(db):
     with pytest.raises(ValidationError):
         OptionLockedValidator()({
             'optionsets': [optionset],
-            'locked': False
+            'locked': False,
         })
 
 
@@ -46,7 +46,7 @@ def test_update(db):
     option = Option.objects.first()
 
     OptionLockedValidator(option)({
-        'locked': False
+        'locked': False,
     })
 
 
@@ -55,7 +55,7 @@ def test_update_lock(db):
 
     OptionLockedValidator(option)({
         'optionsets': option.optionsets.all(),
-        'locked': True
+        'locked': True,
     })
 
 
@@ -66,7 +66,7 @@ def test_update_unlock(db):
 
     OptionLockedValidator(option)({
         'optionsets': option.optionsets.all(),
-        'locked': False
+        'locked': False,
     })
 
 
@@ -77,7 +77,7 @@ def test_update_error(db):
 
     with pytest.raises(ValidationError):
         OptionLockedValidator(option)({
-            'locked': True
+            'locked': True,
         })
 
 
@@ -87,7 +87,7 @@ def test_update_optionset(db):
     option = Option.objects.exclude(optionsets=optionset).first()
     OptionLockedValidator(option)({
         'optionsets': [optionset],
-        'locked': False
+        'locked': False,
     })
 
 
@@ -100,7 +100,7 @@ def test_update_optionset_error(db):
     with pytest.raises(ValidationError):
         OptionLockedValidator(option)({
             'optionsets': [optionset],
-            'locked': False
+            'locked': False,
         })
 
 
@@ -109,7 +109,7 @@ def test_serializer_create(db):
     serializer = OptionSerializer()
 
     validator({
-        'locked': False
+        'locked': False,
     }, serializer)
 
 
@@ -118,7 +118,7 @@ def test_serializer_create_locked(db):
     serializer = OptionSerializer()
 
     validator({
-        'locked': True
+        'locked': True,
     }, serializer)
 
 
@@ -129,7 +129,7 @@ def test_serializer_update(db):
     serializer = OptionSerializer(instance=option)
 
     validator({
-        'locked': False
+        'locked': False,
     }, serializer)
 
 
@@ -143,5 +143,5 @@ def test_serializer_update_error(db):
 
     with pytest.raises(RestFrameworkValidationError):
         validator({
-            'locked': True
+            'locked': True,
         }, serializer)

@@ -35,7 +35,7 @@ if settings.SHIBBOLETH:
 if settings.ACCOUNT or settings.SOCIALACCOUNT:
     # include django-allauth urls
     urlpatterns += [
-        re_path(r'^', include('allauth.urls'))
+        re_path(r'^', include('allauth.urls')),
     ]
 else:
     urlpatterns += [
@@ -47,5 +47,5 @@ else:
 
 if settings.ACCOUNT_ALLOW_USER_TOKEN:
     urlpatterns += [
-        re_path(r'^token/$', token, name='account_token')
+        re_path(r'^token/$', token, name='account_token'),
     ]

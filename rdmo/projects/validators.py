@@ -37,7 +37,7 @@ class ProjectParentValidator(InstanceValidator):
         parent = data.get('parent')
         if instance and instance.id and parent in instance.get_descendants(include_self=True):
             self.raise_validation_error({
-                'parent': [_('A project may not be moved to be a child of itself or one of its descendants.')]
+                'parent': [_('A project may not be moved to be a child of itself or one of its descendants.')],
             }, serializer)
 
 
@@ -57,14 +57,14 @@ class ValueConflictValidator:
                     self.validate(serializer.instance, parse_datetime(updated))
                 except ValidationError as e:
                     raise serializers.ValidationError({
-                        'conflict': e.messages
+                        'conflict': e.messages,
                     }) from e
         else:
             # for a new value, check if there is already a value with the same attribute and indexes
             get_kwargs = {
                 'attribute': data.get('attribute'),
                 'set_prefix': data.get('set_prefix'),
-                'set_index': data.get('set_index')
+                'set_index': data.get('set_index'),
             }
 
             # check the widget type, which is provided with the post request
@@ -88,7 +88,7 @@ class ValueConflictValidator:
                 pass
 
             raise serializers.ValidationError({
-                'conflict': [self.existing_message]
+                'conflict': [self.existing_message],
             })
 
     def validate(self, value, updated):
@@ -108,7 +108,7 @@ class ValueQuotaValidator:
             project = serializer.context['view'].project
             if project.file_size > human2bytes(settings.PROJECT_FILE_QUOTA):
                 raise serializers.ValidationError({
-                    'quota': [_('The file quota for this project has been reached.')]
+                    'quota': [_('The file quota for this project has been reached.')],
                 })
 
 
@@ -133,14 +133,14 @@ class ValueRangeValidator:
             self.validate(number, attribute, serializer.context['view'].project)
         except ValidationError as e:
             raise serializers.ValidationError({
-                'text': e.messages
+                'text': e.messages,
             }) from e
 
     def validate(self, number, attribute, project):
         if attribute is None or not project.catalog_id:
             return
         if not attribute.questions.filter(
-            Q(widget_type=WIDGET_TYPE_RANGE) | Q(minimum__isnull=False) | Q(maximum__isnull=False)
+            Q(widget_type=WIDGET_TYPE_RANGE) | Q(minimum__isnull=False) | Q(maximum__isnull=False),
         ).exists():
             return
 
@@ -178,7 +178,7 @@ class ValueTypeValidator:
             self.validate(text, value_type)
         except ValidationError as e:
             raise serializers.ValidationError({
-                'text': e.messages
+                'text': e.messages,
             }) from e
 
     def validate(self, text, value_type):
@@ -189,25 +189,25 @@ class ValueTypeValidator:
             elif value_type == VALUE_TYPE_INTEGER and settings.PROJECT_VALUES_VALIDATION_INTEGER:
                 RegexValidator(
                     settings.PROJECT_VALUES_VALIDATION_INTEGER_REGEX,
-                    settings.PROJECT_VALUES_VALIDATION_INTEGER_MESSAGE
+                    settings.PROJECT_VALUES_VALIDATION_INTEGER_MESSAGE,
                 )(text)
 
             elif value_type == VALUE_TYPE_FLOAT and settings.PROJECT_VALUES_VALIDATION_FLOAT:
                 RegexValidator(
                     settings.PROJECT_VALUES_VALIDATION_FLOAT_REGEX,
-                    settings.PROJECT_VALUES_VALIDATION_FLOAT_MESSAGE
+                    settings.PROJECT_VALUES_VALIDATION_FLOAT_MESSAGE,
                 )(text)
 
             elif value_type == VALUE_TYPE_BOOLEAN and settings.PROJECT_VALUES_VALIDATION_BOOLEAN:
                 RegexValidator(
                     settings.PROJECT_VALUES_VALIDATION_BOOLEAN_REGEX,
-                    settings.PROJECT_VALUES_VALIDATION_BOOLEAN_MESSAGE
+                    settings.PROJECT_VALUES_VALIDATION_BOOLEAN_MESSAGE,
                 )(text)
 
             elif value_type == VALUE_TYPE_DATE and settings.PROJECT_VALUES_VALIDATION_DATE:
                 RegexValidator(
                     settings.PROJECT_VALUES_VALIDATION_DATE_REGEX,
-                    settings.PROJECT_VALUES_VALIDATION_DATE_MESSAGE
+                    settings.PROJECT_VALUES_VALIDATION_DATE_MESSAGE,
                 )(text)
 
             elif value_type == VALUE_TYPE_DATETIME and settings.PROJECT_VALUES_VALIDATION_DATETIME:
@@ -222,7 +222,7 @@ class ValueTypeValidator:
             elif value_type == VALUE_TYPE_PHONE and settings.PROJECT_VALUES_VALIDATION_PHONE:
                 RegexValidator(
                     settings.PROJECT_VALUES_VALIDATION_PHONE_REGEX,
-                    settings.PROJECT_VALUES_VALIDATION_PHONE_MESSAGE
+                    settings.PROJECT_VALUES_VALIDATION_PHONE_MESSAGE,
                 )(text)
 
 
@@ -282,7 +282,7 @@ class ProjectFieldsConflictValidator:
                 attribute=question.attribute,
                 set_prefix='',
                 set_index=0,
-                collection_index=0
+                collection_index=0,
             ).first()
 
             if field_data.get('updated') is None:

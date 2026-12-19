@@ -19,7 +19,7 @@ class ConsentFieldValue(RDMOTimeStampedModel):
     consent = models.BooleanField(
         default=False,
         help_text='Designates whether the user has agreed to the terms of use.',
-        verbose_name='Consent'
+        verbose_name='Consent',
     )
 
     class Meta:
@@ -89,22 +89,22 @@ class Role(models.Model):
     member = models.ManyToManyField(
         Site, related_name='members', blank=True,
         verbose_name=_('Member'),
-        help_text=_('The sites for which this user is a member.')
+        help_text=_('The sites for which this user is a member.'),
     )
     manager = models.ManyToManyField(
         Site, related_name='managers', blank=True,
         verbose_name=_('Manager'),
-        help_text=_('The sites for which this user is manager.')
+        help_text=_('The sites for which this user is manager.'),
     )
     editor = models.ManyToManyField(
         Site, related_name='editors', blank=True,
         verbose_name=_('Editor'),
-        help_text=_('The sites for which this user is an editor.')
+        help_text=_('The sites for which this user is an editor.'),
     )
     reviewer = models.ManyToManyField(
         Site, related_name='reviewers', blank=True,
         verbose_name=_('Reviewer'),
-        help_text=_('The sites for which this user is a reviewer.')
+        help_text=_('The sites for which this user is a reviewer.'),
     )
 
     class Meta:

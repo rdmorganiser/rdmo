@@ -10,7 +10,7 @@ class AttributeRenderer(AttributeRendererMixin, BaseXMLRenderer):
             'xmlns:dc': "http://purl.org/dc/elements/1.1/",
             'version': self.version,
             'required': self.required,
-            'created': self.created
+            'created': self.created,
         })
         for attribute in attributes:
             self.render_attribute(xml, attribute)

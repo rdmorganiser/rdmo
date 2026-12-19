@@ -38,7 +38,7 @@ INSTALLED_APPS = [
     'django_filters',
     'mathfilters',
     'mptt',
-    'rules'
+    'rules',
 ]
 
 MIDDLEWARE = [
@@ -51,7 +51,7 @@ MIDDLEWARE = [
     'django.contrib.messages.middleware.MessageMiddleware',
     'django.middleware.clickjacking.XFrameOptionsMiddleware',
     'django.contrib.sites.middleware.CurrentSiteMiddleware',
-    'rdmo.accounts.middleware.TermsAndConditionsRedirectMiddleware'
+    'rdmo.accounts.middleware.TermsAndConditionsRedirectMiddleware',
 ]
 
 ROOT_URLCONF = 'config.urls'
@@ -79,7 +79,7 @@ WSGI_APPLICATION = 'config.wsgi.application'
 
 AUTHENTICATION_BACKENDS = [
     'rules.permissions.ObjectPermissionBackend',
-    'django.contrib.auth.backends.ModelBackend'
+    'django.contrib.auth.backends.ModelBackend',
 ]
 
 MULTISITE = False
@@ -104,7 +104,7 @@ ACCOUNT_TERMS_OF_USE_EXCLUDE_URL_CONTAINS = []
 ACCOUNT_ADAPTER = 'rdmo.accounts.account.AccountAdapter'
 ACCOUNT_FORMS = {
     'login': 'rdmo.accounts.account.LoginForm',
-    'signup': 'rdmo.accounts.account.SignupForm'
+    'signup': 'rdmo.accounts.account.SignupForm',
 }
 ACCOUNT_USER_DISPLAY = 'rdmo.accounts.utils.get_full_name'
 ACCOUNT_SIGNUP_FIELDS = ['username*', 'email*', 'password1*', 'password2*']
@@ -125,7 +125,7 @@ SOCIALACCOUNT_GROUPS = []
 SOCIALACCOUNT_AUTO_SIGNUP = False
 SOCIALACCOUNT_ADAPTER = 'rdmo.accounts.socialaccount.SocialAccountAdapter'
 SOCIALACCOUNT_FORMS = {
-    'signup': 'rdmo.accounts.socialaccount.SocialSignupForm'
+    'signup': 'rdmo.accounts.socialaccount.SocialSignupForm',
 }
 SOCIALACCOUNT_OPENID_CONNECT_URL_PREFIX = ""  # required since 0.60.0 else default is "oidc"
 
@@ -171,15 +171,15 @@ STORAGES = {
 DATABASES = {
     'default': {
         'ENGINE': 'django.db.backends.sqlite3',
-        'NAME': 'db.sqlite3'
-    }
+        'NAME': 'db.sqlite3',
+    },
 }
 
 CACHES = {
     'default': {
         'BACKEND': 'django.core.cache.backends.locmem.LocMemCache',
-        'LOCATION': 'rdmo_default'
-    }
+        'LOCATION': 'rdmo_default',
+    },
 }
 
 REST_FRAMEWORK = {
@@ -203,10 +203,10 @@ SPECTACULAR_SETTINGS = {
     'SERVE_INCLUDE_SCHEMA': False,
     'SCHEMA_PATH_PREFIX': '/api/v[0-9]', # url path like '/api/v1/accounts' yields tag 'accounts'
     'SWAGGER_UI_SETTINGS': {
-        'docExpansion': 'none' # collapse all tags by default
+        'docExpansion': 'none', # collapse all tags by default
     },
     'PREPROCESSING_HOOKS': [
-        'rdmo.core.schema.filter_endpoints'
+        'rdmo.core.schema.filter_endpoints',
     ],
     'SWAGGER_UI_DIST': 'SIDECAR',
     'SWAGGER_UI_FAVICON_HREF': 'SIDECAR',
@@ -243,7 +243,7 @@ SETTINGS_EXPORT = [
     'NESTED_PROJECTS',
     'PROJECT_VIEWS_SYNC',
     'PROJECT_TASKS_SYNC',
-    'TEMPLATES_EXECUTE_SCRIPT_TAGS'
+    'TEMPLATES_EXECUTE_SCRIPT_TAGS',
 ]
 
 SETTINGS_API = [
@@ -319,7 +319,7 @@ EXPORT_FORMATS = (
     ('html', _('HTML')),
     ('markdown', _('Markdown')),
     ('mediawiki', _('mediawiki')),
-    ('tex', _('LaTeX'))
+    ('tex', _('LaTeX')),
 )
 
 EXPORT_REFERENCE_ODT_VIEWS = {}
@@ -329,7 +329,7 @@ EXPORT_REFERENCE_DOCX = None
 
 EXPORT_PANDOC_ARGS = {
     'pdf': ['-V', 'geometry:a4paper, margin=1in', '--pdf-engine=lualatex'],
-    'rtf': ['--standalone']
+    'rtf': ['--standalone'],
 }
 
 EXPORT_DISPLAY = ['pdf']
@@ -349,7 +349,7 @@ HOME_IMAGES = [
         'src': 'core/img/header/library.jpg',
         'alt': 'Stockholm Public Library',
         'attribution': '[Stockholm Public Library (Samantha Marx)](https://www.flickr.com/photos/spam/5086168739) / '
-                       '[CC BY 2.0](https://creativecommons.org/licenses/by/2.0/)'
+                       '[CC BY 2.0](https://creativecommons.org/licenses/by/2.0/)',
 
     },
     {
@@ -357,15 +357,15 @@ HOME_IMAGES = [
         'alt': 'Discover Supercomputer 3',
         'attribution': '[Discover Supercomputer 3 (NASA Goddard Space Flight Center)]'
                        '(https://www.flickr.com/photos/nasa_goddard/6559334541) / '
-                       '[CC BY 2.0](https://creativecommons.org/licenses/by/2.0/)'
+                       '[CC BY 2.0](https://creativecommons.org/licenses/by/2.0/)',
     },
     {
         'src': 'core/img/header/collection.jpg',
         'alt': 'Nasssammlung',
         'attribution': '[Nasssammlung (Christopher Bulle)]' # spellchecker:disable-line
                        '(https://www.flickr.com/photos/bulle_de/9221247815) / '
-                       '[CC BY 2.0](https://creativecommons.org/licenses/by/2.0/)'
-    }
+                       '[CC BY 2.0](https://creativecommons.org/licenses/by/2.0/)',
+    },
 ]
 
 PROJECT_TABLE_PAGE_SIZE = 20

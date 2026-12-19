@@ -12,7 +12,7 @@ class ConditionRenderer(ConditionRendererMixin, AttributeRendererMixin, OptionRe
             'xmlns:dc': 'http://purl.org/dc/elements/1.1/',
             'version': self.version,
             'required': self.required,
-            'created': self.created
+            'created': self.created,
         })
         for condition in conditions:
             self.render_condition(xml, condition)

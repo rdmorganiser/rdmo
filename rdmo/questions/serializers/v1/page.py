@@ -20,7 +20,7 @@ class PageQuestionSetSerializer(serializers.ModelSerializer):
         model = PageQuestionSet
         fields = (
             'questionset',
-            'order'
+            'order',
         )
 
 
@@ -30,7 +30,7 @@ class PageQuestionSerializer(serializers.ModelSerializer):
         model = PageQuestion
         fields = (
             'question',
-            'order'
+            'order',
         )
 
 
@@ -74,27 +74,27 @@ class PageSerializer(ThroughModelSerializerMixin, TranslationSerializerMixin,
             'warning',
             'read_only',
             'attribute_uri',
-            'condition_uris'
+            'condition_uris',
         )
         trans_fields = (
             'title',
             'short_title',
             'help',
-            'verbose_name'
+            'verbose_name',
         )
         parent_fields = (
             ('sections', 'section', 'page', 'section_pages'),
         )
         through_fields = (
             ('questionsets', 'page', 'questionset', 'page_questionsets'),
-            ('questions', 'page', 'question', 'page_questions')
+            ('questions', 'page', 'question', 'page_questions'),
         )
         extra_kwargs = {
-            'uri_path': {'required': True}
+            'uri_path': {'required': True},
         }
         validators = (
             PageUniqueURIValidator(),
-            PageLockedValidator()
+            PageLockedValidator(),
         )
         warning_fields = (
             'title',
@@ -106,7 +106,7 @@ class PageNestedSerializer(
     ElementWarningSerializerMixin,
     ReadOnlyObjectPermissionSerializerMixin,
     MarkdownSerializerMixin,
-    serializers.ModelSerializer
+    serializers.ModelSerializer,
 ):
     markdown_fields = ('title',)
 
@@ -137,7 +137,7 @@ class PageNestedSerializer(
             'read_only',
             'attribute_uri',
             'condition_uris',
-            'elements'
+            'elements',
         )
         warning_fields = (
             'title',
@@ -160,5 +160,5 @@ class PageIndexSerializer(ElementModelSerializerMixin, serializers.ModelSerializ
         fields = (
             'id',
             'model',
-            'uri'
+            'uri',
         )

@@ -24,7 +24,7 @@ def test_serializer_create_file(db, settings):
     serializer.context['view'] = MockedView()
 
     validator({
-        'value_type': 'file'
+        'value_type': 'file',
     }, serializer)
 
 
@@ -44,7 +44,7 @@ def test_serializer_create_file_error(db, settings):
 
     with pytest.raises(RestFrameworkValidationError):
         validator({
-            'value_type': 'file'
+            'value_type': 'file',
         }, serializer)
 
 
@@ -63,7 +63,7 @@ def test_serializer_create_text(db, settings):
     serializer.context['view'] = MockedView()
 
     validator({
-        'value_type': 'text'
+        'value_type': 'text',
     }, serializer)
 
 
@@ -82,5 +82,5 @@ def test_serializer_update(db, settings):
     serializer.context['view'] = MockedView()
 
     validator({
-        'value_type': 'file'
+        'value_type': 'file',
     }, serializer)

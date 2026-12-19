@@ -61,18 +61,18 @@ class TaskSerializer(TranslationSerializerMixin, ElementModelSerializerMixin,
             'read_only',
             'condition_uris',
             'projects_count',
-            'is_sendable'
+            'is_sendable',
         )
         trans_fields = (
             'title',
-            'text'
+            'text',
         )
         extra_kwargs = {
-            'uri_path': {'required': True}
+            'uri_path': {'required': True},
         }
         validators = (
             TaskUniqueURIValidator(),
-            TaskLockedValidator()
+            TaskLockedValidator(),
         )
         warning_fields = (
             'title',
@@ -91,5 +91,5 @@ class TaskIndexSerializer(ElementModelSerializerMixin, serializers.ModelSerializ
         fields = (
             'id',
             'model',
-            'uri'
+            'uri',
         )

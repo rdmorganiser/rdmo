@@ -21,7 +21,7 @@ class CatalogRenderer(CatalogRendererMixin, SectionRendererMixin, PageRendererMi
             'xmlns:dc': 'http://purl.org/dc/elements/1.1/',
             'version': self.version,
             'required': self.required,
-            'created': self.created
+            'created': self.created,
         })
         for catalog in catalogs:
             self.render_catalog(xml, catalog)
@@ -37,7 +37,7 @@ class SectionRenderer(SectionRendererMixin, PageRendererMixin, QuestionSetRender
             'xmlns:dc': 'http://purl.org/dc/elements/1.1/',
             'version': self.version,
             'required': self.required,
-            'created': self.created
+            'created': self.created,
         })
         for section in sections:
             self.render_section(xml, section)
@@ -52,7 +52,7 @@ class PageRenderer(PageRendererMixin, QuestionSetRendererMixin, QuestionRenderer
             'xmlns:dc': 'http://purl.org/dc/elements/1.1/',
             'version': self.version,
             'required': self.required,
-            'created': self.created
+            'created': self.created,
         })
         for page in pages:
             self.render_page(xml, page)
@@ -67,7 +67,7 @@ class QuestionSetRenderer(QuestionSetRendererMixin, QuestionRendererMixin, Condi
             'xmlns:dc': 'http://purl.org/dc/elements/1.1/',
             'version': self.version,
             'required': self.required,
-            'created': self.created
+            'created': self.created,
         })
         for questionset in questionsets:
             self.render_questionset(xml, questionset)
@@ -82,7 +82,7 @@ class QuestionRenderer(QuestionRendererMixin, ConditionRendererMixin, AttributeR
             'xmlns:dc': 'http://purl.org/dc/elements/1.1/',
             'version': self.version,
             'required': self.required,
-            'created': self.created
+            'created': self.created,
         })
         for question in questions:
             self.render_question(xml, question)

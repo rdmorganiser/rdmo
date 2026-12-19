@@ -58,19 +58,19 @@ def sync_tasks_or_views_for_project(model, project):
 
     if not to_remove and not to_add:
         logger.debug(
-            'No %s to change for Project(id=%s)', model, project.id
+            'No %s to change for Project(id=%s)', model, project.id,
         )
         return
 
     if to_remove:
         logger.debug(
-            'Removing %s %s from Project(id=%s)', model, to_remove.values_list('id', flat=True), project.id
+            'Removing %s %s from Project(id=%s)', model, to_remove.values_list('id', flat=True), project.id,
         )
         getattr(project, field).remove(*to_remove)
 
     if to_add:
         logger.debug(
-            'Adding %s %s to Project(id=%s)', model, to_add.values_list('id', flat=True), project.id
+            'Adding %s %s to Project(id=%s)', model, to_add.values_list('id', flat=True), project.id,
         )
         getattr(project, field).add(*to_add)
 
@@ -84,7 +84,7 @@ def filter_tasks_or_views_for_project(model, project):
 
     # check if there is a member of the without tasks.view_task/views.view_view
     members_without_permission = Membership.objects.filter(
-        project=project
+        project=project,
     ).exclude(
         Q(user__is_superuser=True) |
         Q(user__user_permissions__content_type__app_label=model._meta.app_label,
@@ -92,7 +92,7 @@ def filter_tasks_or_views_for_project(model, project):
         Q(user__groups__permissions__content_type__app_label=model._meta.app_label,
           user__groups__permissions__codename=f'view_{model._meta.model_name}') |
         Q(user__role__editor=project.site_id) |
-        Q(user__role__reviewer=project.site_id)
+        Q(user__role__reviewer=project.site_id),
     ).distinct()
 
     if members_without_permission.exists():
@@ -118,7 +118,7 @@ def filter_projects_for_task_or_view(instance):
                 Q(user__groups__permissions__content_type__app_label=instance._meta.app_label,
                   user__groups__permissions__codename=f'view_{instance._meta.model_name}') |
                 Q(user__role__editor=OuterRef('site_id')) |
-                Q(user__role__reviewer=OuterRef('site_id'))
+                Q(user__role__reviewer=OuterRef('site_id')),
             )
         )
 

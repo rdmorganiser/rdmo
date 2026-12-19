@@ -150,7 +150,7 @@ class AnswerTree:
 
         set_node = {
             'set_prefix': set_prefix,
-            'set_index': set_index
+            'set_index': set_index,
         }
 
         # Include name for collection items (if present)
@@ -160,7 +160,7 @@ class AnswerTree:
                 if value := self.attribute_set_values_map[key]:
                     set_node.update({
                         'set_label': value[0].value,
-                        'set_name': element.verbose_name
+                        'set_name': element.verbose_name,
                     })
 
         # compute the next level of nodes
@@ -230,7 +230,7 @@ class AnswerTree:
         else:
             # if no value is present, create one empty value
             return [
-                self.compute_value_node(Value())
+                self.compute_value_node(Value()),
             ]
 
     def compute_value_node(self, value):
@@ -239,14 +239,14 @@ class AnswerTree:
         else:
             return {
                 'collection_index': value.collection_index,
-                'is_empty': value.is_empty
+                'is_empty': value.is_empty,
             }
 
     def resolve_conditions(self, element, parent_set):
         conditions = element.conditions.all()
         set_prefix, set_index = parent_set if parent_set else (None, None)
         return check_conditions(
-            conditions, self.attribute_values_map, set_prefix, set_index, self.resolved_conditions
+            conditions, self.attribute_values_map, set_prefix, set_index, self.resolved_conditions,
         )
 
     def filter_descendant_sets(self, descendant, parent_set):

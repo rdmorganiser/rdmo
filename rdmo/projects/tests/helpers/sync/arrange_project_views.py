@@ -15,7 +15,7 @@ def _suppress_project_view_sync():
     """Silence automatic project/view sync during test setup."""
     with (
         patch('rdmo.projects.sync.sync_task_or_view_to_projects'),
-        patch('rdmo.projects.handlers.view_changed.sync_task_or_view_to_projects')
+        patch('rdmo.projects.handlers.view_changed.sync_task_or_view_to_projects'),
     ):
         yield
 
@@ -30,7 +30,7 @@ def arrange_projects_catalogs_and_views():
             n: Project.objects.create(
                 title=P_TITLE.format(n),
                 catalog=C[n],
-                site=Site.objects.get(id=1)
+                site=Site.objects.get(id=1),
             )
             for n in one_two_three
         }

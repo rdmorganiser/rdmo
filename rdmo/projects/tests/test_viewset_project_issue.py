@@ -42,14 +42,14 @@ view_issue_permission_map = {
     'guest': [1, 3, 5, 12],
     'user': [12],
     'api': [1, 2, 3, 4, 5, 12],
-    'site': [1, 2, 3, 4, 5, 12]
+    'site': [1, 2, 3, 4, 5, 12],
 }
 
 add_issue_permission_map = delete_issue_permission_map = {
     'owner': [1, 2, 3, 4, 5, 12],
     'manager': [1, 3, 5],
     'api': [1, 2, 3, 4, 5, 12],
-    'site': [1, 2, 3, 4, 5, 12]
+    'site': [1, 2, 3, 4, 5, 12],
 }
 
 change_issue_permission_map = {
@@ -57,7 +57,7 @@ change_issue_permission_map = {
     'manager': [1, 3, 5],
     'author': [1, 3, 5],
     'api': [1, 2, 3, 4, 5, 12],
-    'site': [1, 2, 3, 4, 5, 12]
+    'site': [1, 2, 3, 4, 5, 12],
 }
 
 urlnames = {
@@ -65,7 +65,7 @@ urlnames = {
     'detail': 'v1-projects:project-issue-detail',
     'send-content': 'v1-projects:project-issue-send-content',
     'send-email': 'v1-projects:project-issue-send-email',
-    'send-integration': 'v1-projects:project-issue-send-integration'
+    'send-integration': 'v1-projects:project-issue-send-integration',
 }
 
 projects = [1, 2, 3, 4, 5, 12]
@@ -237,7 +237,7 @@ def test_list_resolves_conditions_without_live_values(client, issue_with_dates_a
 
 @pytest.mark.performance
 def test_list_prepares_only_filtered_issues(
-    client, issue_with_dates_and_questions, mocker, django_assert_max_num_queries
+    client, issue_with_dates_and_questions, mocker, django_assert_max_num_queries,
 ):
     issue = issue_with_dates_and_questions
     condition_resolve = mocker.spy(Condition, 'resolve')
@@ -384,7 +384,7 @@ def test_update(db, client, username, password, issue_id, status):
 
     url = reverse(urlnames['detail'], args=[issue.project_id, issue_id])
     data = {
-        'status': status
+        'status': status,
     }
     response = client.put(url, data, content_type='application/json')
 
@@ -451,7 +451,7 @@ def test_send_email(db, client, settings, username, password):
     data = {
         'subject': 'Subject',
         'message': 'Message',
-        'recipients': [settings.EMAIL_RECIPIENTS_CHOICES[0][0]]
+        'recipients': [settings.EMAIL_RECIPIENTS_CHOICES[0][0]],
     }
     response = client.post(url, data, content_type='application/json')
 
@@ -492,7 +492,7 @@ def test_send_email_attachments(db, client, settings, files):
         'attachments_views': [view.id],
         'attachments_files': [file.id],
         'attachments_snapshot': 'current',
-        'attachments_format': 'html'
+        'attachments_format': 'html',
     }
     response = client.post(url, data, content_type='application/json')
 
@@ -521,7 +521,7 @@ def test_send_email_snapshot_file(db, client, settings, files):
         'message': 'Message',
         'recipients': [settings.EMAIL_RECIPIENTS_CHOICES[0][0]],
         'attachments_files': [file.id],
-        'attachments_snapshot': snapshot.id
+        'attachments_snapshot': snapshot.id,
     }
     response = client.post(url, data, content_type='application/json')
 
@@ -536,7 +536,7 @@ def test_send_email_snapshot_file(db, client, settings, files):
     ({}, 'recipients'),
     ({'attachments_answers': ['project_answers']}, 'attachments_format'),
     ({'attachments_views': [2], 'attachments_format': 'html'}, 'attachments_views'),
-    ({'attachments_files': [338], 'attachments_snapshot': 'current'}, 'attachments_files')
+    ({'attachments_files': [338], 'attachments_snapshot': 'current'}, 'attachments_files'),
 ])
 def test_send_email_error(db, client, settings, data, error_field):
     client.login(username='owner', password='owner')
@@ -547,7 +547,7 @@ def test_send_email_error(db, client, settings, data, error_field):
         'subject': 'Subject',
         'message': 'Message',
         'recipients': [settings.EMAIL_RECIPIENTS_CHOICES[0][0]],
-        **data
+        **data,
     }
     if error_field == 'recipients':
         request_data['recipients'] = []
@@ -568,13 +568,13 @@ def test_send_email_mail_error(db, client, mocker, settings):
     data = {
         'subject': 'Subject',
         'message': 'Message',
-        'recipients': [settings.EMAIL_RECIPIENTS_CHOICES[0][0]]
+        'recipients': [settings.EMAIL_RECIPIENTS_CHOICES[0][0]],
     }
     response = client.post(url, data, content_type='application/json')
 
     assert response.status_code == 400
     assert response.json() == {
-        'non_field_errors': ['Could not send e-mail: Test error']
+        'non_field_errors': ['Could not send e-mail: Test error'],
     }
     assert len(mail.outbox) == 0
     issue.refresh_from_db()
@@ -594,7 +594,7 @@ def test_send_email_template_error(db, client, settings):
         'message': 'Message',
         'recipients': [settings.EMAIL_RECIPIENTS_CHOICES[0][0]],
         'attachments_views': [view.id],
-        'attachments_format': 'html'
+        'attachments_format': 'html',
     }
     response = client.post(url, data, content_type='application/json')
 
@@ -621,7 +621,7 @@ def test_send_email_disabled(db, client, settings):
 def test_send_integration(db, client, mocker, username, password):
     mocked_send_issue = mocker.patch(
         'plugins.projects.providers.OauthIssueProvider.send_issue',
-        return_value=HttpResponseRedirect('https://example.com/login/oauth/authorize')
+        return_value=HttpResponseRedirect('https://example.com/login/oauth/authorize'),
     )
     client.login(username=username, password=password)
     issue = Issue.objects.get(pk=1)
@@ -630,14 +630,14 @@ def test_send_integration(db, client, mocker, username, password):
     data = {
         'subject': 'Subject',
         'message': 'Message',
-        'integration': 1
+        'integration': 1,
     }
     response = client.post(url, data, content_type='application/json')
 
     if issue.project_id in change_issue_permission_map.get(username, []):
         assert response.status_code == 200
         assert response.json() == {
-            'redirect_url': 'https://example.com/login/oauth/authorize'
+            'redirect_url': 'https://example.com/login/oauth/authorize',
         }
         mocked_send_issue.assert_called_once()
     else:
@@ -651,7 +651,7 @@ def test_send_integration(db, client, mocker, username, password):
 
 @pytest.mark.parametrize('data', [
     {},
-    {'integration': 2}
+    {'integration': 2},
 ])
 def test_send_integration_error(db, client, data):
     client.login(username='owner', password='owner')
@@ -661,7 +661,7 @@ def test_send_integration_error(db, client, data):
     request_data = {
         'subject': 'Subject',
         'message': 'Message',
-        **data
+        **data,
     }
     response = client.post(url, request_data, content_type='application/json')
 
@@ -672,7 +672,7 @@ def test_send_integration_error(db, client, data):
 def test_send_integration_provider_error(db, client, mocker):
     mocked_send_issue = mocker.patch(
         'plugins.projects.providers.OauthIssueProvider.send_issue',
-        return_value=HttpResponse('Integration error')
+        return_value=HttpResponse('Integration error'),
     )
     client.login(username='owner', password='owner')
     issue = Issue.objects.get(pk=1)
@@ -681,13 +681,13 @@ def test_send_integration_provider_error(db, client, mocker):
     data = {
         'subject': 'Subject',
         'message': 'Message',
-        'integration': 1
+        'integration': 1,
     }
     response = client.post(url, data, content_type='application/json')
 
     assert response.status_code == 400
     assert response.json() == {
-        'integration': ['The integration could not send this task.']
+        'integration': ['The integration could not send this task.'],
     }
     mocked_send_issue.assert_called_once()
 
@@ -706,7 +706,7 @@ def test_send_integration_template_error(db, client, mocker):
         'message': 'Message',
         'integration': 1,
         'attachments_views': [view.id],
-        'attachments_format': 'html'
+        'attachments_format': 'html',
     }
     response = client.post(url, data, content_type='application/json')
 

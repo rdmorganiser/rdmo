@@ -22,13 +22,13 @@ view_project_permission_map = {
     'admin': [1, 2, 3, 4, 5, 10, 11, 12],
     'api': [1, 2, 3, 4, 5, 10, 11, 12],
     'site': [1, 2, 3, 4, 5, 10, 11, 12],
-    'user': [12]
+    'user': [12],
 }
 
 projects = [1, 2, 3, 4, 5, 12]
 
 urlnames = {
-    'list': 'v1-projects:project-exports'
+    'list': 'v1-projects:project-exports',
 }
 
 plugin_keys = [

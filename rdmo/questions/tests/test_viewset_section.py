@@ -17,23 +17,23 @@ users = (
 
 status_map = {
     'list': {
-        'editor': 200, 'reviewer': 200, 'api': 200, 'user': 403, 'anonymous': 401
+        'editor': 200, 'reviewer': 200, 'api': 200, 'user': 403, 'anonymous': 401,
     },
     'detail': {
-        'editor': 200, 'reviewer': 200, 'api': 200, 'user': 404, 'anonymous': 401
+        'editor': 200, 'reviewer': 200, 'api': 200, 'user': 404, 'anonymous': 401,
     },
     'nested': {
-        'editor': 200, 'reviewer': 200, 'api': 200, 'user': 404, 'anonymous': 401
+        'editor': 200, 'reviewer': 200, 'api': 200, 'user': 404, 'anonymous': 401,
     },
     'create': {
-        'editor': 201, 'reviewer': 403, 'api': 201, 'user': 403, 'anonymous': 401
+        'editor': 201, 'reviewer': 403, 'api': 201, 'user': 403, 'anonymous': 401,
     },
     'update': {
-        'editor': 200, 'reviewer': 403, 'api': 200, 'user': 404, 'anonymous': 401
+        'editor': 200, 'reviewer': 403, 'api': 200, 'user': 404, 'anonymous': 401,
     },
     'delete': {
-        'editor': 204, 'reviewer': 403, 'api': 204, 'user': 404, 'anonymous': 401
-    }
+        'editor': 204, 'reviewer': 403, 'api': 204, 'user': 404, 'anonymous': 401,
+    },
 }
 
 urlnames = {
@@ -43,7 +43,7 @@ urlnames = {
     'export': 'v1-questions:section-export',
     'detail': 'v1-questions:section-detail',
     'detail_export': 'v1-questions:section-detail-export',
-    'copy': 'v1-questions:section-copy'
+    'copy': 'v1-questions:section-copy',
 }
 
 export_formats = ('xml', 'html')
@@ -125,7 +125,7 @@ def test_create(db, client, username, password):
             'uri_path': f'{instance.uri_path}_new_{username}',
             'comment': instance.comment,
             'title_en': instance.title_lang1,
-            'title_de': instance.title_lang2
+            'title_de': instance.title_lang2,
         }
         response = client.post(url, data, content_type='application/json')
         assert response.status_code == status_map['create'][username], response.json()
@@ -149,7 +149,7 @@ def test_create_catalog(db, client, username, password):
                 'comment': instance.comment,
                 'title_en': instance.title_lang1,
                 'title_de': instance.title_lang2,
-                'catalogs': [catalog.id]
+                'catalogs': [catalog.id],
             }
             response = client.post(url, data, content_type='application/json')
             assert response.status_code == status_map['create'][username], response.json()
@@ -169,7 +169,7 @@ def test_create_m2m(db, client, username, password):
     for instance in instances:
         section_pages = [{
             'page': section_page.page_id,
-            'order': section_page.order
+            'order': section_page.order,
         } for section_page in instance.section_pages.all()[:1]]
 
         url = reverse(urlnames['list'])
@@ -179,7 +179,7 @@ def test_create_m2m(db, client, username, password):
             'comment': instance.comment,
             'pages': section_pages,
             'title_en': instance.title_lang1,
-            'title_de': instance.title_lang2
+            'title_de': instance.title_lang2,
         }
 
         response = client.post(url, data, content_type='application/json')
@@ -189,7 +189,7 @@ def test_create_m2m(db, client, username, password):
             new_instance = Section.objects.get(id=response.json().get('id'))
             assert section_pages == [{
                 'page': section_page.page_id,
-                'order': section_page.order
+                'order': section_page.order,
             } for section_page in new_instance.section_pages.all()]
 
 
@@ -208,7 +208,7 @@ def test_update(db, client, username, password):
             'uri_path': instance.uri_path,
             'comment': instance.comment,
             'title_en': instance.title_lang1,
-            'title_de': instance.title_lang2
+            'title_de': instance.title_lang2,
         }
         response = client.put(url, data, content_type='application/json')
         assert response.status_code == status_map['update'][username], response.json()
@@ -226,7 +226,7 @@ def test_update_m2m(db, client, username, password):
     for instance in instances:
         pages = [{
             'page': section_page.page_id,
-            'order': section_page.order
+            'order': section_page.order,
         } for section_page in instance.section_pages.all()[:1]]
 
         url = reverse(urlnames['detail'], args=[instance.pk])
@@ -236,7 +236,7 @@ def test_update_m2m(db, client, username, password):
             'comment': instance.comment,
             'pages': pages,
             'title_en': instance.title_lang1,
-            'title_de': instance.title_lang2
+            'title_de': instance.title_lang2,
         }
         response = client.put(url, data, content_type='application/json')
         assert response.status_code == status_map['update'][username], response.json()
@@ -245,7 +245,7 @@ def test_update_m2m(db, client, username, password):
             instance.refresh_from_db()
             assert pages == [{
                 'page': section_page.page_id,
-                'order': section_page.order
+                'order': section_page.order,
             } for section_page in instance.section_pages.all()]
 
 

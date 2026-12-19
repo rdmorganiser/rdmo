@@ -70,7 +70,7 @@ class TranslationSerializerMixin:
                     required=not model_field.blank,
                     allow_null=model_field.null,
                     allow_blank=model_field.blank,
-                    validators=validators
+                    validators=validators,
                 )
 
 
@@ -138,7 +138,7 @@ class ThroughModelSerializerMixin:
                 except StopIteration:
                     # create a new item
                     new_data = dict({
-                        source_name: instance
+                        source_name: instance,
                     }, **data)
                     new_item = through_model(**new_data)
                     new_item.save()
@@ -171,7 +171,7 @@ class ThroughModelSerializerMixin:
                 through_model(**{
                     source_name: parent,
                     target_name: instance,
-                    'order': order
+                    'order': order,
                 }).save()
 
         return instance
@@ -234,7 +234,7 @@ class ElementWarningSerializerMixin(serializers.ModelSerializer):
         missing_languages = any(get_language_warning(obj, field_name) for field_name in self.Meta.warning_fields)
         if missing_languages:
             return {
-                'missing_languages': missing_languages
+                'missing_languages': missing_languages,
             }
         else:
             return {}
@@ -278,7 +278,7 @@ class SiteSerializer(serializers.ModelSerializer):
             'id',
             'domain',
             'name',
-            'current'
+            'current',
         )
 
     def get_current(self, obj) -> int:
@@ -291,5 +291,5 @@ class GroupSerializer(serializers.ModelSerializer):
         model = Group
         fields = (
             'id',
-            'name'
+            'name',
         )

@@ -27,7 +27,7 @@ view_snapshot_permission_map = {
     'guest': [1, 3, 5, 12],
     'user': [12],
     'api': [1, 2, 3, 4, 5, 12],
-    'site': [1, 2, 3, 4, 5, 12]
+    'site': [1, 2, 3, 4, 5, 12],
 }
 
 snapshot_permission_map = {
@@ -117,7 +117,7 @@ def test_create(db, client, files, username, password, project_id):
     url = reverse(urlnames['list'], args=[project_id])
     data = {
         'title': 'A new snapshot',
-        'description': 'Some description'
+        'description': 'Some description',
     }
     response = client.post(url, data)
 
@@ -153,7 +153,7 @@ def test_update(db, client, files, username, password, snapshot_id):
     url = reverse(urlnames['detail'], args=[snapshot.project_id, snapshot_id])
     data = {
         'title': 'A new title',
-        'description': 'A new description'
+        'description': 'A new description',
     }
     response = client.put(url, data, content_type='application/json')
 
@@ -183,27 +183,27 @@ def test_rollback(db, client, files, username, password, snapshot_id):
 
     # we want to keep all the snapshots before the rolled back snapshot
     snapshots_kept = sorted(
-        snapshot.project.snapshots.filter(created__lt=snapshot.created).values_list('id', flat=True)
+        snapshot.project.snapshots.filter(created__lt=snapshot.created).values_list('id', flat=True),
     )
     # we want to keep all the values of snapshots before the rolled back snapshot
     values_kept = sorted(
         snapshot.project.values.filter(
-            snapshot__in=snapshot.project.snapshots.filter(created__lte=snapshot.created)
-        ).values_list('id', flat=True)
+            snapshot__in=snapshot.project.snapshots.filter(created__lte=snapshot.created),
+        ).values_list('id', flat=True),
     )
     # we want to keep all the files for values of snapshots before the rolled back snapshot
     files_kept = sorted(
         snapshot.project.values.filter(
             snapshot__in=snapshot.project.snapshots.filter(created__lte=snapshot.created),
-            value_type=VALUE_TYPE_FILE
-        ).values_list('file', flat=True)
+            value_type=VALUE_TYPE_FILE,
+        ).values_list('file', flat=True),
     )
     # we want to remove all the files for values of snapshots after the rolled back snapshot
     files_removed = sorted(
         snapshot.project.values.filter(
             snapshot__in=snapshot.project.snapshots.filter(created__gt=snapshot.created),
-            value_type=VALUE_TYPE_FILE
-        ).values_list('file', flat=True)
+            value_type=VALUE_TYPE_FILE,
+        ).values_list('file', flat=True),
     )
 
     url = reverse(urlnames['rollback'], args=[snapshot.project_id, snapshot_id])
@@ -253,23 +253,23 @@ def test_delete(db, client, files, username, password, snapshot_id):
 
     # we want to keep all the snapshots but the one to delete
     snapshots_kept = sorted(
-        snapshot.project.snapshots.exclude(id=snapshot_id).values_list('id', flat=True)
+        snapshot.project.snapshots.exclude(id=snapshot_id).values_list('id', flat=True),
     )
     # we want to keep all the values of snapshots but the values for the snapshot to delete
     values_kept = sorted(
-        snapshot.project.values.exclude(snapshot_id=snapshot_id).values_list('id', flat=True)
+        snapshot.project.values.exclude(snapshot_id=snapshot_id).values_list('id', flat=True),
     )
     # we want to keep all the files of values of snapshots but the ones for the snapshot to delete
     files_kept = sorted(
         snapshot.project.values.exclude(snapshot_id=snapshot_id)
                                .filter(value_type=VALUE_TYPE_FILE)
-                               .values_list('file', flat=True)
+                               .values_list('file', flat=True),
     )
     # we want to remove all the files of values of the snapshot to delete
     files_removed = sorted(
         snapshot.project.values.filter(snapshot_id=snapshot_id)
                                .filter(value_type=VALUE_TYPE_FILE)
-                               .values_list('file', flat=True)
+                               .values_list('file', flat=True),
     )
 
     url = reverse(urlnames['detail'], args=[snapshot.project_id, snapshot_id])

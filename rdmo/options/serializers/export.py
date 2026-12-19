@@ -15,13 +15,13 @@ class OptionExportSerializer(TranslationSerializerMixin, serializers.ModelSerial
             'uri_prefix',
             'uri_path',
             'comment',
-            'additional_input'
+            'additional_input',
         )
         trans_fields = (
             'text',
             'help',
             'default_text',
-            'view_text'
+            'view_text',
         )
 
 
@@ -33,7 +33,7 @@ class OptionSetOptionExportSerializer(serializers.ModelSerializer):
         model = OptionSetOption
         fields = (
             'option',
-            'order'
+            'order',
         )
 
 
@@ -52,5 +52,5 @@ class OptionSetExportSerializer(serializers.ModelSerializer):
             'order',
             'provider_key',
             'optionset_options',
-            'conditions'
+            'conditions',
         )

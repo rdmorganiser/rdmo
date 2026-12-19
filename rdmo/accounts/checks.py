@@ -42,7 +42,7 @@ def check_shibboleth_remoteuser(app_configs=None, **kwargs):
                     "Then set SHIBBOLETH_UNQUOTE_ATTRIBUTES = True in your settings."
                 ),
                 id=W_MISSING_FIX,
-            )
+            ),
         )
         return messages
 
@@ -55,7 +55,7 @@ def check_shibboleth_remoteuser(app_configs=None, **kwargs):
                 obj="SHIBBOLETH_UNQUOTE_ATTRIBUTES",
                 hint="Set SHIBBOLETH_UNQUOTE_ATTRIBUTES = True in your Django settings.",
                 id=W_FIX_DISABLED,
-            )
+            ),
         )
 
     return messages

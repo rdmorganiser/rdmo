@@ -89,7 +89,7 @@ def flatten_answer_tree_data(node):
     if 'model' in node and ('show' not in node or node['show']):
         copy_fields = ('title', 'help', 'text', 'values', 'model')
         yield {
-            **{field: node[field] for field in copy_fields if field in node}
+            **{field: node[field] for field in copy_fields if field in node},
         }
 
     # for catalog, section, valueset from page and questionset
@@ -105,7 +105,7 @@ def flatten_answer_tree_data(node):
                 yield {
                     'model': 'set',
                     'label': child_node['set_label'],
-                    'name': child_node.get('set_name', '')
+                    'name': child_node.get('set_name', ''),
                 }
             yield from flatten_answer_tree_data(child_node)
 
@@ -132,10 +132,10 @@ def render_attachments(request, project, data):
                 'snapshot': snapshot,
                 'answer_tree_nodes': nodes,
                 'include_answers': True,
-            }
+            },
         )
         attachments.append((
-            f'{project.title}-answers.{attachments_format}', response.content, get_mimetype(response)
+            f'{project.title}-answers.{attachments_format}', response.content, get_mimetype(response),
         ))
 
     for view in data['attachments_views']:
@@ -144,11 +144,11 @@ def render_attachments(request, project, data):
                 'project': project,
                 'snapshot': snapshot,
                 'html': view.render(project, snapshot),
-                'resource_path': get_value_path(project, snapshot)
-            }
+                'resource_path': get_value_path(project, snapshot),
+            },
         )
         attachments.append((
-            f'{project.title}-{view.title}.{attachments_format}', response.content, get_mimetype(response)
+            f'{project.title}-{view.title}.{attachments_format}', response.content, get_mimetype(response),
         ))
 
     for value in data['attachments_files']:
@@ -245,7 +245,7 @@ def send_invite_email(request, invite):
         'invite_email': invite.email,
         'project': invite.project,
         'user': request.user,
-        'site': Site.objects.get_current()
+        'site': Site.objects.get_current(),
     }
 
     subject = render_to_string('projects/email/project_invite_subject.txt', context)
@@ -270,7 +270,7 @@ def get_contact_message(request, project):
         'user': request.user,
         'site': Site.objects.get_current(),
         'project': project,
-        'project_url': request.build_absolute_uri(project_url)
+        'project_url': request.build_absolute_uri(project_url),
     }
 
     page = None
@@ -280,7 +280,7 @@ def get_contact_message(request, project):
         if page:
             context.update({
                 'page': page,
-                'page_url': request.build_absolute_uri(f'{project_url}interview/{page_id}/')
+                'page_url': request.build_absolute_uri(f'{project_url}interview/{page_id}/'),
             })
 
     questionset_id = request.GET.get('questionset')
@@ -304,7 +304,7 @@ def get_contact_message(request, project):
                         attribute=page.attribute,
                         set_prefix='',
                         set_index=value.set_index,
-                        collection_index=0
+                        collection_index=0,
                     )
                 except ObjectDoesNotExist:
                     pass
@@ -314,7 +314,7 @@ def get_contact_message(request, project):
 
     return {
         'subject': subject,
-        'message': remove_double_newlines(message)
+        'message': remove_double_newlines(message),
     }
 
 
@@ -326,12 +326,12 @@ def get_issue_send_content(request, issue):
         'project_url': request.build_absolute_uri(project.get_absolute_url()),
         'site': Site.objects.get_current(),
         'site_url': request.build_absolute_uri(reverse('home')),
-        'user': request.user
+        'user': request.user,
     }
 
     return {
         'subject': render_to_string('projects/issue_send_subject.txt', context, request=request),
-        'message': render_to_string('projects/issue_send_message.txt', context, request=request)
+        'message': render_to_string('projects/issue_send_message.txt', context, request=request),
     }
 
 
@@ -351,11 +351,11 @@ def get_project_fields():
         question.uri: question
         for question in Question.objects.filter(
             uri__in=settings.PROJECT_FIELDS.values(),
-            attribute__isnull=False
+            attribute__isnull=False,
         ).select_related('attribute').prefetch_related(
             'conditions',
             'optionsets__optionset_options__option',
-            'optionsets__conditions'
+            'optionsets__conditions',
         )
     }
 
@@ -380,7 +380,7 @@ def save_project_fields(project_fields, project, data):
             attribute=question.attribute,
             set_prefix='',
             set_index=0,
-            collection_index=0
+            collection_index=0,
         )
 
         field_data = data[field]

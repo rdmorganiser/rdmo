@@ -26,7 +26,7 @@ view_project_permission_map = {
     'admin': [1, 2, 3, 4, 5, 10, 11, 12],
     'api': [1, 2, 3, 4, 5, 10, 11, 12],
     'site': [1, 2, 3, 4, 5, 10, 11, 12],
-    'user': [12]
+    'user': [12],
 }
 
 projects = [1, 2, 3, 4, 5, 12]
@@ -143,7 +143,7 @@ def test_view_without_catalog_attachments(db, client, snapshot_id):
     data = response.json()
     assert 'This project has no catalog.' in data['html']
     assert {attachment['id'] for attachment in data['attachments']} == set(
-        project.values.filter(snapshot_id=snapshot_id, value_type=VALUE_TYPE_FILE).values_list('id', flat=True)
+        project.values.filter(snapshot_id=snapshot_id, value_type=VALUE_TYPE_FILE).values_list('id', flat=True),
     )
 
 

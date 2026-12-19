@@ -202,7 +202,7 @@ class OauthClient:
                 data=data,
                 auth=self.get_token_auth(),
                 headers=self.get_token_headers(),
-                timeout=self.timeout
+                timeout=self.timeout,
             )
         except requests.RequestException as e:
             raise self.get_request_error(e) from e
@@ -282,7 +282,7 @@ class OauthClient:
     def render_error(self, title, error):
         return render(self.request, 'core/error.html', {
             'title': title,
-            'errors': [error]
+            'errors': [error],
         }, status=200)
 
     def get_authorization_headers(self):
@@ -293,7 +293,7 @@ class OauthClient:
             'response_type': 'code',
             'client_id': self.client_id,
             'redirect_uri': self.redirect_uri,
-            'state': state
+            'state': state,
         }
         if self.scope:
             params['scope'] = self.scope
@@ -305,7 +305,7 @@ class OauthClient:
             'code': code,
             'redirect_uri': self.redirect_uri,
             'client_id': self.client_id,
-            'client_secret': self.client_secret
+            'client_secret': self.client_secret,
         }
 
     def get_refresh_data(self, refresh_token):
@@ -313,7 +313,7 @@ class OauthClient:
             'grant_type': 'refresh_token',
             'refresh_token': refresh_token,
             'client_id': self.client_id,
-            'client_secret': self.client_secret
+            'client_secret': self.client_secret,
         }
 
     def get_token_auth(self):

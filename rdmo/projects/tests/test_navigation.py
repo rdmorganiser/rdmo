@@ -7,7 +7,7 @@ sections = (
     'http://example.com/terms/questions/catalog/collections',
     'http://example.com/terms/questions/catalog/set',
     'http://example.com/terms/questions/catalog/conditions',
-    'http://example.com/terms/questions/catalog/blocks'
+    'http://example.com/terms/questions/catalog/blocks',
 )
 
 # (count, total, show) for each page or section (as default fallback)

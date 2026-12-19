@@ -23,9 +23,9 @@ if GITHUB_DB_BACKEND == 'mysql':
                 'COLLATION': 'utf8_general_ci',
             },
             'OPTIONS': {
-                'init_command': "SET GLOBAL sql_mode=(SELECT REPLACE(@@sql_mode,'ONLY_FULL_GROUP_BY',''));"
-            }
-        }
+                'init_command': "SET GLOBAL sql_mode=(SELECT REPLACE(@@sql_mode,'ONLY_FULL_GROUP_BY',''));",
+            },
+        },
     }
 elif GITHUB_DB_BACKEND == 'postgres':
     DATABASES = {
@@ -35,14 +35,14 @@ elif GITHUB_DB_BACKEND == 'postgres':
             'USER': 'postgres_user',
             'PASSWORD': 'postgres_password',
             'HOST': '127.0.0.1',
-        }
+        },
     }
 else:
     DATABASES = {
         'default': {
             'ENGINE': 'django.db.backends.sqlite3',
             'NAME': 'db.sqlite3',
-        }
+        },
     }
 
 PASSWORD_HASHERS = ("django.contrib.auth.hashers.MD5PasswordHasher",)
@@ -59,7 +59,7 @@ INSTALLED_APPS += [
 ]
 
 MIDDLEWARE += [
-    'allauth.account.middleware.AccountMiddleware'
+    'allauth.account.middleware.AccountMiddleware',
 ]
 
 ACCOUNT = True
@@ -68,7 +68,7 @@ SOCIALACCOUNT = False
 
 INSTALLED_APPS += [
     'drf_spectacular',
-    'drf_spectacular_sidecar'
+    'drf_spectacular_sidecar',
 ]
 
 REST_FRAMEWORK['DEFAULT_SCHEMA_CLASS'] = 'drf_spectacular.openapi.AutoSchema'
@@ -88,11 +88,11 @@ EMAIL_RECIPIENTS_INPUT = True
 INSTALLED_APPS += ['plugins']
 
 OPTIONSET_PROVIDERS = {
-    'simple': 'plugins.options.providers.SimpleProvider'
+    'simple': 'plugins.options.providers.SimpleProvider',
 }
 
 PROJECT_ISSUE_PROVIDERS = {
-    'oauth': 'plugins.projects.providers.OauthIssueProvider'
+    'oauth': 'plugins.projects.providers.OauthIssueProvider',
 }
 
 PROJECT_EXPORTS.update({
@@ -123,7 +123,7 @@ PROJECT_CONTACT_RECIPIENTS = ['email@example.com']
 
 # Ref: https://adamj.eu/tech/2023/12/07/django-fix-urlfield-assume-scheme-warnings
 filterwarnings(
-    "ignore", "The FORMS_URLFIELD_ASSUME_HTTPS transitional setting is deprecated."
+    "ignore", "The FORMS_URLFIELD_ASSUME_HTTPS transitional setting is deprecated.",
 )
 # This value will change from False to True in Django 6.0
 # Refs:

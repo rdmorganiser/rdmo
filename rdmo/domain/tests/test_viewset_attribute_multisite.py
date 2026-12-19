@@ -136,7 +136,7 @@ def test_create(db, client, username, password):
             'uri_prefix': instance.uri_prefix,
             'key': f'{instance.key}_new_{username}',
             'comment': '',
-            'parent': instance.parent.pk if instance.parent else ''
+            'parent': instance.parent.pk if instance.parent else '',
         }
         response = client.post(url, data)
         assert response.status_code == status_map['create'][username], response.json()
@@ -154,7 +154,7 @@ def test_update(db, client, username, password):
             'uri_prefix': instance.uri_prefix,
             'key': instance.key,
             'comment': '',
-            'parent': instance.parent.pk if instance.parent else ''
+            'parent': instance.parent.pk if instance.parent else '',
         }
         response = client.put(url, data, content_type='application/json')
 

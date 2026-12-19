@@ -29,7 +29,7 @@ view_value_permission_map = {
     'guest': [1, 3, 5, 12],
     'user': [12],
     'api': [1, 2, 3, 4, 5, 12],
-    'site': [1, 2, 3, 4, 5, 12]
+    'site': [1, 2, 3, 4, 5, 12],
 }
 
 add_value_permission_map = change_value_permission_map = delete_value_permission_map = copy_value_permission_map = {
@@ -37,7 +37,7 @@ add_value_permission_map = change_value_permission_map = delete_value_permission
     'manager': [1, 3, 5],
     'author': [1, 3, 5],
     'api': [1, 2, 3, 4, 5, 12],
-    'site': [1, 2, 3, 4, 5, 12]
+    'site': [1, 2, 3, 4, 5, 12],
 }
 
 urlnames = {
@@ -45,7 +45,7 @@ urlnames = {
     'detail': 'v1-projects:project-value-detail',
     'copy-set': 'v1-projects:project-value-copy-set',
     'delete-set': 'v1-projects:project-value-delete-set',
-    'file': 'v1-projects:project-value-file'
+    'file': 'v1-projects:project-value-file',
 }
 
 projects = [1, 2, 3, 4, 5, 12]
@@ -55,7 +55,7 @@ values = [
     247,                       # from Child1 <3>
     248,                       # from Child2 <4>
     249,                       # from Child11 <5>
-    456                        # from Internal <12>
+    456,                        # from Internal <12>
 ]
 values_visible = [456]
 
@@ -64,7 +64,7 @@ option_id = 1
 
 set_values = [
     (84, 33),
-    (85, 34)
+    (85, 34),
 ]
 set_questionsets = [42, 43]
 
@@ -76,7 +76,7 @@ value_texts = (
     ('boolean', '1'),
     ('datetime', '1337-01-13T13:37+13:37'),
     ('email', 'user@lorem.ipsum'),
-    ('phone', '+49 (0) 1337 12345678')
+    ('phone', '+49 (0) 1337 12345678'),
 )
 
 
@@ -134,7 +134,7 @@ def test_create_text(db, client, username, password, project_id, value_type, val
         'collection_index': 0,
         'text': value_text,
         'value_type': value_type,
-        'unit': ''
+        'unit': '',
     }
     response = client.post(url, data)
 
@@ -162,7 +162,7 @@ def test_create_option(db, client, username, password, project_id, value_type, v
         'text': value_text,
         'option': option_id,
         'value_type': value_type,
-        'unit': ''
+        'unit': '',
     }
     response = client.post(url, data)
 
@@ -190,7 +190,7 @@ def test_create_external(db, client, username, password, project_id, value_type,
         'text': value_text,
         'external_id': '1',
         'value_type': value_type,
-        'unit': ''
+        'unit': '',
     }
     response = client.post(url, data)
 
@@ -216,7 +216,7 @@ def test_create_missing_attribute(db, client):
         'collection_index': 0,
         'text': 'Lorem ipsum',
         'value_type': VALUE_TYPE_TEXT,
-        'unit': ''
+        'unit': '',
     }
     response = client.post(url, data)
 
@@ -239,7 +239,7 @@ def test_update(db, client, username, password, value_id):
         'collection_index': 0,
         'text': 'Lorem ipsum',
         'value_type': VALUE_TYPE_TEXT,
-        'unit': ''
+        'unit': '',
     }
     response = client.put(url, data, content_type='application/json')
 
@@ -287,7 +287,7 @@ def test_copy_set(db, client, username, password, value_id, set_values_count):
         'attribute': set_value.attribute.id,
         'set_prefix': set_value.set_prefix,
         'set_index': 2,
-        'text': 'new'
+        'text': 'new',
     }
     response = client.post(url, data=json.dumps(dict(**data, copy_set_value=value_id)), content_type="application/json")
 
@@ -329,7 +329,7 @@ def test_copy_set_excludes_sibling_prefix(db, client, set_prefix):
         'attribute': set_value.attribute_id,
         'set_prefix': '',
         'set_index': 2,
-        'text': 'new'
+        'text': 'new',
     }
     response = client.post(url, data=json.dumps(data), content_type='application/json')
 

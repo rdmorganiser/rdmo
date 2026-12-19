@@ -37,5 +37,5 @@ class XMLExport(XMLExportMixin, Export):
         return self.response.http(
             prettify_xml(xml),
             content_type='application/xml',
-            filename=self.get_file_name()
+            filename=self.get_file_name(),
         )

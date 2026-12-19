@@ -16,7 +16,7 @@ PLAYWRIGHT_TIMEOUT = 1_000  # default timeout in ms
 def pytest_addoption(parser):
     parser.addoption(
         "--playwright-timeout", type=int, default=PLAYWRIGHT_TIMEOUT, metavar="MS",
-        help=f"timeout for Playwright actions and navigation in ms (default: {PLAYWRIGHT_TIMEOUT})"
+        help=f"timeout for Playwright actions and navigation in ms (default: {PLAYWRIGHT_TIMEOUT})",
     )
 
 
@@ -56,7 +56,7 @@ def e2e_db(transactional_db, django_db_blocker, fixtures):
 
 @pytest.fixture
 def authenticated_context(
-    e2e_db, allow_live_server_host, client, login, live_server, browser: Browser, e2e_username
+    e2e_db, allow_live_server_host, client, login, live_server, browser: Browser, e2e_username,
 ) -> BrowserContext:
     """Create an authenticated Playwright browser context."""
     login(e2e_username)

@@ -11,13 +11,13 @@ from ..validators import SectionLockedValidator
 
 def test_create(db):
     SectionLockedValidator()({
-        'locked': False
+        'locked': False,
     })
 
 
 def test_create_lock(db):
     SectionLockedValidator()({
-        'locked': True
+        'locked': True,
     })
 
 
@@ -26,7 +26,7 @@ def test_create_catalog(db):
 
     SectionLockedValidator()({
         'catalogs': [catalog],
-        'locked': False
+        'locked': False,
     })
 
 
@@ -38,7 +38,7 @@ def test_create_catalog_error(db):
     with pytest.raises(ValidationError):
         SectionLockedValidator()({
             'catalogs': [catalog],
-            'locked': False
+            'locked': False,
         })
 
 
@@ -46,7 +46,7 @@ def test_update(db):
     section = Section.objects.first()
 
     SectionLockedValidator(section)({
-        'locked': False
+        'locked': False,
     })
 
 
@@ -54,7 +54,7 @@ def test_update_lock(db):
     section = Section.objects.first()
 
     SectionLockedValidator(section)({
-        'locked': True
+        'locked': True,
     })
 
 
@@ -64,7 +64,7 @@ def test_update_unlock(db):
     section.save()
 
     SectionLockedValidator(section)({
-        'locked': False
+        'locked': False,
     })
 
 
@@ -75,7 +75,7 @@ def test_update_error(db):
 
     with pytest.raises(ValidationError):
         SectionLockedValidator(section)({
-            'locked': True
+            'locked': True,
         })
 
 
@@ -87,7 +87,7 @@ def test_update_error_catalog(db):
 
     with pytest.raises(ValidationError):
         SectionLockedValidator(section)({
-            'locked': False
+            'locked': False,
         })
 
 
@@ -97,7 +97,7 @@ def test_update_catalog(db):
     section = Section.objects.exclude(catalogs=catalog).first()
     SectionLockedValidator(section)({
         'catalogs': [catalog],
-        'locked': False
+        'locked': False,
     })
 
 
@@ -110,7 +110,7 @@ def test_update_catalog_error(db):
     with pytest.raises(ValidationError):
         SectionLockedValidator(section)({
             'catalogs': [catalog],
-            'locked': False
+            'locked': False,
         })
 
 
@@ -119,7 +119,7 @@ def test_serializer_create(db):
     serializer = SectionSerializer()
 
     validator({
-        'locked': False
+        'locked': False,
     }, serializer)
 
 
@@ -128,7 +128,7 @@ def test_serializer_create_locked(db):
     serializer = SectionSerializer()
 
     validator({
-        'locked': True
+        'locked': True,
     }, serializer)
 
 
@@ -139,7 +139,7 @@ def test_serializer_update(db):
     serializer = SectionSerializer(instance=section)
 
     validator({
-        'locked': False
+        'locked': False,
     }, serializer)
 
 
@@ -153,5 +153,5 @@ def test_serializer_update_error(db):
 
     with pytest.raises(RestFrameworkValidationError):
         validator({
-            'locked': True
+            'locked': True,
         }, serializer)

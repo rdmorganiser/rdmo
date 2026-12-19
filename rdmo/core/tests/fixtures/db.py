@@ -21,7 +21,7 @@ def fixtures():
         'sites',
         'tasks',
         'users',
-        'views'
+        'views',
     }
     fixtures = []
     for fixture_dir in settings.FIXTURE_DIRS:

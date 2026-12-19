@@ -21,7 +21,7 @@ class CatalogRendererMixin:
             for catalog_section in catalog['catalog_sections']:
                 self.render_text_element(xml, 'section', {
                     'dc:uri': catalog_section['section']['uri'],
-                    'order': str(catalog_section['order'])
+                    'order': str(catalog_section['order']),
                 }, None)
             xml.endElement('sections')
 
@@ -51,7 +51,7 @@ class SectionRendererMixin:
             for section_page in section['section_pages']:
                 self.render_text_element(xml, 'page', {
                     'dc:uri': section_page['page']['uri'],
-                    'order': str(section_page['order'])
+                    'order': str(section_page['order']),
                 }, None)
             xml.endElement('pages')
 
@@ -94,7 +94,7 @@ class PageRendererMixin:
             for page_questionset in page['page_questionsets']:
                 self.render_text_element(xml, 'questionset', {
                     'dc:uri': page_questionset['questionset']['uri'],
-                    'order': str(page_questionset['order'])
+                    'order': str(page_questionset['order']),
                 }, None)
             xml.endElement('questionsets')
 
@@ -102,7 +102,7 @@ class PageRendererMixin:
             for page_question in page['page_questions']:
                 self.render_text_element(xml, 'question', {
                     'dc:uri': page_question['question']['uri'],
-                    'order': str(page_question['order'])
+                    'order': str(page_question['order']),
                 }, None)
             xml.endElement('questions')
 
@@ -160,7 +160,7 @@ class QuestionSetRendererMixin:
             for questionset_questionset in questionset['questionset_questionsets']:
                 self.render_text_element(xml, 'questionset', {
                     'dc:uri':  questionset_questionset['questionset']['uri'],
-                    'order': str(questionset_questionset['order'])
+                    'order': str(questionset_questionset['order']),
                 }, None)
             xml.endElement('questionsets')
 
@@ -168,7 +168,7 @@ class QuestionSetRendererMixin:
             for questionset_question in questionset['questionset_questions']:
                 self.render_text_element(xml, 'question', {
                     'dc:uri': questionset_question['question']['uri'],
-                    'order': str(questionset_question['order'])
+                    'order': str(questionset_question['order']),
                 }, None)
             xml.endElement('questions')
 

@@ -143,7 +143,7 @@ def test_prefetch_many_questionset_questions(db, django_assert_max_num_queries, 
 def test_prefetch_many_questionset_questionsets(db, django_assert_max_num_queries, django_assert_num_queries):
     parent_questionset = create_element(QuestionSet, 'query-safety-questionset-questionsets')
     child_questionsets = list(reversed(create_elements(
-        QuestionSet, 1100, 'query-safety-questionset-questionsets-child'
+        QuestionSet, 1100, 'query-safety-questionset-questionsets-child',
     )))
     QuestionSetQuestionSet.objects.bulk_create([
         QuestionSetQuestionSet(parent=parent_questionset, questionset=child_questionset, order=order)
@@ -245,7 +245,7 @@ def test_prefetch_many_question_attributes_and_defaults(db, django_assert_max_nu
     for index, option in enumerate(options):
         attribute = Attribute.objects.create(uri_prefix=URI_PREFIX, key=f'query-safety-question-attribute-{index}')
         question = create_element(
-            Question, f'query-safety-question-references-{index}', attribute=attribute, default_option=option
+            Question, f'query-safety-question-references-{index}', attribute=attribute, default_option=option,
         )
         questions.append(question)
         expected_references[question.pk] = (attribute.pk, option.pk)
@@ -253,7 +253,7 @@ def test_prefetch_many_question_attributes_and_defaults(db, django_assert_max_nu
     question_ids = [question.pk for question in questions]
     with django_assert_max_num_queries(4):
         questions = list(Question.objects.filter(pk__in=question_ids).select_related(
-            'attribute', 'default_option'
+            'attribute', 'default_option',
         ).prefetch_elements())
     with django_assert_num_queries(0):
         actual_references = {
@@ -271,7 +271,7 @@ def test_prefetch_question_options_and_default(db, django_assert_num_queries):
     optionset = create_element(OptionSet, 'question-options-set')
     OptionSetOption.objects.create(optionset=optionset, option=option, order=1)
     question = create_element(
-        Question, 'question-options', attribute=attribute, default_option=default_option
+        Question, 'question-options', attribute=attribute, default_option=default_option,
     )
     question.optionsets.add(optionset)
 
@@ -289,7 +289,7 @@ def test_prefetch_question_options_and_default(db, django_assert_num_queries):
 
 @pytest.mark.performance
 def test_question_export_default_option_without_expansion(
-    db, admin_client, django_assert_max_num_queries, django_assert_num_queries
+    db, admin_client, django_assert_max_num_queries, django_assert_num_queries,
 ):
     default_option = create_element(Option, 'query-safety-question-export-default')
     other_option = create_element(Option, 'query-safety-question-export-other')
@@ -329,7 +329,7 @@ def test_question_export_default_option_without_expansion(
 
 @pytest.mark.performance
 def test_page_export_default_option_without_expansion(
-    db, admin_client, django_assert_max_num_queries, django_assert_num_queries
+    db, admin_client, django_assert_max_num_queries, django_assert_num_queries,
 ):
     default_option = create_element(Option, 'query-safety-page-export-default')
     other_option = create_element(Option, 'query-safety-page-export-other')

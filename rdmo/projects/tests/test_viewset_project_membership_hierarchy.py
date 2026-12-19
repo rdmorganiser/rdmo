@@ -22,11 +22,11 @@ view_membership_permission_map = {
     'guest': [1, 3, 5, 12],
     'user': [12],
     'api': [1, 2, 3, 4, 5, 12],
-    'site': [1, 2, 3, 4, 5, 12]
+    'site': [1, 2, 3, 4, 5, 12],
 }
 
 urlnames = {
-    'hierarchy': 'v1-projects:project-membership-hierarchy'
+    'hierarchy': 'v1-projects:project-membership-hierarchy',
 }
 
 projects = [1, 2, 3, 4, 5, 12]
@@ -34,7 +34,7 @@ projects = [1, 2, 3, 4, 5, 12]
 project_memberships = {
     3: {5},
     4: {5},
-    5: {5, 6, 7, 8}
+    5: {5, 6, 7, 8},
 }
 
 

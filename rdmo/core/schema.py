@@ -63,7 +63,7 @@ class ModelViewSetMixin:
         'retrieve',
         'update',
         'partial_update',
-        'destroy'
+        'destroy',
     ]
 
 
@@ -79,7 +79,7 @@ class ExportViewSetMixin:
 
     actions = [
         'export',
-        'detail_export'
+        'detail_export',
     ]
 
 
@@ -88,8 +88,8 @@ class ParentLookupIdMixin:
     def get_extend_schema_args(self, action):
         return {
             'parameters': [
-                OpenApiParameter('parent_lookup_project', int, OpenApiParameter.PATH)
-            ]
+                OpenApiParameter('parent_lookup_project', int, OpenApiParameter.PATH),
+            ],
         }
 
 
@@ -97,7 +97,7 @@ class OperationIdMixin:
 
     def get_extend_schema_args(self, action):
         return {
-            'operation_id': self.operation_id_template.format(action)
+            'operation_id': self.operation_id_template.format(action),
         }
 
 
@@ -112,9 +112,9 @@ class KeyValueMixin:
                         "key1": "value1",
                         "key2": "value2",
                         "key3": "value3",
-                    }
-                }
-            })
+                    },
+                },
+            }),
         }
 
 
@@ -165,11 +165,11 @@ class ProjectViewSetExtension(ViewExtension):
                         'ID of the project to show with its alphabetical neighbors.  \n'
                         'If the project is unavailable, returns the first page.  \n'
                         'Ignored when search is non-empty.'
-                    )
+                    ),
                 ),
-                OpenApiParameter('search', str, description='Filter by project title or owner details.')
+                OpenApiParameter('search', str, description='Filter by project title or owner details.'),
             ],
-            'responses': ProjectIndexSerializer(many=True)
+            'responses': ProjectIndexSerializer(many=True),
         }
 
     # the uploads are mapped to the POST method of the create_imports and update_imports actions
@@ -177,7 +177,7 @@ class ProjectViewSetExtension(ViewExtension):
     # so extend_schema is applied directly to (an isolated copy of) them
     upload_methods = {
         'create_upload': 'ProjectCreateUpload',
-        'update_upload': 'ProjectUpdateUpload'
+        'update_upload': 'ProjectUpdateUpload',
     }
 
     def view_replacement(self):
@@ -188,17 +188,17 @@ class ProjectViewSetExtension(ViewExtension):
                 request={
                     'multipart/form-data': inline_serializer(
                         name=name,
-                        fields={'uploaded_file': serializers.FileField(help_text='The file to import.')}
-                    )
+                        fields={'uploaded_file': serializers.FileField(help_text='The file to import.')},
+                    ),
                 },
                 responses={
                     200: inline_serializer(
                         name=f'{name}Response',
                         fields={'key': serializers.CharField(
-                            help_text='The key of the import plugin, which accepted the file.'
-                        )}
-                    )
-                }
+                            help_text='The key of the import plugin, which accepted the file.',
+                        )},
+                    ),
+                },
             )(isolate_view_method(replaced_class, method_name))
 
         return replaced_class
@@ -226,17 +226,17 @@ class ProjectIssueViewSetExtension(ParentLookupIdMixin, ViewExtension):
                         name='ProjectIssueSendContentResponse',
                         fields={
                             'subject': serializers.CharField(),
-                            'message': serializers.CharField()
-                        }
-                    )
-                }
+                            'message': serializers.CharField(),
+                        },
+                    ),
+                },
             })
         elif action == 'send_email':
             from rdmo.projects.serializers.v1 import ProjectIssueSendEmailSerializer
 
             schema_args.update({
                 'request': ProjectIssueSendEmailSerializer,
-                'responses': {204: None}
+                'responses': {204: None},
             })
         elif action == 'send_integration':
             from rdmo.projects.serializers.v1 import ProjectIssueSendIntegrationSerializer
@@ -246,9 +246,9 @@ class ProjectIssueViewSetExtension(ParentLookupIdMixin, ViewExtension):
                 'responses': {
                     200: inline_serializer(
                         name='ProjectIssueSendIntegrationResponse',
-                        fields={'redirect_url': serializers.URLField()}
-                    )
-                }
+                        fields={'redirect_url': serializers.URLField()},
+                    ),
+                },
             })
 
         return schema_args

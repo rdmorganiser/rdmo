@@ -58,7 +58,7 @@ class Command(BaseCommand):
 
         for asset_path in [
             Path("dist").joinpath(f"{NAME}-{VERSION}.tar.gz"),
-            Path("dist").joinpath(f"{NAME}-{VERSION}-py3-none-any.whl")
+            Path("dist").joinpath(f"{NAME}-{VERSION}-py3-none-any.whl"),
         ]:
             # check that the asset exists
             if not asset_path.exists():

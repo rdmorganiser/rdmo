@@ -11,7 +11,7 @@ from ..validators import ProjectFieldsValidator
 question_uri = 'http://example.com/terms/questions/identifier'
 
 project_fields = {
-    'identifier': question_uri
+    'identifier': question_uri,
 }
 
 
@@ -30,22 +30,22 @@ def test_validator(db, project_fields_settings):
     validator = ProjectFieldsValidator()
     validator({
         'identifier': {
-            'text': 'identifier'
-        }
+            'text': 'identifier',
+        },
     }, MockedProjectFieldsSerializer())
 
 
 def test_validator_no_field(db, project_fields_settings):
     validator = ProjectFieldsValidator()
     validator({
-        'title': 'Lorem ipsum dolor sit amet'
+        'title': 'Lorem ipsum dolor sit amet',
     }, MockedProjectFieldsSerializer())
 
 
 def test_validator_null(db, project_fields_settings):
     validator = ProjectFieldsValidator()
     validator({
-        'identifier': None
+        'identifier': None,
     }, MockedProjectFieldsSerializer())
 
 
@@ -55,21 +55,21 @@ def test_validator_no_project_fields(db, settings):
     validator = ProjectFieldsValidator()
     validator({
         'identifier': {
-            'option': 999999
-        }
+            'option': 999999,
+        },
     }, MockedProjectFieldsSerializer())
 
 
 def test_validator_missing_question(db, settings):
     settings.PROJECT_FIELDS = {
-        'missing': 'http://example.com/terms/questions/missing'
+        'missing': 'http://example.com/terms/questions/missing',
     }
 
     validator = ProjectFieldsValidator()
     validator({
         'missing': {
-            'option': 999999
-        }
+            'option': 999999,
+        },
     }, MockedProjectFieldsSerializer())
 
 
@@ -80,8 +80,8 @@ def test_validator_option(db, project_fields_settings):
     validator = ProjectFieldsValidator()
     validator({
         'identifier': {
-            'option': optionset.elements[0].id
-        }
+            'option': optionset.elements[0].id,
+        },
     }, MockedProjectFieldsSerializer())
 
 
@@ -93,8 +93,8 @@ def test_validator_option_error(db, project_fields_settings):
     with pytest.raises(RestFrameworkValidationError) as excinfo:
         validator({
             'identifier': {
-                'option': option.id
-            }
+                'option': option.id,
+            },
         }, MockedProjectFieldsSerializer())
 
     assert 'option' in excinfo.value.detail['identifier']
@@ -108,8 +108,8 @@ def test_validator_value_type(db, project_fields_settings):
     validator = ProjectFieldsValidator()
     validator({
         'identifier': {
-            'text': '1'
-        }
+            'text': '1',
+        },
     }, MockedProjectFieldsSerializer())
 
 
@@ -122,8 +122,8 @@ def test_validator_value_type_error(db, project_fields_settings):
     with pytest.raises(RestFrameworkValidationError) as excinfo:
         validator({
             'identifier': {
-                'text': 'not an integer'
-            }
+                'text': 'not an integer',
+            },
         }, MockedProjectFieldsSerializer())
 
     assert 'text' in excinfo.value.detail['identifier']

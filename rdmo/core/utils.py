@@ -101,12 +101,12 @@ def get_model_field_meta(model):
     if model.__name__ == 'Page':
         meta['elements'] = {
             'verbose_name': _('Elements'),
-            'help_text': _('The questions and question sets for this page.')
+            'help_text': _('The questions and question sets for this page.'),
         }
     elif model.__name__ == 'QuestionSet':
         meta['elements'] = {
             'verbose_name': _('Elements'),
-            'help_text': _('The questions and question sets for this question set.')
+            'help_text': _('The questions and question sets for this question set.'),
         }
 
     return meta
@@ -166,7 +166,7 @@ def render_to_csv(title, rows, delimiter=','):
     writer = csv.writer(response, delimiter=delimiter)
     for row in rows:
         writer.writerow(
-            ['' if x is None else str(x) for x in row]
+            ['' if x is None else str(x) for x in row],
         )
 
     response['Content-Disposition'] = get_content_disposition(f'{title}.csv', 'csv')
@@ -256,7 +256,7 @@ def markdown2html(markdown_string):
     html = re.sub(
         r'\[(.*?)\]\{(.*?)\}',
         r'<span data-toggle="tooltip" data-placement="bottom" data-html="true" title="\2">\1</span>',
-        html
+        html,
     )
 
     # convert everything after `{more}` to <span class="more"><string></span> to be shown/hidden on user input
@@ -267,7 +267,7 @@ def markdown2html(markdown_string):
         f'<span class="show-more" onclick="showMore(this)">... ({show_string})</span>'
         r'<span class="more">\2</span>'
         f'<span class="show-less" onclick="showLess(this)"> ({hide_string})</span>',
-        html
+        html,
     )
 
     # textblocks (e.g. for help texts) can be injected into free text fields as small templates via Markdown
@@ -292,7 +292,7 @@ def inject_textblocks(html):
 def parse_metadata(html):
     metadata = None
     pattern = re.compile(
-        '(<metadata>)(.*)(</metadata>)', re.MULTILINE | re.DOTALL
+        '(<metadata>)(.*)(</metadata>)', re.MULTILINE | re.DOTALL,
     )
     m = re.search(pattern, html)
     if bool(m) is True:
@@ -335,6 +335,6 @@ def parse_date_from_string(date: str) -> datetime.date:
     # If still not parsed, raise an error
     if not parsed_date:
         raise ValueError(
-            f"Invalid date format for: {date}. Valid formats {get_format('DATE_INPUT_FORMATS')}"
+            f"Invalid date format for: {date}. Valid formats {get_format('DATE_INPUT_FORMATS')}",
         )
     return parsed_date

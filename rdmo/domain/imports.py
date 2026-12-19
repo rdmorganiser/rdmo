@@ -26,5 +26,5 @@ import_helper_attribute = ElementImportHelper(
     extra_fields=(
         ExtraFieldHelper(field_name='path', callback=build_attribute_path, overwrite_in_element=True),
         ExtraFieldHelper(field_name='uri', callback=build_attribute_uri, overwrite_in_element=True),
-    )
+    ),
 )

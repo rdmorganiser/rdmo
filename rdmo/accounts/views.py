@@ -33,7 +33,7 @@ def profile_update(request):
 
         return render(request, 'profile/profile_update_form.html', {
             'form': form,
-            'next': get_referer_path_info(request, default='/')
+            'next': get_referer_path_info(request, default='/'),
         })
     else:
         return render(request, 'profile/profile_update_closed.html')
@@ -60,7 +60,7 @@ def remove_user(request):
 
         return render(request, 'profile/profile_remove_form.html', {
             'form': form,
-            'next': get_referer_path_info(request, default='/')
+            'next': get_referer_path_info(request, default='/'),
         })
     else:
         return render(request, 'profile/profile_remove_closed.html')
@@ -80,7 +80,7 @@ def token(request):
 
     token, _ = Token.objects.get_or_create(user=request.user)
     return render(request, 'account/account_token.html', {
-        'token': token
+        'token': token,
     })
 
 

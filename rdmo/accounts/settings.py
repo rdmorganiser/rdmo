@@ -5,7 +5,7 @@ auth_app, auth_model = settings.AUTH_USER_MODEL.lower().split('.')
 user_view_permission = (
   auth_app,
   auth_model,
-  f'view_{auth_model}'
+  f'view_{auth_model}',
 )
 
 GROUPS = (
@@ -150,5 +150,5 @@ GROUPS = (
       ('projects', 'visibility', 'change_visibility'),
       ('projects', 'visibility', 'delete_visibility'),
       ('projects', 'visibility', 'view_visibility'),
-  ))
+  )),
 )

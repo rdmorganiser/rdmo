@@ -213,7 +213,7 @@ class ValueQuerySet(models.QuerySet):
         return self.filter(project=set_value.project, snapshot=set_value.snapshot, attribute__in=attributes).filter(
             Q(set_prefix=set_value.set_prefix, set_index=set_value.set_index) |
             Q(set_prefix=descendants_set_prefix) |
-            Q(set_prefix__startswith=f'{descendants_set_prefix}|')
+            Q(set_prefix__startswith=f'{descendants_set_prefix}|'),
         )
 
 

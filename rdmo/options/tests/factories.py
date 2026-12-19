@@ -12,7 +12,7 @@ def create_options(count, uri_path):
     ])
     # Re-fetch primary keys because bulk_create does not populate them on every database backend.
     options = list(Option.objects.filter(
-        uri_prefix=URI_PREFIX, uri_path__startswith=f'{uri_path}-'
+        uri_prefix=URI_PREFIX, uri_path__startswith=f'{uri_path}-',
     ).order_by('uri_path'))
     assert len(options) == count
     return options

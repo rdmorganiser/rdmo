@@ -21,13 +21,13 @@ view_issue_permission_map = {
     'author': [],
     'guest': [],
     'api': [1, 11],
-    'site': [1, 11]
+    'site': [1, 11],
 }
 
 urlnames = {
     'list': 'v1-projects:invite-list',
     'detail': 'v1-projects:invite-detail',
-    'user': 'v1-projects:invite-user'
+    'user': 'v1-projects:invite-user',
 }
 
 invites = [1, 2]

@@ -16,5 +16,5 @@ class XMLResponse(HttpResponse):
 def prettify_xml(xmlstring):
     xmlobj = parseString(xmlstring)
     return xmlobj.toprettyxml(
-        indent='\t', newl='\n', encoding='UTF-8'
+        indent='\t', newl='\n', encoding='UTF-8',
     )

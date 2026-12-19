@@ -33,7 +33,7 @@ view_project_permission_map = {
     'admin': [1, 2, 3, 4, 5, 10, 11, 12],
     'api': [1, 2, 3, 4, 5, 10, 11, 12],
     'site': [1, 2, 3, 4, 5, 10, 11, 12],
-    'user': [12]
+    'user': [12],
 }
 
 import_project_permission_map = {
@@ -369,7 +369,7 @@ def test_import_post_submit_outdated_token(db, client, files, login, tmp_path):
     url = reverse(urlnames['import'], args=[project.id, 'xml'])
     response = client.post(url, {
         'fields': ['title', 'values.0', 'values.1'],
-        'token': get_import_token(previous_tmp_file_name)
+        'token': get_import_token(previous_tmp_file_name),
     })
 
     # the newer upload is not imported, and the project is not changed

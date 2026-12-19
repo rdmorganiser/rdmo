@@ -122,7 +122,7 @@ def test_resolve_get_set_context(db, client, element_type, element_model, elemen
         # question 127: http://example.com/terms/questions/catalog/conditions/set_set_question/set/text
         {'set_prefix': '', 'set_index': 0, 'element_type': 'questions', 'element_id': 127, 'result': True},
         {'set_prefix': '', 'set_index': 1, 'element_type': 'questions', 'element_id': 127, 'result': False},
-    ]
+    ],
 ])
 def test_resolve_set(db, client, results):
     client.login(username='author', password='author')
@@ -139,8 +139,8 @@ def test_resolve_set(db, client, results):
                 set_prefix=result['set_prefix'],
                 set_index=result['set_index'],
                 defaults={
-                    'text': '1'
-                }
+                    'text': '1',
+                },
             )
 
     url = reverse(urlnames['resolve'], args=[project_id])
@@ -165,7 +165,7 @@ def test_resolve_set(db, client, results):
         # http://example.com/terms/questions/catalog/conditions/optionset
         # optionset 3: http://example.com/terms/options/condition
         {'set_prefix': '', 'set_index': 0, 'element_type': 'optionsets', 'element_id': 3, 'result': False},
-    ]
+    ],
 ])
 def test_resolve_optionset(db, client, results):
     client.login(username='author', password='author')
@@ -182,8 +182,8 @@ def test_resolve_optionset(db, client, results):
                 set_prefix=result['set_prefix'],
                 set_index=result['set_index'],
                 defaults={
-                    'text': '1'
-                }
+                    'text': '1',
+                },
             )
 
     url = reverse(urlnames['resolve'], args=[project_id])
@@ -266,7 +266,7 @@ def test_resolve_post_filters_value_sources(db, client, mocker):
         Value.objects.create(project_id=project_id, attribute_id=unrelated_question.attribute_id, text='unrelated'),
         Value.objects.create(project_id=2, attribute_id=conditions[0].source_id, text='other project'),
         Value.objects.create(
-            project_id=project_id, snapshot_id=1, attribute_id=conditions[0].source_id, text='snapshot'
+            project_id=project_id, snapshot_id=1, attribute_id=conditions[0].source_id, text='snapshot',
         ),
     ]
     data = [{
@@ -322,7 +322,7 @@ def test_resolve_post_existing_element_without_conditions(db, client):
     }]
 
     response = client.post(
-        reverse(urlnames['resolve'], args=[project_id]), data, content_type='application/json'
+        reverse(urlnames['resolve'], args=[project_id]), data, content_type='application/json',
     )
 
     assert response.status_code == 200, response.content

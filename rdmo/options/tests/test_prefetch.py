@@ -48,7 +48,7 @@ def test_prefetch_distributed_options(db, django_assert_max_num_queries, django_
 
     with django_assert_max_num_queries(2):
         optionsets = list(OptionSet.objects.filter(pk__in=expected_options).prefetch_related(
-            optionset_options_prefetch('optionset_options')
+            optionset_options_prefetch('optionset_options'),
         ))
 
     with django_assert_num_queries(0):
@@ -72,7 +72,7 @@ def test_prefetch_shared_options(db, django_assert_max_num_queries, django_asser
 
     with django_assert_max_num_queries(2):
         optionsets = list(OptionSet.objects.filter(pk__in=expected_options).prefetch_related(
-            optionset_options_prefetch('optionset_options')
+            optionset_options_prefetch('optionset_options'),
         ))
 
     with django_assert_num_queries(0):
@@ -95,7 +95,7 @@ def test_prefetch_many_optionsets(db, django_assert_max_num_queries, django_asse
 
     with django_assert_max_num_queries(2):
         optionsets = list(OptionSet.objects.filter(pk__in=expected_options).prefetch_related(
-            optionset_options_prefetch('optionset_options')
+            optionset_options_prefetch('optionset_options'),
         ))
 
     with django_assert_num_queries(0):
@@ -117,7 +117,7 @@ def test_prefetch_query_count(db, django_assert_num_queries, option_count):
 
     with django_assert_num_queries(2):
         optionset = OptionSet.objects.prefetch_related(
-            optionset_options_prefetch('optionset_options')
+            optionset_options_prefetch('optionset_options'),
         ).get(pk=optionset.pk)
 
     with django_assert_num_queries(0):

@@ -35,7 +35,7 @@ def home(request):
                 from rdmo.accounts.account import LoginForm
                 return render(request, 'core/home.html', {
                     'form': LoginForm(),
-                    'signup_url': reverse("account_signup")
+                    'signup_url': reverse("account_signup"),
                 })
             else:
                 from django.contrib.auth.forms import AuthenticationForm
@@ -71,7 +71,7 @@ def api(request):
                 'projects',
                 'questions',
                 'tasks',
-                'views'
+                'views',
             ]
     ]
 
@@ -186,5 +186,5 @@ class SettingsViewSet(viewsets.GenericViewSet):
 
     def list(self, request, *args, **kwargs):
         return Response({
-            'default_uri_prefix': settings.DEFAULT_URI_PREFIX
+            'default_uri_prefix': settings.DEFAULT_URI_PREFIX,
         })

@@ -11,20 +11,20 @@ from ..validators import AttributeLockedValidator
 
 def test_create(db):
     AttributeLockedValidator()({
-        'locked': False
+        'locked': False,
     })
 
 
 def test_create_locked(db):
     AttributeLockedValidator()({
-        'locked': True
+        'locked': True,
     })
 
 
 def test_create_parent(db):
     AttributeLockedValidator()({
         'locked': False,
-        'parent': Attribute.objects.get(uri='http://example.com/terms/domain/individual/single')
+        'parent': Attribute.objects.get(uri='http://example.com/terms/domain/individual/single'),
     })
 
 
@@ -36,7 +36,7 @@ def test_create_parent_error(db):
     with pytest.raises(ValidationError):
         AttributeLockedValidator()({
             'locked': False,
-            'parent': Attribute.objects.get(uri='http://example.com/terms/domain/individual/single')
+            'parent': Attribute.objects.get(uri='http://example.com/terms/domain/individual/single'),
         })
 
 
@@ -44,7 +44,7 @@ def test_update(db):
     attribute = Attribute.objects.get(uri='http://example.com/terms/domain/individual/single/text')
 
     AttributeLockedValidator(attribute)({
-        'locked': False
+        'locked': False,
     })
 
 
@@ -52,7 +52,7 @@ def test_update_lock(db):
     attribute = Attribute.objects.get(uri='http://example.com/terms/domain/individual/single/text')
 
     AttributeLockedValidator(attribute)({
-        'locked': True
+        'locked': True,
     })
 
 
@@ -62,7 +62,7 @@ def test_update_unlock(db):
     attribute.save()
 
     AttributeLockedValidator(attribute)({
-        'locked': False
+        'locked': False,
     })
 
 
@@ -73,7 +73,7 @@ def test_update_error(db):
 
     with pytest.raises(ValidationError):
         AttributeLockedValidator(attribute)({
-            'locked': True
+            'locked': True,
         })
 
 
@@ -87,7 +87,7 @@ def test_update_error_parent(db):
         AttributeLockedValidator(attribute)({
             'uri_prefix': attribute.uri_prefix,
             'key': attribute.key,
-            'parent': attribute.parent
+            'parent': attribute.parent,
         })
 
 
@@ -96,7 +96,7 @@ def test_update_parent(db):
 
     AttributeLockedValidator(attribute)({
         'locked': False,
-        'parent': attribute
+        'parent': attribute,
     })
 
 
@@ -108,7 +108,7 @@ def test_update_parent_error(db):
     attribute = Attribute.objects.get(uri='http://example.com/terms/domain/individual/single/text')
     with pytest.raises(ValidationError):
         AttributeLockedValidator(attribute)({
-            'locked': False
+            'locked': False,
         })
 
 
@@ -117,7 +117,7 @@ def test_serializer_create(db):
     serializer = AttributeSerializer()
 
     validator({
-        'locked': False
+        'locked': False,
     }, serializer)
 
 
@@ -126,7 +126,7 @@ def test_serializer_create_locked(db):
     serializer = AttributeSerializer()
 
     validator({
-        'locked': True
+        'locked': True,
     }, serializer)
 
 
@@ -137,7 +137,7 @@ def test_serializer_update(db):
     serializer = AttributeSerializer(instance=attribute)
 
     validator({
-        'locked': False
+        'locked': False,
     }, serializer)
 
 
@@ -151,7 +151,7 @@ def test_serializer_update_error(db):
 
     with pytest.raises(RestFrameworkValidationError):
         validator({
-            'locked': True
+            'locked': True,
         }, serializer)
 
 

@@ -59,17 +59,17 @@ class OptionSerializer(ThroughModelSerializerMixin, TranslationSerializerMixin,
             'text',
             'help',
             'default_text',
-            'view_text'
+            'view_text',
         )
         parent_fields = (
             ('optionsets', 'optionset', 'option', 'optionset_options'),
         )
         extra_kwargs = {
-            'uri_path': {'required': True}
+            'uri_path': {'required': True},
         }
         validators = (
             OptionUniqueURIValidator(),
-            OptionLockedValidator()
+            OptionLockedValidator(),
         )
         warning_fields = (
             'text',
@@ -81,7 +81,7 @@ class OptionNestedSerializer(
     ElementWarningSerializerMixin,
     ReadOnlyObjectPermissionSerializerMixin,
     MarkdownSerializerMixin,
-    serializers.ModelSerializer
+    serializers.ModelSerializer,
 ):
     markdown_fields = ('text',)
 
@@ -115,5 +115,5 @@ class OptionIndexSerializer(ElementModelSerializerMixin, serializers.ModelSerial
         fields = (
             'id',
             'model',
-            'uri'
+            'uri',
         )

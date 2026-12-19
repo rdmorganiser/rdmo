@@ -149,7 +149,7 @@ def test_create(db, client, username, password):
             'comment': instance.comment,
             'order': instance.order,
             'title_en': instance.title_lang1,
-            'title_de': instance.title_lang2
+            'title_de': instance.title_lang2,
         }
         response = client.post(url, data)
         assert response.status_code == status_map['create'][username], response.json()
@@ -163,7 +163,7 @@ def test_create_m2m(db, client, username, password):
     for instance in instances:
         catalog_sections = [{
             'section': section.section.id,
-            'order': section.order
+            'order': section.order,
         } for section in instance.catalog_sections.all()[:1]]
 
         url = reverse(urlnames['list'])
@@ -174,7 +174,7 @@ def test_create_m2m(db, client, username, password):
             'order': instance.order,
             'title_en': instance.title_lang1,
             'title_de': instance.title_lang2,
-            'sections': catalog_sections
+            'sections': catalog_sections,
         }
         response = client.post(url, data, content_type='application/json')
         assert response.status_code == status_map['create'][username], response.json()
@@ -183,7 +183,7 @@ def test_create_m2m(db, client, username, password):
             new_instance = Catalog.objects.get(id=response.json().get('id'))
             assert catalog_sections == [{
                 'section': section.section.id,
-                'order': section.order
+                'order': section.order,
             } for section in new_instance.catalog_sections.all()]
 
 
@@ -195,7 +195,7 @@ def test_update(db, client, username, password):
     for instance in instances:
         catalog_sections = [{
             'section': section.section.id,
-            'order': section.order
+            'order': section.order,
         } for section in instance.catalog_sections.all()]
 
         url = reverse(urlnames['detail'], args=[instance.pk])
@@ -205,7 +205,7 @@ def test_update(db, client, username, password):
             'comment': instance.comment,
             'order': instance.order,
             'title_en': instance.title_lang1,
-            'title_de': instance.title_lang2
+            'title_de': instance.title_lang2,
         }
         response = client.put(url, data, content_type='application/json')
         assert response.status_code == (
@@ -215,7 +215,7 @@ def test_update(db, client, username, password):
         instance.refresh_from_db()
         assert catalog_sections == [{
             'section': section.section.id,
-            'order': section.order
+            'order': section.order,
         } for section in instance.catalog_sections.all()]
 
 
@@ -227,7 +227,7 @@ def test_update_m2m(db, client, username, password):
     for instance in instances:
         catalog_sections = [{
             'section': section.section.id,
-            'order': section.order
+            'order': section.order,
         } for section in instance.catalog_sections.all()[:1]]
 
         url = reverse(urlnames['detail'], args=[instance.pk])
@@ -238,7 +238,7 @@ def test_update_m2m(db, client, username, password):
             'order': instance.order,
             'title_en': instance.title_lang1,
             'title_de': instance.title_lang2,
-            'sections': catalog_sections
+            'sections': catalog_sections,
         }
         response = client.put(url, data, content_type='application/json')
         assert response.status_code == (
@@ -249,7 +249,7 @@ def test_update_m2m(db, client, username, password):
             instance.refresh_from_db()
             assert catalog_sections == [{
                 'section': section.section.id,
-                'order': section.order
+                'order': section.order,
             } for section in instance.catalog_sections.all()]
 
 

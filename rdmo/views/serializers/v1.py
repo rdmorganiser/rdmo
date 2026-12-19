@@ -59,18 +59,18 @@ class ViewSerializer(TranslationSerializerMixin, ElementModelSerializerMixin,
             'help',
             'warning',
             'read_only',
-            'projects_count'
+            'projects_count',
         )
         trans_fields = (
             'title',
-            'help'
+            'help',
         )
         extra_kwargs = {
-            'uri_path': {'required': True}
+            'uri_path': {'required': True},
         }
         validators = (
             ViewUniqueURIValidator(),
-            ViewLockedValidator()
+            ViewLockedValidator(),
         )
         warning_fields = (
             'title',
@@ -86,5 +86,5 @@ class ViewIndexSerializer(ElementModelSerializerMixin, serializers.ModelSerializ
         fields = (
             'id',
             'model',
-            'uri'
+            'uri',
         )

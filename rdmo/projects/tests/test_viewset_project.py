@@ -32,7 +32,7 @@ view_project_permission_map = {
     'admin': [1, 2, 3, 4, 5, 10, 11, 12],
     'api': [1, 2, 3, 4, 5, 10, 11, 12],
     'site': [1, 2, 3, 4, 5, 10, 11, 12],
-    'user': [12]
+    'user': [12],
 }
 
 change_project_permission_map = {
@@ -40,14 +40,14 @@ change_project_permission_map = {
     'manager': [1, 3, 5],
     'admin': [1, 2, 3, 4, 5, 10, 12],
     'api': [1, 2, 3, 4, 5, 10, 12],
-    'site': [1, 2, 3, 4, 5, 10, 12]
+    'site': [1, 2, 3, 4, 5, 10, 12],
 }
 
 delete_project_permission_map = {
     'owner': [1, 2, 3, 4, 5, 10, 12],
     'admin': [1, 2, 3, 4, 5, 10, 12],
     'api': [1, 2, 3, 4, 5, 10, 12],
-    'site': [1, 2, 3, 4, 5, 10, 12]
+    'site': [1, 2, 3, 4, 5, 10, 12],
 }
 
 urlnames = {
@@ -108,7 +108,7 @@ def test_list(db, client, username, password):
             project_ids = list(
                 get_projects_ordered_by_last_changed()
                     .filter(id__in=view_project_permission_map.get(username, []))
-                    .values_list('id', flat=True)
+                    .values_list('id', flat=True),
             )
             assert response_data['count'] == len(project_ids)
             assert [item['id'] for item in response_data['results']] == project_ids[:page_size]
@@ -178,7 +178,7 @@ def test_list_user(db, client, username, password):
             project_ids = list(
                 get_projects_ordered_by_last_changed()
                     .filter(id__in=[12])
-                    .values_list('id', flat=True)
+                    .values_list('id', flat=True),
             )
 
             assert [item['id'] for item in response_data['results']] == project_ids
@@ -187,7 +187,7 @@ def test_list_user(db, client, username, password):
             project_ids = list(
                 get_projects_ordered_by_last_changed()
                     .filter(id__in=[1, 3, 5, 12])
-                    .values_list('id', flat=True)
+                    .values_list('id', flat=True),
             )
 
             assert [item['id'] for item in response_data['results']] == project_ids
@@ -195,7 +195,7 @@ def test_list_user(db, client, username, password):
             project_ids = list(
                 get_projects_ordered_by_last_changed()
                     .filter(id__in=owner_projects)
-                    .values_list('id', flat=True)
+                    .values_list('id', flat=True),
             )
 
             assert response_data['count'] == len(project_ids)
@@ -241,7 +241,7 @@ def test_user(db, client, username, password):
             project_ids = list(
                 get_projects_ordered_by_last_changed()
                     .filter(id__in=view_project_permission_map.get(username, []))
-                    .values_list('id', flat=True)
+                    .values_list('id', flat=True),
             )
 
             assert response_data['count'] == len(project_ids)
@@ -309,7 +309,7 @@ def test_create(db, client, username, password):
     data = {
         'title': 'Lorem ipsum dolor sit amet',
         'description': 'At vero eos et accusam et justo duo dolores et ea rebum.',
-        'catalog': catalog_id
+        'catalog': catalog_id,
     }
     response = client.post(url, data)
     response_data = response.json()
@@ -327,8 +327,8 @@ def test_create(db, client, username, password):
         assert response_data['ancestors'] == [
             {
                 'id': response_data['id'],
-                'title': data['title']
-            }
+                'title': data['title'],
+            },
         ]
     else:
         assert response.status_code == 401
@@ -349,7 +349,7 @@ def test_create_restricted(db, client, settings):
     data = {
         'title': 'Lorem ipsum dolor sit amet',
         'description': 'At vero eos et accusam et justo duo dolores et ea rebum.',
-        'catalog': catalog_id
+        'catalog': catalog_id,
     }
     response = client.post(url, data)
 
@@ -365,7 +365,7 @@ def test_create_forbidden(db, client, settings):
     data = {
         'title': 'Lorem ipsum dolor sit amet',
         'description': 'At vero eos et accusam et justo duo dolores et ea rebum.',
-        'catalog': catalog_id
+        'catalog': catalog_id,
     }
     response = client.post(url, data)
 
@@ -378,7 +378,7 @@ def test_create_catalog_missing(db, client):
     url = reverse(urlnames['list'])
     data = {
         'title': 'Lorem ipsum dolor sit amet',
-        'description': 'At vero eos et accusam et justo duo dolores et ea rebum.'
+        'description': 'At vero eos et accusam et justo duo dolores et ea rebum.',
     }
     response = client.post(url, data)
 
@@ -392,7 +392,7 @@ def test_create_catalog_not_available(db, client):
     data = {
         'title': 'Lorem ipsum dolor sit amet',
         'description': 'At vero eos et accusam et justo duo dolores et ea rebum.',
-        'catalog': catalog_id_not_available
+        'catalog': catalog_id_not_available,
     }
     response = client.post(url, data)
 
@@ -410,7 +410,7 @@ def test_create_parent(db, client, username, password, project_id):
         'title': 'Lorem ipsum dolor sit amet',
         'description': 'At vero eos et accusam et justo duo dolores et ea rebum.',
         'catalog': catalog_id,
-        'parent': project_id
+        'parent': project_id,
     }
     response = client.post(url, data)
     response_data = response.json()
@@ -444,7 +444,7 @@ def test_create_tasks(db, client, settings, username, password, project_id, sync
     data = {
         'title': 'Lorem ipsum dolor sit amet',
         'description': 'At vero eos et accusam et justo duo dolores et ea rebum.',
-        'catalog': catalog_id
+        'catalog': catalog_id,
     }
     response = client.post(url, data)
 
@@ -479,7 +479,7 @@ def test_create_views(db, client, settings, username, password, project_id, sync
     data = {
         'title': 'Lorem ipsum dolor sit amet',
         'description': 'At vero eos et accusam et justo duo dolores et ea rebum.',
-        'catalog': catalog_id
+        'catalog': catalog_id,
     }
     response = client.post(url, data)
 
@@ -563,7 +563,7 @@ def test_copy_restricted(db, files, client, settings):
     data = {
         'title': 'Lorem ipsum dolor sit amet',
         'description': 'At vero eos et accusam et justo duo dolores et ea rebum.',
-        'catalog': catalog_id
+        'catalog': catalog_id,
     }
     response = client.post(url, data, content_type='application/json')
 
@@ -583,7 +583,7 @@ def test_copy_forbidden(db, client, settings):
     data = {
         'title': 'Lorem ipsum dolor sit amet',
         'description': 'At vero eos et accusam et justo duo dolores et ea rebum.',
-        'catalog': catalog_id
+        'catalog': catalog_id,
     }
     response = client.post(url, data)
 
@@ -596,7 +596,7 @@ def test_copy_catalog_missing(db, client):
     url = reverse(urlnames['copy'], args=[project_id])
     data = {
         'title': 'Lorem ipsum dolor sit amet',
-        'description': 'At vero eos et accusam et justo duo dolores et ea rebum.'
+        'description': 'At vero eos et accusam et justo duo dolores et ea rebum.',
     }
     response = client.post(url, data)
 
@@ -610,7 +610,7 @@ def test_copy_catalog_not_available(db, client):
     data = {
         'title': 'Lorem ipsum dolor sit amet',
         'description': 'At vero eos et accusam et justo duo dolores et ea rebum.',
-        'catalog': catalog_id_not_available
+        'catalog': catalog_id_not_available,
     }
     response = client.post(url, data)
 
@@ -627,7 +627,7 @@ def test_copy_parent(db, files, client, project_id):
         'title': 'New title',
         'description': project.description,
         'catalog': project.catalog.id,
-        'parent': parent_id
+        'parent': parent_id,
     }
     response = client.post(url, data, content_type='application/json')
     response_data = response.json()
@@ -649,7 +649,7 @@ def test_update(db, client, username, password, project_id):
     data = {
         'title': 'New title',
         'description': project.description,
-        'catalog': project.catalog.id
+        'catalog': project.catalog.id,
     }
     response = client.put(url, data, content_type='application/json')
     response_data = response.json()
@@ -705,7 +705,7 @@ def test_update_replacement_catalog(db, client, stale_progress):
     if stale_progress:
         # Simulate a project whose catalog was deleted before cache invalidation was added.
         Project.objects.filter(pk=project.pk).update(
-            progress_count=original_progress['count'], progress_total=original_progress['total']
+            progress_count=original_progress['count'], progress_total=original_progress['total'],
         )
 
     response = client.get(progress_url)
@@ -747,7 +747,7 @@ def test_update_parent(db, client, username, password, project_id):
         'title': 'New title',
         'description': project.description,
         'catalog': project.catalog.id,
-        'parent': parent_id
+        'parent': parent_id,
     }
     response = client.put(url, data, content_type='application/json')
     response_data = response.json()
@@ -781,7 +781,7 @@ def test_update_project_views_not_allowed(db, client, settings):
     client.login(username='owner', password='owner')
     url = reverse(urlnames['detail'], args=[project_id])
     data = {
-        'views': [1]
+        'views': [1],
     }
     response = client.put(url, data, content_type='application/json')
 
@@ -930,7 +930,7 @@ def test_resolve_post(db, client, username, password, project_id, condition_id):
         'set_prefix': '',
         'set_index': 0,
         'element_type': 'conditions',
-        'element_id': condition_id
+        'element_id': condition_id,
     }]
     response = client.post(url, data, content_type='application/json')
 
@@ -982,8 +982,8 @@ def test_options_text_and_help(db, client, mocker):
     mocker.patch('plugins.options.providers.SimpleProvider.get_options', return_value=[
         {
             'id': 'simple_1',
-            'text': 'Simple answer 1'
-        }
+            'text': 'Simple answer 1',
+        },
     ])
 
     client.login(username='author', password='author')
@@ -996,8 +996,8 @@ def test_options_text_and_help(db, client, mocker):
         {
             'id': 'simple_1',
             'text': 'Simple answer 1',
-            'text_and_help': 'Simple answer 1'
-        }
+            'text_and_help': 'Simple answer 1',
+        },
     ]
 
 

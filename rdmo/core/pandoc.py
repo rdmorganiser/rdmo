@@ -47,7 +47,7 @@ def get_pandoc_content(html, metadata, export_format, context):
     log.info('Export %s document using args %s.', export_format, pandoc_args)
     html = re.sub(
         r'(<img.+src=["\'])' + settings.STATIC_URL + r'([\w\-\@?^=%&/~\+#]+)', r'\g<1>' +
-        str(Path(settings.STATIC_ROOT)) + r'/\g<2>', html
+        str(Path(settings.STATIC_ROOT)) + r'/\g<2>', html,
     )
     pypandoc.convert_text(html, export_format, format='html', outputfile=tmp_file_path, extra_args=pandoc_args)
 

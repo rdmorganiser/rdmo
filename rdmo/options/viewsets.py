@@ -39,7 +39,7 @@ class OptionSetViewSet(ModelViewSet):
         'uri',
         'uri_prefix',
         'uri_path',
-        'comment'
+        'comment',
     )
 
     def get_queryset(self):
@@ -88,7 +88,7 @@ class OptionSetViewSet(ModelViewSet):
             return XMLResponse(xml, name='optionsets')
         else:
             return render_to_format(self.request, export_format, 'optionsets', 'options/export/optionsets.html', {
-                'optionsets': queryset
+                'optionsets': queryset,
             })
 
     @action(detail=True, url_path='export(?:/(?P<export_format>[a-z]+))?')
@@ -104,8 +104,8 @@ class OptionSetViewSet(ModelViewSet):
         else:
             return render_to_format(
                 self.request, export_format, instance.uri_path, 'options/export/optionsets.html', {
-                    'optionsets': [instance]
-                }
+                    'optionsets': [instance],
+                },
             )
 
     def get_export_flags(self):
@@ -113,7 +113,7 @@ class OptionSetViewSet(ModelViewSet):
         return {
             'attributes': full or is_truthy(self.request.GET.get('attributes')),
             'conditions': full or is_truthy(self.request.GET.get('conditions')),
-            'options': full or is_truthy(self.request.GET.get('options'))
+            'options': full or is_truthy(self.request.GET.get('options')),
         }
 
     def get_export_serializer_context(self, optionsets):
@@ -122,7 +122,7 @@ class OptionSetViewSet(ModelViewSet):
                 condition.source_id
                 for optionset in optionsets
                 for condition in optionset.conditions.all()
-            )
+            ),
         }
 
 
@@ -139,7 +139,7 @@ class OptionViewSet(ModelViewSet):
         'optionsets',
         'optionsets__uri',
         'optionsets__uri_path',
-        'comment'
+        'comment',
     )
 
     def get_queryset(self):
@@ -148,13 +148,13 @@ class OptionViewSet(ModelViewSet):
             return queryset
         else:
             return queryset.annotate(
-                values_count=models.Count('values')
+                values_count=models.Count('values'),
             ).annotate(
-                projects_count=models.Count('values__project', distinct=True)
+                projects_count=models.Count('values__project', distinct=True),
             ).prefetch_related(
                 'optionsets',
                 'conditions',
-                'editors'
+                'editors',
             )
 
     @action(detail=False)
@@ -172,7 +172,7 @@ class OptionViewSet(ModelViewSet):
             return XMLResponse(xml, name='options')
         else:
             return render_to_format(self.request, export_format, 'options', 'options/export/options.html', {
-                'options': queryset
+                'options': queryset,
             })
 
     @action(detail=True, url_path='export(?:/(?P<export_format>[a-z]+))?')
@@ -185,8 +185,8 @@ class OptionViewSet(ModelViewSet):
         else:
             return render_to_format(
                 self.request, export_format, instance.uri_path, 'options/export/options.html', {
-                    'options': [instance]
-                }
+                    'options': [instance],
+                },
             )
 
 

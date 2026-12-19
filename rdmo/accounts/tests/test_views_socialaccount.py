@@ -31,7 +31,7 @@ def test_social_signup(db, client, enable_socialaccount):
 
 
 def test_social_signup_with_terms_of_use(
-        db, client, enable_terms_of_use, enable_socialaccount
+        db, client, enable_terms_of_use, enable_socialaccount,
     ):
     # Arrange with enable_socialaccount and enable_terms_of_use
     # Arrange: initiate dummy Login

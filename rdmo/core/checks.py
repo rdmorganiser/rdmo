@@ -14,7 +14,7 @@ def check_account_terms_of_use_date_setting(app_configs, **kwargs):
                     "The TermsAndConditionsRedirectMiddleware is missing from the middlewares.",
                     hint="add rdmo.accounts.middleware.TermsAndConditionsRedirectMiddleware to MIDDLEWARE",
                     id="core.E001",
-                )
+                ),
             )
 
         if settings.ACCOUNT_TERMS_OF_USE_DATE is not None:
@@ -28,7 +28,7 @@ def check_account_terms_of_use_date_setting(app_configs, **kwargs):
                         f"ACCOUNT_TERMS_OF_USE_DATE = {settings.ACCOUNT_TERMS_OF_USE_DATE} is not a valid date string.",
                         hint=f"{exc}",
                         id="core.E002",
-                    )
+                    ),
                 )
 
     return errors

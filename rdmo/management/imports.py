@@ -50,7 +50,7 @@ ELEMENT_IMPORT_HELPERS = {
     "questions.page": import_helper_page,
     "questions.catalog": import_helper_catalog,
     "tasks.task": import_helper_task,
-    "views.view": import_helper_view
+    "views.view": import_helper_view,
 }
 
 
@@ -73,7 +73,7 @@ def import_elements(uploaded_elements: OrderedDict,
             element=uploaded_element,
             save=save,
             request=request,
-            current_site=current_site
+            current_site=current_site,
         )
         element[ImportElementFields.WARNINGS] = {
             k: val for
@@ -86,7 +86,7 @@ def import_elements(uploaded_elements: OrderedDict,
     imported_elements = sorted(
         imported_elements,
         key=lambda x: uploaded_elements_initial_ordering.get(x['uri'],
-        float('inf'))
+        float('inf')),
     )
 
     return imported_elements
@@ -96,7 +96,7 @@ def import_element(
         element: dict | None = None,
         save: bool = True,
         request: HttpRequest | None = None,
-        current_site = None
+        current_site = None,
     ) -> dict:
 
     initialize_import_element_dict(element)

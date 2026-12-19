@@ -53,8 +53,8 @@ class AttributeParentValidator(InstanceValidator):
                     if parent in view.get_object().get_descendants(include_self=True):
                         self.raise_validation_error({
                             'parent': [
-                                _('An attribute may not be cloned to be a child of itself or one of its descendants.')
-                            ]
+                                _('An attribute may not be cloned to be a child of itself or one of its descendants.'),
+                            ],
                         }, serializer)
 
             # only check updated attributes
@@ -62,8 +62,8 @@ class AttributeParentValidator(InstanceValidator):
                 if parent in instance.get_descendants(include_self=True):
                     self.raise_validation_error({
                         'parent': [
-                            _('An attribute may not be moved to be a child of itself or one of its descendants.')
-                        ]
+                            _('An attribute may not be moved to be a child of itself or one of its descendants.'),
+                        ],
                     }, serializer)
 
 

@@ -11,7 +11,7 @@ pytestmark = pytest.mark.django_db
 users = (
     'admin',
     'user',
-    'anonymous'
+    'anonymous',
 )
 
 n_path = 159
@@ -36,7 +36,7 @@ def test_openapi_schema_token(db, client):
     token, _ = Token.objects.get_or_create(user=user)
 
     response = client.get('/api/v1/schema/', headers={
-        'Authorization': f'Token {token}'
+        'Authorization': f'Token {token}',
     })
 
     assert response.status_code == 200
@@ -44,7 +44,7 @@ def test_openapi_schema_token(db, client):
 
 def test_openapi_schema_token_forbidden(db, client, login):
     response = client.get('/api/v1/schema/', headers={
-        'Authorization': 'Token wrong'
+        'Authorization': 'Token wrong',
     })
 
     assert response.status_code == 403

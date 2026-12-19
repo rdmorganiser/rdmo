@@ -25,13 +25,13 @@ def get_attribute_map(attribute_ids):
     # Keep SQLite queries below its expression and parameter limits.
     for offset in range(0, len(attribute_ids), _SQLITE_ATTRIBUTE_MAP_BATCH_SIZE):
         attributes = Attribute.objects.filter(
-            pk__in=attribute_ids[offset:offset + _SQLITE_ATTRIBUTE_MAP_BATCH_SIZE]
+            pk__in=attribute_ids[offset:offset + _SQLITE_ATTRIBUTE_MAP_BATCH_SIZE],
         )
         attribute_map.update(
             Attribute.objects.get_queryset_ancestors(
                 attributes,
                 include_self=True,
-            ).in_bulk()
+            ).in_bulk(),
         )
 
     return attribute_map

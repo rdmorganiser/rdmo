@@ -18,7 +18,7 @@ class OptionSetOptionSerializer(serializers.ModelSerializer):
         model = OptionSetOption
         fields = (
             'option',
-            'order'
+            'order',
         )
 
 
@@ -55,11 +55,11 @@ class OptionSetSerializer(ThroughModelSerializerMixin, ElementModelSerializerMix
             ('options', 'optionset', 'option', 'optionset_options'),
         )
         extra_kwargs = {
-            'uri_path': {'required': True}
+            'uri_path': {'required': True},
         }
         validators = (
             OptionSetUniqueURIValidator(),
-            OptionSetLockedValidator()
+            OptionSetLockedValidator(),
         )
 
 
@@ -103,5 +103,5 @@ class OptionSetIndexSerializer(ElementModelSerializerMixin, serializers.ModelSer
         fields = (
             'id',
             'model',
-            'uri'
+            'uri',
         )

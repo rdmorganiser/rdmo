@@ -19,7 +19,7 @@ def test_management_catalog_copy(page: Page) -> None:
 
     # Open the copy form from the example.com catalog row.
     source_row = page.locator(".list-group-item").filter(
-        has=page.get_by_role("link", name=source_uri, exact=True)
+        has=page.get_by_role("link", name=source_uri, exact=True),
     )
     expect(source_row).to_be_visible()
     source_row.get_by_title("Copy catalog").click()

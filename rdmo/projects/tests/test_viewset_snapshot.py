@@ -22,12 +22,12 @@ view_snapshot_permission_map = {
     'guest': [1, 3, 5, 12],
     'user': [12],
     'api': [1, 2, 3, 4, 5, 12],
-    'site': [1, 2, 3, 4, 5, 12]
+    'site': [1, 2, 3, 4, 5, 12],
 }
 
 urlnames = {
     'list': 'v1-projects:snapshot-list',
-    'detail': 'v1-projects:snapshot-detail'
+    'detail': 'v1-projects:snapshot-detail',
 }
 
 snapshots = [
@@ -36,7 +36,7 @@ snapshots = [
     4,     # from Child1 <3>
     5,     # from Child2 <4>
     6,     # from Child11 <5>
-    8      # from Internal <12>
+    8,      # from Internal <12>
 ]
 snapshots_visible = [8]
 

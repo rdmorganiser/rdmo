@@ -32,7 +32,7 @@ class ConditionViewSet(ModelViewSet):
         'source',
         'relation',
         'target_text',
-        'target_option'
+        'target_option',
     )
 
     def get_queryset(self):
@@ -42,19 +42,19 @@ class ConditionViewSet(ModelViewSet):
         elif self.action in ['export', 'detail_export']:
             return queryset.select_related(
                 'source',
-                'target_option'
+                'target_option',
             )
         else:
             return queryset.select_related(
                 'source',
-                'target_option'
+                'target_option',
             ).prefetch_related(
                 'optionsets',
                 'pages',
                 'questionsets',
                 'questions',
                 'tasks',
-                'editors'
+                'editors',
             )
 
     @action(detail=False)
@@ -76,7 +76,7 @@ class ConditionViewSet(ModelViewSet):
             return XMLResponse(xml, name='conditions')
         else:
             return render_to_format(self.request, export_format, 'conditions', 'conditions/export/conditions.html', {
-                'conditions': queryset
+                'conditions': queryset,
             })
 
     @action(detail=True, url_path='export(?:/(?P<export_format>[a-z]+))?')
@@ -92,8 +92,8 @@ class ConditionViewSet(ModelViewSet):
         else:
             return render_to_format(
                 self.request, export_format, instance.uri_path, 'conditions/export/conditions.html', {
-                    'conditions': [instance]
-                }
+                    'conditions': [instance],
+                },
             )
 
     def get_export_flags(self):
@@ -105,7 +105,7 @@ class ConditionViewSet(ModelViewSet):
 
     def get_export_serializer_context(self, conditions):
         return {
-            'attribute_map': get_attribute_map(condition.source_id for condition in conditions)
+            'attribute_map': get_attribute_map(condition.source_id for condition in conditions),
         }
 
 

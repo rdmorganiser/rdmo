@@ -18,11 +18,11 @@ class ViewExportSerializer(TranslationSerializerMixin, serializers.ModelSerializ
             'comment',
             'order',
             'catalogs',
-            'template'
+            'template',
         )
         trans_fields = (
             'title',
-            'help'
+            'help',
         )
 
     def get_catalogs(self, obj):

@@ -39,7 +39,7 @@ GET_queries = [
     'page=2&title=project',
     'page=2',
     'title=project',
-    ''
+    '',
 ]
 
 SET_VALUES = [
@@ -66,7 +66,7 @@ INVITE_EMAIL_PROJECT_PATHS = [
             'PROJECT_INVITE_USE_PROJECT_SITE': False,
             'user': 'current',
         },
-        'http://testserver/projects/join/test-token/'
+        'http://testserver/projects/join/test-token/',
     ),
     (
         {
@@ -74,7 +74,7 @@ INVITE_EMAIL_PROJECT_PATHS = [
             'PROJECT_INVITE_USE_PROJECT_SITE': False,
             'user': None,
         },
-        'http://testserver/projects/join/test-token/'
+        'http://testserver/projects/join/test-token/',
     ),
     (
         {
@@ -82,7 +82,7 @@ INVITE_EMAIL_PROJECT_PATHS = [
             'PROJECT_INVITE_USE_PROJECT_SITE': True,
             'user': 'current',
         },
-        'http://example.com/projects/join/test-token/'
+        'http://example.com/projects/join/test-token/',
     ),
     (
         {
@@ -90,7 +90,7 @@ INVITE_EMAIL_PROJECT_PATHS = [
             'PROJECT_INVITE_USE_PROJECT_SITE': True,
             'user': None,
         },
-        'http://example.com/projects/join/test-token/'
+        'http://example.com/projects/join/test-token/',
     ),
     (
         {
@@ -98,15 +98,15 @@ INVITE_EMAIL_PROJECT_PATHS = [
             'PROJECT_INVITE_USE_PROJECT_SITE': False,
             'user': 'current',
         },
-        'http://testserver/projects/join/test-token/'
+        'http://testserver/projects/join/test-token/',
     ),
     (
         {
             'MULTISITE': True,
             'PROJECT_INVITE_USE_PROJECT_SITE': False,
-            'user': 'other'
+            'user': 'other',
         },
-        'http://foo.example.com/projects/join/test-token/'
+        'http://foo.example.com/projects/join/test-token/',
     ),
     (
         {
@@ -114,23 +114,23 @@ INVITE_EMAIL_PROJECT_PATHS = [
             'PROJECT_INVITE_USE_PROJECT_SITE': False,
             'user': None,
         },
-        'http://testserver/projects/join/test-token/'
+        'http://testserver/projects/join/test-token/',
     ),
     (
         {
             'MULTISITE': True,
             'PROJECT_INVITE_USE_PROJECT_SITE': True,
-            'user': 'current'
+            'user': 'current',
         },
-        'http://example.com/projects/join/test-token/'
+        'http://example.com/projects/join/test-token/',
     ),
     (
         {
             'MULTISITE': True,
             'PROJECT_INVITE_USE_PROJECT_SITE': True,
-            'user': 'other'
+            'user': 'other',
         },
-        'http://example.com/projects/join/test-token/'
+        'http://example.com/projects/join/test-token/',
     ),
     (
         {
@@ -138,7 +138,7 @@ INVITE_EMAIL_PROJECT_PATHS = [
             'PROJECT_INVITE_USE_PROJECT_SITE': True,
             'user': None,
         },
-        'http://example.com/projects/join/test-token/'
+        'http://example.com/projects/join/test-token/',
     ),
 ]
 
@@ -155,7 +155,7 @@ def test_get_invite_email_project_path(rf, db, settings, config, expected):
 
     invite_kwargs = {
         'project': project,
-        'role': 'author'
+        'role': 'author',
     }
 
     if config['user'] is not None:

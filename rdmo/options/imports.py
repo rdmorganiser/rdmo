@@ -21,9 +21,9 @@ import_helper_optionset = ElementImportHelper(
             field_name='options',
             source_name='optionset',
             target_name='option',
-            through_name='optionset_options'
+            through_name='optionset_options',
         ),
-    ]
+    ],
 )
 
 import_helper_option = ElementImportHelper(
@@ -38,7 +38,7 @@ import_helper_option = ElementImportHelper(
             field_name='optionset',
             source_name='option',
             target_name='optionset',
-            through_name='option_optionsets'
+            through_name='option_optionsets',
         ),
-    ]
+    ],
 )

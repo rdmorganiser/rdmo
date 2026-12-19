@@ -24,7 +24,7 @@ class Command(BaseCommand):
     def handle(self, *args, **options):
         # prepare subquery for last_changed
         last_changed_subquery = models.Subquery(
-            Value.objects.filter(project=models.OuterRef('pk')).order_by('-updated').values('updated')[:1]
+            Value.objects.filter(project=models.OuterRef('pk')).order_by('-updated').values('updated')[:1],
         )
 
         # prepare actual query

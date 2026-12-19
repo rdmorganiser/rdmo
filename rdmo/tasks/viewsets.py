@@ -36,7 +36,7 @@ class TaskViewSet(ElementToggleCurrentSiteViewSetMixin, ModelViewSet):
         'comment',
         'sites',
         'editors',
-        'task_type'
+        'task_type',
     )
 
     def get_queryset(self):
@@ -51,15 +51,15 @@ class TaskViewSet(ElementToggleCurrentSiteViewSetMixin, ModelViewSet):
         else:
             return queryset.select_related(
                 'start_attribute',
-                'end_attribute'
+                'end_attribute',
             ).prefetch_related(
                 'catalogs',
                 'sites',
                 'editors',
                 'groups',
-                'conditions'
+                'conditions',
             ).annotate(
-                projects_count=models.Count('projects')
+                projects_count=models.Count('projects'),
             )
 
     @action(detail=False)
@@ -81,7 +81,7 @@ class TaskViewSet(ElementToggleCurrentSiteViewSetMixin, ModelViewSet):
             return XMLResponse(xml, name='tasks')
         else:
             return render_to_format(self.request, export_format, 'tasks', 'tasks/export/tasks.html', {
-                'tasks': queryset
+                'tasks': queryset,
             })
 
     @action(detail=True, url_path='export(?:/(?P<export_format>[a-z]+))?')
@@ -97,8 +97,8 @@ class TaskViewSet(ElementToggleCurrentSiteViewSetMixin, ModelViewSet):
         else:
             return render_to_format(
                 self.request, export_format, instance.uri_path, 'tasks/export/tasks.html', {
-                    'tasks': [instance]
-                }
+                    'tasks': [instance],
+                },
             )
 
     def get_export_flags(self):
@@ -106,7 +106,7 @@ class TaskViewSet(ElementToggleCurrentSiteViewSetMixin, ModelViewSet):
         return {
             'conditions': full or is_truthy(self.request.GET.get('conditions')),
             'attributes': full or is_truthy(self.request.GET.get('attributes')),
-            'options': full or is_truthy(self.request.GET.get('options'))
+            'options': full or is_truthy(self.request.GET.get('options')),
         }
 
     def get_export_serializer_context(self, tasks):
@@ -120,7 +120,7 @@ class TaskViewSet(ElementToggleCurrentSiteViewSetMixin, ModelViewSet):
                 attribute_ids.add(condition.source_id)
 
         return {
-            'attribute_map': get_attribute_map(attribute_ids)
+            'attribute_map': get_attribute_map(attribute_ids),
         }
 
 

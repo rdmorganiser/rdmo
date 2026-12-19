@@ -24,7 +24,7 @@ view_questionset_permission_map = {
     'guest': [1, 3, 5, 12],
     'user': [12],
     'api': [1, 2, 3, 4, 5, 12],
-    'site': [1, 2, 3, 4, 5, 12]
+    'site': [1, 2, 3, 4, 5, 12],
 }
 
 urlnames = {
@@ -72,7 +72,7 @@ def test_detail_order_in_page(db, client):
     username = 'owner'
     ordered_page = 16
     ordered_page_question_ids = {
-        16: [18, 19, 32, 33, 34, 89, 35, 36, 82]
+        16: [18, 19, 32, 33, 34, 89, 35, 36, 82],
     }
 
     client.login(username=username, password=username)

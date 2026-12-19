@@ -41,7 +41,7 @@ def create_elements(model, count, uri_path, **kwargs):
     ])
     # Re-fetch primary keys because bulk_create does not populate them on every database backend.
     elements = list(model.objects.filter(
-        uri_prefix=URI_PREFIX, uri_path__startswith=f'{uri_path}-'
+        uri_prefix=URI_PREFIX, uri_path__startswith=f'{uri_path}-',
     ).order_by('uri_path'))
     assert len(elements) == count
     return elements

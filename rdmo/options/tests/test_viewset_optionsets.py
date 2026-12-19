@@ -16,20 +16,20 @@ users = (
 
 status_map = {
     'list': {
-        'editor': 200, 'reviewer': 200, 'api': 200, 'user': 403, 'anonymous': 401
+        'editor': 200, 'reviewer': 200, 'api': 200, 'user': 403, 'anonymous': 401,
     },
     'detail': {
-        'editor': 200, 'reviewer': 200, 'api': 200, 'user': 404, 'anonymous': 401
+        'editor': 200, 'reviewer': 200, 'api': 200, 'user': 404, 'anonymous': 401,
     },
     'create': {
-        'editor': 201, 'reviewer': 403, 'api': 201, 'user': 403, 'anonymous': 401
+        'editor': 201, 'reviewer': 403, 'api': 201, 'user': 403, 'anonymous': 401,
     },
     'update': {
-        'editor': 200, 'reviewer': 403, 'api': 200, 'user': 404, 'anonymous': 401
+        'editor': 200, 'reviewer': 403, 'api': 200, 'user': 404, 'anonymous': 401,
     },
     'delete': {
-        'editor': 204, 'reviewer': 403, 'api': 204, 'user': 404, 'anonymous': 401
-    }
+        'editor': 204, 'reviewer': 403, 'api': 204, 'user': 404, 'anonymous': 401,
+    },
 }
 
 urlnames = {
@@ -39,7 +39,7 @@ urlnames = {
     'export': 'v1-options:optionset-export',
     'detail': 'v1-options:optionset-detail',
     'detail_export': 'v1-options:optionset-detail-export',
-    'copy': 'v1-options:optionset-copy'
+    'copy': 'v1-options:optionset-copy',
 }
 
 export_formats = ('xml', 'html')
@@ -120,7 +120,7 @@ def test_create(db, client, username, password):
             'uri_prefix': instance.uri_prefix,
             'uri_path': f'{instance.uri_path}_new_{username}',
             'comment': instance.comment,
-            'order': instance.order
+            'order': instance.order,
         }
         response = client.post(url, data, content_type='application/json')
         assert response.status_code == status_map['create'][username], response.json()
@@ -140,7 +140,7 @@ def test_create_question(db, client, username, password):
                 'uri_path': f'{instance.uri_path}_new_{username}',
                 'comment': instance.comment,
                 'order': instance.order,
-                'questions': [question.id]
+                'questions': [question.id],
             }
             response = client.post(url, data, content_type='application/json')
             assert response.status_code == status_map['create'][username], response.json()
@@ -158,7 +158,7 @@ def test_create_m2m(db, client, username, password):
     for instance in instances:
         optionset_options = [{
             'option': optionset_option.option.id,
-            'order': optionset_option.order
+            'order': optionset_option.order,
         } for optionset_option in instance.optionset_options.all()[:1]]
         conditions = [condition.pk for condition in instance.conditions.all()[:1]]
 
@@ -178,7 +178,7 @@ def test_create_m2m(db, client, username, password):
             new_instance = OptionSet.objects.get(id=response.json().get('id'))
             assert optionset_options == [{
                 'option': optionset_option.option.id,
-                'order': optionset_option.order
+                'order': optionset_option.order,
             } for optionset_option in new_instance.optionset_options.all()]
             assert conditions == [condition.pk for condition in new_instance.conditions.all()]
 
@@ -191,7 +191,7 @@ def test_update(db, client, username, password):
     for instance in instances:
         optionset_options = [{
             'option': optionset_option.option.id,
-            'order': optionset_option.order
+            'order': optionset_option.order,
         } for optionset_option in instance.optionset_options.all()]
         conditions = [condition.pk for condition in instance.conditions.all()]
 
@@ -208,7 +208,7 @@ def test_update(db, client, username, password):
         instance.refresh_from_db()
         assert optionset_options == [{
             'option': optionset_option.option.id,
-            'order': optionset_option.order
+            'order': optionset_option.order,
         } for optionset_option in instance.optionset_options.all()]
         assert conditions == [condition.pk for condition in instance.conditions.all()]
 
@@ -221,7 +221,7 @@ def test_update_m2m(db, client, username, password):
     for instance in instances:
         optionset_options = [{
             'option': optionset_option.option.id,
-            'order': optionset_option.order
+            'order': optionset_option.order,
         } for optionset_option in instance.optionset_options.all()[:1]]
         conditions = [condition.pk for condition in instance.conditions.all()[:1]]
 
@@ -241,7 +241,7 @@ def test_update_m2m(db, client, username, password):
             instance.refresh_from_db()
             assert optionset_options == [{
                 'option': optionset_option.option.id,
-                'order': optionset_option.order
+                'order': optionset_option.order,
             } for optionset_option in instance.optionset_options.all()]
             assert conditions == [condition.pk for condition in instance.conditions.all()]
 
@@ -254,7 +254,7 @@ def test_update_m2m_order(db, client, username, password):
     for instance in instances:
         optionset_options = [{
             'option': optionset_option.option.id,
-            'order': optionset_option.order
+            'order': optionset_option.order,
         } for optionset_option in instance.optionset_options.all().order_by('-order')]
 
         url = reverse(urlnames['detail'], args=[instance.pk])
@@ -263,7 +263,7 @@ def test_update_m2m_order(db, client, username, password):
             'uri_path': instance.uri_path,
             'comment': instance.comment,
             'order': instance.order,
-            'options': optionset_options
+            'options': optionset_options,
         }
         response = client.put(url, data, content_type='application/json')
         assert response.status_code == status_map['update'][username], response.json()
@@ -272,7 +272,7 @@ def test_update_m2m_order(db, client, username, password):
             instance.refresh_from_db()
             assert optionset_options == [{
                 'option': optionset_option.option.id,
-                'order': optionset_option.order
+                'order': optionset_option.order,
             } for optionset_option in instance.optionset_options.all().order_by('-order')]
 
 

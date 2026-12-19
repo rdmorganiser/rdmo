@@ -13,7 +13,7 @@ from ..validators import TaskUniqueURIValidator
 def test_unique_uri_validator_create(db):
     TaskUniqueURIValidator()({
         'uri_prefix': settings.DEFAULT_URI_PREFIX,
-        'uri_path': 'test'
+        'uri_path': 'test',
     })
 
 
@@ -21,7 +21,7 @@ def test_unique_uri_validator_create_error(db):
     with pytest.raises(ValidationError):
         TaskUniqueURIValidator()({
             'uri_prefix': settings.DEFAULT_URI_PREFIX,
-            'uri_path': Task.objects.filter(uri_prefix=settings.DEFAULT_URI_PREFIX).last().uri_path
+            'uri_path': Task.objects.filter(uri_prefix=settings.DEFAULT_URI_PREFIX).last().uri_path,
         })
 
 
@@ -30,7 +30,7 @@ def test_unique_uri_validator_update(db):
 
     TaskUniqueURIValidator(task)({
         'uri_prefix': task.uri_prefix,
-        'uri_path': task.uri_path
+        'uri_path': task.uri_path,
     })
 
 
@@ -40,7 +40,7 @@ def test_unique_uri_validator_update_error(db):
     with pytest.raises(ValidationError):
         TaskUniqueURIValidator(task)({
             'uri_prefix': task.uri_prefix,
-            'uri_path': Task.objects.filter(uri_prefix=settings.DEFAULT_URI_PREFIX).last().uri_path
+            'uri_path': Task.objects.filter(uri_prefix=settings.DEFAULT_URI_PREFIX).last().uri_path,
         })
 
 
@@ -50,7 +50,7 @@ def test_unique_uri_validator_serializer_create(db):
 
     validator({
         'uri_prefix': settings.DEFAULT_URI_PREFIX,
-        'uri_path': 'test'
+        'uri_path': 'test',
     }, serializer)
 
 
@@ -61,7 +61,7 @@ def test_unique_uri_validator_serializer_create_error(db):
     with pytest.raises(RestFrameworkValidationError):
         validator({
             'uri_prefix': settings.DEFAULT_URI_PREFIX,
-            'uri_path': Task.objects.filter(uri_prefix=settings.DEFAULT_URI_PREFIX).last().uri_path
+            'uri_path': Task.objects.filter(uri_prefix=settings.DEFAULT_URI_PREFIX).last().uri_path,
         }, serializer)
 
 
@@ -73,7 +73,7 @@ def test_unique_uri_validator_serializer_update(db):
 
     validator({
         'uri_prefix': task.uri_prefix,
-        'uri_path': task.uri_path
+        'uri_path': task.uri_path,
     }, serializer)
 
 
@@ -86,5 +86,5 @@ def test_unique_uri_validator_serializer_update_error(db):
     with pytest.raises(RestFrameworkValidationError):
         validator({
             'uri_prefix': task.uri_prefix,
-            'uri_path': Task.objects.filter(uri_prefix=settings.DEFAULT_URI_PREFIX).last().uri_path
+            'uri_path': Task.objects.filter(uri_prefix=settings.DEFAULT_URI_PREFIX).last().uri_path,
         }, serializer)

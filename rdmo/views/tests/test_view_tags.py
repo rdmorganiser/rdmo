@@ -17,7 +17,7 @@ def assertListEqual(value_list, queryset):
 @pytest.fixture
 def context(db):
     return Context({
-        'project': ProjectWrapper(Project.objects.get(pk=project_pk))
+        'project': ProjectWrapper(Project.objects.get(pk=project_pk)),
     })
 
 

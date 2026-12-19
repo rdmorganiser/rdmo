@@ -13,17 +13,17 @@ class Visibility(Model):
     project = models.OneToOneField(
         'Project', on_delete=models.CASCADE,
         verbose_name=_('Project'),
-        help_text=_('The project for this visibility.')
+        help_text=_('The project for this visibility.'),
     )
     sites = models.ManyToManyField(
         Site, blank=True,
         verbose_name=_('Sites'),
-        help_text=_('The sites for which the project is visible (in a multi site setup).')
+        help_text=_('The sites for which the project is visible (in a multi site setup).'),
     )
     groups = models.ManyToManyField(
         Group, blank=True,
         verbose_name=_('Group'),
-        help_text=_('The groups for which the project is visible.')
+        help_text=_('The groups for which the project is visible.'),
     )
 
     class Meta:
@@ -49,10 +49,10 @@ class Visibility(Model):
             return ngettext_lazy(
                 'This project can be accessed by all users on %(sites)s and in the group %(groups)s.',
                 'This project can be accessed by all users on %(sites)s and in the groups %(groups)s.',
-                len(groups)
+                len(groups),
             ) % {
                 'sites': ', '.join(sites),
-                'groups': ', '.join(groups)
+                'groups': ', '.join(groups),
             }
         elif sites:
             return _('This project can be accessed by all users on %s.') % ', '.join(sites)
@@ -60,7 +60,7 @@ class Visibility(Model):
             return ngettext_lazy(
                 'This project can be accessed by all users in the group %s.',
                 'This project can be accessed by all users in the groups %s.',
-                len(groups)
+                len(groups),
             ) % ', '.join(groups)
         else:
             return _('This project can be accessed by all users.')

@@ -123,7 +123,7 @@ class OAuthExport(Export):
         try:
             self.client.post(settings.OAUTH_PROVIDER_URL, json={
                 'title': self.project.title,
-                'description': self.project.description
+                'description': self.project.description,
             })
         except OauthAuthorizationRequired:
             return self.client.redirect(self.next_url)

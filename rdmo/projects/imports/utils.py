@@ -60,7 +60,7 @@ def handle_upload(request, current_project=None):
     max_size = human2bytes(settings.PROJECT_IMPORT_MAX_SIZE)
     if get_file_size(uploaded_file, default=0) > max_size:
         raise ValidationError({'uploaded_file': [
-            _('The file exceeds the maximum size of %s.') % settings.PROJECT_IMPORT_MAX_SIZE
+            _('The file exceeds the maximum size of %s.') % settings.PROJECT_IMPORT_MAX_SIZE,
         ]})
 
     tmp_file_name = handle_uploaded_file(uploaded_file)
@@ -82,7 +82,7 @@ def find_import_plugin(request, file_name, tmp_file_name, current_project=None):
         request=request,
         current_project=current_project,
         file_name=file_name,
-        tmp_file_name=tmp_file_name
+        tmp_file_name=tmp_file_name,
     )
     for plugin in plugins.values():
         if (
@@ -186,7 +186,7 @@ def fetch_labels(project):
 
         for value in values:
             value._label = get_label(
-                value, questions_by_attribute, parents_by_question, pages_by_question, pages_by_attribute, ids_by_set
+                value, questions_by_attribute, parents_by_question, pages_by_question, pages_by_attribute, ids_by_set,
             )
 
 
@@ -316,7 +316,7 @@ def fetch_current_values(values, current_project, snapshot=None):
     for value in values:
         if value.attribute_id is not None:
             value._current = current_values.get(
-                (value.attribute_id, value.set_prefix, value.set_index, value.collection_index)
+                (value.attribute_id, value.set_prefix, value.set_index, value.collection_index),
             )
         value._changed = value_has_changed(value, getattr(value, '_current', None))
 
@@ -348,7 +348,7 @@ def value_has_changed(import_value, current_value=None):
             import_value.text
             or import_value.option_id
             or import_value.external_id
-            or getattr(import_value, '_file', None)
+            or getattr(import_value, '_file', None),
         )
 
     # the plugins might set None instead of an empty string, e.g. for missing nodes in the xml
@@ -438,7 +438,7 @@ def validate_project(import_project, current_project=None, include=None):
 
     if file_size > human2bytes(settings.PROJECT_FILE_QUOTA):
         import_project._errors.setdefault('non_field_errors', []).append(
-            _('The file quota for this project would be exceeded.')
+            _('The file quota for this project would be exceeded.'),
         )
         valid = False
 
@@ -610,7 +610,7 @@ def save_value(import_value, project, snapshot=None):
             set_prefix=import_value.set_prefix,
             set_index=import_value.set_index,
             collection_index=import_value.collection_index,
-            created=import_value.created
+            created=import_value.created,
         )
     else:
         if (

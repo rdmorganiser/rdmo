@@ -47,7 +47,7 @@ def test_preloaded_answer_tree_needs_no_queries(db, django_assert_num_queries, v
     project = Project.objects.select_related('catalog').get(pk=1)
     project.catalog.prefetch_elements()
     values = project.values.filter(snapshot=None).order_by(
-        'attribute_id', 'set_prefix', 'set_index', 'collection_index'
+        'attribute_id', 'set_prefix', 'set_index', 'collection_index',
     )
     if 'value' in verbose:
         values = values.select_related('option')
@@ -65,7 +65,7 @@ def test_answer_tree_consumes_values_once(db, mocker):
     project = Project.objects.select_related('catalog').get(pk=1)
     project.catalog.prefetch_elements()
     queryset = project.values.filter(snapshot=None).order_by(
-        'attribute_id', 'set_prefix', 'set_index', 'collection_index'
+        'attribute_id', 'set_prefix', 'set_index', 'collection_index',
     )
     values = mocker.MagicMock()
     values.__iter__.side_effect = lambda: iter(queryset)
@@ -204,7 +204,7 @@ def test_answer_tree_nested_collection_sets(db, parent_index, child_indexes, nes
     page_element = Page.objects.get(uri='http://example.com/terms/questions/catalog/blocks/set')
     questionset_element = QuestionSet.objects.get(uri='http://example.com/terms/questions/catalog/blocks/set/block')
     nested_questionset_element = QuestionSet.objects.get(
-        uri='http://example.com/terms/questions/catalog/blocks/set/block/block'
+        uri='http://example.com/terms/questions/catalog/blocks/set/block/block',
     )
     page = next(node for node in iter_answer_tree_nodes(answer_tree)
                 if node.get('model') == 'questions.page' and node['id'] == page_element.id)
@@ -332,7 +332,7 @@ def test_compute_set_level(parent_set, set_level):
     (('', 0), '0'),
     (('0', 1), '0|1'),
     (('1|2', 3), '1|2|3'),
-    (('4|5|6', 7), '4|5|6|7')
+    (('4|5|6', 7), '4|5|6|7'),
 ])
 def test_compute_child_set_prefix(parent_set, set_prefix):
     assert AnswerTree.compute_child_set_prefix(parent_set) == set_prefix
@@ -345,7 +345,7 @@ def test_compute_child_set_prefix(parent_set, set_prefix):
     ('1|2|3|4|5', 2, ('1|2', 3)),
     ('1|2|3|4|5', 3, ('1|2|3', 4)),
     ('1|2|3|4|5', 4, ('1|2|3|4', 5)),
-    ('1|2|3|4|5', 5, None)
+    ('1|2|3|4|5', 5, None),
 ])
 def test_compute_ancestor_set(descendant_set_prefix, level, ancestor_set):
     assert AnswerTree.compute_ancestor_set(descendant_set_prefix, level) == ancestor_set

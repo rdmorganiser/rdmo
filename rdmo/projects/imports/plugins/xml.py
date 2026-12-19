@@ -49,19 +49,19 @@ class XMLImportMixin:
             project._errors = {
                 'catalog': [
                     _('No catalog is available for this project.'),
-                ]
+                ],
             }
         elif catalog_uri is None:
             project._warnings = {
                 'catalog': [
                     _('The file does not contain a catalog, the first available catalog is used instead.'),
-                ]
+                ],
             }
         elif project.catalog.uri != catalog_uri:
             project._warnings = {
                 'catalog': [
                     _('The catalog %s is not available, the first available catalog is used instead.') % catalog_uri,
-                ]
+                ],
             }
 
         return project
@@ -258,7 +258,7 @@ class XMLImport(XMLImportMixin, Import):
         return self.response.json({
             'file_name': self.session.get('file_name'),
             'token': get_import_token(self.tmp_file_name),
-            **serializer.data
+            **serializer.data,
         })
 
     def submit(self):
@@ -292,14 +292,14 @@ class XMLImport(XMLImportMixin, Import):
             return self.response.json({
                 'file_name': self.session.get('file_name'),
                 'token': get_import_token(self.tmp_file_name),
-                **serializer.data
+                **serializer.data,
             })
 
         project = save_project(
             self.project,
             self.current_project,
             owners=[self.request.user],
-            include=fields
+            include=fields,
         )
 
         self.cleanup()

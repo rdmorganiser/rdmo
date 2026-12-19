@@ -131,7 +131,7 @@ def test_command_merge_attributes_fails_correctly(db, settings):
 
     source_and_target_are_the_same = {
         'source': first_parent_attribute,
-        'target': first_parent_attribute
+        'target': first_parent_attribute,
     }
     stdout, stderr = io.StringIO(), io.StringIO()
     with pytest.raises(CommandError):
@@ -140,7 +140,7 @@ def test_command_merge_attributes_fails_correctly(db, settings):
 
     source_has_descendants = {
         'source': first_parent_attribute,
-        'target': first_leaf_attribute
+        'target': first_leaf_attribute,
     }
     stdout, stderr = io.StringIO(), io.StringIO()
     with pytest.raises(CommandError):
@@ -149,7 +149,7 @@ def test_command_merge_attributes_fails_correctly(db, settings):
 
     source_does_not_exist = {
         'source': 'http://uri-does-not-exist-1.com',
-        'target': first_leaf_attribute
+        'target': first_leaf_attribute,
     }
     stdout, stderr = io.StringIO(), io.StringIO()
     with pytest.raises(CommandError):

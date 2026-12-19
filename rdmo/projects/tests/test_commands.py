@@ -21,7 +21,7 @@ prune_assignments = [
     ('guest', ['owner', 'guest', 'author', 'manager']),
     ('author', ['owner', 'author', 'manager']),
     ('manager', ['owner', 'manager']),
-    ('owner', ['owner'])
+    ('owner', ['owner']),
 ]
 
 catalog_id = 1

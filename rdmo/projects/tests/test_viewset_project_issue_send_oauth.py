@@ -6,7 +6,7 @@ import requests
 from rdmo.projects.models import Integration, Issue, IssueResource
 
 urlnames = {
-    'send-integration': 'v1-projects:project-issue-send-integration'
+    'send-integration': 'v1-projects:project-issue-send-integration',
 }
 
 project_id = 1
@@ -20,7 +20,7 @@ oauth_session_prefix = 'project_issue_providers.oauth'
 data = {
     'subject': 'Subject',
     'message': 'Message',
-    'integration': integration_id
+    'integration': integration_id,
 }
 
 
@@ -105,7 +105,7 @@ def test_callback(db, client, login, mocker):
         'issue_id': issue_id,
         'integration_id': integration_id,
         'url': integration.get_option_value('project_url'),
-        'data': {'title': data['subject'], 'body': data['message']}
+        'data': {'title': data['subject'], 'body': data['message']},
     }
     session.save()
 

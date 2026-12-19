@@ -32,7 +32,7 @@ class AttributeViewSet(ModelViewSet):
         'uri_prefix',
         'path',
         'key',
-        'parent'
+        'parent',
     )
 
     def get_queryset(self):
@@ -43,9 +43,9 @@ class AttributeViewSet(ModelViewSet):
             return queryset.select_related('parent')
         else:
             return queryset.annotate(
-                values_count=models.Count('values')
+                values_count=models.Count('values'),
             ).annotate(
-                projects_count=models.Count('values__project', distinct=True)
+                projects_count=models.Count('values__project', distinct=True),
             ).prefetch_related(
                 'conditions',
                 'pages',
@@ -88,7 +88,7 @@ class AttributeViewSet(ModelViewSet):
             return render_to_csv('domain', rows, delimiter)
         else:
             return render_to_format(self.request, export_format, 'domain', 'domain/export/attributes.html', {
-                'attributes': queryset
+                'attributes': queryset,
             })
 
     @action(detail=True, url_path='export(?:/(?P<export_format>[a-z]+))?')
@@ -111,8 +111,8 @@ class AttributeViewSet(ModelViewSet):
         else:
             return render_to_format(
                 self.request, export_format, instance.key, 'domain/export/attributes.html', {
-                    'attributes': attributes
-                }
+                    'attributes': attributes,
+                },
             )
 
     def get_export_serializer_context(self, attributes, parent=None):
@@ -121,5 +121,5 @@ class AttributeViewSet(ModelViewSet):
         return {
             'attribute_map': {
                 attribute.pk: attribute for attribute in attribute_list
-            }
+            },
         }

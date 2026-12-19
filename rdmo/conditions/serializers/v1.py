@@ -44,14 +44,14 @@ class ConditionSerializer(ElementModelSerializerMixin, ReadOnlyObjectPermissionS
             'questionsets',
             'questions',
             'tasks',
-            'read_only'
+            'read_only',
         )
         extra_kwargs = {
-            'key': {'required': True}
+            'key': {'required': True},
         }
         validators = (
             ConditionUniqueURIValidator(),
-            ConditionLockedValidator()
+            ConditionLockedValidator(),
         )
 
 
@@ -64,5 +64,5 @@ class ConditionIndexSerializer(ElementModelSerializerMixin, serializers.ModelSer
         fields = (
             'id',
             'model',
-            'uri'
+            'uri',
         )

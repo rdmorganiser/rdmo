@@ -28,7 +28,7 @@ def test_oauth_callback(db, client, mocker):
 @pytest.mark.parametrize('plugin_type', [
     'PROJECT_ISSUE_PROVIDERS',
     'PROJECT_EXPORTS',
-    'PROJECT_IMPORTS'
+    'PROJECT_IMPORTS',
 ])
 def test_oauth_callback_same_key(db, client, mocker, plugin_type):
     # the oauth issue provider, export, and import from testing/config/settings/base.py all use the key oauth,
@@ -52,7 +52,7 @@ def test_oauth_callback_same_key(db, client, mocker, plugin_type):
 @pytest.mark.parametrize('plugin_type', [
     'PROJECT_ISSUE_PROVIDERS',
     'PROJECT_EXPORTS',
-    'PROJECT_IMPORTS'
+    'PROJECT_IMPORTS',
 ])
 def test_oauth_callback_same_key_several_pending(db, client, mocker, plugin_type):
     # authorizations are pending for all plugins with the key oauth (e.g. an abandoned one),

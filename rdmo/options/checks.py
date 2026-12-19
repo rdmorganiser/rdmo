@@ -14,7 +14,7 @@ def check_optionset_providers(app_configs, **kwargs):
             Error(
                 f'OPTIONSET_PROVIDERS could not be loaded: {exc}',
                 id='options.E001',
-            )
+            ),
         )
         return errors
 
@@ -29,7 +29,7 @@ def check_optionset_providers(app_configs, **kwargs):
                     f'"get_options" method, which is needed to retrieve the options.',
                     hint='Override the "get_options" method on the provider.',
                     id='options.E002',
-                )
+                ),
             )
 
         if not isinstance(search, bool):
@@ -39,7 +39,7 @@ def check_optionset_providers(app_configs, **kwargs):
                     f'set to a non-boolean value, it must be True or False.',
                     hint='Set "search" to True or False on the provider.',
                     id='options.E003',
-                )
+                ),
             )
 
         if not isinstance(refresh, bool):
@@ -49,7 +49,7 @@ def check_optionset_providers(app_configs, **kwargs):
                     f'set to a non-boolean value, it must be True or False.',
                     hint='Set "refresh" to True or False on the provider.',
                     id='options.E004',
-                )
+                ),
             )
 
     return errors

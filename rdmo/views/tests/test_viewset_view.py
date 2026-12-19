@@ -16,20 +16,20 @@ users = (
 
 status_map = {
     'list': {
-        'editor': 200, 'reviewer': 200, 'api': 200, 'user': 403, 'anonymous': 401
+        'editor': 200, 'reviewer': 200, 'api': 200, 'user': 403, 'anonymous': 401,
     },
     'detail': {
-        'editor': 200, 'reviewer': 200, 'api': 200, 'user': 404, 'anonymous': 401
+        'editor': 200, 'reviewer': 200, 'api': 200, 'user': 404, 'anonymous': 401,
     },
     'create': {
-        'editor': 201, 'reviewer': 403, 'api': 201, 'user': 403, 'anonymous': 401
+        'editor': 201, 'reviewer': 403, 'api': 201, 'user': 403, 'anonymous': 401,
     },
     'update': {
-        'editor': 200, 'reviewer': 403, 'api': 200, 'user': 404, 'anonymous': 401
+        'editor': 200, 'reviewer': 403, 'api': 200, 'user': 404, 'anonymous': 401,
     },
     'delete': {
-        'editor': 204, 'reviewer': 403, 'api': 204, 'user': 404, 'anonymous': 401
-    }
+        'editor': 204, 'reviewer': 403, 'api': 204, 'user': 404, 'anonymous': 401,
+    },
 }
 
 urlnames = {
@@ -38,7 +38,7 @@ urlnames = {
     'export': 'v1-views:view-export',
     'detail': 'v1-views:view-detail',
     'detail_export': 'v1-views:view-detail-export',
-    'copy': 'v1-views:view-copy'
+    'copy': 'v1-views:view-copy',
 }
 
 export_formats = ('xml', 'html')
@@ -112,7 +112,7 @@ def test_create(db, client, username, password):
             'title_en': instance.title_lang1,
             'title_de': instance.title_lang2,
             'help_en': instance.help_lang1,
-            'help_de': instance.help_lang2
+            'help_de': instance.help_lang2,
         }
         response = client.post(url, data)
         assert response.status_code == status_map['create'][username], response.json()
@@ -133,7 +133,7 @@ def test_update(db, client, username, password):
             'title_en': instance.title_lang1,
             'title_de': instance.title_lang2,
             'help_en': instance.help_lang1,
-            'help_de': instance.help_lang2
+            'help_de': instance.help_lang2,
         }
         response = client.put(url, data, content_type='application/json')
         assert response.status_code == status_map['update'][username], response.json()

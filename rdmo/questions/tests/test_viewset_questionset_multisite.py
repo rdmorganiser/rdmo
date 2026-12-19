@@ -236,7 +236,7 @@ def test_create(db, client, username, password):
             'help_en': instance.help_lang1,
             'help_de': instance.help_lang2,
             'verbose_name_en': instance.verbose_name_lang1,
-            'verbose_name_de': instance.verbose_name_lang2
+            'verbose_name_de': instance.verbose_name_lang2,
         }
         response = client.post(url, data, content_type='application/json')
         assert response.status_code == status_map['create'][username], response.json()
@@ -266,12 +266,12 @@ def test_create_page(db, client, username, password):
                 'help_de': instance.help_lang2,
                 'verbose_name_en': instance.verbose_name_lang1,
                 'verbose_name_de': instance.verbose_name_lang2,
-                'pages': [page.id]
+                'pages': [page.id],
             }
             response = client.post(url, data, content_type='application/json')
             assert response.status_code == (
                 STATUS_CODES['create-with-parent'].get(
-                    page.uri, status_map['create-with-parent']
+                    page.uri, status_map['create-with-parent'],
                 )[username]
             ), response.json()
 
@@ -296,14 +296,14 @@ def test_create_page_rejects_foreign_site_parent(db, client, sites):
         'uri_path': 'bar-questionset-with-foo-page-denied',
         'is_collection': False,
         'title_en': 'Bar questionset with foo page denied',
-        'pages': [page.id]
+        'pages': [page.id],
     }
 
     response = client.post(url, data, content_type='application/json')
 
     assert response.status_code == (
         STATUS_CODES['create-with-parent'].get(
-            page.uri, status_map['create-with-parent']
+            page.uri, status_map['create-with-parent'],
         )['bar-editor']
     ), response.json()
 
@@ -335,12 +335,12 @@ def test_create_parent(db, client, username, password):
                 'help_de': instance.help_lang2,
                 'verbose_name_en': instance.verbose_name_lang1,
                 'verbose_name_de': instance.verbose_name_lang2,
-                'parents': [parent.id]
+                'parents': [parent.id],
             }
             response = client.post(url, data, content_type='application/json')
             assert response.status_code == (
                 STATUS_CODES['create-with-parent'].get(
-                    parent.uri, status_map['create-with-parent']
+                    parent.uri, status_map['create-with-parent'],
                 )[username]
             ), response.json()
 
@@ -365,14 +365,14 @@ def test_create_parent_rejects_foreign_site_parent(db, client, sites):
         'uri_path': 'bar-questionset-with-foo-parent-denied',
         'is_collection': False,
         'title_en': 'Bar questionset with foo parent denied',
-        'parents': [parent.id]
+        'parents': [parent.id],
     }
 
     response = client.post(url, data, content_type='application/json')
 
     assert response.status_code == (
         STATUS_CODES['create-with-parent'].get(
-            parent.uri, status_map['create-with-parent']
+            parent.uri, status_map['create-with-parent'],
         )['bar-editor']
     ), response.json()
 
@@ -388,11 +388,11 @@ def test_create_m2m(db, client, username, password):
     for instance in instances:
         questionsets = [{
             'questionset': questionset_questionset.questionset.id,
-            'order': questionset_questionset.order
+            'order': questionset_questionset.order,
         } for questionset_questionset in instance.questionset_questionsets.all()[:1]]
         questions = [{
             'question': questionset_question.question.id,
-            'order': questionset_question.order
+            'order': questionset_question.order,
         } for questionset_question in instance.questionset_questions.all()[:1]]
         conditions = [condition.pk for condition in instance.conditions.all()[:1]]
 
@@ -411,7 +411,7 @@ def test_create_m2m(db, client, username, password):
             'verbose_name_de': instance.verbose_name_lang2,
             'questionsets': questionsets,
             'questions': questions,
-            'conditions': conditions
+            'conditions': conditions,
         }
         response = client.post(url, data, content_type='application/json')
         assert response.status_code == status_map['create'][username], response.json()
@@ -420,11 +420,11 @@ def test_create_m2m(db, client, username, password):
             new_instance = QuestionSet.objects.get(id=response.json().get('id'))
             assert questionsets == [{
                 'questionset': questionset_questionset.questionset.id,
-                'order': questionset_questionset.order
+                'order': questionset_questionset.order,
             } for questionset_questionset in new_instance.questionset_questionsets.all()]
             assert questions == [{
                 'question': questionset_question.question.id,
-                'order': questionset_question.order
+                'order': questionset_question.order,
             } for questionset_question in new_instance.questionset_questions.all()]
             assert conditions == [condition.pk for condition in new_instance.conditions.all()]
 
@@ -453,7 +453,7 @@ def test_update(db, client, username, password):
             'help_en': instance.help_lang1,
             'help_de': instance.help_lang2,
             'verbose_name_en': instance.verbose_name_lang1,
-            'verbose_name_de': instance.verbose_name_lang2
+            'verbose_name_de': instance.verbose_name_lang2,
         }
         response = client.put(url, data, content_type='application/json')
         assert response.status_code == (
@@ -476,11 +476,11 @@ def test_update_m2m(db, client, username, password):
     for instance in instances:
         questionsets = [{
             'questionset': questionset_questionset.questionset.id,
-            'order': questionset_questionset.order
+            'order': questionset_questionset.order,
         } for questionset_questionset in instance.questionset_questionsets.all()[:1]]
         questions = [{
             'question': questionset_question.question.id,
-            'order': questionset_question.order
+            'order': questionset_question.order,
         } for questionset_question in instance.questionset_questions.all()[:1]]
         conditions = [condition.pk for condition in instance.conditions.all()[:1]]
 
@@ -499,7 +499,7 @@ def test_update_m2m(db, client, username, password):
             'verbose_name_de': instance.verbose_name_lang2,
             'questionsets': questionsets,
             'questions': questions,
-            'conditions': conditions
+            'conditions': conditions,
         }
         response = client.put(url, data, content_type='application/json')
         assert response.status_code == (
@@ -510,11 +510,11 @@ def test_update_m2m(db, client, username, password):
             instance.refresh_from_db()
             assert questionsets == [{
                 'questionset': questionset_questionset.questionset.id,
-                'order': questionset_questionset.order
+                'order': questionset_questionset.order,
             } for questionset_questionset in instance.questionset_questionsets.all()]
             assert questions == [{
                 'question': questionset_question.question.id,
-                'order': questionset_question.order
+                'order': questionset_question.order,
             } for questionset_question in instance.questionset_questions.all()]
             assert conditions == [condition.pk for condition in instance.conditions.all()]
 

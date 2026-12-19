@@ -30,7 +30,7 @@ def get_catalog_view_mapping():
                 'id': view.id,
                 'available': view.available,
                 'sites': list(view.sites.values_list('id', flat=True)),
-                'groups': list(view.groups.values_list('id', flat=True))
+                'groups': list(view.groups.values_list('id', flat=True)),
             })
 
     # Convert defaultdict to a regular dictionary
@@ -61,7 +61,7 @@ def get_catalog_task_mapping():
                 'id': task.id,
                 'available': task.available,
                 'sites': list(task.sites.values_list('id', flat=True)),
-                'groups': list(task.groups.values_list('id', flat=True))
+                'groups': list(task.groups.values_list('id', flat=True)),
             })
 
     # Convert defaultdict to a regular dictionary

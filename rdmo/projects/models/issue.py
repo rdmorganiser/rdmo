@@ -18,23 +18,23 @@ class Issue(models.Model):
     ISSUE_STATUS_CHOICES = (
         (ISSUE_STATUS_OPEN, _('open')),
         (ISSUE_STATUS_IN_PROGRESS, _('in progress')),
-        (ISSUE_STATUS_CLOSED, _('closed'))
+        (ISSUE_STATUS_CLOSED, _('closed')),
     )
 
     project = models.ForeignKey(
         'Project', on_delete=models.CASCADE, related_name='issues',
         verbose_name=_('Project'),
-        help_text=_('The project for this issue.')
+        help_text=_('The project for this issue.'),
     )
     task = models.ForeignKey(
         Task, on_delete=models.CASCADE, related_name='issues',
         verbose_name=_('Task'),
-        help_text=_('The task for this issue.')
+        help_text=_('The task for this issue.'),
     )
     status = models.CharField(
         max_length=12, choices=ISSUE_STATUS_CHOICES, default=ISSUE_STATUS_OPEN,
         verbose_name=_('Status'),
-        help_text=_('The status for this issue.')
+        help_text=_('The status for this issue.'),
     )
 
     objects = IssueManager()
@@ -102,16 +102,16 @@ class IssueResource(models.Model):
     issue = models.ForeignKey(
         'Issue', on_delete=models.CASCADE, related_name='resources',
         verbose_name=_('Issue'),
-        help_text=_('The issue for this issue resource.')
+        help_text=_('The issue for this issue resource.'),
     )
     integration = models.ForeignKey(
         'Integration', on_delete=models.CASCADE, related_name='resources',
         verbose_name=_('Integration'),
-        help_text=_('The integration for this issue resource.')
+        help_text=_('The integration for this issue resource.'),
     )
     url = models.URLField(
         verbose_name=_('URL'),
-        help_text=_('The URL of this issue resource.')
+        help_text=_('The URL of this issue resource.'),
     )
 
     class Meta:

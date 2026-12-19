@@ -66,24 +66,24 @@ class QuestionSerializer(ThroughModelSerializerMixin, TranslationSerializerMixin
             'read_only',
             'attribute_uri',
             'condition_uris',
-            'optionset_uris'
+            'optionset_uris',
         )
         trans_fields = (
             'text',
             'help',
             'default_text',
-            'verbose_name'
+            'verbose_name',
         )
         parent_fields = (
             ('pages', 'page', 'question', 'page_questions'),
-            ('questionsets', 'questionset', 'question', 'questionset_questions')
+            ('questionsets', 'questionset', 'question', 'questionset_questions'),
         )
         extra_kwargs = {
-            'uri_path': {'required': True}
+            'uri_path': {'required': True},
         }
         validators = (
             QuestionUniqueURIValidator(),
-            QuestionLockedValidator()
+            QuestionLockedValidator(),
         )
         warning_fields = (
             'text',
@@ -130,7 +130,7 @@ class QuestionNestedSerializer(
     ElementWarningSerializerMixin,
     ReadOnlyObjectPermissionSerializerMixin,
     MarkdownSerializerMixin,
-    serializers.ModelSerializer
+    serializers.ModelSerializer,
 ):
     markdown_fields = ('text',)
 
@@ -161,7 +161,7 @@ class QuestionNestedSerializer(
             'read_only',
             'attribute_uri',
             'condition_uris',
-            'optionset_uris'
+            'optionset_uris',
         )
         warning_fields = (
             'text',
@@ -177,5 +177,5 @@ class QuestionIndexSerializer(ElementModelSerializerMixin, serializers.ModelSeri
         fields = (
             'id',
             'model',
-            'uri'
+            'uri',
         )

@@ -245,7 +245,7 @@ def test_import_get_preview_catalog_warning(db, client, login, tmp_path):
     tmp_file_name = tmp_path / 'project.xml'
     tmp_file_name.write_text(Path(xml_file).read_text().replace(
         'http://example.com/terms/questions/catalog"',
-        'http://example.com/terms/questions/missing"'
+        'http://example.com/terms/questions/missing"',
     ))
 
     session = client.session

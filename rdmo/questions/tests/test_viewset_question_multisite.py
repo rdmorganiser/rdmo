@@ -167,7 +167,7 @@ def test_create(db, client, username, password):
             'minimum': instance.minimum or '',
             'maximum': instance.maximum or '',
             'step': instance.step or '',
-            'unit': instance.unit or ''
+            'unit': instance.unit or '',
         }
         response = client.post(url, data, content_type='application/json')
         assert response.status_code == status_map['create'][username], response.json()
@@ -203,12 +203,12 @@ def test_create_page(db, client, username, password):
                 'maximum': instance.maximum or '',
                 'step': instance.step or '',
                 'unit': instance.unit or '',
-                'pages': [page.id]
+                'pages': [page.id],
             }
             response = client.post(url, data, content_type='application/json')
             assert response.status_code == (
                 STATUS_CODES['create-with-parent'].get(
-                    page.uri, status_map['create-with-parent']
+                    page.uri, status_map['create-with-parent'],
                 )[username]
             ), response.json()
 
@@ -235,14 +235,14 @@ def test_create_page_rejects_foreign_site_parent(db, client, sites):
         'text_en': 'Bar question with foo page denied',
         'widget_type': 'text',
         'value_type': 'text',
-        'pages': [page.id]
+        'pages': [page.id],
     }
 
     response = client.post(url, data, content_type='application/json')
 
     assert response.status_code == (
         STATUS_CODES['create-with-parent'].get(
-            page.uri, status_map['create-with-parent']
+            page.uri, status_map['create-with-parent'],
         )['bar-editor']
     ), response.json()
 
@@ -280,12 +280,12 @@ def test_create_questionset(db, client, username, password):
                 'maximum': instance.maximum or '',
                 'step': instance.step or '',
                 'unit': instance.unit or '',
-                'questionsets': [questionset.id]
+                'questionsets': [questionset.id],
             }
             response = client.post(url, data, content_type='application/json')
             assert response.status_code == (
                 STATUS_CODES['create-with-parent'].get(
-                    questionset.uri, status_map['create-with-parent']
+                    questionset.uri, status_map['create-with-parent'],
                 )[username]
             ), response.json()
 
@@ -312,20 +312,20 @@ def test_create_questionset_rejects_foreign_site_parent(db, client, sites):
         'text_en': 'Bar question with foo questionset denied',
         'widget_type': 'text',
         'value_type': 'text',
-        'questionsets': [questionset.id]
+        'questionsets': [questionset.id],
     }
 
     response = client.post(url, data, content_type='application/json')
 
     assert response.status_code == (
         STATUS_CODES['create-with-parent'].get(
-            questionset.uri, status_map['create-with-parent']
+            questionset.uri, status_map['create-with-parent'],
         )['bar-editor']
     ), response.json()
 
     questionset.refresh_from_db()
     assert questionset_questions == list(
-        questionset.questionset_questions.values_list('question', 'order')
+        questionset.questionset_questions.values_list('question', 'order'),
     )
 
 
@@ -358,7 +358,7 @@ def test_create_m2m(db, client, username, password):
             'step': instance.step or '',
             'unit': instance.unit or '',
             'optionsets': optionsets,
-            'conditions': conditions
+            'conditions': conditions,
         }
         response = client.post(url, data, content_type='application/json')
         assert response.status_code == status_map['create'][username], response.json()
@@ -443,7 +443,7 @@ def test_update_m2m(db, client, username, password):
             'step': instance.step,
             'unit': instance.unit,
             'optionsets': optionsets,
-            'conditions': conditions
+            'conditions': conditions,
         }
         response = client.put(url, data, content_type='application/json')
         assert response.status_code == (

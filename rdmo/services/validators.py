@@ -14,20 +14,20 @@ class ProviderValidator:
         provider = get_plugin('PROJECT_ISSUE_PROVIDERS', provider_key)
         if provider is None:
             raise ValidationError({
-                'provider_key': 'Please provide a valid provider.'
+                'provider_key': 'Please provide a valid provider.',
             })
 
         try:
             options_by_key = {option.get('key'): option for option in data.get('options', [])}
         except KeyError as e:
             raise ValidationError({
-                'options': 'Options need to be of the form "{"key": "": "value": ""}".'
+                'options': 'Options need to be of the form "{"key": "": "value": ""}".',
             }) from e
 
         for key in options_by_key:
             if key not in [field.get('key') for field in provider.fields]:
                 raise ValidationError({
-                    'options': f'Key "{key}" is not valid.'
+                    'options': f'Key "{key}" is not valid.',
                 })
 
         errors = {}

@@ -71,7 +71,7 @@ def test_resolve_queries(db, client, django_assert_max_num_queries):
     client.login(username='owner', password='owner')
     url = reverse(urlnames['resolve'], kwargs={'pk': 1})
     questionset = QuestionSet.objects.get(
-        uri='http://example.com/terms/questions/catalog/conditions/set_set/set'
+        uri='http://example.com/terms/questions/catalog/conditions/set_set/set',
     )
     question = Question.objects.get(uri='http://example.com/terms/questions/catalog/conditions/set/text')
     optionset = OptionSet.objects.get(uri='http://example.com/terms/options/condition')
@@ -124,7 +124,7 @@ def test_resolve_visible_project_queries(db, client, django_assert_max_num_queri
 
     with django_assert_max_num_queries(14) as queries:
         response = client.post(
-            reverse(urlnames['resolve'], kwargs={'pk': 12}), [], content_type='application/json'
+            reverse(urlnames['resolve'], kwargs={'pk': 12}), [], content_type='application/json',
         )
 
     assert response.status_code == 200
@@ -146,7 +146,7 @@ def test_resolve_without_sources_queries(db, client, django_assert_max_num_queri
 
     with django_assert_max_num_queries(15) as queries:
         response = client.post(
-            reverse(urlnames['resolve'], kwargs={'pk': 1}), params, content_type='application/json'
+            reverse(urlnames['resolve'], kwargs={'pk': 1}), params, content_type='application/json',
         )
 
     assert response.status_code == 200
@@ -167,7 +167,7 @@ def test_resolve_missing_element_queries(db, client, django_assert_max_num_queri
 
     with django_assert_max_num_queries(15) as queries:
         response = client.post(
-            reverse(urlnames['resolve'], kwargs={'pk': 1}), params, content_type='application/json'
+            reverse(urlnames['resolve'], kwargs={'pk': 1}), params, content_type='application/json',
         )
 
     assert response.status_code == 200

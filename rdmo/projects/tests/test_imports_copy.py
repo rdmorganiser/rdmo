@@ -37,11 +37,11 @@ def test_copy_project(db, files):
     # check the snapshots
     snapshot_fields = (
         'title',
-        'description'
+        'description',
     )
     for snapshot_copy, snapshot in zip(
         project_copy.snapshots.values(*snapshot_fields),
-        project.snapshots.values(*snapshot_fields), strict=True
+        project.snapshots.values(*snapshot_fields), strict=True,
     ):
         assert snapshot_copy == snapshot
 
@@ -56,17 +56,17 @@ def test_copy_project(db, files):
         'option',
         'value_type',
         'unit',
-        'external_id'
+        'external_id',
     )
     ordering = (
         'attribute',
         'set_prefix',
         'set_index',
-        'collection_index'
+        'collection_index',
     )
     for value_copy, value in zip(
         project_copy.values.filter(snapshot=None).order_by(*ordering),
-        project.values.filter(snapshot=None).order_by(*ordering), strict=True
+        project.values.filter(snapshot=None).order_by(*ordering), strict=True,
     ):
         for field in value_fields:
             assert getattr(value_copy, field) == getattr(value, field), field
@@ -75,7 +75,7 @@ def test_copy_project(db, files):
             assert value_copy.file.path != value.file.path
             assert value_copy.file.path == value_copy.file.path.replace(
                 f'/projects/{project.id}/values/{value.id}/',
-                f'/projects/{project_copy.id}/values/{value_copy.id}/'
+                f'/projects/{project_copy.id}/values/{value_copy.id}/',
             )
             assert value_copy.file.size == value.file.size
             assert compute_checksum(value_copy.file.open('rb').read()) == \
@@ -86,7 +86,7 @@ def test_copy_project(db, files):
     for snapshot_copy, snapshot in zip(project_copy.snapshots.all(), project.snapshots.all(), strict=True):
         for value_copy, value in zip(
             project_copy.values.filter(snapshot=snapshot_copy).order_by(*ordering),
-            project.values.filter(snapshot=snapshot).order_by(*ordering), strict=True
+            project.values.filter(snapshot=snapshot).order_by(*ordering), strict=True,
         ):
             for field in value_fields:
                 assert getattr(value_copy, field) == getattr(value, field)
@@ -95,7 +95,7 @@ def test_copy_project(db, files):
                 assert value_copy.file.path != value.file.path
                 assert value_copy.file.path == value_copy.file.path.replace(
                     f'/projects/{project.id}/snapshot/{snapshot.id}/values/{value.id}/',
-                    f'/projects/{project_copy.id}/snapshot/{snapshot.id}/values/{value_copy.id}/'
+                    f'/projects/{project_copy.id}/snapshot/{snapshot.id}/values/{value_copy.id}/',
                 )
                 assert value_copy.file.size == value.file.size
                 assert compute_checksum(value_copy.file.open('rb').read()) == \

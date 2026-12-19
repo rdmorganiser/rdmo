@@ -21,12 +21,12 @@ view_issue_permission_map = {
     'author': [1, 3, 5, 12],
     'guest': [1, 3, 5, 12],
     'api': [1, 2, 3, 4, 5, 10, 11, 12],
-    'site': [1, 2, 3, 4, 5, 10, 11, 12]
+    'site': [1, 2, 3, 4, 5, 10, 11, 12],
 }
 
 urlnames = {
     'list': 'v1-projects:issue-list',
-    'detail': 'v1-projects:issue-detail'
+    'detail': 'v1-projects:issue-detail',
 }
 
 projects = [1, 2, 3, 4, 5, 10]

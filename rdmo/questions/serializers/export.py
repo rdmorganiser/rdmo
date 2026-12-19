@@ -47,13 +47,13 @@ class QuestionExportSerializer(TranslationSerializerMixin, serializers.ModelSeri
             'unit',
             'width',
             'optionsets',
-            'conditions'
+            'conditions',
         )
         trans_fields = (
             'help',
             'text',
             'default_text',
-            'verbose_name'
+            'verbose_name',
         )
 
     def get_attribute(self, obj):
@@ -86,7 +86,7 @@ class QuestionSetQuestionSetExportSerializer(serializers.ModelSerializer):
         model = QuestionSetQuestionSet
         fields = (
             'questionset',
-            'order'
+            'order',
         )
 
     def get_questionset(self, obj):
@@ -101,7 +101,7 @@ class QuestionSetQuestionExportSerializer(serializers.ModelSerializer):
         model = QuestionSetQuestion
         fields = (
             'question',
-            'order'
+            'order',
         )
 
     def get_question(self, obj):
@@ -127,12 +127,12 @@ class QuestionSetExportSerializer(TranslationSerializerMixin, serializers.ModelS
             'is_collection',
             'questionset_questionsets',
             'questionset_questions',
-            'conditions'
+            'conditions',
         )
         trans_fields = (
             'title',
             'help',
-            'verbose_name'
+            'verbose_name',
         )
 
     def get_attribute(self, obj):
@@ -157,7 +157,7 @@ class PageQuestionSetExportSerializer(serializers.ModelSerializer):
         model = PageQuestionSet
         fields = (
             'questionset',
-            'order'
+            'order',
         )
 
     def get_questionset(self, obj):
@@ -172,7 +172,7 @@ class PageQuestionExportSerializer(serializers.ModelSerializer):
         model = PageQuestion
         fields = (
             'question',
-            'order'
+            'order',
         )
 
     def get_question(self, obj):
@@ -198,13 +198,13 @@ class PageExportSerializer(TranslationSerializerMixin, serializers.ModelSerializ
             'is_collection',
             'page_questionsets',
             'page_questions',
-            'conditions'
+            'conditions',
         )
         trans_fields = (
             'title',
             'short_title',
             'help',
-            'verbose_name'
+            'verbose_name',
         )
 
     def get_attribute(self, obj):
@@ -229,7 +229,7 @@ class SectionPageExportSerializer(serializers.ModelSerializer):
         model = SectionPage
         fields = (
             'page',
-            'order'
+            'order',
         )
 
     def get_page(self, obj):
@@ -247,11 +247,11 @@ class SectionExportSerializer(TranslationSerializerMixin, serializers.ModelSeria
             'uri_prefix',
             'uri_path',
             'comment',
-            'section_pages'
+            'section_pages',
         )
         trans_fields = (
             'title',
-            'short_title'
+            'short_title',
         )
 
 
@@ -263,7 +263,7 @@ class CatalogSectionExportSerializer(serializers.ModelSerializer):
         model = CatalogSection
         fields = (
             'section',
-            'order'
+            'order',
         )
 
 
@@ -279,9 +279,9 @@ class CatalogExportSerializer(TranslationSerializerMixin, serializers.ModelSeria
             'uri_path',
             'comment',
             'order',
-            'catalog_sections'
+            'catalog_sections',
         )
         trans_fields = (
             'title',
-            'help'
+            'help',
         )

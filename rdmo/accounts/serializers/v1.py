@@ -20,7 +20,7 @@ class UserSiteSerializer(serializers.ModelSerializer):
         fields = (
             'id',
             'name',
-            'domain'
+            'domain',
         )
 
 
@@ -30,7 +30,7 @@ class UserGroupSerializer(serializers.ModelSerializer):
         model = Group
         fields = (
             'id',
-            'name'
+            'name',
         )
 
 
@@ -48,7 +48,7 @@ class UserRoleSerializer(serializers.ModelSerializer):
             'member',
             'manager',
             'editor',
-            'reviewer'
+            'reviewer',
         )
 
 
@@ -59,7 +59,7 @@ class UserMembershipSerializer(serializers.ModelSerializer):
         fields = (
             'id',
             'project',
-            'role'
+            'role',
         )
 
 
@@ -80,7 +80,7 @@ class UserSerializer(serializers.ModelSerializer):
             'memberships',
             'is_superuser',
             'is_staff',
-            'is_site_manager'
+            'is_site_manager',
         ]
         if settings.USER_API:
             fields += [
@@ -150,7 +150,7 @@ class UserLookupSerializer(serializers.Serializer):
     first_name = serializers.CharField(source='user.first_name', read_only=True)
     last_name = serializers.CharField(source='user.last_name', read_only=True)
     lookup = serializers.CharField(
-        required=False, write_only=True, help_text=_("The username or e-mail of the user.")
+        required=False, write_only=True, help_text=_("The username or e-mail of the user."),
     )
 
     def validate_lookup(self, value: str) -> str:

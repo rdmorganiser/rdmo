@@ -45,7 +45,7 @@ class ProjectWrapper:
                 'title': self._snapshot.title,
                 'description': self._snapshot.description,
                 'created': self._snapshot.created,
-                'updated': self._snapshot.updated
+                'updated': self._snapshot.updated,
             }
         else:
             return {}
@@ -161,5 +161,5 @@ class ProjectWrapper:
         return [{
             'id': project.id,
             'level': project.level,
-            'children': self.build_tree(project.get_children())
+            'children': self.build_tree(project.get_children()),
         } for project in projects]

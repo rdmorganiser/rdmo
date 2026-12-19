@@ -23,7 +23,7 @@ reference_odt_path = rdmo_path / 'share' / 'reference.odt'
 pandoc_versions = [
     '2.0.0',
     '3.0.0',
-    '3.5.0'
+    '3.5.0',
 ]
 
 export_formats = [
@@ -33,7 +33,7 @@ export_formats = [
     'html',
     'markdown',
     'tex',
-    'pdf'
+    'pdf',
 ]
 
 
@@ -120,7 +120,7 @@ def test_get_pandoc_reference_document(mocker):
     mocker.patch('rdmo.core.pandoc.get_pandoc_reference_documents', return_value=[
         rdmo_path / 'share' / 'missing.docx',
         rdmo_path / 'share' / 'reference.docx',
-        rdmo_path / 'share' / 'reference.odt'
+        rdmo_path / 'share' / 'reference.odt',
     ])
 
     # return the first existing file
@@ -130,7 +130,7 @@ def test_get_pandoc_reference_document(mocker):
 def test_get_pandoc_reference_document_missing(mocker):
     mocker.patch('rdmo.core.pandoc.get_pandoc_reference_documents', return_value=[
         rdmo_path / 'share' / 'missing.docx',
-        rdmo_path / 'share' / 'missing.odt'
+        rdmo_path / 'share' / 'missing.odt',
     ])
 
     assert get_pandoc_reference_document('other', {}) is None

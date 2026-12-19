@@ -4,13 +4,13 @@ from django.db import models
 class QuestionSetQuestion(models.Model):
 
     questionset = models.ForeignKey(
-        'QuestionSet', on_delete=models.CASCADE, related_name='questionset_questions'
+        'QuestionSet', on_delete=models.CASCADE, related_name='questionset_questions',
     )
     question = models.ForeignKey(
-        'Question', on_delete=models.CASCADE, related_name='question_questionsets'
+        'Question', on_delete=models.CASCADE, related_name='question_questionsets',
     )
     order = models.IntegerField(
-        default=0
+        default=0,
     )
 
     class Meta:

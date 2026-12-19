@@ -86,7 +86,7 @@ def _initialize_tracking_field(element: dict, element_field: str):
     if element[ImportElementFields.DIFF].get(element_field) is None:
         element[ImportElementFields.DIFF][element_field] = {
             ImportElementFields.ERRORS: [],
-            ImportElementFields.WARNINGS: defaultdict(list)
+            ImportElementFields.WARNINGS: defaultdict(list),
         }
         return
     if ImportElementFields.ERRORS not in element[ImportElementFields.DIFF][element_field]:
@@ -217,7 +217,7 @@ def set_foreign_field(instance, field_name, element, original=None) -> None:
         message = 'Foreign model can not be assigned on {instance_model}.{field_name} {instance_uri} due to missing uri.'.format(  # noqa: E501
             instance_model=instance._meta.object_name,
             instance_uri=element.get('uri'),
-            field_name=field_name
+            field_name=field_name,
         )
         logger.info(message)
         element[ImportElementFields.ERRORS].append(message)  # errors is a list
@@ -235,7 +235,7 @@ def set_foreign_field(instance, field_name, element, original=None) -> None:
             foreign_model=foreign_model._meta.object_name,
             foreign_uri=foreign_uri,
             instance_model=instance._meta.object_name,
-            instance_uri=element.get('uri')
+            instance_uri=element.get('uri'),
         )
         logger.info(message)
         element[ImportElementFields.WARNINGS][foreign_uri].append(message)
@@ -245,7 +245,7 @@ def set_foreign_field(instance, field_name, element, original=None) -> None:
             foreign_model=foreign_model._meta.object_name,
             foreign_uri=foreign_uri,
             instance_model=instance._meta.object_name,
-            instance_uri=element.get('uri')
+            instance_uri=element.get('uri'),
         )
         logger.info(message)
         element[ImportElementFields.WARNINGS][foreign_uri].append(message)
@@ -343,7 +343,7 @@ def set_m2m_through_instances(instance, element, field_name=None, source_name=No
                 current_data.append({
                     'uri': getattr(orig_field_instance, target_name).uri,
                     'order': orig_field_instance.order,
-                    'model': get_rdmo_model_path(target_name, field_name)
+                    'model': get_rdmo_model_path(target_name, field_name),
                 })
             current_data = sorted(current_data, key=lambda k: k['order'])
         except AttributeError:
@@ -376,7 +376,7 @@ def set_m2m_through_instances(instance, element, field_name=None, source_name=No
                     through_model(**{
                         source_name: instance,
                         target_name: target_instance,
-                        'order': order
+                        'order': order,
                     }).save()
 
         except target_model.DoesNotExist:
@@ -384,7 +384,7 @@ def set_m2m_through_instances(instance, element, field_name=None, source_name=No
                 target_model=target_model._meta.object_name,
                 target_uri=target_uri,
                 instance_model=instance._meta.object_name,
-                instance_uri=element.get('uri')
+                instance_uri=element.get('uri'),
             )
             logger.info(message)
             element[ImportElementFields.WARNINGS][target_uri].append(message)
@@ -395,7 +395,7 @@ def set_m2m_through_instances(instance, element, field_name=None, source_name=No
                 target_model=target_model._meta.object_name,
                 target_uri=target_uri,
                 instance_model=instance._meta.object_name,
-                instance_uri=element.get('uri')
+                instance_uri=element.get('uri'),
             )
             logger.info(message)
             element[ImportElementFields.WARNINGS][target_uri].append(message)
@@ -447,7 +447,7 @@ def set_m2m_instances(instance, element, field_name, original=None, save=None):
                 foreign_model=foreign_model._meta.object_name,
                 foreign_uri=foreign_uri,
                 instance_model=instance._meta.object_name,
-                instance_uri=element.get('uri')
+                instance_uri=element.get('uri'),
             )
             logger.info(message)
             element[ImportElementFields.WARNINGS][foreign_uri].append(message)
@@ -506,7 +506,7 @@ def set_reverse_m2m_through_instance(instance, element, field_name=None, source_
                     target_model=target_model._meta.object_name,
                     target_uri=target_uri,
                     instance_model=instance._meta.object_name,
-                    instance_uri=element.get('uri')
+                    instance_uri=element.get('uri'),
                 )
                 logger.info(message)
                 element[ImportElementFields.ERRORS].append(message)
@@ -515,7 +515,7 @@ def set_reverse_m2m_through_instance(instance, element, field_name=None, source_
             if save:
                 through_instance, _created = through_model.objects.get_or_create(**{
                     source_name: instance,
-                    target_name: target_instance
+                    target_name: target_instance,
                 })
                 through_instance.order = order
                 through_instance.save()
@@ -525,7 +525,7 @@ def set_reverse_m2m_through_instance(instance, element, field_name=None, source_
                 target_model=target_model._meta.object_name,
                 target_uri=target_uri,
                 instance_model=instance._meta.object_name,
-                instance_uri=element.get('uri')
+                instance_uri=element.get('uri'),
             )
             logger.info(message)
             element[ImportElementFields.WARNINGS][target_uri].append(message)
@@ -551,7 +551,7 @@ def validate_instance(instance, element, *validators):
         message = '{instance_model} {instance_uri} cannot be imported ({exception}).'.format(
             instance_model=instance._meta.object_name,
             instance_uri=element.get('uri'),
-            exception=exception_message
+            exception=exception_message,
         )
         logger.info(message)
         _key = "FullClean"
@@ -576,7 +576,7 @@ def validate_instance(instance, element, *validators):
                 message = '{instance_model} {instance_uri} cannot be imported ({exception}).'.format(
                     instance_model=instance._meta.object_name,
                     instance_uri=element.get('uri'),
-                    exception=exception_message
+                    exception=exception_message,
                 )
                 logger.info(message)
                 _key = validator.__qualname__

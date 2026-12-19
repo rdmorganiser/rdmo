@@ -63,7 +63,7 @@ def test_send_mail_from_email(db):
 
 def test_send_mail_from_attachments(db):
     send_mail('Subject', 'Message', to=['user2@example.com'], attachments=[
-        ('Attachment', b'attachment', 'plain/text')
+        ('Attachment', b'attachment', 'plain/text'),
     ])
 
     assert len(mail.outbox) == 1
@@ -74,23 +74,23 @@ def test_send_mail_from_attachments(db):
     assert mail.outbox[0].cc == []
     assert mail.outbox[0].bcc == []
     assert mail.outbox[0].attachments == [
-        ('Attachment', b'attachment', 'plain/text')
+        ('Attachment', b'attachment', 'plain/text'),
     ]
 
 
 @pytest.mark.parametrize('mail_exception', [
     pytest.param(
         smtplib.SMTPRecipientsRefused({
-            'name@non-existent-domain.abc': (550, b'Domain not found')
+            'name@non-existent-domain.abc': (550, b'Domain not found'),
         }),
-        id='recipient-refused'
+        id='recipient-refused',
     ),
-    pytest.param(ConnectionRefusedError('Connection refused'), id='connection-refused')
+    pytest.param(ConnectionRefusedError('Connection refused'), id='connection-refused'),
 ])
 def test_send_mail_error(db, mocker, mail_exception):
     mocker.patch(
         'rdmo.core.mail.EmailMessage.send',
-        side_effect=mail_exception
+        side_effect=mail_exception,
     )
 
     with pytest.raises(SendMailException) as e:

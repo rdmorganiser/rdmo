@@ -67,7 +67,7 @@ class Command(BaseCommand):
                 'include_answers': True,
                 'title': project.title,
                 'format': self.format,
-                'resource_path': get_value_path(project, current_snapshot)
+                'resource_path': get_value_path(project, current_snapshot),
             }
 
             response = render_to_format(None, context['format'], context['title'],
@@ -94,7 +94,7 @@ class Command(BaseCommand):
                 'project_wrapper': ProjectWrapper(project, current_snapshot),
                 'title': project.title,
                 'format': self.format,
-                'resource_path': get_value_path(project, current_snapshot)
+                'resource_path': get_value_path(project, current_snapshot),
             }
 
             response = render_to_format(None, context['format'], context['title'],

@@ -51,7 +51,7 @@ def get_question_prefetch_lookups(optionsets=False, optionsets_conditions=False,
     return (
         'attribute',
         condition_prefetch('conditions'),
-        *additional_lookups
+        *additional_lookups,
     )
 
 
@@ -62,7 +62,7 @@ def catalog_section_prefetch(lookup, **kwargs):
         lookup,
         queryset=CatalogSection.objects.select_related('section').prefetch_related(
             section_page_prefetch('section__section_pages', **kwargs),
-        )
+        ),
     )
 
 
@@ -77,7 +77,7 @@ def section_page_prefetch(lookup, **kwargs):
             condition_prefetch('page__conditions'),
             page_question_prefetch('page__page_questions', **kwargs),
             page_questionset_prefetch('page__page_questionsets', **kwargs),
-        )
+        ),
     )
 
 
@@ -92,7 +92,7 @@ def page_questionset_prefetch(lookup, **kwargs):
             condition_prefetch('questionset__conditions'),
             questionset_question_prefetch('questionset__questionset_questions', **kwargs),
             questionset_questionset_prefetch('questionset__questionset_questionsets', **kwargs),
-        )
+        ),
     )
 
 
@@ -108,7 +108,7 @@ def questionset_questionset_prefetch(lookup, **kwargs):
             questionset_question_prefetch('questionset__questionset_questions', **kwargs),
             # Prefetch only the first two levels of question-set relationships; deeper nesting may trigger queries.
             'questionset__questionset_questionsets',
-        )
+        ),
     )
 
 
@@ -150,5 +150,5 @@ def question_prefetch(lookup, through_model, optionsets=False, optionsets_condit
         ).prefetch_related(
             condition_prefetch('question__conditions'),
             *additional_lookups,
-        )
+        ),
     )

@@ -25,19 +25,19 @@ view_invite_permission_map = {
     'author': [],
     'guest': [],
     'api': [1, 11],
-    'site': [1, 11]
+    'site': [1, 11],
 }
 
 add_invite_permission_map = change_invite_permission_map = delete_invite_permission_map = {
     'owner': [1],
     'api': [1, 11],
-    'site': [1, 11]
+    'site': [1, 11],
 }
 
 urlnames = {
     'list': 'v1-projects:project-invite-list',
     'detail': 'v1-projects:project-invite-detail',
-    'lookup': 'v1-projects:project-invite-lookup'
+    'lookup': 'v1-projects:project-invite-lookup',
 }
 
 projects = [1, 11]
@@ -104,7 +104,7 @@ def test_create_user(db, client, settings, project_send_invite, username, passwo
     url = reverse(urlnames['list'], args=[project_id])
     data = {
         'user': user.pk,
-        'role': 'guest'
+        'role': 'guest',
     }
     response = client.post(url, data)
 
@@ -139,7 +139,7 @@ def test_create_email(db, client, settings, project_send_invite, username, passw
     url = reverse(urlnames['list'], args=[project_id])
     data = {
         'email': user.email,
-        'role': 'guest'
+        'role': 'guest',
     }
     response = client.post(url, data)
 
@@ -174,7 +174,7 @@ def test_create_with_lookup_as_username(db, client, settings, project_send_invit
     url = reverse(urlnames['list'], args=[project_id])
     data = {
         'lookup': user.username,
-        'role': 'guest'
+        'role': 'guest',
     }
     response = client.post(url, data)
 
@@ -204,7 +204,7 @@ def test_create_with_lookup_as_username(db, client, settings, project_send_invit
 @pytest.mark.parametrize('username,password', users)
 @pytest.mark.parametrize('project_id', projects)
 def test_create_with_lookup_as_email_on_existing_user(
-    db, client, settings, project_send_invite, username, password, project_id
+    db, client, settings, project_send_invite, username, password, project_id,
 ):
     settings.PROJECT_SEND_INVITE = project_send_invite
 
@@ -217,7 +217,7 @@ def test_create_with_lookup_as_email_on_existing_user(
     url = reverse(urlnames['list'], args=[project_id])
     data = {
         'lookup': 'user@example.com',
-        'role': 'guest'
+        'role': 'guest',
     }
     response = client.post(url, data)
 
@@ -248,7 +248,7 @@ def test_create_with_lookup_as_email_on_existing_user(
 @pytest.mark.parametrize('username,password', users)
 @pytest.mark.parametrize('project_id', projects)
 def test_create_with_lookup_as_email_on_non_existing_user(
-    db, client, settings, project_send_invite, username, password, project_id
+    db, client, settings, project_send_invite, username, password, project_id,
 ):
     settings.PROJECT_SEND_INVITE = project_send_invite
 
@@ -259,7 +259,7 @@ def test_create_with_lookup_as_email_on_non_existing_user(
     url = reverse(urlnames['list'], args=[project_id])
     data = {
         'lookup': 'nosuchuser@example.com',
-        'role': 'guest'
+        'role': 'guest',
     }
     response = client.post(url, data)
 
@@ -299,13 +299,13 @@ def test_create_email_mail_send_error(db, client, settings, mocker):
     reason = "{'name@non-existent-domain.abc': (550, b'Domain not found')}"
     mocker.patch(
         'rdmo.projects.utils.send_mail',
-        side_effect=SendMailException(reason)
+        side_effect=SendMailException(reason),
     )
 
     url = reverse(urlnames['list'], args=[1])
     response = client.post(url, {
         'email': 'name@non-existent-domain.abc',
-        'role': 'guest'
+        'role': 'guest',
     })
 
     assert response.status_code == 400
@@ -318,7 +318,7 @@ def test_create_error(db, client):
 
     url = reverse(urlnames['list'], args=[1])
     data = {
-        'role': 'guest'
+        'role': 'guest',
     }
     response = client.post(url, data)
     assert response.status_code == 400
@@ -331,7 +331,7 @@ def test_create_error_user(db, client):
     url = reverse(urlnames['list'], args=[1])
     data = {
         'user': 800,
-        'role': 'guest'
+        'role': 'guest',
     }
     response = client.post(url, data)
     assert response.status_code == 400
@@ -345,7 +345,7 @@ def test_create_error_user_and_email(db, client):
     data = {
         'user': 1,
         'email': 'user@example.com',
-        'role': 'guest'
+        'role': 'guest',
     }
     response = client.post(url, data)
     assert response.status_code == 400
@@ -364,7 +364,7 @@ def test_create_lookup_error_invalid(db, client, settings, lookup, expected_erro
 
     data = {
         'lookup': lookup,
-        'role': 'guest'
+        'role': 'guest',
     }
     response = client.post(url, data)
     assert response.status_code == 400
@@ -382,7 +382,7 @@ def test_update(db, client, username, password, project_id, invite_id):
 
     url = reverse(urlnames['detail'], args=[project_id, invite_id])
     data = {
-        'role': 'guest'
+        'role': 'guest',
     }
     response = client.put(url, data, content_type='application/json')
 

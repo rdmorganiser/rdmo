@@ -60,7 +60,7 @@ class QuestionSetQuestionSetValidator(InstanceValidator):
                     if obj in [questionset, *questionset.descendants]:
                         self.raise_validation_error({
                             'questionset': [_('A question set may not be cloned to be a child of itself or one of '
-                                              'its descendants.')]
+                                              'its descendants.')],
                         }, serializer)
             if not instance:
                 return
@@ -72,7 +72,7 @@ class QuestionSetQuestionSetValidator(InstanceValidator):
         for questionset in questionsets:
             if instance in [questionset, *questionset.descendants]:
                 self.raise_validation_error({
-                    'questionsets': [_('A question set may not be a child of itself or one of its descendants.')]
+                    'questionsets': [_('A question set may not be a child of itself or one of its descendants.')],
                 }, serializer)
 
 

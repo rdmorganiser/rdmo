@@ -8,12 +8,12 @@ test_languages = ('en', 'de')
 test_lang_mapper = {
     'en': {
         'title': 'title_lang1',
-        'text': 'text_lang1'
+        'text': 'text_lang1',
     },
     'de': {
         'title': 'title_lang2',
-        'text': 'text_lang2'
-    }
+        'text': 'text_lang2',
+    },
 }
 
 

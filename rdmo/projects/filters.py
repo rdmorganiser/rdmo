@@ -65,7 +65,7 @@ class ProjectSearchFilterBackend(SearchFilter):
                             Q(memberships__user__last_name__icontains=search_term) |
                             Q(memberships__user__email__icontains=search_term)
                         )
-                    )
+                    ),
                 )
 
         return queryset
@@ -128,7 +128,7 @@ class ProjectOrderingFilter(OrderingFilter):
                     Membership.objects.filter(project=OuterRef('pk'), role='owner') \
                                       .annotate(owner=Concat(F('user__last_name'), F('user__first_name'))) \
                                       .order_by('owner') \
-                                      [:1].values('owner')
+                                      [:1].values('owner'),
                 )
                 queryset = queryset.annotate(owner=owner_subquery)
 

@@ -16,20 +16,20 @@ users = (
 
 status_map = {
     'list': {
-        'editor': 200, 'reviewer': 200, 'api': 200, 'user': 403, 'anonymous': 401
+        'editor': 200, 'reviewer': 200, 'api': 200, 'user': 403, 'anonymous': 401,
     },
     'detail': {
-        'editor': 200, 'reviewer': 200, 'api': 200, 'user': 404, 'anonymous': 401
+        'editor': 200, 'reviewer': 200, 'api': 200, 'user': 404, 'anonymous': 401,
     },
     'create': {
-        'editor': 201, 'reviewer': 403, 'api': 201, 'user': 403, 'anonymous': 401
+        'editor': 201, 'reviewer': 403, 'api': 201, 'user': 403, 'anonymous': 401,
     },
     'update': {
-        'editor': 200, 'reviewer': 403, 'api': 200, 'user': 404, 'anonymous': 401
+        'editor': 200, 'reviewer': 403, 'api': 200, 'user': 404, 'anonymous': 401,
     },
     'delete': {
-        'editor': 204, 'reviewer': 403, 'api': 204, 'user': 404, 'anonymous': 401
-    }
+        'editor': 204, 'reviewer': 403, 'api': 204, 'user': 404, 'anonymous': 401,
+    },
 }
 
 urlnames = {
@@ -38,7 +38,7 @@ urlnames = {
     'export': 'v1-tasks:task-export',
     'detail': 'v1-tasks:task-detail',
     'detail_export': 'v1-tasks:task-detail-export',
-    'copy': 'v1-tasks:task-copy'
+    'copy': 'v1-tasks:task-copy',
 }
 
 export_formats = ('xml', 'html')
@@ -116,7 +116,7 @@ def test_create(db, client, username, password):
             'end_attribute': instance.end_attribute.pk if instance.end_attribute else '',
             'days_before': instance.days_before or 0,
             'days_after': instance.days_before or 0,
-            'conditions': [condition.pk for condition in instance.conditions.all()]
+            'conditions': [condition.pk for condition in instance.conditions.all()],
         }
         response = client.post(url, data)
         assert response.status_code == status_map['create'][username], response.json()
@@ -141,7 +141,7 @@ def test_update(db, client, username, password):
             'end_attribute': instance.end_attribute.pk if instance.end_attribute else '',
             'days_before': instance.days_before,
             'days_after': instance.days_after,
-            'conditions': [condition.pk for condition in instance.conditions.all()]
+            'conditions': [condition.pk for condition in instance.conditions.all()],
         }
         response = client.put(url, data, content_type='application/json')
         assert response.status_code == status_map['update'][username], response.json()

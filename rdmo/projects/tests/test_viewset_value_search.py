@@ -9,7 +9,7 @@ view_value_permission_map = {
 }
 
 urlnames = {
-    'search': 'v1-projects:value-search'
+    'search': 'v1-projects:value-search',
 }
 
 attribute_id = 14

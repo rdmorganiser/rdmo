@@ -28,13 +28,13 @@ view_invite_permission_map = {
     'author': [],
     'guest': [],
     'api': [1, 11],
-    'site': [1, 11]
+    'site': [1, 11],
 }
 
 add_invite_permission_map = {
     'owner': [1],
     'api': [1, 11],
-    'site': [1, 11]
+    'site': [1, 11],
 }
 
 projects = [1, 11]
@@ -44,13 +44,13 @@ membership_roles = (
     'owner',
     'manager',
     'author',
-    'guest'
+    'guest',
 )
 
 sites_domains = (
     'example.com',
     'foo.example.com',
-    'bar.example.com'
+    'bar.example.com',
 )
 
 
@@ -59,7 +59,7 @@ sites_domains = (
 @pytest.mark.parametrize('membership_role', membership_roles)
 @pytest.mark.parametrize('site_domain', sites_domains)
 def test_get_invite_email_project_path_function(
-    rf, db, client, settings, username, password, project_id, membership_role, site_domain
+    rf, db, client, settings, username, password, project_id, membership_role, site_domain,
 ):
     settings.MULTISITE = True
 
@@ -92,7 +92,7 @@ def test_get_invite_email_project_path_function(
 @pytest.mark.parametrize('membership_role', membership_roles)
 @pytest.mark.parametrize('site_domain', sites_domains)
 def test_invite_email_project_path_email_body(
-    db, client, settings, username, password, project_id, membership_role, site_domain
+    db, client, settings, username, password, project_id, membership_role, site_domain,
 ):
     settings.MULTISITE = True
 
@@ -113,7 +113,7 @@ def test_invite_email_project_path_email_body(
     url = reverse(urlnames['list'], args=[project_id])
     data = {
         'user': user.id,
-        'role': membership_role
+        'role': membership_role,
     }
     response = client.post(url, data)
 

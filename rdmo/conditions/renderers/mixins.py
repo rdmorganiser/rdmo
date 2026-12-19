@@ -12,7 +12,7 @@ class ConditionRendererMixin:
             self.render_text_element(xml, 'relation', {}, condition['relation'])
             self.render_text_element(xml, 'target_text', {}, condition['target_text'])
             self.render_text_element(xml, 'target_option', {
-                'dc:uri': condition['target_option']['uri'] if condition['target_option'] is not None else None
+                'dc:uri': condition['target_option']['uri'] if condition['target_option'] is not None else None,
             }, None)
             xml.endElement('condition')
 

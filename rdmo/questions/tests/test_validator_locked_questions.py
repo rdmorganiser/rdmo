@@ -11,13 +11,13 @@ from ..validators import QuestionLockedValidator
 
 def test_create(db):
     QuestionLockedValidator()({
-        'locked': False
+        'locked': False,
     })
 
 
 def test_create_locked(db):
     QuestionLockedValidator()({
-        'locked': True
+        'locked': True,
     })
 
 
@@ -26,7 +26,7 @@ def test_create_page(db):
 
     QuestionLockedValidator()({
         'pages': [page],
-        'locked': False
+        'locked': False,
     })
 
 
@@ -38,7 +38,7 @@ def test_create_page_error(db):
     with pytest.raises(ValidationError):
         QuestionLockedValidator()({
             'pages': [page],
-            'locked': False
+            'locked': False,
         })
 
 
@@ -51,7 +51,7 @@ def test_create_page_error_section(db):
     with pytest.raises(ValidationError):
         QuestionLockedValidator()({
             'pages': [page],
-            'locked': False
+            'locked': False,
         })
 
 
@@ -65,7 +65,7 @@ def test_create_page_error_catalog(db):
     with pytest.raises(ValidationError):
         QuestionLockedValidator()({
             'pages': [page],
-            'locked': False
+            'locked': False,
         })
 
 
@@ -74,7 +74,7 @@ def test_create_questionset(db):
 
     QuestionLockedValidator()({
         'questionsets': [questionset],
-        'locked': False
+        'locked': False,
     })
 
 
@@ -86,7 +86,7 @@ def test_create_questionset_error(db):
     with pytest.raises(ValidationError):
         QuestionLockedValidator()({
             'questionsets': [questionset],
-            'locked': False
+            'locked': False,
         })
 
 
@@ -99,7 +99,7 @@ def test_create_questionset_page(db):
     with pytest.raises(ValidationError):
         QuestionLockedValidator()({
             'questionsets': [questionset],
-            'locked': False
+            'locked': False,
         })
 
 
@@ -113,7 +113,7 @@ def test_create_questionset_error_section(db):
     with pytest.raises(ValidationError):
         QuestionLockedValidator()({
             'questionsets': [questionset],
-            'locked': False
+            'locked': False,
         })
 
 
@@ -128,7 +128,7 @@ def test_create_questionset_error_catalog(db):
     with pytest.raises(ValidationError):
         QuestionLockedValidator()({
             'questionsets': [questionset],
-            'locked': False
+            'locked': False,
         })
 
 
@@ -136,7 +136,7 @@ def test_update(db):
     question = Question.objects.first()
 
     QuestionLockedValidator(question)({
-        'locked': False
+        'locked': False,
     })
 
 
@@ -144,7 +144,7 @@ def test_update_lock(db):
     question = Question.objects.first()
 
     QuestionLockedValidator(question)({
-        'locked': True
+        'locked': True,
     })
 
 
@@ -154,7 +154,7 @@ def test_update_unlock(db):
     question.save()
 
     QuestionLockedValidator(question)({
-        'locked': False
+        'locked': False,
     })
 
 
@@ -165,7 +165,7 @@ def test_update_error(db):
 
     with pytest.raises(ValidationError):
         QuestionLockedValidator(question)({
-            'locked': True
+            'locked': True,
         })
 
 
@@ -177,7 +177,7 @@ def test_update_error_page(db):
 
     with pytest.raises(ValidationError):
         QuestionLockedValidator(question)({
-            'locked': False
+            'locked': False,
         })
 
 
@@ -190,7 +190,7 @@ def test_update_error_page_section(db):
 
     with pytest.raises(ValidationError):
         QuestionLockedValidator(question)({
-            'locked': False
+            'locked': False,
         })
 
 
@@ -204,7 +204,7 @@ def test_update_error_page_catalog(db):
 
     with pytest.raises(ValidationError):
         QuestionLockedValidator(question)({
-            'locked': False
+            'locked': False,
         })
 
 
@@ -216,7 +216,7 @@ def test_update_error_questionset(db):
 
     with pytest.raises(ValidationError):
         QuestionLockedValidator(question)({
-            'locked': False
+            'locked': False,
         })
 
 
@@ -229,7 +229,7 @@ def test_update_error_questionset_page(db):
 
     with pytest.raises(ValidationError):
         QuestionLockedValidator(question)({
-            'locked': False
+            'locked': False,
         })
 
 
@@ -243,7 +243,7 @@ def test_update_error_questionset_section(db):
 
     with pytest.raises(ValidationError):
         QuestionLockedValidator(question)({
-            'locked': False
+            'locked': False,
         })
 
 
@@ -258,7 +258,7 @@ def test_update_error_questionset_catalog(db):
 
     with pytest.raises(ValidationError):
         QuestionLockedValidator(question)({
-            'locked': False
+            'locked': False,
         })
 
 
@@ -268,7 +268,7 @@ def test_update_page(db):
     question = Question.objects.exclude(pages=page).first()
     QuestionLockedValidator(question)({
         'pages': [page],
-        'locked': False
+        'locked': False,
     })
 
 
@@ -281,7 +281,7 @@ def test_update_page_error(db):
     with pytest.raises(ValidationError):
         QuestionLockedValidator(question)({
             'pages': [page],
-            'locked': False
+            'locked': False,
         })
 
 
@@ -295,7 +295,7 @@ def test_update_page_error_section(db):
     with pytest.raises(ValidationError):
         QuestionLockedValidator(question)({
             'pages': [page],
-            'locked': False
+            'locked': False,
         })
 
 
@@ -310,7 +310,7 @@ def test_update_page_error_catalog(db):
     with pytest.raises(ValidationError):
         QuestionLockedValidator(question)({
             'pages': [page],
-            'locked': False
+            'locked': False,
         })
 
 
@@ -320,7 +320,7 @@ def test_update_questionset(db):
     question = Question.objects.exclude(questionsets=questionset).first()
     QuestionLockedValidator(question)({
         'questionsets': [questionset],
-        'locked': False
+        'locked': False,
     })
 
 
@@ -333,7 +333,7 @@ def test_update_questionset_error(db):
     with pytest.raises(ValidationError):
         QuestionLockedValidator(question)({
             'questionsets': [questionset],
-            'locked': False
+            'locked': False,
         })
 
 
@@ -347,7 +347,7 @@ def test_update_questionset_error_questionset(db):
     with pytest.raises(ValidationError):
         QuestionLockedValidator(question)({
             'questionsets': [questionset],
-            'locked': False
+            'locked': False,
         })
 
 
@@ -361,7 +361,7 @@ def test_update_questionset_error_page(db):
     with pytest.raises(ValidationError):
         QuestionLockedValidator(question)({
             'questionsets': [questionset],
-            'locked': False
+            'locked': False,
         })
 
 
@@ -376,7 +376,7 @@ def test_update_questionset_error_section(db):
     with pytest.raises(ValidationError):
         QuestionLockedValidator(question)({
             'questionsets': [questionset],
-            'locked': False
+            'locked': False,
         })
 
 
@@ -392,7 +392,7 @@ def test_update_questionset_error_catalog(db):
     with pytest.raises(ValidationError):
         QuestionLockedValidator(question)({
             'questionsets': [questionset],
-            'locked': False
+            'locked': False,
         })
 
 
@@ -401,7 +401,7 @@ def test_serializer_create(db):
     serializer = QuestionSerializer()
 
     validator({
-        'locked': False
+        'locked': False,
     }, serializer)
 
 
@@ -410,7 +410,7 @@ def test_serializer_create_locked(db):
     serializer = QuestionSerializer()
 
     validator({
-        'locked': True
+        'locked': True,
     }, serializer)
 
 
@@ -421,7 +421,7 @@ def test_serializer_update(db):
     serializer = QuestionSerializer(instance=question)
 
     validator({
-        'locked': False
+        'locked': False,
     }, serializer)
 
 
@@ -435,5 +435,5 @@ def test_serializer_update_error(db):
 
     with pytest.raises(RestFrameworkValidationError):
         validator({
-            'locked': True
+            'locked': True,
         }, serializer)

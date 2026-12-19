@@ -20,7 +20,7 @@ class ConditionExportSerializer(serializers.ModelSerializer):
             'source',
             'relation',
             'target_text',
-            'target_option'
+            'target_option',
         )
 
     def get_source(self, obj):

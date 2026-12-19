@@ -140,7 +140,7 @@ def test_post_profile_update_cancel(db, client, settings, django_user_model, pro
         'email': 'test@example.com',
         'first_name': 'Albert',
         'last_name': 'Admin',
-        'cancel': 'cancel'
+        'cancel': 'cancel',
     }
     response = client.post(url, data)
 
@@ -168,7 +168,7 @@ def test_post_profile_update_cancel2(db, client, settings, django_user_model, pr
         'first_name': 'Albert',
         'last_name': 'Admin',
         'cancel': 'cancel',
-        'next': reverse('projects')
+        'next': reverse('projects'),
     }
     response = client.post(url, data)
 
@@ -199,7 +199,7 @@ def test_post_profile_update_next(db, client, settings, django_user_model, profi
         'email': 'test@example.com',
         'first_name': 'Albert',
         'last_name': 'Admin',
-        'next': reverse('projects')
+        'next': reverse('projects'),
     }
     response = client.post(url, data)
     user.refresh_from_db()
@@ -234,7 +234,7 @@ def test_post_profile_update_next2(db, client, settings, django_user_model, prof
         'email': 'test@example.com',
         'first_name': 'Albert',
         'last_name': 'Admin',
-        'next': reverse('profile_update')
+        'next': reverse('profile_update'),
     }
     response = client.post(url, data)
     user.refresh_from_db()
@@ -388,7 +388,7 @@ def test_remove_user_post(db, client, settings, django_user_model, profile_delet
     data = {
         'email': 'user@example.com',
         'password': 'user',
-        'consent': True
+        'consent': True,
     }
     response = client.post(url, data)
 
@@ -412,7 +412,7 @@ def test_remove_user_post_invalid_email(db, client, settings, django_user_model,
     data = {
         'email': 'invalid',
         'password': 'user',
-        'consent': True
+        'consent': True,
     }
     response = client.post(url, data)
 
@@ -434,7 +434,7 @@ def test_remove_user_post_invalid_password(db, client, settings, django_user_mod
     data = {
         'email': 'user@example.com',
         'password': 'invalid',
-        'consent': True
+        'consent': True,
     }
     response = client.post(url, data)
 
@@ -456,7 +456,7 @@ def test_remove_user_post_invalid_consent(db, client, settings, django_user_mode
     data = {
         'email': 'user@example.com',
         'password': 'user',
-        'consent': False
+        'consent': False,
     }
 
     response = client.post(url, data)
@@ -481,7 +481,7 @@ def test_remove_a_user_without_usable_password_post(db, client, settings, django
     url = reverse('profile_remove')
     data = {
         'email': user.email,
-        'consent': True
+        'consent': True,
     }
     response = client.post(url, data)
 
@@ -509,7 +509,7 @@ def test_remove_a_user_without_usable_password_post_invalid_email(db, client, se
     url = reverse('profile_remove')
     data = {
         'email': 'invalid',
-        'consent': True
+        'consent': True,
     }
     response = client.post(url, data)
 
@@ -536,7 +536,7 @@ def test_remove_a_user_without_usable_password_post_empty_email(db, client, sett
     url = reverse('profile_remove')
     data = {
         'email': '',
-        'consent': True
+        'consent': True,
     }
     response = client.post(url, data)
 
@@ -564,7 +564,7 @@ def test_remove_a_user_without_usable_password_post_invalid_consent(db, client, 
     url = reverse('profile_remove')
     data = {
         'email': user.email,
-        'consent': False
+        'consent': False,
     }
     response = client.post(url, data)
 

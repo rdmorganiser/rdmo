@@ -68,12 +68,12 @@ class UniqueURIValidator(InstanceValidator):
 
             message = _('%(model)s with the uri "%(uri)s" already exists.') % {
                 'model': model._meta.verbose_name.title(),
-                'uri': uri
+                'uri': uri,
             }
 
             self.raise_validation_error({
                 'uri_path': message,
-                'key': message
+                'key': message,
             }, serializer)
 
     def get_uri(self, data, instance, serializer):
@@ -82,11 +82,11 @@ class UniqueURIValidator(InstanceValidator):
 
         if not uri_path:
             self.raise_validation_error({
-                'uri_path': _('This field is required.')
+                'uri_path': _('This field is required.'),
             }, serializer)
         elif not self.path_pattern.match(uri_path):
             self.raise_validation_error({
-                'uri_path': _('This value may contain only letters, numbers, slashes, hyphens and underscores.')
+                'uri_path': _('This value may contain only letters, numbers, slashes, hyphens and underscores.'),
             }, serializer)
         else:
             uri = self.model.build_uri(uri_prefix, uri_path)
@@ -130,12 +130,12 @@ class LockedValidator(InstanceValidator):
         # lock if a superior element is locked
         if is_locked:
             self.raise_validation_error({
-                'locked': _('A superior element is locked.')
+                'locked': _('A superior element is locked.'),
             }, serializer)
 
         # lock if the instance is now locked and was locked before
         locked = self.get_value(data, instance, 'locked')
         if locked and instance is not None and instance.locked:
             self.raise_validation_error({
-                'locked': _('The element is locked.')
+                'locked': _('The element is locked.'),
             }, serializer)

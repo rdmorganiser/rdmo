@@ -33,7 +33,7 @@ class RoleAdmin(admin.ModelAdmin):
                     Count('manager', distinct=True),
                     Count('editor', distinct=True),
                     Count('reviewer', distinct=True),
-                    sites_count=Value(Site.objects.count())
+                    sites_count=Value(Site.objects.count()),
                 )
 
     def get_form(self, request, obj=None, **kwargs):

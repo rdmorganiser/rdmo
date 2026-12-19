@@ -158,7 +158,7 @@ def test_create(db, client, username, password):
             'uri_path': f'{instance.uri_path}_new_{username}',
             'comment': instance.comment,
             'title_en': instance.title_lang1,
-            'title_de': instance.title_lang2
+            'title_de': instance.title_lang2,
         }
         response = client.post(url, data, content_type='application/json')
         assert response.status_code == status_map['create'][username], response.json()
@@ -182,12 +182,12 @@ def test_create_catalog(db, client, username, password):
                 'comment': instance.comment,
                 'title_en': instance.title_lang1,
                 'title_de': instance.title_lang2,
-                'catalogs': [catalog.id]
+                'catalogs': [catalog.id],
             }
             response = client.post(url, data, content_type='application/json')
             assert response.status_code == (
                 STATUS_CODES['create-with-parent'].get(
-                    catalog.uri, status_map['create-with-parent']
+                    catalog.uri, status_map['create-with-parent'],
                 )[username]
             ), response.json()
 
@@ -211,14 +211,14 @@ def test_create_catalog_rejects_foreign_site_parent(db, client, sites):
         'uri_prefix': 'https://bar.example.com/terms',
         'uri_path': 'bar-section-with-foo-catalog-denied',
         'title_en': 'Bar section with foo catalog denied',
-        'catalogs': [catalog.id]
+        'catalogs': [catalog.id],
     }
 
     response = client.post(url, data, content_type='application/json')
 
     assert response.status_code == (
         STATUS_CODES['create-with-parent'].get(
-            catalog.uri, status_map['create-with-parent']
+            catalog.uri, status_map['create-with-parent'],
         )['bar-editor']
     ), response.json()
 
@@ -234,7 +234,7 @@ def test_create_m2m(db, client, username, password):
     for instance in instances:
         section_pages = [{
             'page': section_page.page_id,
-            'order': section_page.order
+            'order': section_page.order,
         } for section_page in instance.section_pages.all()[:1]]
 
         url = reverse(urlnames['list'])
@@ -244,7 +244,7 @@ def test_create_m2m(db, client, username, password):
             'comment': instance.comment,
             'pages': section_pages,
             'title_en': instance.title_lang1,
-            'title_de': instance.title_lang2
+            'title_de': instance.title_lang2,
         }
 
         response = client.post(url, data, content_type='application/json')
@@ -254,7 +254,7 @@ def test_create_m2m(db, client, username, password):
             new_instance = Section.objects.get(id=response.json().get('id'))
             assert section_pages == [{
                 'page': section_page.page_id,
-                'order': section_page.order
+                'order': section_page.order,
             } for section_page in new_instance.section_pages.all()]
 
 
@@ -273,7 +273,7 @@ def test_update(db, client, username, password):
             'uri_path': instance.uri_path,
             'comment': instance.comment,
             'title_en': instance.title_lang1,
-            'title_de': instance.title_lang2
+            'title_de': instance.title_lang2,
         }
         response = client.put(url, data, content_type='application/json')
         assert response.status_code == (
@@ -293,7 +293,7 @@ def test_update_m2m(db, client, username, password):
     for instance in instances:
         pages = [{
             'page': section_page.page_id,
-            'order': section_page.order
+            'order': section_page.order,
         } for section_page in instance.section_pages.all()[:1]]
 
         url = reverse(urlnames['detail'], args=[instance.pk])
@@ -303,7 +303,7 @@ def test_update_m2m(db, client, username, password):
             'comment': instance.comment,
             'pages': pages,
             'title_en': instance.title_lang1,
-            'title_de': instance.title_lang2
+            'title_de': instance.title_lang2,
         }
         response = client.put(url, data, content_type='application/json')
         assert response.status_code == (
@@ -314,7 +314,7 @@ def test_update_m2m(db, client, username, password):
             instance.refresh_from_db()
             assert pages == [{
                 'page': section_page.page_id,
-                'order': section_page.order
+                'order': section_page.order,
             } for section_page in instance.section_pages.all()]
 
 

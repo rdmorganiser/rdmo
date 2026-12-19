@@ -20,7 +20,7 @@ class QuestionSetQuestionSetSerializer(serializers.ModelSerializer):
         model = QuestionSetQuestionSet
         fields = (
             'questionset',
-            'order'
+            'order',
         )
 
 
@@ -30,7 +30,7 @@ class QuestionSetQuestionSerializer(serializers.ModelSerializer):
         model = QuestionSetQuestion
         fields = (
             'question',
-            'order'
+            'order',
         )
 
 
@@ -77,28 +77,28 @@ class QuestionSetSerializer(ThroughModelSerializerMixin, TranslationSerializerMi
             'warning',
             'read_only',
             'attribute_uri',
-            'condition_uris'
+            'condition_uris',
         )
         trans_fields = (
             'title',
             'help',
-            'verbose_name'
+            'verbose_name',
         )
         parent_fields = (
             ('pages', 'page', 'questionset', 'page_questionsets'),
-            ('parents', 'parent', 'questionset', 'questionset_questionsets')
+            ('parents', 'parent', 'questionset', 'questionset_questionsets'),
         )
         through_fields = (
             ('questionsets', 'parent', 'questionset', 'questionset_questionsets'),
-            ('questions', 'questionset', 'question', 'questionset_questions')
+            ('questions', 'questionset', 'question', 'questionset_questions'),
         )
         extra_kwargs = {
-            'uri_path': {'required': True}
+            'uri_path': {'required': True},
         }
         validators = (
             QuestionSetUniqueURIValidator(),
             QuestionSetQuestionSetValidator(),
-            QuestionSetLockedValidator()
+            QuestionSetLockedValidator(),
         )
         warning_fields = (
             'title',
@@ -110,7 +110,7 @@ class QuestionSetNestedSerializer(
     ElementWarningSerializerMixin,
     ReadOnlyObjectPermissionSerializerMixin,
     MarkdownSerializerMixin,
-    serializers.ModelSerializer
+    serializers.ModelSerializer,
 ):
     markdown_fields = ('title',)
 
@@ -174,5 +174,5 @@ class QuestionSetIndexSerializer(ElementModelSerializerMixin, serializers.ModelS
         fields = (
             'id',
             'model',
-            'uri'
+            'uri',
         )

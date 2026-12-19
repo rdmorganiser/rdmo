@@ -70,7 +70,7 @@ class SetImport(Import):
 
     def render_success(self):
         return self.response.html('projects/project_plugin_success.html', {
-            'message': _('Your export was successful.')
+            'message': _('Your export was successful.'),
         })
 
 
@@ -105,9 +105,9 @@ class URLImport(Import):
                     Project(
                         title=self.mock_title,
                         description=self.mock_description.format(**form.cleaned_data),
-                        catalog=self.find_available_catalog(self.mock_catalog_uri)
+                        catalog=self.find_available_catalog(self.mock_catalog_uri),
                     ),
-                    owners=[self.request.user]
+                    owners=[self.request.user],
                 )
                 return self.response.redirect(reverse('project', args=[created_project.id]))
             return self.response.success()
@@ -146,7 +146,7 @@ class OAuthImport(Import):
             raise ValidationError({'external_service': [e]}) from e
         except ValueError as e:
             raise ValidationError({
-                'external_service': [_('The external service returned an invalid response.')]
+                'external_service': [_('The external service returned an invalid response.')],
             }) from e
 
         self.session.set('project', project)
@@ -173,9 +173,9 @@ class OAuthImport(Import):
                 Project(
                     title=project.get('title') or _('Imported project'),
                     description=project.get('description') or '',
-                    catalog=self.find_available_catalog(project.get('catalog'))
+                    catalog=self.find_available_catalog(project.get('catalog')),
                 ),
-                owners=[self.request.user]
+                owners=[self.request.user],
             )
             return self.response.redirect(reverse('project', args=[new_project.id]))
 

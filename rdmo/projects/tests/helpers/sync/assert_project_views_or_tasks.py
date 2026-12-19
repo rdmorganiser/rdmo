@@ -14,7 +14,7 @@ def assert_other_tasks_remain_synced(project, task_ids):
     """Check that other tasks remained unchanged (there were no unexpected effects by the sync) relative to filter."""
     actual = set(project.tasks.exclude(pk__in=task_ids).values_list('pk', flat=True))
     expected = set(
-        filter_tasks_or_views_for_project(Task, project).exclude(pk__in=task_ids).values_list('pk', flat=True)
+        filter_tasks_or_views_for_project(Task, project).exclude(pk__in=task_ids).values_list('pk', flat=True),
     )
     assert actual == expected, (
         f'Project {project.pk} other tasks: missing {sorted(expected - actual)}, unexpected {sorted(actual - expected)}'
@@ -25,7 +25,7 @@ def assert_other_views_remain_synced(project, view_ids):
     """Check that other views remained unchanged (there were no unexpected effects by the sync) relative to filter."""
     actual = set(project.views.exclude(pk__in=view_ids).values_list('pk', flat=True))
     expected = set(
-        filter_tasks_or_views_for_project(View, project).exclude(pk__in=view_ids).values_list('pk', flat=True)
+        filter_tasks_or_views_for_project(View, project).exclude(pk__in=view_ids).values_list('pk', flat=True),
     )
     assert actual == expected, (
         f'Project {project.pk} other views: missing {sorted(expected - actual)}, unexpected {sorted(actual - expected)}'
@@ -86,7 +86,7 @@ def assert_all_projects_are_synced_with_instance_m2m_field(instance: Task | View
                     instance,
                     instance_project_field,
                     project,
-                    m2m_field
+                    m2m_field,
                 )
             assert project_has_instance, (
                 f"{instance} missing in {project} with matching {instance_project_field}"
@@ -98,7 +98,7 @@ def assert_all_projects_are_synced_with_instance_m2m_field(instance: Task | View
                     instance,
                     instance_project_field,
                     project,
-                    m2m_field
+                    m2m_field,
                 )
             assert not project_has_instance, (
                 f"{instance} wrongly assigned to {project} with mismatched {instance_project_field} [{m2m_field}] "
