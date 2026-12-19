@@ -6,7 +6,7 @@ from ..serializers.v1 import ValueSerializer
 from ..validators import ValueQuotaValidator
 
 project_id = 1
-attribute_path = attribute__path='individual/single/text'
+attribute_path = attribute__path = 'individual/single/text'
 
 
 def test_serializer_create_file(db, settings):
@@ -23,9 +23,7 @@ def test_serializer_create_file(db, settings):
     serializer = ValueSerializer()
     serializer.context['view'] = MockedView()
 
-    validator({
-        'value_type': 'file',
-    }, serializer)
+    validator({'value_type': 'file'}, serializer)
 
 
 def test_serializer_create_file_error(db, settings):
@@ -43,9 +41,7 @@ def test_serializer_create_file_error(db, settings):
     serializer.context['view'] = MockedView()
 
     with pytest.raises(RestFrameworkValidationError):
-        validator({
-            'value_type': 'file',
-        }, serializer)
+        validator({'value_type': 'file'}, serializer)
 
 
 def test_serializer_create_text(db, settings):
@@ -62,9 +58,7 @@ def test_serializer_create_text(db, settings):
     serializer = ValueSerializer()
     serializer.context['view'] = MockedView()
 
-    validator({
-        'value_type': 'text',
-    }, serializer)
+    validator({'value_type': 'text'}, serializer)
 
 
 def test_serializer_update(db, settings):
@@ -81,6 +75,4 @@ def test_serializer_update(db, settings):
     serializer = ValueSerializer()
     serializer.context['view'] = MockedView()
 
-    validator({
-        'value_type': 'file',
-    }, serializer)
+    validator({'value_type': 'file'}, serializer)

@@ -15,7 +15,6 @@ from .questionset import QuestionNestedSerializer, QuestionSetNestedSerializer
 
 
 class PageQuestionSetSerializer(serializers.ModelSerializer):
-
     class Meta:
         model = PageQuestionSet
         fields = (
@@ -25,7 +24,6 @@ class PageQuestionSetSerializer(serializers.ModelSerializer):
 
 
 class PageQuestionSerializer(serializers.ModelSerializer):
-
     class Meta:
         model = PageQuestion
         fields = (
@@ -34,11 +32,15 @@ class PageQuestionSerializer(serializers.ModelSerializer):
         )
 
 
-class PageSerializer(ThroughModelSerializerMixin, TranslationSerializerMixin,
-                     ElementModelSerializerMixin, ElementWarningSerializerMixin,
-                     ReadOnlyObjectPermissionSerializerMixin, MarkdownSerializerMixin,
-                     serializers.ModelSerializer):
-
+class PageSerializer(
+    ThroughModelSerializerMixin,
+    TranslationSerializerMixin,
+    ElementModelSerializerMixin,
+    ElementWarningSerializerMixin,
+    ReadOnlyObjectPermissionSerializerMixin,
+    MarkdownSerializerMixin,
+    serializers.ModelSerializer,
+):
     markdown_fields = ('title', 'help')
 
     model = serializers.SerializerMethodField()
@@ -82,9 +84,7 @@ class PageSerializer(ThroughModelSerializerMixin, TranslationSerializerMixin,
             'help',
             'verbose_name',
         )
-        parent_fields = (
-            ('sections', 'section', 'page', 'section_pages'),
-        )
+        parent_fields = (('sections', 'section', 'page', 'section_pages'),)
         through_fields = (
             ('questionsets', 'page', 'questionset', 'page_questionsets'),
             ('questions', 'page', 'question', 'page_questions'),
@@ -96,9 +96,7 @@ class PageSerializer(ThroughModelSerializerMixin, TranslationSerializerMixin,
             PageUniqueURIValidator(),
             PageLockedValidator(),
         )
-        warning_fields = (
-            'title',
-        )
+        warning_fields = ('title',)
 
 
 class PageNestedSerializer(
@@ -139,9 +137,7 @@ class PageNestedSerializer(
             'condition_uris',
             'elements',
         )
-        warning_fields = (
-            'title',
-        )
+        warning_fields = ('title',)
 
     def get_elements(self, obj):
         for element in obj.elements:
@@ -152,7 +148,6 @@ class PageNestedSerializer(
 
 
 class PageIndexSerializer(ElementModelSerializerMixin, serializers.ModelSerializer):
-
     model = serializers.SerializerMethodField()
 
     class Meta:

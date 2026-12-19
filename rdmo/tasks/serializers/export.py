@@ -8,7 +8,6 @@ from ..models import Task
 
 
 class TaskExportSerializer(TranslationSerializerMixin, serializers.ModelSerializer):
-
     start_attribute = serializers.SerializerMethodField()
     end_attribute = serializers.SerializerMethodField()
     conditions = ConditionExportSerializer(many=True)

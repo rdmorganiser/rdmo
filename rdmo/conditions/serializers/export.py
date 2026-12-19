@@ -6,7 +6,6 @@ from ..models import Condition
 
 
 class ConditionExportSerializer(serializers.ModelSerializer):
-
     source = serializers.SerializerMethodField()
     target_option = serializers.SerializerMethodField()
 
@@ -31,4 +30,5 @@ class ConditionExportSerializer(serializers.ModelSerializer):
     def get_target_option(self, obj):
         if obj.target_option is not None:
             from rdmo.options.serializers.export import OptionExportSerializer
+
             return OptionExportSerializer(obj.target_option).data

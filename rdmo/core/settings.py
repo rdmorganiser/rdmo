@@ -73,7 +73,7 @@ TEMPLATES = [
     },
 ]
 
-MESSAGE_STORAGE = "django.contrib.messages.storage.session.SessionStorage"
+MESSAGE_STORAGE = 'django.contrib.messages.storage.session.SessionStorage'
 
 WSGI_APPLICATION = 'config.wsgi.application'
 
@@ -97,8 +97,8 @@ ACCOUNT_GROUPS = []
 
 ACCOUNT_TERMS_OF_USE = False
 ACCOUNT_TERMS_OF_USE_DATE = None  # None or a valid date string
-ACCOUNT_TERMS_OF_USE_EXCLUDE_URL_PREFIXES = ("/admin", "/i18n", "/static", "/account")
-ACCOUNT_TERMS_OF_USE_EXCLUDE_URLS = ("/",)  # is LOGOUT_URL needed here?
+ACCOUNT_TERMS_OF_USE_EXCLUDE_URL_PREFIXES = ('/admin', '/i18n', '/static', '/account')
+ACCOUNT_TERMS_OF_USE_EXCLUDE_URLS = ('/',)  # is LOGOUT_URL needed here?
 ACCOUNT_TERMS_OF_USE_EXCLUDE_URL_CONTAINS = []
 
 ACCOUNT_ADAPTER = 'rdmo.accounts.account.AccountAdapter'
@@ -127,7 +127,7 @@ SOCIALACCOUNT_ADAPTER = 'rdmo.accounts.socialaccount.SocialAccountAdapter'
 SOCIALACCOUNT_FORMS = {
     'signup': 'rdmo.accounts.socialaccount.SocialSignupForm',
 }
-SOCIALACCOUNT_OPENID_CONNECT_URL_PREFIX = ""  # required since 0.60.0 else default is "oidc"
+SOCIALACCOUNT_OPENID_CONNECT_URL_PREFIX = ''  # required since 0.60.0 else default is "oidc"
 
 SHIBBOLETH = False
 SHIBBOLETH_LOGIN_URL = '/Shibboleth.sso/Login'
@@ -160,11 +160,11 @@ STATICFILES_FINDERS = (
 )
 
 STORAGES = {
-    "default": {
-        "BACKEND": "django.core.files.storage.FileSystemStorage",
+    'default': {
+        'BACKEND': 'django.core.files.storage.FileSystemStorage',
     },
-    "staticfiles": {
-        "BACKEND": "rdmo.core.storage.VersionedStaticFilesStorage",
+    'staticfiles': {
+        'BACKEND': 'rdmo.core.storage.VersionedStaticFilesStorage',
     },
 }
 
@@ -188,22 +188,20 @@ REST_FRAMEWORK = {
         'rest_framework.authentication.TokenAuthentication',
         'rest_framework.authentication.SessionAuthentication',
     ),
-    'DEFAULT_RENDERER_CLASSES': (
-        'rest_framework.renderers.JSONRenderer',
-    ),
+    'DEFAULT_RENDERER_CLASSES': ('rest_framework.renderers.JSONRenderer',),
     'DEFAULT_VERSIONING_CLASS': 'rest_framework.versioning.URLPathVersioning',
     'DEFAULT_VERSION': 'v1',
-    'ALLOWED_VERSIONS': ('v1', ),
+    'ALLOWED_VERSIONS': ('v1',),
 }
 
 # Ref: https://drf-spectacular.readthedocs.io/en/latest/settings.html#settings
 SPECTACULAR_SETTINGS = {
     'TITLE': 'RDMO API',
-    'VERSION': None, # this renders version as v1 from the url path in swagger ui, otherwise it would be 0.0.0 (v1)
+    'VERSION': None,  # this renders version as v1 from the url path in swagger ui, otherwise it would be 0.0.0 (v1)
     'SERVE_INCLUDE_SCHEMA': False,
-    'SCHEMA_PATH_PREFIX': '/api/v[0-9]', # url path like '/api/v1/accounts' yields tag 'accounts'
+    'SCHEMA_PATH_PREFIX': '/api/v[0-9]',  # url path like '/api/v1/accounts' yields tag 'accounts'
     'SWAGGER_UI_SETTINGS': {
-        'docExpansion': 'none', # collapse all tags by default
+        'docExpansion': 'none',  # collapse all tags by default
     },
     'PREPROCESSING_HOOKS': [
         'rdmo.core.schema.filter_endpoints',
@@ -348,23 +346,28 @@ HOME_IMAGES = [
     {
         'src': 'core/img/header/library.jpg',
         'alt': 'Stockholm Public Library',
-        'attribution': '[Stockholm Public Library (Samantha Marx)](https://www.flickr.com/photos/spam/5086168739) / '
-                       '[CC BY 2.0](https://creativecommons.org/licenses/by/2.0/)',
-
+        'attribution': (
+            '[Stockholm Public Library (Samantha Marx)](https://www.flickr.com/photos/spam/5086168739) / '
+            '[CC BY 2.0](https://creativecommons.org/licenses/by/2.0/)'
+        ),
     },
     {
         'src': 'core/img/header/supercomputer.jpg',
         'alt': 'Discover Supercomputer 3',
-        'attribution': '[Discover Supercomputer 3 (NASA Goddard Space Flight Center)]'
-                       '(https://www.flickr.com/photos/nasa_goddard/6559334541) / '
-                       '[CC BY 2.0](https://creativecommons.org/licenses/by/2.0/)',
+        'attribution': (
+            '[Discover Supercomputer 3 (NASA Goddard Space Flight Center)]'
+            '(https://www.flickr.com/photos/nasa_goddard/6559334541) / '
+            '[CC BY 2.0](https://creativecommons.org/licenses/by/2.0/)'
+        ),
     },
     {
         'src': 'core/img/header/collection.jpg',
         'alt': 'Nasssammlung',
-        'attribution': '[Nasssammlung (Christopher Bulle)]' # spellchecker:disable-line
-                       '(https://www.flickr.com/photos/bulle_de/9221247815) / '
-                       '[CC BY 2.0](https://creativecommons.org/licenses/by/2.0/)',
+        'attribution': (
+            '[Nasssammlung (Christopher Bulle)]'  # spellchecker:disable-line
+            '(https://www.flickr.com/photos/bulle_de/9221247815) / '
+            '[CC BY 2.0](https://creativecommons.org/licenses/by/2.0/)'
+        ),
     },
 ]
 
@@ -431,7 +434,8 @@ PROJECT_VALUES_VALIDATION_INTEGER_REGEX = re.compile(r'^[+-]?\d+$')
 
 PROJECT_VALUES_VALIDATION_FLOAT = True
 PROJECT_VALUES_VALIDATION_FLOAT_MESSAGE = _('Enter a valid float.')
-PROJECT_VALUES_VALIDATION_FLOAT_REGEX = re.compile(r'''
+PROJECT_VALUES_VALIDATION_FLOAT_REGEX = re.compile(
+    r"""
     ^[+-]?            # Optional sign
     (
         \d+           # Digits before the decimal or thousands separator
@@ -443,7 +447,9 @@ PROJECT_VALUES_VALIDATION_FLOAT_REGEX = re.compile(r'''
         (,\d+)?       # Optional decimal part, a comma followed by one or more digits
     )
     ([eE][+-]?\d+)?$  # Optional exponent part
-''', re.VERBOSE)
+""",
+    re.VERBOSE,
+)
 
 PROJECT_VALUES_VALIDATION_BOOLEAN = True
 PROJECT_VALUES_VALIDATION_BOOLEAN_MESSAGE = _('Enter a valid boolean (e.g. 0, 1).')
@@ -451,13 +457,16 @@ PROJECT_VALUES_VALIDATION_BOOLEAN_REGEX = r'(?i)^(0|1|f|t|false|true)$'
 
 PROJECT_VALUES_VALIDATION_DATE = True
 PROJECT_VALUES_VALIDATION_DATE_MESSAGE = _('Enter a valid date (e.g. "02.03.2024", "03/02/2024", "2024-02-03").')
-PROJECT_VALUES_VALIDATION_DATE_REGEX = re.compile(r'''
+PROJECT_VALUES_VALIDATION_DATE_REGEX = re.compile(
+    r"""
     ^(
         \d{1,2}\.\s*\d{1,2}\.\s*\d{2,4}  # Format dd.mm.yyyy
         | \d{1,2}/\d{1,2}/\d{4}          # Format mm/dd/yyyy
         | \d{4}-\d{2}-\d{2}              # Format yyyy-mm-dd
     )$
-''', re.VERBOSE)
+""",
+    re.VERBOSE,
+)
 
 PROJECT_VALUES_VALIDATION_DATETIME = True
 
@@ -465,11 +474,14 @@ PROJECT_VALUES_VALIDATION_EMAIL = True
 
 PROJECT_VALUES_VALIDATION_PHONE = True
 PROJECT_VALUES_VALIDATION_PHONE_MESSAGE = _('Enter a valid phone number (e.g. "123456" or "+49 (0) 30 123456").')
-PROJECT_VALUES_VALIDATION_PHONE_REGEX = re.compile(r'''
+PROJECT_VALUES_VALIDATION_PHONE_REGEX = re.compile(
+    r"""
     ^([+]\d{2,3}\s)?  # Optional country code
     (\(\d+\)\s)?      # Optional area code in parentheses
     [\d\s]*$          # Main number with spaces
-''', re.VERBOSE)
+""",
+    re.VERBOSE,
+)
 
 PROJECT_FIELDS = {}
 

@@ -1,4 +1,3 @@
-
 from rdmo.conditions.models import Condition
 from rdmo.domain.models import Attribute
 from rdmo.options.models import Option, OptionSet
@@ -18,4 +17,4 @@ RDMO_MODEL_PATH_MAPPER = {
     'questions.question': Question,
     'tasks.task': Task,
     'views.view': View,
-    }
+}

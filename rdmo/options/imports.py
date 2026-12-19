@@ -15,7 +15,7 @@ import_helper_optionset = ElementImportHelper(
         ExtraFieldHelper(field_name='order'),
         ExtraFieldHelper(field_name='provider_key', value=''),
     ),
-    m2m_instance_fields=('conditions', ),
+    m2m_instance_fields=('conditions',),
     m2m_through_instance_fields=[
         ThroughInstanceMapper(
             field_name='options',
@@ -30,9 +30,7 @@ import_helper_option = ElementImportHelper(
     model=Option,
     validators=(OptionLockedValidator, OptionUniqueURIValidator),
     lang_fields=('text', 'help', 'view_text', 'default_text'),
-    extra_fields=(
-        ExtraFieldHelper(field_name='additional_input', value=Option.ADDITIONAL_INPUT_NONE),
-        ),
+    extra_fields=(ExtraFieldHelper(field_name='additional_input', value=Option.ADDITIONAL_INPUT_NONE),),
     reverse_m2m_through_instance_fields=[
         ThroughInstanceMapper(
             field_name='optionset',

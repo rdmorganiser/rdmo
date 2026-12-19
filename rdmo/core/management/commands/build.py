@@ -9,7 +9,6 @@ from packaging.version import parse
 
 
 class Command(BaseCommand):
-
     def add_arguments(self, parser):
         parser.add_argument('version', nargs='?', type=parse)
 

@@ -2,12 +2,15 @@ from django.db import models
 
 
 class PageQuestionSet(models.Model):
-
     page = models.ForeignKey(
-        'Page', on_delete=models.CASCADE, related_name='page_questionsets',
+        'Page',
+        on_delete=models.CASCADE,
+        related_name='page_questionsets',
     )
     questionset = models.ForeignKey(
-        'QuestionSet', on_delete=models.CASCADE, related_name='questionset_pages',
+        'QuestionSet',
+        on_delete=models.CASCADE,
+        related_name='questionset_pages',
     )
     order = models.IntegerField(
         default=0,

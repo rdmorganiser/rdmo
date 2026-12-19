@@ -12,9 +12,7 @@ users = (
 )
 
 status_map = {
-    'list': {
-        'editor': 200, 'reviewer': 200, 'user': 403, 'site': 403, 'api': 200, 'anonymous': 401,
-    },
+    'list': {'editor': 200, 'reviewer': 200, 'user': 403, 'site': 403, 'api': 200, 'anonymous': 401},
 }
 
 urlnames = {

@@ -10,14 +10,14 @@ from rdmo.views.models import View
 
 # the element type can be Section, Page, QuestionSet, Question, Option, Condition
 
-ATTRIBUTE_RELATED_MODELS_FIELDS = [i for i in Attribute._meta.get_fields()
-                                   if i.is_relation and not i.many_to_many
-                                   and i.related_model is not Attribute]
+ATTRIBUTE_RELATED_MODELS_FIELDS = [
+    i for i in Attribute._meta.get_fields() if i.is_relation and not i.many_to_many and i.related_model is not Attribute
+]
 
 EXAMPLE_URI_PREFIX = 'http://example.com/terms'
 FOO_MERGE_URI_PREFIX = 'http://foo-merge.com/terms'
 BAR_MERGE_URI_PREFIX = 'http://bar-merge.com/terms'
-EXAMPLE_VIEW_URI_PATH = "views/view_a"
+EXAMPLE_VIEW_URI_PATH = 'views/view_a'
 VIEW_TEMPLATE_URI_PATH = 'individual/single/textarea'
 VIEW_TEMPLATE_URI_PATH_ADDITIONS = ['', '/test1', '/test2', '/testfoo']
 VIEW_TEMPLATE_RENDER_VALUE = Template("{% render_value '$new_uri' %}")
@@ -39,7 +39,7 @@ def _prepare_instance_for_copy(instance, uri_prefix=None, uri_path=None):
 def _get_queryset(related_field, attribute=None):
     model = related_field.related_model
     if model is View:
-        return model.objects.filter(**{"template__contains": attribute.path})
+        return model.objects.filter(**{'template__contains': attribute.path})
     lookup_field = related_field.remote_field.name
     return model.objects.filter(**{lookup_field: attribute})
 
@@ -54,9 +54,9 @@ def create_new_uris_with_uri_prefix_for_template(new_uri_prefix: str) -> list[st
 
 
 def create_copy_of_view_that_uses_new_attribute(db, new_prefixes: list[str]):
-    qs = View.objects.filter(**{"uri__contains": EXAMPLE_VIEW_URI_PATH}).all()
+    qs = View.objects.filter(**{'uri__contains': EXAMPLE_VIEW_URI_PATH}).all()
     if not qs.exists():
-        raise ValueError("Views for tests should exist here.")
+        raise ValueError('Views for tests should exist here.')
     for instance in qs:
         original_template = instance.template
         for new_prefix in new_prefixes:
@@ -76,11 +76,10 @@ def create_copies_of_related_models_with_new_uri_prefix(new_prefixes):
         model = related_model_field.related_model
         lookup_field = related_model_field.remote_field.name
         # create new model instances from example.com objects with the new uri_prefix
-        filter_kwargs = {f"{lookup_field}__uri_prefix": EXAMPLE_URI_PREFIX}
+        filter_kwargs = {f'{lookup_field}__uri_prefix': EXAMPLE_URI_PREFIX}
         example_objects = model.objects.filter(**filter_kwargs)
 
         for new_prefix in new_prefixes:
-
             if not example_objects:
                 continue
             for instance in example_objects:
@@ -113,14 +112,14 @@ def get_related_affected_instances(attribute) -> list:
 
 @pytest.fixture
 def _create_new_merge_attributes_and_views(db, settings):
-    """ Creates model instances for merge attributes tests """
+    """Creates model instances for merge attributes tests"""
     example_attributes = Attribute.objects.filter(uri_prefix=EXAMPLE_URI_PREFIX).all()
     create_copies_of_attributes_with_new_uri_prefix(example_attributes, NEW_MERGE_URI_PREFIXES)
     create_copies_of_related_models_with_new_uri_prefix(NEW_MERGE_URI_PREFIXES)
     create_copy_of_view_that_uses_new_attribute(db, NEW_MERGE_URI_PREFIXES)
 
 
-@pytest.mark.usefixtures("_create_new_merge_attributes_and_views")
+@pytest.mark.usefixtures('_create_new_merge_attributes_and_views')
 def test_command_merge_attributes_fails_correctly(db, settings):
     first_parent_attribute = Attribute.objects.exclude(parent=None).first().parent
     first_leaf_attribute = None
@@ -135,8 +134,7 @@ def test_command_merge_attributes_fails_correctly(db, settings):
     }
     stdout, stderr = io.StringIO(), io.StringIO()
     with pytest.raises(CommandError):
-        call_command('merge_attributes',
-                     stdout=stdout, stderr=stderr, **source_and_target_are_the_same)
+        call_command('merge_attributes', stdout=stdout, stderr=stderr, **source_and_target_are_the_same)
 
     source_has_descendants = {
         'source': first_parent_attribute,
@@ -144,8 +142,7 @@ def test_command_merge_attributes_fails_correctly(db, settings):
     }
     stdout, stderr = io.StringIO(), io.StringIO()
     with pytest.raises(CommandError):
-        call_command('merge_attributes',
-                     stdout=stdout, stderr=stderr, **source_has_descendants)
+        call_command('merge_attributes', stdout=stdout, stderr=stderr, **source_has_descendants)
 
     source_does_not_exist = {
         'source': 'http://uri-does-not-exist-1.com',
@@ -153,8 +150,7 @@ def test_command_merge_attributes_fails_correctly(db, settings):
     }
     stdout, stderr = io.StringIO(), io.StringIO()
     with pytest.raises(CommandError):
-        call_command('merge_attributes',
-                     stdout=stdout, stderr=stderr, **source_does_not_exist)
+        call_command('merge_attributes', stdout=stdout, stderr=stderr, **source_does_not_exist)
 
     target_does_not_exist = {
         'source': first_leaf_attribute,
@@ -162,18 +158,17 @@ def test_command_merge_attributes_fails_correctly(db, settings):
     }
     stdout, stderr = io.StringIO(), io.StringIO()
     with pytest.raises(CommandError):
-        call_command('merge_attributes',
-                     stdout=stdout, stderr=stderr, **target_does_not_exist)
+        call_command('merge_attributes', stdout=stdout, stderr=stderr, **target_does_not_exist)
 
 
 @pytest.mark.parametrize('uri_prefix', NEW_MERGE_URI_PREFIXES)
-@pytest.mark.usefixtures("_create_new_merge_attributes_and_views")
+@pytest.mark.usefixtures('_create_new_merge_attributes_and_views')
 def test_that_the_freshly_created_merge_attributes_are_present(db, uri_prefix):
-    merge_attributes_uris = Attribute.objects.filter(
-        uri_prefix=uri_prefix).all().values_list(
-        'uri', flat=True).distinct()
+    merge_attributes_uris = (
+        Attribute.objects.filter(uri_prefix=uri_prefix).all().values_list('uri', flat=True).distinct()
+    )
     assert len(merge_attributes_uris) > 2
-    unique_uri_prefixes = set(Attribute.objects.values_list("uri_prefix", flat=True))
+    unique_uri_prefixes = set(Attribute.objects.values_list('uri_prefix', flat=True))
     # test that the currently selected uri_prefix is in db
     assert uri_prefix in unique_uri_prefixes
 
@@ -189,12 +184,14 @@ def test_that_the_freshly_created_merge_attributes_are_present(db, uri_prefix):
     # assert new views created by create_copy_of_view_that_uses_new_attribute
     # foo-merge
     foo_merge_view_qs = View.objects.filter(template__contains=FOO_MERGE_URI_PREFIX).exclude(
-        template__contains=BAR_MERGE_URI_PREFIX)
+        template__contains=BAR_MERGE_URI_PREFIX
+    )
     assert foo_merge_view_qs.count() == 1
     assert foo_merge_view_qs.first().uri_prefix == FOO_MERGE_URI_PREFIX
     # bar-merge
     bar_merge_view_qs = View.objects.filter(template__contains=BAR_MERGE_URI_PREFIX).exclude(
-        template__contains=FOO_MERGE_URI_PREFIX)
+        template__contains=FOO_MERGE_URI_PREFIX
+    )
     assert bar_merge_view_qs.count() == 1
     assert bar_merge_view_qs.first().uri_prefix == BAR_MERGE_URI_PREFIX
 
@@ -203,13 +200,13 @@ def test_that_the_freshly_created_merge_attributes_are_present(db, uri_prefix):
 @pytest.mark.parametrize('save', [False, True])
 @pytest.mark.parametrize('delete', [False, True])
 @pytest.mark.parametrize('view', [False, True])
-@pytest.mark.usefixtures("_create_new_merge_attributes_and_views")
+@pytest.mark.usefixtures('_create_new_merge_attributes_and_views')
 def test_command_merge_attributes(db, settings, source_uri_prefix, save, delete, view):
-    source_attribute_uris = Attribute.objects.filter(
-        uri_prefix=source_uri_prefix).all().values_list(
-        'uri', flat=True).distinct()
+    source_attribute_uris = (
+        Attribute.objects.filter(uri_prefix=source_uri_prefix).all().values_list('uri', flat=True).distinct()
+    )
     assert len(source_attribute_uris) > 2
-    unique_uri_prefixes = set(Attribute.objects.values_list("uri_prefix", flat=True))
+    unique_uri_prefixes = set(Attribute.objects.values_list('uri_prefix', flat=True))
     # test that the currently selected uri_prefix is in db
     assert source_uri_prefix in unique_uri_prefixes
 
@@ -219,21 +216,23 @@ def test_command_merge_attributes(db, settings, source_uri_prefix, save, delete,
         before_source_related_qs = get_related_affected_instances(source_attribute)
         # before_target_related_qs = get_related_affected_instances(target_attribute)
 
-        command_kwargs = {'source': source_attribute.uri,
-                          'target': target_attribute.uri,
-                          'save': save, 'delete': delete, 'view': view}
+        command_kwargs = {
+            'source': source_attribute.uri,
+            'target': target_attribute.uri,
+            'save': save,
+            'delete': delete,
+            'view': view,
+        }
         failed = False
 
         if source_attribute.get_descendants():
             stdout, stderr = io.StringIO(), io.StringIO()
             with pytest.raises(CommandError):
-                call_command('merge_attributes',
-                             stdout=stdout, stderr=stderr, **command_kwargs)
+                call_command('merge_attributes', stdout=stdout, stderr=stderr, **command_kwargs)
             failed = True
         else:
             stdout, stderr = io.StringIO(), io.StringIO()
-            call_command('merge_attributes',
-                         stdout=stdout, stderr=stderr, **command_kwargs)
+            call_command('merge_attributes', stdout=stdout, stderr=stderr, **command_kwargs)
 
         if delete and not failed:
             # assert that the source attribute was deleted
@@ -246,7 +245,6 @@ def test_command_merge_attributes(db, settings, source_uri_prefix, save, delete,
         after_target_related_qs = get_related_affected_instances(target_attribute)
 
         if save and not failed:
-
             if any(i.exists() for i in before_source_related_qs):
                 assert not any(i.exists() for i in after_source_related_qs)
                 assert any(i.exists() for i in after_target_related_qs)
@@ -259,27 +257,30 @@ def test_command_merge_attributes(db, settings, source_uri_prefix, save, delete,
 @pytest.mark.parametrize('save', [False, True])
 @pytest.mark.parametrize('delete', [False, True])
 @pytest.mark.parametrize('view', [False, True])
-@pytest.mark.usefixtures("_create_new_merge_attributes_and_views")
+@pytest.mark.usefixtures('_create_new_merge_attributes_and_views')
 def test_command_merge_attributes_for_views(db, settings, source_uri_prefix, save, delete, view):
     source_attributes = Attribute.objects.filter(uri_prefix=source_uri_prefix).all()
     assert len(source_attributes) > 2
-    unique_uri_prefixes = set(Attribute.objects.values_list("uri_prefix", flat=True))
+    unique_uri_prefixes = set(Attribute.objects.values_list('uri_prefix', flat=True))
     # test that the currently selected uri_prefix is in db
     assert source_uri_prefix in unique_uri_prefixes
     source_attribute_uri = Attribute.build_uri(uri_prefix=source_uri_prefix, path=VIEW_TEMPLATE_URI_PATH)
     target_attribute_uri = Attribute.build_uri(uri_prefix=EXAMPLE_URI_PREFIX, path=VIEW_TEMPLATE_URI_PATH)
 
     stdout, stderr = io.StringIO(), io.StringIO()
-    before_source_related_view_uri_qs = View.objects.filter(**{"template__contains": f"'{source_attribute_uri}'"}).all()
+    before_source_related_view_uri_qs = View.objects.filter(**{'template__contains': f"'{source_attribute_uri}'"}).all()
 
     before_source_related_view_uri_templates = {i.uri: i.template for i in before_source_related_view_uri_qs}
 
-    command_kwargs = {'source': source_attribute_uri,
-                      'target': target_attribute_uri,
-                      'save': save, 'delete': delete, 'view': view}
+    command_kwargs = {
+        'source': source_attribute_uri,
+        'target': target_attribute_uri,
+        'save': save,
+        'delete': delete,
+        'view': view,
+    }
     failed = False
-    call_command('merge_attributes',
-                 stdout=stdout, stderr=stderr, **command_kwargs)
+    call_command('merge_attributes', stdout=stdout, stderr=stderr, **command_kwargs)
 
     if delete and not failed:
         # assert that the source attribute was deleted
@@ -288,8 +289,8 @@ def test_command_merge_attributes_for_views(db, settings, source_uri_prefix, sav
     else:
         assert Attribute.objects.get(uri=source_attribute_uri)
 
-    after_source_related_view_uri_qs = View.objects.filter(**{"template__contains": f"'{source_attribute_uri}'"})
-    after_target_related_view_uri_qs = View.objects.filter(**{"template__contains": f"'{target_attribute_uri}'"})
+    after_source_related_view_uri_qs = View.objects.filter(**{'template__contains': f"'{source_attribute_uri}'"})
+    after_target_related_view_uri_qs = View.objects.filter(**{'template__contains': f"'{target_attribute_uri}'"})
 
     if not save or not view:
         assert not after_target_related_view_uri_qs.exists()
@@ -298,19 +299,23 @@ def test_command_merge_attributes_for_views(db, settings, source_uri_prefix, sav
     if save and not failed:
         pass
 
-    if (save and not failed and view
-            and VIEW_TEMPLATE_URI_PATH in source_attribute_uri):
+    if save and not failed and view and VIEW_TEMPLATE_URI_PATH in source_attribute_uri:
         # assert that the attribute in the view template was replaced as well
         # the EXAMPLE_VIEW_URI is from the target attribute
         # uri_prefix = source_uri_prefix, uri_path = EXAMPLE_VIEW_URI_PATH
         assert not after_source_related_view_uri_qs.exists()
         assert after_target_related_view_uri_qs.exists()
 
-        if (before_source_related_view_uri_templates and
-                source_attribute_uri != target_attribute_uri):
-            after_occurrences = list(filter(lambda x: target_attribute_uri in x,
-                                            after_target_related_view_uri_qs.first().template.splitlines()))
+        if before_source_related_view_uri_templates and source_attribute_uri != target_attribute_uri:
+            after_occurrences = list(
+                filter(
+                    lambda x: target_attribute_uri in x, after_target_related_view_uri_qs.first().template.splitlines()
+                )
+            )
             assert len(after_occurrences) == 1
-            before_occurrences = list(filter(lambda x: target_attribute_uri in x,
-                                             before_source_related_view_uri_qs.first().template.splitlines()))
+            before_occurrences = list(
+                filter(
+                    lambda x: target_attribute_uri in x, before_source_related_view_uri_qs.first().template.splitlines()
+                )
+            )
             assert len(before_occurrences) == 0

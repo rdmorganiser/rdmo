@@ -88,9 +88,7 @@ def assert_all_projects_are_synced_with_instance_m2m_field(instance: Task | View
                     project,
                     m2m_field,
                 )
-            assert project_has_instance, (
-                f"{instance} missing in {project} with matching {instance_project_field}"
-            )
+            assert project_has_instance, f'{instance} missing in {project} with matching {instance_project_field}'
         else:
             if project_has_instance:
                 logger.debug(
@@ -101,5 +99,5 @@ def assert_all_projects_are_synced_with_instance_m2m_field(instance: Task | View
                     m2m_field,
                 )
             assert not project_has_instance, (
-                f"{instance} wrongly assigned to {project} with mismatched {instance_project_field} [{m2m_field}] "
+                f'{instance} wrongly assigned to {project} with mismatched {instance_project_field} [{m2m_field}] '
             )

@@ -13,7 +13,6 @@ from . import Export
 
 
 class AnswersExportMixin:
-
     def get_data(self):
         # prefetch most elements of the catalog
         self.project.prefetch_catalog()
@@ -27,24 +26,39 @@ class AnswersExportMixin:
             # get labels and to correctly attribute for conditions
             set_prefixes = view_tags.get_set_prefixes({}, question['attribute'], project=project_wrapper)
             for set_prefix in set_prefixes:
-                set_indexes = view_tags.get_set_indexes({}, question['attribute'], set_prefix=set_prefix,
-                                                        project=project_wrapper)
+                set_indexes = view_tags.get_set_indexes(
+                    {}, question['attribute'], set_prefix=set_prefix, project=project_wrapper
+                )
                 for set_index in set_indexes:
                     values = view_tags.get_values(
-                        {}, question['attribute'], set_prefix=set_prefix, set_index=set_index, project=project_wrapper,
+                        {},
+                        question['attribute'],
+                        set_prefix=set_prefix,
+                        set_index=set_index,
+                        project=project_wrapper,
                     )
                     labels = view_tags.get_labels(
-                        {}, question, set_prefix=set_prefix, set_index=set_index, project=project_wrapper,
+                        {},
+                        question,
+                        set_prefix=set_prefix,
+                        set_index=set_index,
+                        project=project_wrapper,
                     )
                     result = view_tags.check_element(
-                        {}, question, set_prefix=set_prefix, set_index=set_index, project=project_wrapper,
+                        {},
+                        question,
+                        set_prefix=set_prefix,
+                        set_index=set_index,
+                        project=project_wrapper,
                     )
                     if result:
-                        data.append({
-                            'question': self.stringify(question['text']),
-                            'set': ' '.join(labels),
-                            'values': self.stringify_values(values),
-                        })
+                        data.append(
+                            {
+                                'question': self.stringify(question['text']),
+                                'set': ' '.join(labels),
+                                'values': self.stringify_values(values),
+                            }
+                        )
 
         return data
 

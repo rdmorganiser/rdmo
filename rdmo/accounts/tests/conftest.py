@@ -21,7 +21,7 @@ def enable_socialaccount(settings):
     settings.SOCIALACCOUNT = True
     settings.SOCIALACCOUNT_SIGNUP = True
 
-    assert reverse("dummy_login")  # Ensure the route exists
+    assert reverse('dummy_login')  # Ensure the route exists
 
     yield  # Run test
 

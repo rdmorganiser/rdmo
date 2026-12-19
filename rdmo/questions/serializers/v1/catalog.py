@@ -15,7 +15,6 @@ from .section import SectionNestedSerializer
 
 
 class CatalogSectionSerializer(serializers.ModelSerializer):
-
     class Meta:
         model = CatalogSection
         fields = (
@@ -24,11 +23,15 @@ class CatalogSectionSerializer(serializers.ModelSerializer):
         )
 
 
-class CatalogSerializer(ThroughModelSerializerMixin, TranslationSerializerMixin,
-                        ElementModelSerializerMixin, ElementWarningSerializerMixin,
-                        ReadOnlyObjectPermissionSerializerMixin, MarkdownSerializerMixin,
-                        serializers.ModelSerializer):
-
+class CatalogSerializer(
+    ThroughModelSerializerMixin,
+    TranslationSerializerMixin,
+    ElementModelSerializerMixin,
+    ElementWarningSerializerMixin,
+    ReadOnlyObjectPermissionSerializerMixin,
+    MarkdownSerializerMixin,
+    serializers.ModelSerializer,
+):
     markdown_fields = ('title', 'help')
 
     model = serializers.SerializerMethodField()
@@ -66,9 +69,7 @@ class CatalogSerializer(ThroughModelSerializerMixin, TranslationSerializerMixin,
             'title',
             'help',
         )
-        through_fields = (
-            ('sections', 'catalog', 'section', 'catalog_sections'),
-        )
+        through_fields = (('sections', 'catalog', 'section', 'catalog_sections'),)
         extra_kwargs = {
             'uri_path': {'required': True},
         }
@@ -76,9 +77,7 @@ class CatalogSerializer(ThroughModelSerializerMixin, TranslationSerializerMixin,
             CatalogUniqueURIValidator(),
             CatalogLockedValidator(),
         )
-        warning_fields = (
-            'title',
-        )
+        warning_fields = ('title',)
 
 
 class CatalogNestedSerializer(
@@ -114,9 +113,7 @@ class CatalogNestedSerializer(
             'read_only',
             'elements',
         )
-        warning_fields = (
-            'title',
-        )
+        warning_fields = ('title',)
 
     def get_elements(self, obj):
         for element in obj.elements:
@@ -124,7 +121,6 @@ class CatalogNestedSerializer(
 
 
 class CatalogIndexSerializer(ElementModelSerializerMixin, serializers.ModelSerializer):
-
     model = serializers.SerializerMethodField()
 
     class Meta:

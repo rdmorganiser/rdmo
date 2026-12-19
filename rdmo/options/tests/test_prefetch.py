@@ -18,10 +18,7 @@ def test_list_many_options(db, admin_client):
     assert response.status_code == 200
     data = response.json()
     assert len(data) == 1
-    assert data[0]['options'] == [
-        {'option': option.pk, 'order': order}
-        for order, option in enumerate(options)
-    ]
+    assert data[0]['options'] == [{'option': option.pk, 'order': order} for order, option in enumerate(options)]
 
 
 def test_nested_many_options(db, admin_client):
@@ -42,19 +39,23 @@ def test_prefetch_distributed_options(db, django_assert_max_num_queries, django_
     options = create_options(1100, 'query-safety-distributed-option')
     expected_options = {}
     for index in range(4):
-        selected_options = list(reversed(options[index * 275:(index + 1) * 275]))
+        selected_options = list(reversed(options[index * 275 : (index + 1) * 275]))
         optionset = create_optionset(f'query-safety-distributed-{index}', selected_options)
         expected_options[optionset.pk] = [(option.pk, order) for order, option in enumerate(selected_options)]
 
     with django_assert_max_num_queries(2):
-        optionsets = list(OptionSet.objects.filter(pk__in=expected_options).prefetch_related(
-            optionset_options_prefetch('optionset_options'),
-        ))
+        optionsets = list(
+            OptionSet.objects.filter(pk__in=expected_options).prefetch_related(
+                optionset_options_prefetch('optionset_options'),
+            )
+        )
 
     with django_assert_num_queries(0):
         actual_options = {
-            optionset.pk: [(optionset_option.option.pk, optionset_option.order)
-                           for optionset_option in optionset.optionset_options.all()]
+            optionset.pk: [
+                (optionset_option.option.pk, optionset_option.order)
+                for optionset_option in optionset.optionset_options.all()
+            ]
             for optionset in optionsets
         }
 
@@ -66,19 +67,22 @@ def test_prefetch_shared_options(db, django_assert_max_num_queries, django_asser
     options = list(reversed(create_options(6, 'query-safety-shared-option')))
     optionsets = [create_optionset(f'query-safety-shared-{index}', options) for index in range(4)]
     expected_options = {
-        optionset.pk: [(option.pk, order) for order, option in enumerate(options)]
-        for optionset in optionsets
+        optionset.pk: [(option.pk, order) for order, option in enumerate(options)] for optionset in optionsets
     }
 
     with django_assert_max_num_queries(2):
-        optionsets = list(OptionSet.objects.filter(pk__in=expected_options).prefetch_related(
-            optionset_options_prefetch('optionset_options'),
-        ))
+        optionsets = list(
+            OptionSet.objects.filter(pk__in=expected_options).prefetch_related(
+                optionset_options_prefetch('optionset_options'),
+            )
+        )
 
     with django_assert_num_queries(0):
         actual_options = {
-            optionset.pk: [(optionset_option.option.pk, optionset_option.order)
-                           for optionset_option in optionset.optionset_options.all()]
+            optionset.pk: [
+                (optionset_option.option.pk, optionset_option.order)
+                for optionset_option in optionset.optionset_options.all()
+            ]
             for optionset in optionsets
         }
 
@@ -94,14 +98,18 @@ def test_prefetch_many_optionsets(db, django_assert_max_num_queries, django_asse
         expected_options[optionset.pk] = [(option.pk, 0)]
 
     with django_assert_max_num_queries(2):
-        optionsets = list(OptionSet.objects.filter(pk__in=expected_options).prefetch_related(
-            optionset_options_prefetch('optionset_options'),
-        ))
+        optionsets = list(
+            OptionSet.objects.filter(pk__in=expected_options).prefetch_related(
+                optionset_options_prefetch('optionset_options'),
+            )
+        )
 
     with django_assert_num_queries(0):
         actual_options = {
-            optionset.pk: [(optionset_option.option.pk, optionset_option.order)
-                           for optionset_option in optionset.optionset_options.all()]
+            optionset.pk: [
+                (optionset_option.option.pk, optionset_option.order)
+                for optionset_option in optionset.optionset_options.all()
+            ]
             for optionset in optionsets
         }
 
@@ -121,8 +129,10 @@ def test_prefetch_query_count(db, django_assert_num_queries, option_count):
         ).get(pk=optionset.pk)
 
     with django_assert_num_queries(0):
-        actual_options = [(optionset_option.option.pk, optionset_option.order)
-                          for optionset_option in optionset.optionset_options.all()]
+        actual_options = [
+            (optionset_option.option.pk, optionset_option.order)
+            for optionset_option in optionset.optionset_options.all()
+        ]
 
     assert actual_options == expected_options
 

@@ -15,9 +15,9 @@ from .managers import TaskManager
 
 
 class Task(TranslationMixin, models.Model):
-
     uri = models.URLField(
-        max_length=800, blank=True,
+        max_length=800,
+        blank=True,
         verbose_name=_('URI'),
         help_text=_('The Uniform Resource Identifier of this task (auto-generated).'),
     )
@@ -27,7 +27,9 @@ class Task(TranslationMixin, models.Model):
         help_text=_('The prefix for the URI of this task.'),
     )
     uri_path = models.CharField(
-        max_length=512, blank=True, default="",
+        max_length=512,
+        blank=True,
+        default='',
         verbose_name=_('URI Path'),
         help_text=_('The path for the URI of this task.'),
     )
@@ -47,23 +49,30 @@ class Task(TranslationMixin, models.Model):
         help_text=_('The position of this task in lists.'),
     )
     catalogs = models.ManyToManyField(
-        Catalog, blank=True,
+        Catalog,
+        blank=True,
         verbose_name=_('Catalogs'),
-        help_text=_('The catalogs this task can be used with. '
-                    'An empty list implies that this task can be used with every catalog.'),
+        help_text=_(
+            'The catalogs this task can be used with. '
+            'An empty list implies that this task can be used with every catalog.'
+        ),
     )
     sites = models.ManyToManyField(
-        Site, blank=True,
+        Site,
+        blank=True,
         verbose_name=_('Sites'),
         help_text=_('The sites this task belongs to (in a multi site setup).'),
     )
     editors = models.ManyToManyField(
-        Site, related_name='tasks_as_editor', blank=True,
+        Site,
+        related_name='tasks_as_editor',
+        blank=True,
         verbose_name=_('Editors'),
         help_text=_('The sites that can edit this task (in a multi site setup).'),
     )
     groups = models.ManyToManyField(
-        Group, blank=True,
+        Group,
+        blank=True,
         verbose_name=_('Group'),
         help_text=_('The groups for which this task is active.'),
     )
@@ -83,27 +92,32 @@ class Task(TranslationMixin, models.Model):
         help_text=_('Area in the dashboard this task belongs to (determines which button is shown).'),
     )
     title_lang1 = models.CharField(
-        max_length=256, blank=True,
+        max_length=256,
+        blank=True,
         verbose_name=_('Title (primary)'),
         help_text=_('The title for this task (in the primary language).'),
     )
     title_lang2 = models.CharField(
-        max_length=256, blank=True,
+        max_length=256,
+        blank=True,
         verbose_name=_('Title (secondary)'),
         help_text=_('The title for this task (in the secondary language).'),
     )
     title_lang3 = models.CharField(
-        max_length=256, blank=True,
+        max_length=256,
+        blank=True,
         verbose_name=_('Title (tertiary)'),
         help_text=_('The title for this task (in the tertiary language).'),
     )
     title_lang4 = models.CharField(
-        max_length=256, blank=True,
+        max_length=256,
+        blank=True,
         verbose_name=_('Title (quaternary)'),
         help_text=_('The title for this task (in the quaternary language).'),
     )
     title_lang5 = models.CharField(
-        max_length=256, blank=True,
+        max_length=256,
+        blank=True,
         verbose_name=_('Title (quinary)'),
         help_text=_('The title for this task (in the quinary language).'),
     )
@@ -133,28 +147,42 @@ class Task(TranslationMixin, models.Model):
         help_text=_('The text for this task (in the quinary language).'),
     )
     start_attribute = models.ForeignKey(
-        Attribute, blank=True, null=True, on_delete=models.SET_NULL, related_name='tasks_as_start',
+        Attribute,
+        blank=True,
+        null=True,
+        on_delete=models.SET_NULL,
+        related_name='tasks_as_start',
         verbose_name=_('Start date attribute'),
         help_text=_('The attribute that is setting the start date for this task.'),
     )
     end_attribute = models.ForeignKey(
-        Attribute, blank=True, null=True, on_delete=models.SET_NULL, related_name='tasks_as_end',
+        Attribute,
+        blank=True,
+        null=True,
+        on_delete=models.SET_NULL,
+        related_name='tasks_as_end',
         verbose_name=_('End date attribute'),
-        help_text=_('The attribute that is setting the end date for this task '
-                    '(optional, if no end date attribute is given, the start date attribute sets also the end date).'),
+        help_text=_(
+            'The attribute that is setting the end date for this task '
+            '(optional, if no end date attribute is given, the start date attribute sets also the end date).'
+        ),
     )
     days_before = models.IntegerField(
-        blank=True, null=True,
+        blank=True,
+        null=True,
         verbose_name=_('Days before'),
         help_text=_('Additional days before the start date.'),
     )
     days_after = models.IntegerField(
-        blank=True, null=True,
+        blank=True,
+        null=True,
         verbose_name=_('Days after'),
         help_text=_('Additional days after the end date.'),
     )
     conditions = models.ManyToManyField(
-        Condition, blank=True, related_name='tasks',
+        Condition,
+        blank=True,
+        related_name='tasks',
         verbose_name=_('Conditions'),
         help_text=_('The list of conditions evaluated for this task.'),
     )

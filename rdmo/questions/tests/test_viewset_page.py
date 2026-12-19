@@ -16,24 +16,12 @@ users = (
 )
 
 status_map = {
-    'list': {
-        'editor': 200, 'reviewer': 200, 'api': 200, 'user': 403, 'anonymous': 401,
-    },
-    'detail': {
-        'editor': 200, 'reviewer': 200, 'api': 200, 'user': 404, 'anonymous': 401,
-    },
-    'nested': {
-        'editor': 200, 'reviewer': 200, 'api': 200, 'user': 404, 'anonymous': 401,
-    },
-    'create': {
-        'editor': 201, 'reviewer': 403, 'api': 201, 'user': 403, 'anonymous': 401,
-    },
-    'update': {
-        'editor': 200, 'reviewer': 403, 'api': 200, 'user': 404, 'anonymous': 401,
-    },
-    'delete': {
-        'editor': 204, 'reviewer': 403, 'api': 204, 'user': 404, 'anonymous': 401,
-    },
+    'list': {'editor': 200, 'reviewer': 200, 'api': 200, 'user': 403, 'anonymous': 401},
+    'detail': {'editor': 200, 'reviewer': 200, 'api': 200, 'user': 404, 'anonymous': 401},
+    'nested': {'editor': 200, 'reviewer': 200, 'api': 200, 'user': 404, 'anonymous': 401},
+    'create': {'editor': 201, 'reviewer': 403, 'api': 201, 'user': 403, 'anonymous': 401},
+    'update': {'editor': 200, 'reviewer': 403, 'api': 200, 'user': 404, 'anonymous': 401},
+    'delete': {'editor': 204, 'reviewer': 403, 'api': 204, 'user': 404, 'anonymous': 401},
 }
 
 urlnames = {
@@ -169,8 +157,9 @@ def test_create_section(db, client, username, password):
             if response.status_code == 201:
                 new_instance = Page.objects.get(id=response.json().get('id'))
                 section.refresh_from_db()
-                assert [*section_pages, (new_instance.id, order)] == \
-                    list(section.section_pages.values_list('page', 'order'))
+                assert [*section_pages, (new_instance.id, order)] == list(
+                    section.section_pages.values_list('page', 'order')
+                )
 
 
 @pytest.mark.parametrize('username,password', users)
@@ -179,14 +168,20 @@ def test_create_m2m(db, client, username, password):
     instances = Page.objects.all()
 
     for instance in instances:
-        page_questionsets = [{
-            'questionset': page_questionset.questionset.id,
-            'order': page_questionset.order,
-        } for page_questionset in instance.page_questionsets.all()[:1]]
-        page_questions = [{
-            'question': page_question.question.id,
-            'order': page_question.order,
-        } for page_question in instance.page_questions.all()[:1]]
+        page_questionsets = [
+            {
+                'questionset': page_questionset.questionset.id,
+                'order': page_questionset.order,
+            }
+            for page_questionset in instance.page_questionsets.all()[:1]
+        ]
+        page_questions = [
+            {
+                'question': page_question.question.id,
+                'order': page_question.order,
+            }
+            for page_question in instance.page_questions.all()[:1]
+        ]
         conditions = [condition.pk for condition in instance.conditions.all()[:1]]
 
         url = reverse(urlnames['list'])
@@ -211,14 +206,20 @@ def test_create_m2m(db, client, username, password):
 
         if response.status_code == 201:
             new_instance = Page.objects.get(id=response.json().get('id'))
-            assert page_questionsets == [{
-                'questionset': page_questionset.questionset.id,
-                'order': page_questionset.order,
-            } for page_questionset in new_instance.page_questionsets.all()]
-            assert page_questions == [{
-                'question': page_question.question.id,
-                'order': page_question.order,
-            } for page_question in new_instance.page_questions.all()]
+            assert page_questionsets == [
+                {
+                    'questionset': page_questionset.questionset.id,
+                    'order': page_questionset.order,
+                }
+                for page_questionset in new_instance.page_questionsets.all()
+            ]
+            assert page_questions == [
+                {
+                    'question': page_question.question.id,
+                    'order': page_question.order,
+                }
+                for page_question in new_instance.page_questions.all()
+            ]
             assert conditions == [condition.pk for condition in new_instance.conditions.all()]
 
 
@@ -261,14 +262,20 @@ def test_update_m2m(db, client, username, password):
     instances = Page.objects.all()
 
     for instance in instances:
-        page_questionsets = [{
-            'questionset': page_questionset.questionset.id,
-            'order': page_questionset.order,
-        } for page_questionset in instance.page_questionsets.all()[:1]]
-        page_questions = [{
-            'question': page_question.question.id,
-            'order': page_question.order,
-        } for page_question in instance.page_questions.all()[:1]]
+        page_questionsets = [
+            {
+                'questionset': page_questionset.questionset.id,
+                'order': page_questionset.order,
+            }
+            for page_questionset in instance.page_questionsets.all()[:1]
+        ]
+        page_questions = [
+            {
+                'question': page_question.question.id,
+                'order': page_question.order,
+            }
+            for page_question in instance.page_questions.all()[:1]
+        ]
         conditions = [condition.pk for condition in instance.conditions.all()[:1]]
 
         url = reverse(urlnames['detail'], args=[instance.pk])
@@ -293,14 +300,20 @@ def test_update_m2m(db, client, username, password):
 
         if response.status_code == 200:
             instance.refresh_from_db()
-            assert page_questionsets == [{
-                'questionset': page_questionset.questionset.id,
-                'order': page_questionset.order,
-            } for page_questionset in instance.page_questionsets.all()]
-            assert page_questions == [{
-                'question': page_question.question.id,
-                'order': page_question.order,
-            } for page_question in instance.page_questions.all()]
+            assert page_questionsets == [
+                {
+                    'questionset': page_questionset.questionset.id,
+                    'order': page_questionset.order,
+                }
+                for page_questionset in instance.page_questionsets.all()
+            ]
+            assert page_questions == [
+                {
+                    'question': page_question.question.id,
+                    'order': page_question.order,
+                }
+                for page_question in instance.page_questions.all()
+            ]
             assert conditions == [condition.pk for condition in instance.conditions.all()]
 
 
@@ -347,6 +360,7 @@ def test_detail_export_full(db, client):
     assert 'http://example.com/terms/domain/conditions' in uris
     assert 'http://example.com/terms/options/one_two_three' in uris
     assert 'http://example.com/terms/options/one_two_three/one' in uris
+
 
 def test_update_page_field_validation_short_title(db, client):
     username = password = 'editor'

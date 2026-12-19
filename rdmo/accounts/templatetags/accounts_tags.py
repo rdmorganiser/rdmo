@@ -20,11 +20,7 @@ def get_inactive_providers(context=None):
     if 'form' in context:
         accounts = context['form'].accounts
         providers = [account.provider for account in accounts]
-        return [
-            provider
-            for provider in get_providers(context)
-            if provider.id not in providers
-        ]
+        return [provider for provider in get_providers(context) if provider.id not in providers]
 
 
 @register.simple_tag(takes_context=True)

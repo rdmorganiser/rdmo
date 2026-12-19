@@ -11,47 +11,58 @@ from ..validators import ConditionUniqueURIValidator
 
 
 def test_unique_uri_validator_create(db):
-    ConditionUniqueURIValidator()({
-        'uri_prefix': settings.DEFAULT_URI_PREFIX,
-        'uri_path': 'test',
-    })
+    ConditionUniqueURIValidator()(
+        {
+            'uri_prefix': settings.DEFAULT_URI_PREFIX,
+            'uri_path': 'test',
+        }
+    )
 
 
 def test_unique_uri_validator_create_error(db):
     with pytest.raises(ValidationError):
-        ConditionUniqueURIValidator()({
-            'uri_prefix': settings.DEFAULT_URI_PREFIX,
-            'uri_path': Condition.objects.filter(uri_prefix=settings.DEFAULT_URI_PREFIX).last().uri_path,
-        })
+        ConditionUniqueURIValidator()(
+            {
+                'uri_prefix': settings.DEFAULT_URI_PREFIX,
+                'uri_path': Condition.objects.filter(uri_prefix=settings.DEFAULT_URI_PREFIX).last().uri_path,
+            }
+        )
 
 
 def test_unique_uri_validator_update(db):
     condition = Condition.objects.first()
 
-    ConditionUniqueURIValidator(condition)({
-        'uri_prefix': condition.uri_prefix,
-        'uri_path': condition.uri_path,
-    })
+    ConditionUniqueURIValidator(condition)(
+        {
+            'uri_prefix': condition.uri_prefix,
+            'uri_path': condition.uri_path,
+        }
+    )
 
 
 def test_unique_uri_validator_update_error(db):
     condition = Condition.objects.filter(uri_prefix=settings.DEFAULT_URI_PREFIX).first()
 
     with pytest.raises(ValidationError):
-        ConditionUniqueURIValidator(condition)({
-            'uri_prefix': condition.uri_prefix,
-            'uri_path': Condition.objects.filter(uri_prefix=settings.DEFAULT_URI_PREFIX).last().uri_path,
-        })
+        ConditionUniqueURIValidator(condition)(
+            {
+                'uri_prefix': condition.uri_prefix,
+                'uri_path': Condition.objects.filter(uri_prefix=settings.DEFAULT_URI_PREFIX).last().uri_path,
+            }
+        )
 
 
 def test_unique_uri_validator_serializer_create(db):
     validator = ConditionUniqueURIValidator()
     serializer = ConditionSerializer()
 
-    validator({
-        'uri_prefix': settings.DEFAULT_URI_PREFIX,
-        'uri_path': 'test',
-    }, serializer)
+    validator(
+        {
+            'uri_prefix': settings.DEFAULT_URI_PREFIX,
+            'uri_path': 'test',
+        },
+        serializer,
+    )
 
 
 def test_unique_uri_validator_serializer_create_error(db):
@@ -59,10 +70,13 @@ def test_unique_uri_validator_serializer_create_error(db):
     serializer = ConditionSerializer()
 
     with pytest.raises(RestFrameworkValidationError):
-        validator({
-            'uri_prefix': settings.DEFAULT_URI_PREFIX,
-            'uri_path': Condition.objects.filter(uri_prefix=settings.DEFAULT_URI_PREFIX).last().uri_path,
-        }, serializer)
+        validator(
+            {
+                'uri_prefix': settings.DEFAULT_URI_PREFIX,
+                'uri_path': Condition.objects.filter(uri_prefix=settings.DEFAULT_URI_PREFIX).last().uri_path,
+            },
+            serializer,
+        )
 
 
 def test_unique_uri_validator_serializer_update(db):
@@ -71,10 +85,13 @@ def test_unique_uri_validator_serializer_update(db):
     validator = ConditionUniqueURIValidator()
     serializer = ConditionSerializer(instance=condition)
 
-    validator({
-        'uri_prefix': condition.uri_prefix,
-        'uri_path': condition.uri_path,
-    }, serializer)
+    validator(
+        {
+            'uri_prefix': condition.uri_prefix,
+            'uri_path': condition.uri_path,
+        },
+        serializer,
+    )
 
 
 def test_unique_uri_validator_serializer_update_error(db):
@@ -84,7 +101,10 @@ def test_unique_uri_validator_serializer_update_error(db):
     serializer = ConditionSerializer(instance=condition)
 
     with pytest.raises(RestFrameworkValidationError):
-        validator({
-            'uri_prefix': condition.uri_prefix,
-            'uri_path': Condition.objects.filter(uri_prefix=settings.DEFAULT_URI_PREFIX).last().uri_path,
-        }, serializer)
+        validator(
+            {
+                'uri_prefix': condition.uri_prefix,
+                'uri_path': Condition.objects.filter(uri_prefix=settings.DEFAULT_URI_PREFIX).last().uri_path,
+            },
+            serializer,
+        )

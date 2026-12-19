@@ -59,9 +59,13 @@ def handle_upload(request, current_project=None):
 
     max_size = human2bytes(settings.PROJECT_IMPORT_MAX_SIZE)
     if get_file_size(uploaded_file, default=0) > max_size:
-        raise ValidationError({'uploaded_file': [
-            _('The file exceeds the maximum size of %s.') % settings.PROJECT_IMPORT_MAX_SIZE,
-        ]})
+        raise ValidationError(
+            {
+                'uploaded_file': [
+                    _('The file exceeds the maximum size of %s.') % settings.PROJECT_IMPORT_MAX_SIZE,
+                ]
+            }
+        )
 
     tmp_file_name = handle_uploaded_file(uploaded_file)
 
@@ -181,12 +185,18 @@ def fetch_labels(project):
         # the texts of the values, which can be the id of a set, by their attribute and set_index
         ids_by_set = {
             (value.attribute_id, value.set_index): value.text
-            for value in values if value.attribute_id is not None and value.set_prefix == '' and value.text
+            for value in values
+            if value.attribute_id is not None and value.set_prefix == '' and value.text
         }
 
         for value in values:
             value._label = get_label(
-                value, questions_by_attribute, parents_by_question, pages_by_question, pages_by_attribute, ids_by_set,
+                value,
+                questions_by_attribute,
+                parents_by_question,
+                pages_by_question,
+                pages_by_attribute,
+                ids_by_set,
             )
 
 
@@ -407,10 +417,7 @@ def validate_project(import_project, current_project=None, include=None):
         valid = False
 
     # the project needs a catalog, either imported or from the current project
-    catalog = (
-        import_project.catalog if is_included(include, 'catalog')
-        else getattr(current_project, 'catalog', None)
-    )
+    catalog = import_project.catalog if is_included(include, 'catalog') else getattr(current_project, 'catalog', None)
     if catalog is None:
         import_project._errors.setdefault('catalog', []).append(_('The project needs a catalog.'))
         valid = False
@@ -449,8 +456,10 @@ def validate_snapshot(import_snapshot, field, include=None):
     current_snapshot = getattr(import_snapshot, '_current', None)
 
     # a new snapshot is only created, if at least one of its fields is included (see save_snapshot)
-    if current_snapshot is None and include is not None and not any(
-        included_field.startswith(f'{field}.') for included_field in include
+    if (
+        current_snapshot is None
+        and include is not None
+        and not any(included_field.startswith(f'{field}.') for included_field in include)
     ):
         return True
 
@@ -463,10 +472,7 @@ def validate_snapshot(import_snapshot, field, include=None):
     )
 
     # the snapshot needs a title, either imported or from the current snapshot
-    title = (
-        import_snapshot.title if is_included(include, f'{field}.title')
-        else getattr(current_snapshot, 'title', '')
-    )
+    title = import_snapshot.title if is_included(include, f'{field}.title') else getattr(current_snapshot, 'title', '')
     if not title:
         import_snapshot._errors.setdefault('title', []).append(_('The snapshot needs a title.'))
         valid = False
@@ -566,8 +572,10 @@ def save_snapshot(import_snapshot, field, project, include=None):
     current_snapshot = getattr(import_snapshot, '_current', None)
 
     # a new snapshot is only created, if at least one of its fields is included
-    if current_snapshot is None and include is not None and not any(
-        included_field.startswith(f'{field}.') for included_field in include
+    if (
+        current_snapshot is None
+        and include is not None
+        and not any(included_field.startswith(f'{field}.') for included_field in include)
     ):
         return
 

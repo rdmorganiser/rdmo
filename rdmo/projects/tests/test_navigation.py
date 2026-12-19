@@ -1,4 +1,3 @@
-
 from rdmo.projects.models import Project
 from rdmo.projects.progress import compute_navigation
 
@@ -81,7 +80,7 @@ def test_compute_navigation(db):
                 assert page['count'] == count, page['uri']
                 assert page['total'] == total, page['uri']
                 assert page['show'] == show, page['uri']
-                assert 'title' in  page  # test for verbose, help is filtered out
+                assert 'title' in page  # test for verbose, help is filtered out
 
 
 def test_compute_navigation_uses_short_title_as_title(db):
@@ -93,10 +92,10 @@ def test_compute_navigation_uses_short_title_as_title(db):
     page = section.elements[0]
 
     # ARRANGE: clear the normal titles and set short titles
-    section.title_lang1 = ""
+    section.title_lang1 = ''
     section.short_title_lang1 = 'SectionShorty'
     section.save()
-    page.title_lang1 = ""
+    page.title_lang1 = ''
     page.short_title_lang1 = 'PageShorty'
     page.save()
 

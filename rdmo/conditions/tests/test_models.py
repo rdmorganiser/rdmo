@@ -18,11 +18,14 @@ def test_condition_clean(db):
         instance.clean()
 
 
-@pytest.mark.parametrize('relation,values', [
-    (RelationTypes.RELATION_EMPTY, []),
-    (RelationTypes.RELATION_NOT_EQUAL, []),
-    (RelationTypes.RELATION_EQUAL, [Value(attribute=None, text='test')]),
-])
+@pytest.mark.parametrize(
+    'relation,values',
+    [
+        (RelationTypes.RELATION_EMPTY, []),
+        (RelationTypes.RELATION_NOT_EQUAL, []),
+        (RelationTypes.RELATION_EQUAL, [Value(attribute=None, text='test')]),
+    ],
+)
 def test_condition_without_source_resolves_false(relation, values):
     condition = Condition(source=None, relation=relation, target_text='test')
 

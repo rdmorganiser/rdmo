@@ -59,7 +59,15 @@ sites_domains = (
 @pytest.mark.parametrize('membership_role', membership_roles)
 @pytest.mark.parametrize('site_domain', sites_domains)
 def test_get_invite_email_project_path_function(
-    rf, db, client, settings, username, password, project_id, membership_role, site_domain,
+    rf,
+    db,
+    client,
+    settings,
+    username,
+    password,
+    project_id,
+    membership_role,
+    site_domain,
 ):
     settings.MULTISITE = True
 
@@ -92,7 +100,14 @@ def test_get_invite_email_project_path_function(
 @pytest.mark.parametrize('membership_role', membership_roles)
 @pytest.mark.parametrize('site_domain', sites_domains)
 def test_invite_email_project_path_email_body(
-    db, client, settings, username, password, project_id, membership_role, site_domain,
+    db,
+    client,
+    settings,
+    username,
+    password,
+    project_id,
+    membership_role,
+    site_domain,
 ):
     settings.MULTISITE = True
 
@@ -116,7 +131,6 @@ def test_invite_email_project_path_email_body(
         'role': membership_role,
     }
     response = client.post(url, data)
-
 
     if project_id in add_invite_permission_map.get(username, []):
         assert response.status_code == 201

@@ -16,9 +16,9 @@ from .utils import ProjectWrapper
 
 
 class View(models.Model, TranslationMixin):
-
     uri = models.URLField(
-        max_length=800, blank=True,
+        max_length=800,
+        blank=True,
         verbose_name=_('URI'),
         help_text=_('The Uniform Resource Identifier of this view (auto-generated).'),
     )
@@ -28,7 +28,9 @@ class View(models.Model, TranslationMixin):
         help_text=_('The prefix for the URI of this view.'),
     )
     uri_path = models.CharField(
-        max_length=512, blank=True, default="",
+        max_length=512,
+        blank=True,
+        default='',
         verbose_name=_('URI Path'),
         help_text=_('The path for the URI of this view.'),
     )
@@ -48,23 +50,30 @@ class View(models.Model, TranslationMixin):
         help_text=_('The position of this view in lists.'),
     )
     catalogs = models.ManyToManyField(
-        Catalog, blank=True,
+        Catalog,
+        blank=True,
         verbose_name=_('Catalogs'),
-        help_text=_('The catalogs this view can be used with. '
-                    'An empty list implies that this view can be used with every catalog.'),
+        help_text=_(
+            'The catalogs this view can be used with. '
+            'An empty list implies that this view can be used with every catalog.'
+        ),
     )
     sites = models.ManyToManyField(
-        Site, blank=True,
+        Site,
+        blank=True,
         verbose_name=_('Sites'),
         help_text=_('The sites this view belongs to (in a multi site setup).'),
     )
     editors = models.ManyToManyField(
-        Site, related_name='views_as_editor', blank=True,
+        Site,
+        related_name='views_as_editor',
+        blank=True,
         verbose_name=_('Editors'),
         help_text=_('The sites that can edit this view (in a multi site setup).'),
     )
     groups = models.ManyToManyField(
-        Group, blank=True,
+        Group,
+        blank=True,
         verbose_name=_('Group'),
         help_text=_('The groups for which this view is active.'),
     )
@@ -74,27 +83,32 @@ class View(models.Model, TranslationMixin):
         help_text=_('The template for this view, written in Django template language.'),
     )
     title_lang1 = models.CharField(
-        max_length=256, blank=True,
+        max_length=256,
+        blank=True,
         verbose_name=_('Title (primary)'),
         help_text=_('The title for this view (in the primary language).'),
     )
     title_lang2 = models.CharField(
-        max_length=256, blank=True,
+        max_length=256,
+        blank=True,
         verbose_name=_('Title (secondary)'),
         help_text=_('The title for this view (in the secondary language).'),
     )
     title_lang3 = models.CharField(
-        max_length=256, blank=True,
+        max_length=256,
+        blank=True,
         verbose_name=_('Title (tertiary)'),
         help_text=_('The title for this view (in the tertiary language).'),
     )
     title_lang4 = models.CharField(
-        max_length=256, blank=True,
+        max_length=256,
+        blank=True,
         verbose_name=_('Title (quaternary)'),
         help_text=_('The title for this view (in the quaternary language).'),
     )
     title_lang5 = models.CharField(
-        max_length=256, blank=True,
+        max_length=256,
+        blank=True,
         verbose_name=_('Title (quinary)'),
         help_text=_('The title for this view (in the quinary language).'),
     )
@@ -132,7 +146,7 @@ class View(models.Model, TranslationMixin):
     objects = ViewManager()
 
     class Meta:
-        ordering = ('uri', )
+        ordering = ('uri',)
         verbose_name = _('View')
         verbose_name_plural = _('Views')
 
@@ -160,22 +174,26 @@ class View(models.Model, TranslationMixin):
         # it is important not to use models here
         site = Site.objects.get_current()
         project_wrapper = ProjectWrapper(project, snapshot)
-        return Template(self.template).render(Context({
-            'project': project_wrapper,
-            'conditions': project_wrapper.conditions,
-            'format': export_format,
-            'rdmo_version': __version__,
-            'view': {
-                'id': self.id,
-                'title': self.title,
-                'help': self.help,
-            },
-            'site': {
-                'name': site.name,
-                'domain': site.domain,
-            },
-            'pandoc_version': get_pandoc_version().major,
-        }))
+        return Template(self.template).render(
+            Context(
+                {
+                    'project': project_wrapper,
+                    'conditions': project_wrapper.conditions,
+                    'format': export_format,
+                    'rdmo_version': __version__,
+                    'view': {
+                        'id': self.id,
+                        'title': self.title,
+                        'help': self.help,
+                    },
+                    'site': {
+                        'name': site.name,
+                        'domain': site.domain,
+                    },
+                    'pandoc_version': get_pandoc_version().major,
+                }
+            )
+        )
 
     @classmethod
     def build_uri(cls, uri_prefix, uri_path):

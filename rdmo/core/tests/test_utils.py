@@ -38,33 +38,35 @@ urls = (
 )
 
 human2bytes_test_values = (
-    ("1Gb", 1e+9),
+    ('1Gb', 1e9),
     (None, 0),
-    ("0", 0),
+    ('0', 0),
 )
 
 valid_date_strings = [
-    ("en", "2025-02-17", datetime.date(2025, 2, 17)),
-    ("en", "Feb 17, 2025", datetime.date(2025, 2, 17)),
-    ("de", "17.02.2025", datetime.date(2025, 2, 17)),
-    ("fr", "17/02/2025", datetime.date(2025, 2, 17)),
-    ("nl", "17-02-2025", datetime.date(2025, 2, 17)),
-    ("es", "17/02/25", datetime.date(2025, 2, 17)),
+    ('en', '2025-02-17', datetime.date(2025, 2, 17)),
+    ('en', 'Feb 17, 2025', datetime.date(2025, 2, 17)),
+    ('de', '17.02.2025', datetime.date(2025, 2, 17)),
+    ('fr', '17/02/2025', datetime.date(2025, 2, 17)),
+    ('nl', '17-02-2025', datetime.date(2025, 2, 17)),
+    ('es', '17/02/25', datetime.date(2025, 2, 17)),
 ]
 
 invalid_date_strings = [
-    ("2025-02-31", (
-        "day is out of range for month",  # Python 3.10
-        "day 31 must be in range 1..28 for month 2 in year 2025",  # Python 3.14
+    (
+        '2025-02-31',
+        (
+            'day is out of range for month',  # Python 3.10
+            'day 31 must be in range 1..28 for month 2 in year 2025',  # Python 3.14
         ),
-     ),
-    ("2025-17-02", "month must be in 1..12"),
-    ("99/99/9999", "Invalid date format"),
-    ("abcd-ef-gh", "Invalid date format"),
-    ("32-13-2024", "Invalid date format"),
-    ("", "Invalid date format"),
-    (None, "date must be provided as string"),
-    (datetime.date(2025, 2, 17), "date must be provided as string"),
+    ),
+    ('2025-17-02', 'month must be in 1..12'),
+    ('99/99/9999', 'Invalid date format'),
+    ('abcd-ef-gh', 'Invalid date format'),
+    ('32-13-2024', 'Invalid date format'),
+    ('', 'Invalid date format'),
+    (None, 'date must be provided as string'),
+    (datetime.date(2025, 2, 17), 'date must be provided as string'),
 ]
 
 metadata_html = [
@@ -81,7 +83,6 @@ double_newline_strings = [
 ]
 
 export_formats = ('xml', 'rtf', 'odt', 'docx', 'html', 'markdown', 'tex', 'pdf')
-
 
 
 @pytest.mark.parametrize('url,sanitized_url', urls)
@@ -123,16 +124,16 @@ def test_get_file_size_missing_file(db, settings, tmp_path):
     assert get_file_size(value.file, default=0) == 0
 
 
-@pytest.mark.parametrize("locale, date_string, expected_date", valid_date_strings)
+@pytest.mark.parametrize('locale, date_string, expected_date', valid_date_strings)
 def test_parse_date_from_string_valid_formats(settings, locale, date_string, expected_date):
     with translation.override(locale):
         assert parse_date_from_string(date_string) == expected_date
 
 
-@pytest.mark.parametrize("invalid_date, error_msg", invalid_date_strings)
+@pytest.mark.parametrize('invalid_date, error_msg', invalid_date_strings)
 def test_parse_date_from_string_invalid_formats(settings, invalid_date, error_msg):
     patterns = error_msg if isinstance(error_msg, (tuple, list)) else (error_msg,)
-    match = "|".join(f"(?:{pattern})" for pattern in patterns)
+    match = '|'.join(f'(?:{pattern})' for pattern in patterns)
 
     if not isinstance(invalid_date, str):
         with pytest.raises(TypeError, match=match):
@@ -152,37 +153,46 @@ def test_remove_double_newlines(input_string, output_string):
     assert remove_double_newlines(input_string) == output_string
 
 
-@pytest.mark.parametrize('export_format,content_type', [
-    ('pdf', 'application/pdf'),
-    ('docx', 'application/vnd.openxmlformats-officedocument.wordprocessingml.document'),
-    ('odt', 'application/vnd.oasis.opendocument.text'),
-    ('rtf', 'application/rtf'),
-    ('html', 'text/html; charset=utf-8'),
-    ('markdown', 'text/markdown; charset=utf-8'),
-    ('mediawiki', 'text/plain; charset=utf-8'),
-    ('tex', 'text/x-tex; charset=utf-8'),
-    ('csv', 'text/csv; charset=utf-8'),
-    ('epub','application/epub+zip'),  # not in EXPORT_CONTENT_TYPES, guessed by mimetypes
-    ('unknown', 'application/octet-stream'),
-])
+@pytest.mark.parametrize(
+    'export_format,content_type',
+    [
+        ('pdf', 'application/pdf'),
+        ('docx', 'application/vnd.openxmlformats-officedocument.wordprocessingml.document'),
+        ('odt', 'application/vnd.oasis.opendocument.text'),
+        ('rtf', 'application/rtf'),
+        ('html', 'text/html; charset=utf-8'),
+        ('markdown', 'text/markdown; charset=utf-8'),
+        ('mediawiki', 'text/plain; charset=utf-8'),
+        ('tex', 'text/x-tex; charset=utf-8'),
+        ('csv', 'text/csv; charset=utf-8'),
+        ('epub', 'application/epub+zip'),  # not in EXPORT_CONTENT_TYPES, guessed by mimetypes
+        ('unknown', 'application/octet-stream'),
+    ],
+)
 def test_get_content_type(export_format, content_type):
     assert get_content_type(export_format) == content_type
 
 
-@pytest.mark.parametrize('export_format,disposition', [
-    ('pdf', 'inline'),  # by default, only pdf is displayed
-    ('html', 'attachment'),
-    ('docx', 'attachment'),
-])
+@pytest.mark.parametrize(
+    'export_format,disposition',
+    [
+        ('pdf', 'inline'),  # by default, only pdf is displayed
+        ('html', 'attachment'),
+        ('docx', 'attachment'),
+    ],
+)
 def test_get_content_disposition_export_format(export_format, disposition):
     assert get_content_disposition('Test', export_format) == f'{disposition}; filename="Test"'
 
 
-@pytest.mark.parametrize('export_format,disposition', [
-    ('pdf', 'attachment'),
-    ('html', 'inline'),
-    ('xml', 'inline'),
-])
+@pytest.mark.parametrize(
+    'export_format,disposition',
+    [
+        ('pdf', 'attachment'),
+        ('html', 'inline'),
+        ('xml', 'inline'),
+    ],
+)
 def test_get_content_disposition_export_format_display(settings, export_format, disposition):
     settings.EXPORT_DISPLAY = ['html', 'xml']
     assert get_content_disposition('Test', export_format) == f'{disposition}; filename="Test"'
@@ -198,10 +208,13 @@ def test_get_content_disposition_file_name():
     assert get_content_disposition('Tést/x.xml') == "attachment; filename*=utf-8''T%C3%A9st_x.xml"
 
 
-@pytest.mark.parametrize('display,disposition', [
-    (['pdf', 'xml'], 'inline'),
-    (['pdf'], 'attachment'),
-])
+@pytest.mark.parametrize(
+    'display,disposition',
+    [
+        (['pdf', 'xml'], 'inline'),
+        (['pdf'], 'attachment'),
+    ],
+)
 def test_xml_response(settings, display, disposition):
     settings.EXPORT_DISPLAY = display
     response = XMLResponse('<catalogs/>', name='catalogs')
@@ -213,10 +226,13 @@ def test_xml_response_no_name():
     assert 'Content-Disposition' not in response
 
 
-@pytest.mark.parametrize('display,disposition', [
-    (['pdf', 'csv'], 'inline'),
-    (['pdf'], 'attachment'),
-])
+@pytest.mark.parametrize(
+    'display,disposition',
+    [
+        (['pdf', 'csv'], 'inline'),
+        (['pdf'], 'attachment'),
+    ],
+)
 def test_render_to_csv(settings, display, disposition):
     settings.EXPORT_DISPLAY = display
     response = render_to_csv('Test', [['a', 'b'], [None, 1]])

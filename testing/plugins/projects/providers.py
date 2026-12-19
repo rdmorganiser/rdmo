@@ -46,15 +46,18 @@ class OauthIssueProvider(IssueProvider):
 
     def send_issue(self, issue, subject, message, attachments):
         # store the request in the session, so that it can be sent after the authorization
-        self.session.set('issue', {
-            'issue_id': issue.id,
-            'integration_id': self.integration.id,
-            'url': self.integration.get_option_value('project_url'),
-            'data': {
-                'title': subject,
-                'body': message,
+        self.session.set(
+            'issue',
+            {
+                'issue_id': issue.id,
+                'integration_id': self.integration.id,
+                'url': self.integration.get_option_value('project_url'),
+                'data': {
+                    'title': subject,
+                    'body': message,
+                },
             },
-        })
+        )
 
         return self.send()
 

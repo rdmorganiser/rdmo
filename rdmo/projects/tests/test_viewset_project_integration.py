@@ -60,8 +60,7 @@ def test_list(db, client, username, password, project_id):
         if username == 'user':
             assert sorted([item['id'] for item in response.json()]) == integrations_visible
         else:
-            values_list = Integration.objects.filter(project_id=project_id) \
-                                             .order_by('id').values_list('id', flat=True)
+            values_list = Integration.objects.filter(project_id=project_id).order_by('id').values_list('id', flat=True)
             assert sorted([item['id'] for item in response.json()]) == list(values_list)
     else:
         assert response.status_code == 404
@@ -78,7 +77,7 @@ def test_list_options_queries(db, client, django_assert_num_queries):
         response = client.get(url)
 
     assert response.status_code == 200
-    first_item, = response.json()
+    (first_item,) = response.json()
     assert first_item['id'] == first_id
     assert first_item['webhook'] == {
         'description': 'Use the Payload URL and the configured secret to receive updates from the external service.',
@@ -86,7 +85,10 @@ def test_list_options_queries(db, client, django_assert_num_queries):
     }
     expected_options = {
         'project_url': {
-            'key': 'project_url', 'title': 'Project Url', 'value': 'https://example.com/projects/1', 'secret': False,
+            'key': 'project_url',
+            'title': 'Project Url',
+            'value': 'https://example.com/projects/1',
+            'secret': False,
         },
         'secret': {'key': 'secret', 'title': 'Secret', 'secret': True, 'configured': True},
     }
@@ -143,7 +145,7 @@ def test_create(db, client, username, password, project_id):
             },
         ],
     }
-    response = client.post(url, data=json.dumps(data), content_type="application/json")
+    response = client.post(url, data=json.dumps(data), content_type='application/json')
 
     if project_id in add_integration_permission_map.get(username, []):
         assert response.status_code == 201, response.content
@@ -170,7 +172,7 @@ def test_create_error1(db, client, username, password, project_id):
             },
         ],
     }
-    response = client.post(url, data=json.dumps(data), content_type="application/json")
+    response = client.post(url, data=json.dumps(data), content_type='application/json')
 
     if project_id in add_integration_permission_map.get(username, []):
         assert response.status_code == 400, response.json()
@@ -197,7 +199,7 @@ def test_create_error2(db, client, username, password, project_id):
             },
         ],
     }
-    response = client.post(url, data=json.dumps(data), content_type="application/json")
+    response = client.post(url, data=json.dumps(data), content_type='application/json')
 
     if project_id in add_integration_permission_map.get(username, []):
         assert response.status_code == 400, response.json()
@@ -228,7 +230,7 @@ def test_create_error3(db, client, username, password, project_id):
             },
         ],
     }
-    response = client.post(url, data=json.dumps(data), content_type="application/json")
+    response = client.post(url, data=json.dumps(data), content_type='application/json')
 
     if project_id in add_integration_permission_map.get(username, []):
         assert response.status_code == 400, response.json()

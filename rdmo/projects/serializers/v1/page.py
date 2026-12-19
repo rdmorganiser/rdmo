@@ -1,4 +1,3 @@
-
 from django.utils.translation import gettext_lazy as _
 
 from rest_framework import serializers
@@ -12,7 +11,6 @@ from rdmo.questions.models import Page, Question, QuestionSet
 
 
 class AttributeSerializer(serializers.ModelSerializer):
-
     class Meta:
         model = Attribute
         fields = (
@@ -22,7 +20,6 @@ class AttributeSerializer(serializers.ModelSerializer):
 
 
 class OptionSerializer(MarkdownSerializerMixin, serializers.ModelSerializer):
-
     markdown_fields = ('text', 'help')
 
     class Meta:
@@ -38,7 +35,6 @@ class OptionSerializer(MarkdownSerializerMixin, serializers.ModelSerializer):
 
 
 class OptionSetSerializer(ElementModelSerializerMixin, serializers.ModelSerializer):
-
     model = serializers.SerializerMethodField()
     options = OptionSerializer(source='elements', many=True)
 
@@ -57,7 +53,6 @@ class OptionSetSerializer(ElementModelSerializerMixin, serializers.ModelSerializ
 
 
 class ConditionSerializer(serializers.ModelSerializer):
-
     class Meta:
         ref_name = 'ProjectConditionSerializer'
 
@@ -73,7 +68,6 @@ class ConditionSerializer(serializers.ModelSerializer):
 
 
 class QuestionSerializer(ElementModelSerializerMixin, MarkdownSerializerMixin, serializers.ModelSerializer):
-
     markdown_fields = ('help', 'text')
 
     model = serializers.SerializerMethodField()
@@ -121,7 +115,6 @@ class QuestionSerializer(ElementModelSerializerMixin, MarkdownSerializerMixin, s
 
 
 class QuestionSetSerializer(ElementModelSerializerMixin, MarkdownSerializerMixin, serializers.ModelSerializer):
-
     markdown_fields = ('title', 'help')
 
     model = serializers.SerializerMethodField()
@@ -160,7 +153,6 @@ class QuestionSetSerializer(ElementModelSerializerMixin, MarkdownSerializerMixin
 
 
 class PageSerializer(ElementModelSerializerMixin, MarkdownSerializerMixin, serializers.ModelSerializer):
-
     markdown_fields = ('title', 'help')
 
     model = serializers.SerializerMethodField()
@@ -204,11 +196,15 @@ class PageSerializer(ElementModelSerializerMixin, MarkdownSerializerMixin, seria
 
     def get_section(self, obj) -> dict[str, int | str | None]:
         section = self.context['catalog'].get_section_for_page(obj)
-        return {
-           'id': section.id,
-           'title': markdown2html(section.title),
-           'first': section.elements[0].id if section.elements else None,
-        } if section else {}
+        return (
+            {
+                'id': section.id,
+                'title': markdown2html(section.title),
+                'first': section.elements[0].id if section.elements else None,
+            }
+            if section
+            else {}
+        )
 
     def get_prev_page(self, obj) -> int | None:
         page = self.context['catalog'].get_prev_page(obj)

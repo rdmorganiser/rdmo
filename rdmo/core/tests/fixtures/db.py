@@ -8,7 +8,7 @@ from django.core.management import call_command
 from rdmo.accounts.utils import set_group_permissions
 
 
-@pytest.fixture(scope="session")
+@pytest.fixture(scope='session')
 def fixtures():
     allowed_file_stems = {
         'accounts',
@@ -44,4 +44,5 @@ def delete_all_objects():
     def delete_all(*models):
         for model in models:
             model.objects.all().delete()
+
     return delete_all

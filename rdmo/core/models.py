@@ -12,7 +12,6 @@ logger = logging.getLogger(__name__)
 
 
 class Model(models.Model):
-
     created = models.DateTimeField(editable=False, verbose_name=_('created'))
     updated = models.DateTimeField(editable=False, verbose_name=_('updated'))
 
@@ -29,7 +28,6 @@ class Model(models.Model):
 
 
 class TranslationMixin:
-
     def trans(self, field):
         current_language = get_supported_language_variant(get_language())
 

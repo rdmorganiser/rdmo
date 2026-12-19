@@ -32,9 +32,7 @@ def get_serializer_context(elements, export_flags):
 
             if export_flags.get('conditions') and isinstance(descendant, (Page, QuestionSet, Question)):
                 attribute_ids.update(
-                    condition.source_id
-                    for condition in descendant.conditions.all()
-                    if condition.source_id
+                    condition.source_id for condition in descendant.conditions.all() if condition.source_id
                 )
 
     if export_flags.get('optionsets') and question_ids:

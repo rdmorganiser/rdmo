@@ -10,16 +10,19 @@ from ..managers import InviteManager
 
 
 class Invite(models.Model):
-
     key_salt = 'rdmo.projects.models.invite.Invite'
 
     project = models.ForeignKey(
-        'Project', on_delete=models.CASCADE, related_name='invites',
+        'Project',
+        on_delete=models.CASCADE,
+        related_name='invites',
         verbose_name=_('Project'),
         help_text=_('The project for this invite.'),
     )
     user = models.ForeignKey(
-        settings.AUTH_USER_MODEL, on_delete=models.SET_NULL, null=True,
+        settings.AUTH_USER_MODEL,
+        on_delete=models.SET_NULL,
+        null=True,
         verbose_name=_('User'),
         help_text=_('The user for this membership.'),
     )
@@ -29,7 +32,8 @@ class Invite(models.Model):
         help_text=_('The e-mail for this membership.'),
     )
     role = models.CharField(
-        max_length=12, choices=ROLE_CHOICES,
+        max_length=12,
+        choices=ROLE_CHOICES,
         verbose_name=_('Role'),
         help_text=_('The role for this invite.'),
     )
@@ -46,7 +50,7 @@ class Invite(models.Model):
     objects = InviteManager()
 
     class Meta:
-        ordering = ('timestamp', )
+        ordering = ('timestamp',)
         verbose_name = _('Invite')
         verbose_name_plural = _('Invites')
 

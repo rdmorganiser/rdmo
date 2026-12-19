@@ -70,6 +70,7 @@ permissions = (
     'projects.view_page_object',
 )
 
+
 @pytest.mark.parametrize('permission', permissions)
 @pytest.mark.parametrize('username', users)
 def test_project(db, permission, username):
@@ -214,7 +215,7 @@ def test_visible_project(db, sites, permission, username):
 
     elif permission == 'projects.leave_project_object':
         # any project member, but the last owner
-        allowed = ('admin', )  # TODO: check if admin can be removed
+        allowed = ('admin',)  # TODO: check if admin can be removed
 
     else:
         allowed = []

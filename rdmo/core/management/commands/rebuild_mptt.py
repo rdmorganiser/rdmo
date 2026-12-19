@@ -5,7 +5,6 @@ from rdmo.projects.models import Project
 
 
 class Command(BaseCommand):
-
     def handle(self, *args, **options):
         Attribute.objects.rebuild()
         Project.objects.rebuild()

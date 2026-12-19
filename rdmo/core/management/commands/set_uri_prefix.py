@@ -9,7 +9,6 @@ from rdmo.views.models import View
 
 
 class Command(BaseCommand):
-
     def add_arguments(self, parser):
         parser.add_argument('uri_prefix', action='store', help='URI prefix to be used for all elements.')
 

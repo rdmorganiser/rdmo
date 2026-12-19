@@ -18,7 +18,6 @@ test_lang_mapper = {
 
 
 class TestTranslationModel(TranslationMixin):
-
     title_lang1 = 'title-1'
     title_lang2 = 'title-2'
 
@@ -37,6 +36,7 @@ def test_translationmixin_trans(settings, replace_missing_translation, test_lang
     assert instance.trans('title') == getattr(instance, test_lang_mapper[settings.LANGUAGE_CODE]['title'])
     assert instance.trans('text') == getattr(instance, test_lang_mapper[settings.LANGUAGE_CODE]['text'])
     del instance
+
 
 @pytest.mark.parametrize('replace_missing_translation', boolean_toggle)
 @pytest.mark.parametrize('test_language', test_languages)

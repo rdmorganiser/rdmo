@@ -93,7 +93,11 @@ def issue_with_dates_and_questions(db):
     ):
         for index, value in enumerate(texts):
             issue.project.values.update_or_create(
-                snapshot=None, attribute_id=attribute_id, set_prefix='', set_index=0, collection_index=index,
+                snapshot=None,
+                attribute_id=attribute_id,
+                set_prefix='',
+                set_index=0,
+                collection_index=index,
                 defaults={'text': value, 'value_type': VALUE_TYPE_DATETIME},
             )
 
@@ -115,8 +119,7 @@ def test_list(db, client, username, password, project_id):
         if username == 'user':
             assert sorted([item['id'] for item in response_items]) == issues_visible
         else:
-            values_list = Issue.objects.filter(project_id=project_id) \
-                                       .order_by('id').values_list('id', flat=True)
+            values_list = Issue.objects.filter(project_id=project_id).order_by('id').values_list('id', flat=True)
             assert sorted([item['id'] for item in response_items]) == list(values_list)
 
         assert all(isinstance(item['resolve'], bool) for item in response_items)
@@ -128,15 +131,20 @@ def test_list(db, client, username, password, project_id):
 def test_list_dates_and_detail_agree(client, issue_with_dates_and_questions):
     issue = issue_with_dates_and_questions
     task = issue.task
-    Value.objects.create(project_id=2, attribute=task.start_attribute, text='2026-03-01',
-                         value_type=VALUE_TYPE_DATETIME, collection_index=3)
+    Value.objects.create(
+        project_id=2,
+        attribute=task.start_attribute,
+        text='2026-03-01',
+        value_type=VALUE_TYPE_DATETIME,
+        collection_index=3,
+    )
 
     assert client.login(username='owner', password='owner')
     list_url = reverse(urlnames['list'], args=[issue.project_id])
     detail_url = reverse(urlnames['detail'], args=[issue.project_id, issue.id])
     response = client.get(list_url, {'task': task.id})
     assert response.status_code == 200
-    item, = response.json()
+    (item,) = response.json()
     assert item['resolve'] is True
     assert item['dates'] == [
         {'start_date': '2026-01-08', 'end_date': '2026-01-15'},
@@ -190,18 +198,25 @@ def test_list_preserves_question_and_page_occurrences(db, client):
     null_source_condition.save(update_fields=('source',))
 
     task = issue.task
-    task.conditions.set([Condition.objects.get(uri_path='options_not_equal_one'),
-                         nested_condition, null_source_condition])
+    task.conditions.set(
+        [Condition.objects.get(uri_path='options_not_equal_one'), nested_condition, null_source_condition]
+    )
 
     assert client.login(username='owner', password='owner')
     response = client.get(reverse(urlnames['list'], args=[issue.project_id]), {'task': task.id})
     assert response.status_code == 200
-    item, = response.json()
+    (item,) = response.json()
     assert item['resolve'] is True
     direct = (direct_question.id, [first_page.id, second_page.id, first_page.id])
     nested = (nested_question.id, [])
     assert [(question['id'], [page['id'] for page in question['pages']]) for question in item['questions']] == [
-        nested, direct, direct, direct, nested, direct, direct,
+        nested,
+        direct,
+        direct,
+        direct,
+        nested,
+        direct,
+        direct,
     ]
     assert client.get(reverse(urlnames['detail'], args=[issue.project_id, issue.id])).json() == item
 
@@ -237,7 +252,10 @@ def test_list_resolves_conditions_without_live_values(client, issue_with_dates_a
 
 @pytest.mark.performance
 def test_list_prepares_only_filtered_issues(
-    client, issue_with_dates_and_questions, mocker, django_assert_max_num_queries,
+    client,
+    issue_with_dates_and_questions,
+    mocker,
+    django_assert_max_num_queries,
 ):
     issue = issue_with_dates_and_questions
     condition_resolve = mocker.spy(Condition, 'resolve')
@@ -269,8 +287,9 @@ def test_list_queries(client, issue_with_dates_and_questions, django_assert_num_
     condition = issue.task.conditions.get()
     integration_id = issue.resources.get().integration_id
     # An option-backed date value also exercises the option join during conversion.
-    Value.objects.create(project=issue.project, attribute=issue.task.start_attribute,
-                         option=condition.target_option, collection_index=3)
+    Value.objects.create(
+        project=issue.project, attribute=issue.task.start_attribute, option=condition.target_option, collection_index=3
+    )
     assert client.login(username='owner', password='owner')
     url = reverse(urlnames['list'], args=[issue.project_id])
     filters = {'status': Issue.ISSUE_STATUS_OPEN}
@@ -279,7 +298,7 @@ def test_list_queries(client, issue_with_dates_and_questions, django_assert_num_
         response = client.get(url, filters)
 
     assert response.status_code == 200
-    first_item, = response.json()
+    (first_item,) = response.json()
     assert first_item['resolve'] is True
     assert first_item['dates']
     assert first_item['questions']
@@ -295,8 +314,9 @@ def test_list_queries(client, issue_with_dates_and_questions, django_assert_num_
         task.conditions.set([condition])
         other_issue.status = Issue.ISSUE_STATUS_OPEN
         other_issue.save(update_fields=('status',))
-        IssueResource.objects.create(issue=other_issue, integration_id=integration_id,
-                                     url=f'https://example.com/issues/{other_issue.pk}')
+        IssueResource.objects.create(
+            issue=other_issue, integration_id=integration_id, url=f'https://example.com/issues/{other_issue.pk}'
+        )
 
     with django_assert_num_queries(len(single_queries)) as multiple_queries:
         response = client.get(url, filters)
@@ -532,12 +552,15 @@ def test_send_email_snapshot_file(db, client, settings, files):
     assert mail.outbox[0].attachments[0][2] == 'text/plain'
 
 
-@pytest.mark.parametrize('data,error_field', [
-    ({}, 'recipients'),
-    ({'attachments_answers': ['project_answers']}, 'attachments_format'),
-    ({'attachments_views': [2], 'attachments_format': 'html'}, 'attachments_views'),
-    ({'attachments_files': [338], 'attachments_snapshot': 'current'}, 'attachments_files'),
-])
+@pytest.mark.parametrize(
+    'data,error_field',
+    [
+        ({}, 'recipients'),
+        ({'attachments_answers': ['project_answers']}, 'attachments_format'),
+        ({'attachments_views': [2], 'attachments_format': 'html'}, 'attachments_views'),
+        ({'attachments_files': [338], 'attachments_snapshot': 'current'}, 'attachments_files'),
+    ],
+)
 def test_send_email_error(db, client, settings, data, error_field):
     client.login(username='owner', password='owner')
     issue = Issue.objects.get(pk=1)
@@ -586,7 +609,7 @@ def test_send_email_template_error(db, client, settings):
     issue = Issue.objects.get(pk=1)
     view = issue.project.views.first()
     view.template = '{% invalid_tag %}'
-    view.save(update_fields=('template', ))
+    view.save(update_fields=('template',))
 
     url = reverse(urlnames['send-email'], args=[issue.project_id, issue.id])
     data = {
@@ -649,10 +672,13 @@ def test_send_integration(db, client, mocker, username, password):
         mocked_send_issue.assert_not_called()
 
 
-@pytest.mark.parametrize('data', [
-    {},
-    {'integration': 2},
-])
+@pytest.mark.parametrize(
+    'data',
+    [
+        {},
+        {'integration': 2},
+    ],
+)
 def test_send_integration_error(db, client, data):
     client.login(username='owner', password='owner')
     issue = Issue.objects.get(pk=1)
@@ -698,7 +724,7 @@ def test_send_integration_template_error(db, client, mocker):
     issue = Issue.objects.get(pk=1)
     view = issue.project.views.first()
     view.template = '{% invalid_tag %}'
-    view.save(update_fields=('template', ))
+    view.save(update_fields=('template',))
 
     url = reverse(urlnames['send-integration'], args=[issue.project_id, issue.id])
     data = {

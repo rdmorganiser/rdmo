@@ -46,8 +46,9 @@ def get_pandoc_content(html, metadata, export_format, context):
     # convert the file using pandoc
     log.info('Export %s document using args %s.', export_format, pandoc_args)
     html = re.sub(
-        r'(<img.+src=["\'])' + settings.STATIC_URL + r'([\w\-\@?^=%&/~\+#]+)', r'\g<1>' +
-        str(Path(settings.STATIC_ROOT)) + r'/\g<2>', html,
+        r'(<img.+src=["\'])' + settings.STATIC_URL + r'([\w\-\@?^=%&/~\+#]+)',
+        r'\g<1>' + str(Path(settings.STATIC_ROOT)) + r'/\g<2>',
+        html,
     )
     pypandoc.convert_text(html, export_format, format='html', outputfile=tmp_file_path, extra_args=pandoc_args)
 
@@ -73,10 +74,7 @@ def get_pandoc_args(export_format, context):
     if export_format == 'pdf':
         # we used xelatex before pandoc 3
         if pandoc_version < Version('3'):
-            pandoc_args = [
-                arg.replace('--pdf-engine=lualatex', '--pdf-engine=xelatex')
-                for arg in pandoc_args
-            ]
+            pandoc_args = [arg.replace('--pdf-engine=lualatex', '--pdf-engine=xelatex') for arg in pandoc_args]
 
     elif export_format in ['docx', 'odt']:
         # find and add a possible reference document

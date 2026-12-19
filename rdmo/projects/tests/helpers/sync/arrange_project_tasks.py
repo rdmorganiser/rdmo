@@ -10,7 +10,8 @@ from rdmo.tasks.models import Task
 
 from .constants import P_TITLE, one_two_three
 
-T_uri = "http://example.com/test/tasks/sync{}"
+T_uri = 'http://example.com/test/tasks/sync{}'
+
 
 @contextmanager
 def _suppress_project_task_sync():
@@ -20,6 +21,7 @@ def _suppress_project_task_sync():
         patch('rdmo.projects.handlers.task_changed.sync_task_or_view_to_projects'),
     ):
         yield
+
 
 def arrange_projects_catalogs_and_tasks():
     with _suppress_project_task_sync():
@@ -63,6 +65,7 @@ def arrange_projects_catalogs_and_tasks():
             P[n].tasks.set([T[n]])
 
     return P, C, T
+
 
 def arrange_projects_sites_and_tasks():
     with _suppress_project_task_sync():
@@ -125,9 +128,9 @@ def arrange_projects_groups_and_tasks():
             for n in one_two_three
         }
         # Create groups, users and project memberships
-        G = {n: Group.objects.create(name=f"Sync G{n}") for n in one_two_three}
+        G = {n: Group.objects.create(name=f'Sync G{n}') for n in one_two_three}
         for n in one_two_three:
-            _user = User.objects.create(username=f"Sync U{n}")
+            _user = User.objects.create(username=f'Sync U{n}')
             _user.groups.set([G[n]])
             # this sets P[1].groups -> U[n].groups
             Membership.objects.create(user_id=_user.id, project_id=P[n].id, role='owner')
@@ -157,4 +160,4 @@ def arrange_projects_groups_and_tasks():
         for n in one_two_three:
             P[n].tasks.set([T[n]])
 
-    return P, T , G
+    return P, T, G

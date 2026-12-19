@@ -4,7 +4,6 @@ from rdmo.core.plugins import Plugin
 
 
 class IssueProvider(Plugin):
-
     add_label = None
     send_label = None
     webhook_description = None

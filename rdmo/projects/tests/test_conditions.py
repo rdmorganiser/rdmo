@@ -33,14 +33,17 @@ def test_check_conditions_preserves_set_prefix_fallback(db):
     assert condition.resolve(values, set_prefix='0', set_index=0) is True
 
 
-@pytest.mark.parametrize('set_collection,set_index,expected', [
-    (False, 0, True),
-    (False, 1, True),
-    (True, 0, True),
-    (True, 1, False),
-    (None, 0, True),
-    (None, 1, False),
-])
+@pytest.mark.parametrize(
+    'set_collection,set_index,expected',
+    [
+        (False, 0, True),
+        (False, 1, True),
+        (True, 0, True),
+        (True, 1, False),
+        (None, 0, True),
+        (None, 1, False),
+    ],
+)
 def test_check_conditions_preserves_set_context(db, set_collection, set_index, expected):
     value = Value.objects.get(id=value_id)
     value.set_collection = set_collection
@@ -50,9 +53,15 @@ def test_check_conditions_preserves_set_context(db, set_collection, set_index, e
     values = Project.objects.get(id=project_id).values.filter(snapshot=None)
     attribute_values_map, _, _ = compute_value_maps(values)
 
-    assert check_conditions(
-        [condition], attribute_values_map, set_prefix='', set_index=set_index,
-    ) is expected
+    assert (
+        check_conditions(
+            [condition],
+            attribute_values_map,
+            set_prefix='',
+            set_index=set_index,
+        )
+        is expected
+    )
     assert condition.resolve(values, set_prefix='', set_index=set_index) is expected
 
 
@@ -64,10 +73,16 @@ def test_check_conditions_reuses_condition_result(db, mocker):
 
     attribute_values_map, _, _ = compute_value_maps(values)
     for _ in range(2):
-        assert check_conditions(
-            [condition], attribute_values_map,
-            set_prefix='', set_index=0, resolved_conditions=resolved_conditions,
-        ) is True
+        assert (
+            check_conditions(
+                [condition],
+                attribute_values_map,
+                set_prefix='',
+                set_index=0,
+                resolved_conditions=resolved_conditions,
+            )
+            is True
+        )
 
     assert resolve_spy.call_count == 1
 

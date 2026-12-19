@@ -39,6 +39,7 @@ urlnames = {
 
 projects = [1, 2, 3, 4, 5, 12]
 
+
 @pytest.mark.parametrize('username,password', users)
 @pytest.mark.parametrize('project_id', projects)
 def test_progress_get(db, client, username, password, project_id):

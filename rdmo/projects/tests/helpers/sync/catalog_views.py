@@ -26,12 +26,14 @@ def get_catalog_view_mapping():
             view_catalogs = Catalog.objects.all()
 
         for catalog in view_catalogs:
-            catalog_views_mapping[catalog.id].append({
-                'id': view.id,
-                'available': view.available,
-                'sites': list(view.sites.values_list('id', flat=True)),
-                'groups': list(view.groups.values_list('id', flat=True)),
-            })
+            catalog_views_mapping[catalog.id].append(
+                {
+                    'id': view.id,
+                    'available': view.available,
+                    'sites': list(view.sites.values_list('id', flat=True)),
+                    'groups': list(view.groups.values_list('id', flat=True)),
+                }
+            )
 
     # Convert defaultdict to a regular dictionary
     return dict(catalog_views_mapping)
@@ -57,34 +59,35 @@ def get_catalog_task_mapping():
             task_catalogs = Catalog.objects.all()
 
         for catalog in task_catalogs:
-            catalog_tasks_mapping[catalog.id].append({
-                'id': task.id,
-                'available': task.available,
-                'sites': list(task.sites.values_list('id', flat=True)),
-                'groups': list(task.groups.values_list('id', flat=True)),
-            })
+            catalog_tasks_mapping[catalog.id].append(
+                {
+                    'id': task.id,
+                    'available': task.available,
+                    'sites': list(task.sites.values_list('id', flat=True)),
+                    'groups': list(task.groups.values_list('id', flat=True)),
+                }
+            )
 
     # Convert defaultdict to a regular dictionary
     return dict(catalog_tasks_mapping)
 
 
-
 def _get_projects_views_state():
-    """ currently not used """
+    """currently not used"""
     ret = {}
     one_two_three = (1, 2, 3)
-    P_TITLE = "Sync P{}"
+    P_TITLE = 'Sync P{}'
     for n in one_two_three:
         project = Project.objects.filter(title=P_TITLE.format(n)).first()
-        p_state = {"C": project.catalog.id, "V": project.views.all().values_list('id', flat=True)}
+        p_state = {'C': project.catalog.id, 'V': project.views.all().values_list('id', flat=True)}
         ret['P'][n] = p_state
 
         view = View.objects.get(id=n)
-        v_state = {"C": view.catalogs.all().values_list('id', flat=True)}
+        v_state = {'C': view.catalogs.all().values_list('id', flat=True)}
         ret['V'][n] = v_state
 
         task = Task.objects.get(id=n)
-        t_state = {"C": task.catalogs.all().values_list('id', flat=True)}
+        t_state = {'C': task.catalogs.all().values_list('id', flat=True)}
         ret['T'][n] = t_state
 
     return ret

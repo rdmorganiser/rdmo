@@ -6,7 +6,6 @@ from ..models import Project, Snapshot, Value
 
 
 class ValueSerializer(serializers.ModelSerializer):
-
     attribute = serializers.CharField(source='attribute.uri', default=None, read_only=True)
     option = serializers.CharField(source='option.uri', default=None, read_only=True)
     file_content = serializers.SerializerMethodField()
@@ -40,7 +39,6 @@ class ValueSerializer(serializers.ModelSerializer):
 
 
 class SnapshotSerializer(serializers.ModelSerializer):
-
     values = serializers.SerializerMethodField()
 
     catalog = serializers.CharField(source='catalog.uri', default=None, read_only=True)
@@ -61,8 +59,7 @@ class SnapshotSerializer(serializers.ModelSerializer):
         )
 
     def get_values(self, obj):
-        values = Value.objects.filter(project=obj.project, snapshot=obj) \
-                              .select_related('attribute', 'option')
+        values = Value.objects.filter(project=obj.project, snapshot=obj).select_related('attribute', 'option')
         serializer = ValueSerializer(instance=values, many=True)
         return serializer.data
 
@@ -74,7 +71,6 @@ class SnapshotSerializer(serializers.ModelSerializer):
 
 
 class ProjectSnapshotSerializer(serializers.ModelSerializer):
-
     values = serializers.SerializerMethodField()
 
     class Meta:
@@ -94,7 +90,6 @@ class ProjectSnapshotSerializer(serializers.ModelSerializer):
 
 
 class ProjectSerializer(serializers.ModelSerializer):
-
     snapshots = ProjectSnapshotSerializer(many=True)
     values = serializers.SerializerMethodField()
 

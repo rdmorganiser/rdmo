@@ -30,19 +30,20 @@ from .models import Value
 
 
 class ProjectParentValidator(InstanceValidator):
-
     def __call__(self, data, serializer=None):
         instance = self.get_instance(serializer)
 
         parent = data.get('parent')
         if instance and instance.id and parent in instance.get_descendants(include_self=True):
-            self.raise_validation_error({
-                'parent': [_('A project may not be moved to be a child of itself or one of its descendants.')],
-            }, serializer)
+            self.raise_validation_error(
+                {
+                    'parent': [_('A project may not be moved to be a child of itself or one of its descendants.')],
+                },
+                serializer,
+            )
 
 
 class ValueConflictValidator:
-
     requires_context = True
 
     existing_message = _('An existing value for this attribute/set_prefix/set_index/collection_index was found.')
@@ -56,9 +57,7 @@ class ValueConflictValidator:
                 try:
                     self.validate(serializer.instance, parse_datetime(updated))
                 except ValidationError as e:
-                    raise serializers.ValidationError({
-                        'conflict': e.messages,
-                    }) from e
+                    raise serializers.ValidationError({'conflict': e.messages}) from e
         else:
             # for a new value, check if there is already a value with the same attribute and indexes
             get_kwargs = {
@@ -87,9 +86,7 @@ class ValueConflictValidator:
             except MultipleObjectsReturned:
                 pass
 
-            raise serializers.ValidationError({
-                'conflict': [self.existing_message],
-            })
+            raise serializers.ValidationError({'conflict': [self.existing_message]})
 
     def validate(self, value, updated):
         # the value was removed or updated (beyond the threshold) since the given updated timestamp
@@ -100,20 +97,16 @@ class ValueConflictValidator:
 
 
 class ValueQuotaValidator:
-
     requires_context = True
 
     def __call__(self, data, serializer):
         if serializer.context['view'].action == 'create' and data.get('value_type') == VALUE_TYPE_FILE:
             project = serializer.context['view'].project
             if project.file_size > human2bytes(settings.PROJECT_FILE_QUOTA):
-                raise serializers.ValidationError({
-                    'quota': [_('The file quota for this project has been reached.')],
-                })
+                raise serializers.ValidationError({'quota': [_('The file quota for this project has been reached.')]})
 
 
 class ValueRangeValidator:
-
     requires_context = True
 
     def __call__(self, data, serializer):
@@ -132,9 +125,7 @@ class ValueRangeValidator:
         try:
             self.validate(number, attribute, serializer.context['view'].project)
         except ValidationError as e:
-            raise serializers.ValidationError({
-                'text': e.messages,
-            }) from e
+            raise serializers.ValidationError({'text': e.messages}) from e
 
     def validate(self, number, attribute, project):
         if attribute is None or not project.catalog_id:
@@ -169,7 +160,6 @@ class ValueRangeValidator:
 
 
 class ValueTypeValidator:
-
     def __call__(self, data):
         text = data.get('text')
         value_type = data.get('value_type')
@@ -177,9 +167,7 @@ class ValueTypeValidator:
         try:
             self.validate(text, value_type)
         except ValidationError as e:
-            raise serializers.ValidationError({
-                'text': e.messages,
-            }) from e
+            raise serializers.ValidationError({'text': e.messages}) from e
 
     def validate(self, text, value_type):
         if text and settings.PROJECT_VALUES_VALIDATION:
@@ -227,7 +215,6 @@ class ValueTypeValidator:
 
 
 class ProjectFieldsValidator:
-
     requires_context = True
 
     def __call__(self, data, serializer):
@@ -258,7 +245,6 @@ class ProjectFieldsValidator:
 
 
 class ProjectFieldsConflictValidator:
-
     requires_context = True
 
     def __call__(self, data, serializer):

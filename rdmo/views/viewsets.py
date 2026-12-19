@@ -19,7 +19,7 @@ from .serializers.v1 import ViewIndexSerializer, ViewSerializer
 
 
 class ViewViewSet(ElementToggleCurrentSiteViewSetMixin, ModelViewSet):
-    permission_classes = (HasModelPermission | HasObjectPermission, )
+    permission_classes = (HasModelPermission | HasObjectPermission,)
     serializer_class = ViewSerializer
 
     filter_backends = (SearchFilter, DjangoFilterBackend)
@@ -61,9 +61,15 @@ class ViewViewSet(ElementToggleCurrentSiteViewSetMixin, ModelViewSet):
             xml = ViewRenderer().render(serializer.data)
             return XMLResponse(xml, name='views')
         else:
-            return render_to_format(self.request, export_format, 'views', 'views/export/views.html', {
-                'views': queryset,
-            })
+            return render_to_format(
+                self.request,
+                export_format,
+                'views',
+                'views/export/views.html',
+                {
+                    'views': queryset,
+                },
+            )
 
     @action(detail=True, url_path=r'export(?:/(?P<export_format>[a-z]+))?')
     def detail_export(self, request, pk=None, export_format='xml'):
@@ -74,7 +80,11 @@ class ViewViewSet(ElementToggleCurrentSiteViewSetMixin, ModelViewSet):
             return XMLResponse(xml, name=instance.uri_path)
         else:
             return render_to_format(
-                self.request, export_format, instance.uri_path, 'views/export/views.html', {
+                self.request,
+                export_format,
+                instance.uri_path,
+                'views/export/views.html',
+                {
                     'views': [instance],
                 },
             )

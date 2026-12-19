@@ -46,7 +46,6 @@ from ...validators import (
 
 
 class ProjectUserSerializer(serializers.ModelSerializer):
-
     current = serializers.SerializerMethodField()
     full_name = serializers.SerializerMethodField()
     socialaccounts = serializers.SerializerMethodField()
@@ -69,10 +68,13 @@ class ProjectUserSerializer(serializers.ModelSerializer):
 
     def get_socialaccounts(self, obj) -> list[dict[str, str]]:
         if settings.SOCIALACCOUNT:
-            return [{
-                'provider': socialaccount.provider,
-                'uid': socialaccount.uid,
-            } for socialaccount in obj.socialaccount_set.all()]
+            return [
+                {
+                    'provider': socialaccount.provider,
+                    'uid': socialaccount.uid,
+                }
+                for socialaccount in obj.socialaccount_set.all()
+            ]
         else:
             return []
 
@@ -83,7 +85,6 @@ class ProjectUserSerializer(serializers.ModelSerializer):
 
 
 class ProjectAncestorSerializer(serializers.ModelSerializer):
-
     class Meta:
         model = Project
         fields = (
@@ -93,7 +94,6 @@ class ProjectAncestorSerializer(serializers.ModelSerializer):
 
 
 class ProjectHierarchySerializer(serializers.ModelSerializer):
-
     current = serializers.SerializerMethodField()
     permissions = serializers.SerializerMethodField()
     children = serializers.SerializerMethodField()
@@ -128,14 +128,12 @@ class ProjectHierarchySerializer(serializers.ModelSerializer):
 
 
 class ProjectFieldOptionField(serializers.IntegerField):
-
     def get_attribute(self, instance):
         # use option_id, so that the option does not need to be fetched from the database
         return instance.option_id
 
 
 class ProjectFieldSerializer(serializers.ModelSerializer):
-
     option = ProjectFieldOptionField(required=False, allow_null=True, default=None)
 
     # updated is writable, so that the client can send it back to be checked for conflicts
@@ -160,7 +158,6 @@ class ProjectFieldSerializer(serializers.ModelSerializer):
 
 
 class ProjectFieldsSerializer(serializers.Serializer):
-
     class Meta:
         validators = [
             ProjectFieldsValidator(),
@@ -184,14 +181,12 @@ class ProjectFieldsSerializer(serializers.Serializer):
         for value in values:
             values_by_attribute.setdefault(value.attribute_id, value)
 
-        return super().to_representation({
-            field: values_by_attribute.get(attribute_id)
-            for field, attribute_id in self.attribute_ids.items()
-        })
+        return super().to_representation(
+            {field: values_by_attribute.get(attribute_id) for field, attribute_id in self.attribute_ids.items()}
+        )
 
 
 class ProjectCopyFieldsSerializer(ProjectFieldsSerializer):
-
     class Meta:
         # the values are stored in the new project, so they are not checked for conflicts with the original
         validators = [
@@ -200,9 +195,7 @@ class ProjectCopyFieldsSerializer(ProjectFieldsSerializer):
 
 
 class ProjectSerializer(MarkdownSerializerMixin, serializers.ModelSerializer):
-
     class CatalogField(serializers.PrimaryKeyRelatedField):
-
         def get_queryset(self):
             queryset = Catalog.objects.filter_for_user(self.context['request'].user)
 
@@ -216,11 +209,10 @@ class ProjectSerializer(MarkdownSerializerMixin, serializers.ModelSerializer):
             return Catalog.objects.filter(Q(pk__in=queryset.values('pk')) | Q(pk=catalog_id))
 
     class ParentField(serializers.PrimaryKeyRelatedField):
-
         def get_queryset(self):
             return Project.objects.filter_user(self.context['request'].user)
 
-    markdown_fields = ('catalog_help', )
+    markdown_fields = ('catalog_help',)
 
     catalog = CatalogField(required=True)
 
@@ -273,9 +265,7 @@ class ProjectSerializer(MarkdownSerializerMixin, serializers.ModelSerializer):
             'ancestors',
             'permissions',
         )
-        read_only_fields = (
-            'snapshots',
-        )
+        read_only_fields = ('snapshots',)
         validators = [
             ProjectParentValidator(),
         ]
@@ -378,7 +368,6 @@ class ProjectSerializer(MarkdownSerializerMixin, serializers.ModelSerializer):
 
 
 class ProjectListSerializer(ProjectSerializer):
-
     class Meta:
         model = Project
         fields = ProjectSerializer.Meta.fields
@@ -394,14 +383,12 @@ class ProjectListSerializer(ProjectSerializer):
 
 
 class ProjectIndexSerializer(serializers.ModelSerializer):
-
     class Meta:
         model = Project
         fields = ('id', 'title')
 
 
 class ProjectCopySerializer(ProjectSerializer):
-
     fields = ProjectCopyFieldsSerializer(required=False)
 
     class Meta:
@@ -431,7 +418,6 @@ class ProjectVisibilitySerializer(serializers.ModelSerializer):
 
 
 class ProjectMembershipSerializer(serializers.ModelSerializer):
-
     user = ProjectUserSerializer(read_only=True)
 
     class Meta:
@@ -445,7 +431,9 @@ class ProjectMembershipSerializer(serializers.ModelSerializer):
 
 class ProjectMembershipCreateSerializer(UserLookupSerializer, serializers.ModelSerializer):
     user = serializers.PrimaryKeyRelatedField(
-        queryset=get_user_model().objects.all(), allow_null=True, required=False,
+        queryset=get_user_model().objects.all(),
+        allow_null=True,
+        required=False,
     )
     email = serializers.EmailField(source='user.email', read_only=True)
 
@@ -462,37 +450,33 @@ class ProjectMembershipCreateSerializer(UserLookupSerializer, serializers.ModelS
         )
 
     def validate_user(self, value):
-        if self.context["view"].project.memberships.filter(user=value).exists():
-            raise serializers.ValidationError(_("The user is already a member of the project."))
+        if self.context['view'].project.memberships.filter(user=value).exists():
+            raise serializers.ValidationError(_('The user is already a member of the project.'))
         return value
 
     def validate(self, data):
-        lookup = data.pop("lookup", None)
+        lookup = data.pop('lookup', None)
         if lookup:
-            if data.get("user"):
-                raise serializers.ValidationError(_("Cannot combine `lookup` and `user`."))
+            if data.get('user'):
+                raise serializers.ValidationError(_('Cannot combine `lookup` and `user`.'))
             user, _email = self.resolve_lookup(lookup)
             self.validate_user(user)
-            data["user"] = user
+            data['user'] = user
 
-        user = data.get("user")
+        user = data.get('user')
         if not user:
-            raise serializers.ValidationError(_("User must be provided via `user` or `lookup`."))
+            raise serializers.ValidationError(_('User must be provided via `user` or `lookup`.'))
 
         return data
 
 
 class ProjectMembershipUpdateSerializer(serializers.ModelSerializer):
-
     class Meta:
         model = Membership
-        fields = (
-            'role',
-        )
+        fields = ('role',)
 
 
 class ProjectMembershipHierarchySerializer(serializers.ModelSerializer):
-
     user = ProjectUserSerializer(read_only=True)
     project = ProjectAncestorSerializer(read_only=True)
 
@@ -529,10 +513,7 @@ class ProjectIntegrationOptionSerializer(serializers.ModelSerializer):
         if provider is None:
             return False
 
-        return any(
-            field.get('key') == obj.key and field.get('secret', False)
-            for field in provider.fields
-        )
+        return any(field.get('key') == obj.key and field.get('secret', False) for field in provider.fields)
 
     # if the value is secret, set configured and remove value
     def to_representation(self, instance):
@@ -583,7 +564,7 @@ class ProjectIntegrationSerializer(serializers.ModelSerializer):
         title = validated_data.get('title')
         if title is not None:
             integration.title = title
-            integration.save(update_fields=('title', ))
+            integration.save(update_fields=('title',))
 
         for field in integration.provider.fields:
             key = field.get('key')
@@ -598,10 +579,7 @@ class ProjectIntegrationSerializer(serializers.ModelSerializer):
         provider = obj.provider
         if provider is None:
             return None
-        return {
-            attr: getattr(provider, attr, None)
-            for attr in ['label', 'send_label', 'description']
-        }
+        return {attr: getattr(provider, attr, None) for attr in ['label', 'send_label', 'description']}
 
     def get_webhook(self, obj):
         provider = obj.get_provider(self.context.get('request'))
@@ -610,7 +588,6 @@ class ProjectIntegrationSerializer(serializers.ModelSerializer):
 
 
 class ProjectInviteSerializer(serializers.ModelSerializer):
-
     user = ProjectUserSerializer(read_only=True)
 
     class Meta:
@@ -627,7 +604,9 @@ class ProjectInviteSerializer(serializers.ModelSerializer):
 class ProjectInviteCreateSerializer(UserLookupSerializer, serializers.ModelSerializer):
     timestamp = serializers.DateTimeField(read_only=True)
     user = serializers.PrimaryKeyRelatedField(
-        queryset=get_user_model().objects.all(), allow_null=True, required=False,
+        queryset=get_user_model().objects.all(),
+        allow_null=True,
+        required=False,
     )
     email = serializers.EmailField(required=False, allow_null=True)
 
@@ -667,10 +646,10 @@ class ProjectInviteCreateSerializer(UserLookupSerializer, serializers.ModelSeria
                 self.validate_user(user)
             if email:
                 self.validate_email(email)
-            data["user"], data["email"] = user, email
+            data['user'], data['email'] = user, email
 
-        user = data.get("user")
-        email = data.get("email")
+        user = data.get('user')
+        email = data.get('email')
 
         if not user and not email and not lookup:
             raise serializers.ValidationError(_('Either user, e-mail or lookup needs to be provided.'))
@@ -696,15 +675,12 @@ class ProjectInviteCreateSerializer(UserLookupSerializer, serializers.ModelSeria
 
 
 class ProjectInviteUpdateSerializer(serializers.ModelSerializer):
-
     class Meta:
         model = Invite
-        fields = (
-            'role',
-        )
+        fields = ('role',)
+
 
 class ProjectIssueTaskConditionSerializer(serializers.ModelSerializer):
-
     target_option_text = serializers.CharField(source='target_option.text', read_only=True)
 
     class Meta:
@@ -718,6 +694,7 @@ class ProjectIssueTaskConditionSerializer(serializers.ModelSerializer):
             'target_option',
             'target_option_text',
         )
+
 
 class ProjectIssueTaskSerializer(MarkdownSerializerMixin, serializers.ModelSerializer):
     markdown_fields = ('title', 'text')
@@ -742,8 +719,8 @@ class ProjectIssueTaskSerializer(MarkdownSerializerMixin, serializers.ModelSeria
             'is_sendable',
         )
 
-class ProjectIssueResourceSerializer(serializers.ModelSerializer):
 
+class ProjectIssueResourceSerializer(serializers.ModelSerializer):
     integration = serializers.PrimaryKeyRelatedField(read_only=True)
 
     class Meta:
@@ -756,7 +733,6 @@ class ProjectIssueResourceSerializer(serializers.ModelSerializer):
 
 
 class ProjectIssuePageSerializer(serializers.ModelSerializer):
-
     class Meta:
         model = Page
         fields = (
@@ -765,8 +741,8 @@ class ProjectIssuePageSerializer(serializers.ModelSerializer):
             'help',
         )
 
-class ProjectIssueQuestionSerializer(serializers.ModelSerializer):
 
+class ProjectIssueQuestionSerializer(serializers.ModelSerializer):
     pages = ProjectIssuePageSerializer(source='page_list', read_only=True, many=True)
 
     class Meta:
@@ -781,7 +757,6 @@ class ProjectIssueQuestionSerializer(serializers.ModelSerializer):
 
 
 class ProjectIssueSerializer(serializers.ModelSerializer):
-
     task = ProjectIssueTaskSerializer(read_only=True)
     resources = ProjectIssueResourceSerializer(read_only=True, many=True)
     questions = ProjectIssueQuestionSerializer(read_only=True, many=True)
@@ -802,13 +777,11 @@ class ProjectIssueSerializer(serializers.ModelSerializer):
 
 
 class ProjectIssueListSerializer(ProjectIssueSerializer):
-
     resolve = serializers.BooleanField(source='prepared_resolve', read_only=True)
     dates = serializers.ReadOnlyField(source='prepared_dates')
 
 
 class ProjectSnapshotSerializer(serializers.ModelSerializer):
-
     class Meta:
         model = Snapshot
         fields = (
@@ -821,7 +794,6 @@ class ProjectSnapshotSerializer(serializers.ModelSerializer):
 
 
 class ProjectValueSerializer(serializers.ModelSerializer):
-
     attribute = serializers.PrimaryKeyRelatedField(queryset=Attribute.objects.all(), required=True)
 
     class Meta:
@@ -867,7 +839,6 @@ class ProjectViewsSerializer(MarkdownSerializerMixin, serializers.ModelSerialize
 
 
 class ProjectAttachmentSerializer(serializers.ModelSerializer):
-
     class Meta:
         model = Value
         fields = (
@@ -880,18 +851,15 @@ class ProjectAttachmentSerializer(serializers.ModelSerializer):
 
 
 class ProjectAnswersSerializer(serializers.Serializer):
-
     html = serializers.CharField(read_only=True)
     attachments = ProjectAttachmentSerializer(many=True, read_only=True)
 
 
 class ProjectQuestionsSerializer(serializers.Serializer):
-
     html = serializers.CharField(read_only=True)
 
 
 class ProjectFileSerializer(serializers.ModelSerializer):
-
     file_name = serializers.ReadOnlyField()
 
     class Meta:
@@ -928,7 +896,6 @@ class ProjectViewSerializer(MarkdownSerializerMixin, serializers.ModelSerializer
 
 
 class MembershipSerializer(serializers.ModelSerializer):
-
     class Meta:
         model = Membership
         fields = (
@@ -937,7 +904,6 @@ class MembershipSerializer(serializers.ModelSerializer):
             'user',
             'role',
         )
-
 
 
 class IntegrationSerializer(serializers.ModelSerializer):
@@ -959,14 +925,10 @@ class IntegrationSerializer(serializers.ModelSerializer):
         provider = obj.provider
         if provider is None:
             return None
-        return {
-            attr: getattr(provider, attr, None)
-            for attr in ['label', 'send_label', 'description']
-        }
+        return {attr: getattr(provider, attr, None) for attr in ['label', 'send_label', 'description']}
 
 
 class InviteSerializer(serializers.ModelSerializer):
-
     class Meta:
         model = Invite
         fields = (
@@ -978,8 +940,8 @@ class InviteSerializer(serializers.ModelSerializer):
             'timestamp',
         )
 
-class UserInviteSerializer(InviteSerializer):
 
+class UserInviteSerializer(InviteSerializer):
     title = serializers.CharField(source='project.title', read_only=True)
     description = serializers.CharField(source='project.description', read_only=True)
 
@@ -994,7 +956,6 @@ class UserInviteSerializer(InviteSerializer):
 
 
 class IssueTaskSerializer(serializers.ModelSerializer):
-
     task_type_display = serializers.CharField(source='get_task_type_display', read_only=True)
     task_area_display = serializers.CharField(source='get_task_area_display', read_only=True)
     conditions = ProjectIssueTaskConditionSerializer(read_only=True, many=True)
@@ -1015,8 +976,8 @@ class IssueTaskSerializer(serializers.ModelSerializer):
             'is_sendable',
         )
 
-class IssueResourceSerializer(serializers.ModelSerializer):
 
+class IssueResourceSerializer(serializers.ModelSerializer):
     integration = serializers.PrimaryKeyRelatedField(read_only=True)
 
     class Meta:
@@ -1029,7 +990,6 @@ class IssueResourceSerializer(serializers.ModelSerializer):
 
 
 class IssuePageSerializer(serializers.ModelSerializer):
-
     class Meta:
         model = Page
         fields = (
@@ -1040,7 +1000,6 @@ class IssuePageSerializer(serializers.ModelSerializer):
 
 
 class IssueQuestionSerializer(serializers.ModelSerializer):
-
     pages = ProjectIssuePageSerializer(source='page_list', read_only=True, many=True)
 
     class Meta:
@@ -1054,7 +1013,6 @@ class IssueQuestionSerializer(serializers.ModelSerializer):
 
 
 class IssueSerializer(serializers.ModelSerializer):
-
     project = serializers.PrimaryKeyRelatedField(read_only=True)
     task = IssueTaskSerializer(read_only=True)
     resources = IssueResourceSerializer(read_only=True, many=True)
@@ -1077,11 +1035,10 @@ class IssueSerializer(serializers.ModelSerializer):
 
 
 class ProjectIssueSendSerializer(serializers.Serializer):
-
     subject = serializers.CharField(max_length=128)
     message = serializers.CharField()
     attachments_answers = serializers.ListField(
-        child=serializers.ChoiceField(choices=('project_answers', )),
+        child=serializers.ChoiceField(choices=('project_answers',)),
         required=False,
         default=list,
     )
@@ -1125,10 +1082,7 @@ class ProjectIssueSendSerializer(serializers.Serializer):
         snapshot = data.get('attachments_snapshot')
 
         snapshot_id = snapshot.id if snapshot else None
-        if any(
-            value.snapshot_id != snapshot_id
-            for value in data['attachments_files']
-        ):
+        if any(value.snapshot_id != snapshot_id for value in data['attachments_files']):
             raise serializers.ValidationError({'attachments_files': _('Select a valid choice.')})
 
         if (data['attachments_answers'] or data['attachments_views']) and not data.get('attachments_format'):
@@ -1138,7 +1092,6 @@ class ProjectIssueSendSerializer(serializers.Serializer):
 
 
 class ProjectIssueSendEmailSerializer(ProjectIssueSendSerializer):
-
     recipients = serializers.ListField(
         child=serializers.ChoiceField(choices=settings.EMAIL_RECIPIENTS_CHOICES),
         required=False,
@@ -1155,11 +1108,7 @@ class ProjectIssueSendEmailSerializer(ProjectIssueSendSerializer):
             raise serializers.ValidationError(_('This field is not available.'))
 
         email_field = serializers.EmailField()
-        return [
-            email_field.run_validation(line.strip())
-            for line in recipients_input.splitlines()
-            if line.strip()
-        ]
+        return [email_field.run_validation(line.strip()) for line in recipients_input.splitlines() if line.strip()]
 
     def validate(self, data):
         data = super().validate(data)
@@ -1171,7 +1120,6 @@ class ProjectIssueSendEmailSerializer(ProjectIssueSendSerializer):
 
 
 class ProjectIssueSendIntegrationSerializer(ProjectIssueSendSerializer):
-
     integration = serializers.PrimaryKeyRelatedField(queryset=Integration.objects.none())
 
     def __init__(self, *args, **kwargs):
@@ -1188,7 +1136,6 @@ class ProjectIssueSendIntegrationSerializer(ProjectIssueSendSerializer):
 
 
 class SnapshotSerializer(serializers.ModelSerializer):
-
     class Meta:
         model = Snapshot
         fields = (
@@ -1202,7 +1149,6 @@ class SnapshotSerializer(serializers.ModelSerializer):
 
 
 class ValueSerializer(serializers.ModelSerializer):
-
     attribute = serializers.PrimaryKeyRelatedField(queryset=Attribute.objects.all(), required=True)
 
     class Meta:
@@ -1232,7 +1178,6 @@ class ValueSerializer(serializers.ModelSerializer):
 
 
 class ValueSearchSerializer(serializers.ModelSerializer):
-
     project_label = serializers.CharField(source='project.title', required=False, read_only=True)
     snapshot_label = serializers.CharField(source='snapshot.title', required=False, read_only=True)
     set_label = serializers.CharField(required=False, read_only=True)

@@ -10,9 +10,9 @@ from ..models import Condition
 from ..validators import ConditionLockedValidator, ConditionUniqueURIValidator
 
 
-class ConditionSerializer(ElementModelSerializerMixin, ReadOnlyObjectPermissionSerializerMixin,
-                          serializers.ModelSerializer):
-
+class ConditionSerializer(
+    ElementModelSerializerMixin, ReadOnlyObjectPermissionSerializerMixin, serializers.ModelSerializer
+):
     model = serializers.SerializerMethodField()
 
     source = serializers.PrimaryKeyRelatedField(queryset=Attribute.objects.all(), required=True)
@@ -56,7 +56,6 @@ class ConditionSerializer(ElementModelSerializerMixin, ReadOnlyObjectPermissionS
 
 
 class ConditionIndexSerializer(ElementModelSerializerMixin, serializers.ModelSerializer):
-
     model = serializers.SerializerMethodField()
 
     class Meta:

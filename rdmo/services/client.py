@@ -22,7 +22,7 @@ logger = logging.getLogger(__name__)
 
 
 class OauthClient:
-    '''
+    """
     OAuth 2.0 client (authorization code flow) for a plugin, used similar to the PluginSession.
     The configuration is given when the client is created:
 
@@ -51,7 +51,7 @@ class OauthClient:
     The client stores its state (state, access and refresh token, next url) in the session of the plugin,
     so the plugin needs to have a request. After the authorization, the callback redirects to
     the next url given to authorize, where the plugin can repeat the request.
-    '''
+    """
 
     def __init__(self, plugin, authorize_url, token_url, client_id, client_secret, scope=None, timeout=30):
         self.plugin = plugin
@@ -280,10 +280,15 @@ class OauthClient:
         return self.render_error(_('OAuth authorization successful'), _('But no redirect could be found.'))
 
     def render_error(self, title, error):
-        return render(self.request, 'core/error.html', {
-            'title': title,
-            'errors': [error],
-        }, status=200)
+        return render(
+            self.request,
+            'core/error.html',
+            {
+                'title': title,
+                'errors': [error],
+            },
+            status=200,
+        )
 
     def get_authorization_headers(self):
         return {'Authorization': f'Bearer {self.access_token}'}

@@ -16,6 +16,7 @@ users = (
 
 n_path = 159
 
+
 @pytest.mark.parametrize('username', users)
 def test_openapi_schema(db, client, login, username):
     login(username)
@@ -35,17 +36,23 @@ def test_openapi_schema_token(db, client):
     user = User.objects.get(username='user')
     token, _ = Token.objects.get_or_create(user=user)
 
-    response = client.get('/api/v1/schema/', headers={
-        'Authorization': f'Token {token}',
-    })
+    response = client.get(
+        '/api/v1/schema/',
+        headers={
+            'Authorization': f'Token {token}',
+        },
+    )
 
     assert response.status_code == 200
 
 
 def test_openapi_schema_token_forbidden(db, client, login):
-    response = client.get('/api/v1/schema/', headers={
-        'Authorization': 'Token wrong',
-    })
+    response = client.get(
+        '/api/v1/schema/',
+        headers={
+            'Authorization': 'Token wrong',
+        },
+    )
 
     assert response.status_code == 403
 
@@ -61,6 +68,7 @@ def test_openapi_swagger_ui(client, login, username):
         assert '<div id="swagger-ui"></div>' in str(response.content)
     else:
         assert response.status_code == 302
+
 
 @pytest.mark.parametrize('username', users)
 def test_openapi_redoc_ui(client, login, username):

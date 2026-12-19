@@ -51,6 +51,7 @@ projects = [1, 2, 3, 4, 5, 12]
 snapshots = [1, 3, 7, 4, 5, 6]
 snapshots_visible = [8]
 
+
 @pytest.mark.parametrize('username,password', users)
 @pytest.mark.parametrize('project_id', projects)
 def test_list(db, client, username, password, project_id):
@@ -66,8 +67,7 @@ def test_list(db, client, username, password, project_id):
         if username == 'user':
             assert sorted([item['id'] for item in response.json()]) == snapshots_visible
         else:
-            values_list = Snapshot.objects.filter(project_id=project_id) \
-                                          .order_by('id').values_list('id', flat=True)
+            values_list = Snapshot.objects.filter(project_id=project_id).order_by('id').values_list('id', flat=True)
             assert sorted([item['id'] for item in response.json()]) == list(values_list)
 
     else:
@@ -262,14 +262,14 @@ def test_delete(db, client, files, username, password, snapshot_id):
     # we want to keep all the files of values of snapshots but the ones for the snapshot to delete
     files_kept = sorted(
         snapshot.project.values.exclude(snapshot_id=snapshot_id)
-                               .filter(value_type=VALUE_TYPE_FILE)
-                               .values_list('file', flat=True),
+        .filter(value_type=VALUE_TYPE_FILE)
+        .values_list('file', flat=True),
     )
     # we want to remove all the files of values of the snapshot to delete
     files_removed = sorted(
         snapshot.project.values.filter(snapshot_id=snapshot_id)
-                               .filter(value_type=VALUE_TYPE_FILE)
-                               .values_list('file', flat=True),
+        .filter(value_type=VALUE_TYPE_FILE)
+        .values_list('file', flat=True),
     )
 
     url = reverse(urlnames['detail'], args=[snapshot.project_id, snapshot_id])

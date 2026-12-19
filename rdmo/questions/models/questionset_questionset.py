@@ -2,12 +2,15 @@ from django.db import models
 
 
 class QuestionSetQuestionSet(models.Model):
-
     parent = models.ForeignKey(
-        'QuestionSet', on_delete=models.CASCADE, related_name='questionset_questionsets',
+        'QuestionSet',
+        on_delete=models.CASCADE,
+        related_name='questionset_questionsets',
     )
     questionset = models.ForeignKey(
-        'QuestionSet', on_delete=models.CASCADE, related_name='questionset_parents',
+        'QuestionSet',
+        on_delete=models.CASCADE,
+        related_name='questionset_parents',
     )
     order = models.IntegerField(
         default=0,

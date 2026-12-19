@@ -10,6 +10,7 @@ def reload_urlconf(urlconf=None, root_urlconf=None):
     clear_url_caches()
     if urlconf is None and root_urlconf is None:
         from django.conf import settings
+
         urlconf = settings.ROOT_URLCONF
     elif urlconf is None and root_urlconf is not None:
         # take the settings during pytest run

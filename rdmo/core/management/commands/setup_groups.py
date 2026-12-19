@@ -6,7 +6,6 @@ from rdmo.accounts.utils import set_group_permissions
 
 
 class Command(BaseCommand):
-
     def handle(self, *args, **options):
 
         for name, _ in GROUPS:

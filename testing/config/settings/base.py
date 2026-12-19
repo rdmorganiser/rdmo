@@ -3,11 +3,11 @@ from warnings import filterwarnings
 
 from django.utils.translation import gettext_lazy as _
 
-DEBUG = os.getenv("DJANGO_DEBUG", False) == "True"
+DEBUG = os.getenv('DJANGO_DEBUG', False) == 'True'
 TEMPLATE_DEBUG = False
 DEBUG_LOGGING = False
 
-SECRET_KEY = "this is a not very secret key"
+SECRET_KEY = 'this is a not very secret key'
 
 GITHUB_DB_BACKEND = os.getenv('GITHUB_DB_BACKEND')
 if GITHUB_DB_BACKEND == 'mysql':
@@ -45,17 +45,15 @@ else:
         },
     }
 
-PASSWORD_HASHERS = ("django.contrib.auth.hashers.MD5PasswordHasher",)
+PASSWORD_HASHERS = ('django.contrib.auth.hashers.MD5PasswordHasher',)
 
-FIXTURE_DIRS = (
-    BASE_DIR / 'fixtures',
-)
+FIXTURE_DIRS = (BASE_DIR / 'fixtures',)
 
 INSTALLED_APPS += [
     'allauth',
     'allauth.account',
-    "allauth.socialaccount",
-    "allauth.socialaccount.providers.dummy",
+    'allauth.socialaccount',
+    'allauth.socialaccount.providers.dummy',
 ]
 
 MIDDLEWARE += [
@@ -95,17 +93,21 @@ PROJECT_ISSUE_PROVIDERS = {
     'oauth': 'plugins.projects.providers.OauthIssueProvider',
 }
 
-PROJECT_EXPORTS.update({
-    'set': 'plugins.projects.exports.SetExport',
-    'script': 'plugins.projects.exports.ScriptExport',
-    'oauth': 'plugins.projects.exports.OAuthExport',
-})
+PROJECT_EXPORTS.update(
+    {
+        'set': 'plugins.projects.exports.SetExport',
+        'script': 'plugins.projects.exports.ScriptExport',
+        'oauth': 'plugins.projects.exports.OAuthExport',
+    }
+)
 
-PROJECT_IMPORTS.update({
-    'set': 'plugins.projects.imports.SetImport',
-    'url': 'plugins.projects.imports.URLImport',
-    'oauth': 'plugins.projects.imports.OAuthImport',
-})
+PROJECT_IMPORTS.update(
+    {
+        'set': 'plugins.projects.imports.SetImport',
+        'url': 'plugins.projects.imports.URLImport',
+        'oauth': 'plugins.projects.imports.OAuthImport',
+    }
+)
 
 OAUTH_PROVIDER = {
     'authorize_url': 'http://example.com/default/authorize',
@@ -123,7 +125,8 @@ PROJECT_CONTACT_RECIPIENTS = ['email@example.com']
 
 # Ref: https://adamj.eu/tech/2023/12/07/django-fix-urlfield-assume-scheme-warnings
 filterwarnings(
-    "ignore", "The FORMS_URLFIELD_ASSUME_HTTPS transitional setting is deprecated.",
+    'ignore',
+    'The FORMS_URLFIELD_ASSUME_HTTPS transitional setting is deprecated.',
 )
 # This value will change from False to True in Django 6.0
 # Refs:

@@ -6,7 +6,6 @@ from rdmo.questions.models import Catalog
 
 
 class CatalogSerializer(MarkdownSerializerMixin, serializers.ModelSerializer):
-
     markdown_fields = ('title', 'help')
 
     class Meta:
@@ -22,7 +21,6 @@ class CatalogSerializer(MarkdownSerializerMixin, serializers.ModelSerializer):
 
 
 class ProjectOverviewSerializer(serializers.ModelSerializer):
-
     catalog = CatalogSerializer()
 
     permissions = serializers.SerializerMethodField()

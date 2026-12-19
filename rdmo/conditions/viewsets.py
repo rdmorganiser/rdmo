@@ -20,11 +20,11 @@ from .serializers.v1 import ConditionIndexSerializer, ConditionSerializer
 
 
 class ConditionViewSet(ModelViewSet):
-    permission_classes = (HasModelPermission | HasObjectPermission, )
+    permission_classes = (HasModelPermission | HasObjectPermission,)
     serializer_class = ConditionSerializer
 
     filter_backends = (SearchFilter, DjangoFilterBackend)
-    search_fields = ('uri', )
+    search_fields = ('uri',)
     filterset_fields = (
         'uri',
         'uri_prefix',
@@ -75,9 +75,15 @@ class ConditionViewSet(ModelViewSet):
             xml = ConditionRenderer().render(serializer.data, context=self.get_export_flags())
             return XMLResponse(xml, name='conditions')
         else:
-            return render_to_format(self.request, export_format, 'conditions', 'conditions/export/conditions.html', {
-                'conditions': queryset,
-            })
+            return render_to_format(
+                self.request,
+                export_format,
+                'conditions',
+                'conditions/export/conditions.html',
+                {
+                    'conditions': queryset,
+                },
+            )
 
     @action(detail=True, url_path='export(?:/(?P<export_format>[a-z]+))?')
     def detail_export(self, request, pk=None, export_format='xml'):
@@ -91,7 +97,11 @@ class ConditionViewSet(ModelViewSet):
             return XMLResponse(xml, name=instance.uri_path)
         else:
             return render_to_format(
-                self.request, export_format, instance.uri_path, 'conditions/export/conditions.html', {
+                self.request,
+                export_format,
+                instance.uri_path,
+                'conditions/export/conditions.html',
+                {
                     'conditions': [instance],
                 },
             )
@@ -110,5 +120,5 @@ class ConditionViewSet(ModelViewSet):
 
 
 class RelationViewSet(ChoicesViewSet):
-    permission_classes = (IsAuthenticated, )
+    permission_classes = (IsAuthenticated,)
     queryset = RelationTypes.choices

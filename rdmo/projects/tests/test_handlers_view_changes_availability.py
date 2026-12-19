@@ -25,7 +25,7 @@ def test_project_views_sync_when_updating_available_on_a_view(settings):
 
     # === Act: V1 is unavailable and is added to catalogs → it should not appear in any projects ===
     V[1].catalogs.set([C[1], C[2]])  # V1 → [C1, C2]
-    assert set(P[1].views.all()) == set() # should stay empty
+    assert set(P[1].views.all()) == set()  # should stay empty
     assert set(P[2].views.all()) == {V[2]}
     assert set(P[3].views.all()) == {V[3]}
     # === Act: make V1 available → it should appear in projects P1,P2 ===

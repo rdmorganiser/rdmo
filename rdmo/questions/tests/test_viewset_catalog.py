@@ -15,24 +15,12 @@ users = (
 )
 
 status_map = {
-    'list': {
-        'editor': 200, 'reviewer': 200, 'api': 200, 'user': 403, 'anonymous': 401,
-    },
-    'detail': {
-        'editor': 200, 'reviewer': 200, 'api': 200, 'user': 404, 'anonymous': 401,
-    },
-    'nested': {
-        'editor': 200, 'reviewer': 200, 'api': 200, 'user': 404, 'anonymous': 401,
-    },
-    'create': {
-        'editor': 201, 'reviewer': 403, 'api': 201, 'user': 403, 'anonymous': 401,
-    },
-    'update': {
-        'editor': 200, 'reviewer': 403, 'api': 200, 'user': 404, 'anonymous': 401,
-    },
-    'delete': {
-        'editor': 204, 'reviewer': 403, 'api': 204, 'user': 404, 'anonymous': 401,
-    },
+    'list': {'editor': 200, 'reviewer': 200, 'api': 200, 'user': 403, 'anonymous': 401},
+    'detail': {'editor': 200, 'reviewer': 200, 'api': 200, 'user': 404, 'anonymous': 401},
+    'nested': {'editor': 200, 'reviewer': 200, 'api': 200, 'user': 404, 'anonymous': 401},
+    'create': {'editor': 201, 'reviewer': 403, 'api': 201, 'user': 403, 'anonymous': 401},
+    'update': {'editor': 200, 'reviewer': 403, 'api': 200, 'user': 404, 'anonymous': 401},
+    'delete': {'editor': 204, 'reviewer': 403, 'api': 204, 'user': 404, 'anonymous': 401},
 }
 
 urlnames = {
@@ -137,10 +125,13 @@ def test_create_m2m(db, client, username, password):
     instances = Catalog.objects.all()
 
     for instance in instances:
-        catalog_sections = [{
-            'section': section.section.id,
-            'order': section.order,
-        } for section in instance.catalog_sections.all()[:1]]
+        catalog_sections = [
+            {
+                'section': section.section.id,
+                'order': section.order,
+            }
+            for section in instance.catalog_sections.all()[:1]
+        ]
 
         url = reverse(urlnames['list'])
         data = {
@@ -157,10 +148,13 @@ def test_create_m2m(db, client, username, password):
 
         if response.status_code == 201:
             new_instance = Catalog.objects.get(id=response.json().get('id'))
-            assert catalog_sections == [{
-                'section': section.section.id,
-                'order': section.order,
-            } for section in new_instance.catalog_sections.all()]
+            assert catalog_sections == [
+                {
+                    'section': section.section.id,
+                    'order': section.order,
+                }
+                for section in new_instance.catalog_sections.all()
+            ]
 
 
 @pytest.mark.parametrize('username,password', users)
@@ -169,10 +163,13 @@ def test_update(db, client, username, password):
     instances = Catalog.objects.all()
 
     for instance in instances:
-        catalog_sections = [{
-            'section': section.section.id,
-            'order': section.order,
-        } for section in instance.catalog_sections.all()]
+        catalog_sections = [
+            {
+                'section': section.section.id,
+                'order': section.order,
+            }
+            for section in instance.catalog_sections.all()
+        ]
 
         url = reverse(urlnames['detail'], args=[instance.pk])
         data = {
@@ -187,10 +184,13 @@ def test_update(db, client, username, password):
         assert response.status_code == status_map['update'][username], response.json()
 
         instance.refresh_from_db()
-        assert catalog_sections == [{
-            'section': section.section.id,
-            'order': section.order,
-        } for section in instance.catalog_sections.all()]
+        assert catalog_sections == [
+            {
+                'section': section.section.id,
+                'order': section.order,
+            }
+            for section in instance.catalog_sections.all()
+        ]
 
 
 @pytest.mark.parametrize('username,password', users)
@@ -199,10 +199,13 @@ def test_update_m2m(db, client, username, password):
     instances = Catalog.objects.all()
 
     for instance in instances:
-        catalog_sections = [{
-            'section': section.section.id,
-            'order': section.order,
-        } for section in instance.catalog_sections.all()[:1]]
+        catalog_sections = [
+            {
+                'section': section.section.id,
+                'order': section.order,
+            }
+            for section in instance.catalog_sections.all()[:1]
+        ]
 
         url = reverse(urlnames['detail'], args=[instance.pk])
         data = {
@@ -219,10 +222,13 @@ def test_update_m2m(db, client, username, password):
 
         if response.status_code == 200:
             instance.refresh_from_db()
-            assert catalog_sections == [{
-                'section': section.section.id,
-                'order': section.order,
-            } for section in instance.catalog_sections.all()]
+            assert catalog_sections == [
+                {
+                    'section': section.section.id,
+                    'order': section.order,
+                }
+                for section in instance.catalog_sections.all()
+            ]
 
 
 @pytest.mark.parametrize('username,password', users)
@@ -278,8 +284,10 @@ def test_detail_export_attribute_uris(db, client):
     }
 
     assert root.find('attribute') is None
-    assert exported_attribute_uris['http://example.com/terms/questions/catalog/set/collection-single'] == \
-        'http://example.com/terms/domain/set/id'
+    assert (
+        exported_attribute_uris['http://example.com/terms/questions/catalog/set/collection-single']
+        == 'http://example.com/terms/domain/set/id'
+    )
     assert {
         uri: attribute_uri
         for uri, attribute_uri in expected_attribute_uris.items()
@@ -296,17 +304,20 @@ def test_detail_export_conditions(db, client):
 
     root = et.fromstring(response.content)
     condition = next(
-        child for child in root
+        child
+        for child in root
         if (
-            child.tag == 'condition' and
-            child.attrib[r'{http://purl.org/dc/elements/1.1/}uri'] ==
-            'http://example.com/terms/conditions/options_empty'
+            child.tag == 'condition'
+            and child.attrib[r'{http://purl.org/dc/elements/1.1/}uri']
+            == 'http://example.com/terms/conditions/options_empty'
         )
     )
 
     assert root.find('attribute') is None
-    assert condition.find('source').attrib[r'{http://purl.org/dc/elements/1.1/}uri'] == \
-        'http://example.com/terms/domain/conditions/option'
+    assert (
+        condition.find('source').attrib[r'{http://purl.org/dc/elements/1.1/}uri']
+        == 'http://example.com/terms/domain/conditions/option'
+    )
 
 
 def test_detail_export_optionsets(db, client):
@@ -318,17 +329,19 @@ def test_detail_export_optionsets(db, client):
 
     root = et.fromstring(response.content)
     optionset = next(
-        child for child in root
+        child
+        for child in root
         if (
-            child.tag == 'optionset' and
-            child.attrib[r'{http://purl.org/dc/elements/1.1/}uri'] ==
-            'http://example.com/terms/options/condition'
+            child.tag == 'optionset'
+            and child.attrib[r'{http://purl.org/dc/elements/1.1/}uri'] == 'http://example.com/terms/options/condition'
         )
     )
 
     assert root.find('condition') is None
-    assert optionset.find('conditions/condition').attrib[r'{http://purl.org/dc/elements/1.1/}uri'] == \
-        'http://example.com/terms/conditions/optionset_bool_is_true'
+    assert (
+        optionset.find('conditions/condition').attrib[r'{http://purl.org/dc/elements/1.1/}uri']
+        == 'http://example.com/terms/conditions/optionset_bool_is_true'
+    )
 
 
 def test_detail_export_optionsets_conditions(db, client):
@@ -340,17 +353,20 @@ def test_detail_export_optionsets_conditions(db, client):
 
     root = et.fromstring(response.content)
     condition = next(
-        child for child in root
+        child
+        for child in root
         if (
-            child.tag == 'condition' and
-            child.attrib[r'{http://purl.org/dc/elements/1.1/}uri'] ==
-            'http://example.com/terms/conditions/optionset_bool_is_true'
+            child.tag == 'condition'
+            and child.attrib[r'{http://purl.org/dc/elements/1.1/}uri']
+            == 'http://example.com/terms/conditions/optionset_bool_is_true'
         )
     )
 
     assert root.find('attribute') is None
-    assert condition.find('source').attrib[r'{http://purl.org/dc/elements/1.1/}uri'] == \
-        'http://example.com/terms/domain/conditions/optionset/bool'
+    assert (
+        condition.find('source').attrib[r'{http://purl.org/dc/elements/1.1/}uri']
+        == 'http://example.com/terms/domain/conditions/optionset/bool'
+    )
 
 
 def test_detail_export_full(db, client):

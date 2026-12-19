@@ -13,33 +13,33 @@ class TaskAdminForm(forms.ModelForm):
     class Meta:
         model = Task
         fields = [
-            "uri",
-            "uri_prefix",
-            "uri_path",
-            "comment",
-            "locked",
-            "catalogs",
-            "sites",
-            "editors",
-            "groups",
-            "task_type",
-            "task_area",
-            "title_lang1",
-            "title_lang2",
-            "title_lang3",
-            "title_lang4",
-            "title_lang5",
-            "text_lang1",
-            "text_lang2",
-            "text_lang3",
-            "text_lang4",
-            "text_lang5",
-            "start_attribute",
-            "end_attribute",
-            "days_before",
-            "days_after",
-            "conditions",
-            "available",
+            'uri',
+            'uri_prefix',
+            'uri_path',
+            'comment',
+            'locked',
+            'catalogs',
+            'sites',
+            'editors',
+            'groups',
+            'task_type',
+            'task_area',
+            'title_lang1',
+            'title_lang2',
+            'title_lang3',
+            'title_lang4',
+            'title_lang5',
+            'text_lang1',
+            'text_lang2',
+            'text_lang3',
+            'text_lang4',
+            'text_lang5',
+            'start_attribute',
+            'end_attribute',
+            'days_before',
+            'days_after',
+            'conditions',
+            'available',
         ]
 
     def clean(self):
@@ -53,6 +53,6 @@ class TaskAdmin(admin.ModelAdmin):
 
     search_fields = ['uri', *get_language_fields('title'), *get_language_fields('text')]
     list_display = ('uri', 'title', 'text', 'available')
-    readonly_fields = ('uri', )
-    list_filter = ('available', )
+    readonly_fields = ('uri',)
+    list_filter = ('available',)
     filter_horizontal = ('catalogs', 'sites', 'editors', 'groups', 'conditions')

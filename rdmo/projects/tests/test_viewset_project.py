@@ -89,6 +89,7 @@ site_id = 1
 view_id = 1
 task_id = 1
 
+
 @pytest.mark.parametrize('username,password', users)
 def test_list(db, client, username, password):
     client.login(username=username, password=password)
@@ -107,8 +108,8 @@ def test_list(db, client, username, password):
         else:
             project_ids = list(
                 get_projects_ordered_by_last_changed()
-                    .filter(id__in=view_project_permission_map.get(username, []))
-                    .values_list('id', flat=True),
+                .filter(id__in=view_project_permission_map.get(username, []))
+                .values_list('id', flat=True),
             )
             assert response_data['count'] == len(project_ids)
             assert [item['id'] for item in response_data['results']] == project_ids[:page_size]
@@ -137,7 +138,7 @@ def test_index_around_project(db, client):
     response = client.get(reverse(urlnames['index']), {'around': selected['id']})
 
     assert response.status_code == 200
-    assert response.json() == ordered[page_size - 2:2 * page_size - 2]
+    assert response.json() == ordered[page_size - 2 : 2 * page_size - 2]
 
 
 def test_index_around_inaccessible_project(db, client):
@@ -176,26 +177,20 @@ def test_list_user(db, client, username, password):
         if username == 'user':
             # only the visible project
             project_ids = list(
-                get_projects_ordered_by_last_changed()
-                    .filter(id__in=[12])
-                    .values_list('id', flat=True),
+                get_projects_ordered_by_last_changed().filter(id__in=[12]).values_list('id', flat=True),
             )
 
             assert [item['id'] for item in response_data['results']] == project_ids
         elif username in ['manager', 'author', 'guest']:
             # only memberships and visible
             project_ids = list(
-                get_projects_ordered_by_last_changed()
-                    .filter(id__in=[1, 3, 5, 12])
-                    .values_list('id', flat=True),
+                get_projects_ordered_by_last_changed().filter(id__in=[1, 3, 5, 12]).values_list('id', flat=True),
             )
 
             assert [item['id'] for item in response_data['results']] == project_ids
         else:
             project_ids = list(
-                get_projects_ordered_by_last_changed()
-                    .filter(id__in=owner_projects)
-                    .values_list('id', flat=True),
+                get_projects_ordered_by_last_changed().filter(id__in=owner_projects).values_list('id', flat=True),
             )
 
             assert response_data['count'] == len(project_ids)
@@ -240,8 +235,8 @@ def test_user(db, client, username, password):
         else:
             project_ids = list(
                 get_projects_ordered_by_last_changed()
-                    .filter(id__in=view_project_permission_map.get(username, []))
-                    .values_list('id', flat=True),
+                .filter(id__in=view_project_permission_map.get(username, []))
+                .values_list('id', flat=True),
             )
 
             assert response_data['count'] == len(project_ids)
@@ -636,6 +631,7 @@ def test_copy_parent(db, files, client, project_id):
     assert response_data['parent'] == parent_id
     assert [p['id'] for p in response_data['ancestors']] == [*parent_ancestors, response_data['id']]
 
+
 @pytest.mark.parametrize('username,password', users)
 @pytest.mark.parametrize('project_id', projects)
 def test_update(db, client, username, password, project_id):
@@ -705,7 +701,8 @@ def test_update_replacement_catalog(db, client, stale_progress):
     if stale_progress:
         # Simulate a project whose catalog was deleted before cache invalidation was added.
         Project.objects.filter(pk=project.pk).update(
-            progress_count=original_progress['count'], progress_total=original_progress['total'],
+            progress_count=original_progress['count'],
+            progress_total=original_progress['total'],
         )
 
     response = client.get(progress_url)
@@ -869,6 +866,7 @@ def test_navigation_section(db, client, username, password, project_id):
 
 def test_navigation_without_sections(db, client):
     from rdmo.questions.models.section import Section
+
     project_id = 1
     username = 'owner'
     Section.objects.all().delete()
@@ -884,6 +882,7 @@ def test_navigation_without_sections(db, client):
 
 def test_navigation_without_pages(db, client):
     from rdmo.questions.models.page import Page
+
     project_id = 1
     username = 'owner'
     Page.objects.all().delete()
@@ -926,12 +925,14 @@ def test_resolve_post(db, client, username, password, project_id, condition_id):
     client.login(username=username, password=password)
 
     url = reverse(urlnames['resolve'], args=[project_id])
-    data = [{
-        'set_prefix': '',
-        'set_index': 0,
-        'element_type': 'conditions',
-        'element_id': condition_id,
-    }]
+    data = [
+        {
+            'set_prefix': '',
+            'set_index': 0,
+            'element_type': 'conditions',
+            'element_id': condition_id,
+        }
+    ]
     response = client.post(url, data, content_type='application/json')
 
     if project_id in view_project_permission_map.get(username, []):
@@ -979,12 +980,15 @@ def test_options_without_catalog(db, client):
 
 
 def test_options_text_and_help(db, client, mocker):
-    mocker.patch('plugins.options.providers.SimpleProvider.get_options', return_value=[
-        {
-            'id': 'simple_1',
-            'text': 'Simple answer 1',
-        },
-    ])
+    mocker.patch(
+        'plugins.options.providers.SimpleProvider.get_options',
+        return_value=[
+            {
+                'id': 'simple_1',
+                'text': 'Simple answer 1',
+            },
+        ],
+    )
 
     client.login(username='author', password='author')
 

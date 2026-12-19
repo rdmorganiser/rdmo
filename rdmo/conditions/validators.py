@@ -4,10 +4,8 @@ from .models import Condition
 
 
 class ConditionUniqueURIValidator(UniqueURIValidator):
-
     model = Condition
 
 
 class ConditionLockedValidator(LockedValidator):
-
     pass

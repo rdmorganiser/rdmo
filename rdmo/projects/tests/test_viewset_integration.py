@@ -53,8 +53,11 @@ def test_list(db, client, username, password):
         if username == 'user':
             assert sorted([item['id'] for item in response.json()]) == []
         else:
-            values_list = Integration.objects.filter(project__in=view_integration_permission_map.get(username, [])) \
-                                             .order_by('id').values_list('id', flat=True)
+            values_list = (
+                Integration.objects.filter(project__in=view_integration_permission_map.get(username, []))
+                .order_by('id')
+                .values_list('id', flat=True)
+            )
             assert sorted([item['id'] for item in response.json()]) == list(values_list)
     else:
         assert response.status_code == 401

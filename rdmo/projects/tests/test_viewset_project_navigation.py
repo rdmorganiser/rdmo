@@ -46,7 +46,7 @@ def test_navigation_get(db, client, username, password, project_id):
     client.login(username=username, password=password)
 
     project = Project.objects.get(id=project_id)
-    sections = project.catalog.sections.order_by("section_catalogs").all()
+    sections = project.catalog.sections.order_by('section_catalogs').all()
 
     if project_id in view_progress_permission_map.get(username, []):
         catalog_elements = project.catalog.elements

@@ -5,15 +5,11 @@ from rdmo.options.prefetch import optionset_options_prefetch
 
 
 def get_catalog_prefetch_lookups(**kwargs):
-    return (
-        catalog_section_prefetch('catalog_sections', **kwargs),
-    )
+    return (catalog_section_prefetch('catalog_sections', **kwargs),)
 
 
 def get_section_prefetch_lookups(**kwargs):
-    return (
-        section_page_prefetch('section_pages', **kwargs),
-    )
+    return (section_page_prefetch('section_pages', **kwargs),)
 
 
 def get_page_prefetch_lookups(**kwargs):
@@ -72,7 +68,8 @@ def section_page_prefetch(lookup, **kwargs):
     return Prefetch(
         lookup,
         queryset=SectionPage.objects.select_related(
-            'page', 'page__attribute',
+            'page',
+            'page__attribute',
         ).prefetch_related(
             condition_prefetch('page__conditions'),
             page_question_prefetch('page__page_questions', **kwargs),
@@ -87,7 +84,8 @@ def page_questionset_prefetch(lookup, **kwargs):
     return Prefetch(
         lookup,
         queryset=PageQuestionSet.objects.select_related(
-            'questionset', 'questionset__attribute',
+            'questionset',
+            'questionset__attribute',
         ).prefetch_related(
             condition_prefetch('questionset__conditions'),
             questionset_question_prefetch('questionset__questionset_questions', **kwargs),
@@ -102,7 +100,8 @@ def questionset_questionset_prefetch(lookup, **kwargs):
     return Prefetch(
         lookup,
         queryset=QuestionSetQuestionSet.objects.select_related(
-            'questionset', 'questionset__attribute',
+            'questionset',
+            'questionset__attribute',
         ).prefetch_related(
             condition_prefetch('questionset__conditions'),
             questionset_question_prefetch('questionset__questionset_questions', **kwargs),
@@ -124,8 +123,9 @@ def questionset_question_prefetch(lookup, **kwargs):
     return question_prefetch(lookup, QuestionSetQuestion, **kwargs)
 
 
-def question_prefetch(lookup, through_model, optionsets=False, optionsets_conditions=False, options=False,
-                      default_option=False):
+def question_prefetch(
+    lookup, through_model, optionsets=False, optionsets_conditions=False, options=False, default_option=False
+):
     """Prefetch a PageQuestion or QuestionSetQuestion relation and its Question."""
     additional_fields = ['question__default_option'] if options or default_option else []
     additional_lookups = []
@@ -145,7 +145,8 @@ def question_prefetch(lookup, through_model, optionsets=False, optionsets_condit
     return Prefetch(
         lookup,
         queryset=through_model.objects.select_related(
-            'question', 'question__attribute',
+            'question',
+            'question__attribute',
             *additional_fields,
         ).prefetch_related(
             condition_prefetch('question__conditions'),

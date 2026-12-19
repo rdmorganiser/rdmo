@@ -21,7 +21,6 @@ from ..models import (
 
 
 class QuestionExportSerializer(TranslationSerializerMixin, serializers.ModelSerializer):
-
     attribute = serializers.SerializerMethodField()
     default_option = serializers.CharField(source='default_option.uri', default=None, read_only=True)
     optionsets = serializers.SerializerMethodField()
@@ -79,7 +78,6 @@ class QuestionExportSerializer(TranslationSerializerMixin, serializers.ModelSeri
 
 
 class QuestionSetQuestionSetExportSerializer(serializers.ModelSerializer):
-
     questionset = serializers.SerializerMethodField()
 
     class Meta:
@@ -94,7 +92,6 @@ class QuestionSetQuestionSetExportSerializer(serializers.ModelSerializer):
 
 
 class QuestionSetQuestionExportSerializer(serializers.ModelSerializer):
-
     question = serializers.SerializerMethodField()
 
     class Meta:
@@ -109,7 +106,6 @@ class QuestionSetQuestionExportSerializer(serializers.ModelSerializer):
 
 
 class QuestionSetExportSerializer(TranslationSerializerMixin, serializers.ModelSerializer):
-
     attribute = serializers.SerializerMethodField()
     conditions = serializers.SerializerMethodField()
 
@@ -150,7 +146,6 @@ class QuestionSetExportSerializer(TranslationSerializerMixin, serializers.ModelS
 
 
 class PageQuestionSetExportSerializer(serializers.ModelSerializer):
-
     questionset = serializers.SerializerMethodField()
 
     class Meta:
@@ -165,7 +160,6 @@ class PageQuestionSetExportSerializer(serializers.ModelSerializer):
 
 
 class PageQuestionExportSerializer(serializers.ModelSerializer):
-
     question = serializers.SerializerMethodField()
 
     class Meta:
@@ -180,7 +174,6 @@ class PageQuestionExportSerializer(serializers.ModelSerializer):
 
 
 class PageExportSerializer(TranslationSerializerMixin, serializers.ModelSerializer):
-
     attribute = serializers.SerializerMethodField()
     conditions = serializers.SerializerMethodField()
 
@@ -222,7 +215,6 @@ class PageExportSerializer(TranslationSerializerMixin, serializers.ModelSerializ
 
 
 class SectionPageExportSerializer(serializers.ModelSerializer):
-
     page = serializers.SerializerMethodField()
 
     class Meta:
@@ -237,7 +229,6 @@ class SectionPageExportSerializer(serializers.ModelSerializer):
 
 
 class SectionExportSerializer(TranslationSerializerMixin, serializers.ModelSerializer):
-
     section_pages = SectionPageExportSerializer(many=True)
 
     class Meta:
@@ -256,7 +247,6 @@ class SectionExportSerializer(TranslationSerializerMixin, serializers.ModelSeria
 
 
 class CatalogSectionExportSerializer(serializers.ModelSerializer):
-
     section = SectionExportSerializer()
 
     class Meta:
@@ -268,7 +258,6 @@ class CatalogSectionExportSerializer(serializers.ModelSerializer):
 
 
 class CatalogExportSerializer(TranslationSerializerMixin, serializers.ModelSerializer):
-
     catalog_sections = CatalogSectionExportSerializer(many=True)
 
     class Meta:

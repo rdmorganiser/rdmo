@@ -106,7 +106,11 @@ class CatalogViewSet(ElementToggleCurrentSiteViewSetMixin, ModelViewSet):
             return XMLResponse(xml, name='catalogs')
         else:
             return render_to_format(
-                self.request, export_format, 'questions', 'questions/export/catalogs.html', {
+                self.request,
+                export_format,
+                'questions',
+                'questions/export/catalogs.html',
+                {
                     'catalogs': queryset,
                 },
             )
@@ -124,14 +128,18 @@ class CatalogViewSet(ElementToggleCurrentSiteViewSetMixin, ModelViewSet):
             return XMLResponse(xml, name=instance.uri_path)
         else:
             return render_to_format(
-                self.request, export_format, instance.uri_path, 'questions/export/catalogs.html', {
+                self.request,
+                export_format,
+                instance.uri_path,
+                'questions/export/catalogs.html',
+                {
                     'catalogs': [instance],
                 },
             )
 
 
 class SectionViewSet(ModelViewSet):
-    permission_classes = (HasModelPermission | HasObjectPermission, )
+    permission_classes = (HasModelPermission | HasObjectPermission,)
     serializer_class = SectionSerializer
 
     filter_backends = (SearchFilter, DjangoFilterBackend)
@@ -188,7 +196,11 @@ class SectionViewSet(ModelViewSet):
             return XMLResponse(xml, name='sections')
         else:
             return render_to_format(
-                self.request, export_format, 'questions', 'questions/export/sections.html', {
+                self.request,
+                export_format,
+                'questions',
+                'questions/export/sections.html',
+                {
                     'sections': queryset,
                 },
             )
@@ -206,14 +218,18 @@ class SectionViewSet(ModelViewSet):
             return XMLResponse(xml, name=instance.uri_path)
         else:
             return render_to_format(
-                self.request, export_format, instance.uri_path, 'questions/export/sections.html', {
+                self.request,
+                export_format,
+                instance.uri_path,
+                'questions/export/sections.html',
+                {
                     'sections': [instance],
                 },
             )
 
 
 class PageViewSet(ModelViewSet):
-    permission_classes = (HasModelPermission | HasObjectPermission, )
+    permission_classes = (HasModelPermission | HasObjectPermission,)
     serializer_class = PageSerializer
 
     filter_backends = (SearchFilter, DjangoFilterBackend)
@@ -274,7 +290,11 @@ class PageViewSet(ModelViewSet):
             return XMLResponse(xml, name='pages')
         else:
             return render_to_format(
-                self.request, export_format, 'questions', 'questions/export/pages.html', {
+                self.request,
+                export_format,
+                'questions',
+                'questions/export/pages.html',
+                {
                     'pages': queryset,
                 },
             )
@@ -292,14 +312,18 @@ class PageViewSet(ModelViewSet):
             return XMLResponse(xml, name=instance.uri_path)
         else:
             return render_to_format(
-                self.request, export_format, instance.uri_path, 'questions/export/pages.html', {
+                self.request,
+                export_format,
+                instance.uri_path,
+                'questions/export/pages.html',
+                {
                     'pages': [instance],
                 },
             )
 
 
 class QuestionSetViewSet(ModelViewSet):
-    permission_classes = (HasModelPermission | HasObjectPermission, )
+    permission_classes = (HasModelPermission | HasObjectPermission,)
     serializer_class = QuestionSetSerializer
 
     filter_backends = (SearchFilter, DjangoFilterBackend)
@@ -362,7 +386,11 @@ class QuestionSetViewSet(ModelViewSet):
             return XMLResponse(xml, name='questionsets')
         else:
             return render_to_format(
-                self.request, export_format, 'questionsets', 'questions/export/questionsets.html', {
+                self.request,
+                export_format,
+                'questionsets',
+                'questions/export/questionsets.html',
+                {
                     'questionsets': queryset,
                 },
             )
@@ -380,14 +408,18 @@ class QuestionSetViewSet(ModelViewSet):
             return XMLResponse(xml, name=instance.uri_path)
         else:
             return render_to_format(
-                self.request, export_format, instance.uri_path, 'questions/export/questionsets.html', {
+                self.request,
+                export_format,
+                instance.uri_path,
+                'questions/export/questionsets.html',
+                {
                     'questionsets': [instance],
                 },
             )
 
 
 class QuestionViewSet(ModelViewSet):
-    permission_classes = (HasModelPermission | HasObjectPermission, )
+    permission_classes = (HasModelPermission | HasObjectPermission,)
     serializer_class = QuestionSerializer
 
     filter_backends = (SearchFilter, DjangoFilterBackend)
@@ -444,7 +476,11 @@ class QuestionViewSet(ModelViewSet):
             return XMLResponse(xml, name='questions')
         else:
             return render_to_format(
-                self.request, export_format, 'questions', 'questions/export/questions.html', {
+                self.request,
+                export_format,
+                'questions',
+                'questions/export/questions.html',
+                {
                     'questions': queryset,
                 },
             )
@@ -462,17 +498,21 @@ class QuestionViewSet(ModelViewSet):
             return XMLResponse(xml, name=instance.uri_path)
         else:
             return render_to_format(
-                self.request, export_format, instance.uri_path, 'questions/export/questions.html', {
+                self.request,
+                export_format,
+                instance.uri_path,
+                'questions/export/questions.html',
+                {
                     'questions': [instance],
                 },
             )
 
 
 class WidgetTypeViewSet(ChoicesViewSet):
-    permission_classes = (IsAuthenticated, )
+    permission_classes = (IsAuthenticated,)
     queryset = WIDGET_TYPE_CHOICES
 
 
 class ValueTypeViewSet(ChoicesViewSet):
-    permission_classes = (IsAuthenticated, )
+    permission_classes = (IsAuthenticated,)
     queryset = VALUE_TYPE_CHOICES

@@ -78,7 +78,7 @@ def test_list(db, client, login, project_fields_settings):
     results = response.json()['results']
     assert results
     for project in results:
-        assert project['fields']['identifier']['text'] == f"identifier-{project['id']}"
+        assert project['fields']['identifier']['text'] == f'identifier-{project["id"]}'
 
 
 def test_user(db, client, login, project_fields_settings):
@@ -90,7 +90,7 @@ def test_user(db, client, login, project_fields_settings):
     results = response.json()['results']
     assert results
     for project in results:
-        assert project['fields']['identifier']['text'] == f"identifier-{project['id']}"
+        assert project['fields']['identifier']['text'] == f'identifier-{project["id"]}'
 
 
 def test_detail(db, client, login, project_fields_settings):
@@ -154,11 +154,14 @@ def test_detail_snapshot_value(db, client, login, project_fields_settings):
     assert response.json()['fields']['identifier'] is None
 
 
-@pytest.mark.parametrize('lookup', [
-    {'set_prefix': '0'},
-    {'set_index': 1},
-    {'collection_index': 1},
-])
+@pytest.mark.parametrize(
+    'lookup',
+    [
+        {'set_prefix': '0'},
+        {'set_index': 1},
+        {'collection_index': 1},
+    ],
+)
 def test_detail_value_not_first(db, client, login, project_fields_settings, lookup):
     Value.objects.filter(project_id=project_id, attribute__uri=attribute_uri).update(**lookup)
     login('owner')
@@ -312,10 +315,12 @@ def test_update(db, client, login, project_fields_settings, username, project_id
         },
     }
     if method == 'put':
-        data.update({
-            'title': project.title,
-            'catalog': project.catalog.id,
-        })
+        data.update(
+            {
+                'title': project.title,
+                'catalog': project.catalog.id,
+            }
+        )
 
     url = reverse(urlnames['detail'], args=[project_id])
     response = getattr(client, method)(url, data, content_type='application/json')

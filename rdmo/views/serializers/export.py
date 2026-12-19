@@ -6,7 +6,6 @@ from ..models import View
 
 
 class ViewExportSerializer(TranslationSerializerMixin, serializers.ModelSerializer):
-
     catalogs = serializers.SerializerMethodField()
 
     class Meta:

@@ -22,9 +22,9 @@ other_project_id = 11
 
 
 def test_copy(db, client):
-    '''
+    """
     A set can be copied from a project where the user has permissions.
-    '''
+    """
     client.login(username='user', password='user')
 
     user = User.objects.get(username='user')
@@ -43,8 +43,9 @@ def test_copy(db, client):
         'set_index': 0,
         'text': 'new',
     }
-    response = client.post(url, data=json.dumps(dict(**data, copy_set_value=set_value_id)),
-                                content_type="application/json")
+    response = client.post(
+        url, data=json.dumps(dict(**data, copy_set_value=set_value_id)), content_type='application/json'
+    )
     assert response.status_code == 201
     assert Value.objects.get(
         project=other_project_id,
@@ -55,9 +56,9 @@ def test_copy(db, client):
 
 
 def test_forbidden(db, client):
-    '''
+    """
     A set cannot be copied from a project where the user has no permissions.
-    '''
+    """
     client.login(username='user', password='user')
 
     user = User.objects.get(username='user')
@@ -75,17 +76,18 @@ def test_forbidden(db, client):
         'set_index': 0,
         'text': 'new',
     }
-    response = client.post(url, data=json.dumps(dict(**data, copy_set_value=set_value_id)),
-                                content_type="application/json")
+    response = client.post(
+        url, data=json.dumps(dict(**data, copy_set_value=set_value_id)), content_type='application/json'
+    )
     assert response.status_code == 404
     assert Value.objects.count() == values_count
 
 
 @pytest.mark.parametrize('missing_id', ['wrong', 10000])
 def test_not_found(db, client, missing_id):
-    '''
+    """
     A set cannot be copied when copy_set_value does not exist.
-    '''
+    """
     client.login(username='user', password='user')
 
     user = User.objects.get(username='user')
@@ -103,17 +105,18 @@ def test_not_found(db, client, missing_id):
         'set_index': 0,
         'text': 'new',
     }
-    response = client.post(url, data=json.dumps(dict(**data, copy_set_value=missing_id)),
-                                content_type="application/json")
+    response = client.post(
+        url, data=json.dumps(dict(**data, copy_set_value=missing_id)), content_type='application/json'
+    )
     assert response.status_code == 404
     assert Value.objects.count() == values_count
 
 
 @pytest.mark.parametrize('invalid_id', ['', None])
 def test_invalid(db, client, invalid_id):
-    '''
+    """
     A set cannot be copied when copy_set_value is empty or None.
-    '''
+    """
     client.login(username='user', password='user')
 
     user = User.objects.get(username='user')
@@ -131,16 +134,17 @@ def test_invalid(db, client, invalid_id):
         'set_index': 0,
         'text': 'new',
     }
-    response = client.post(url, data=json.dumps(dict(**data, copy_set_value=invalid_id)),
-                                content_type="application/json")
+    response = client.post(
+        url, data=json.dumps(dict(**data, copy_set_value=invalid_id)), content_type='application/json'
+    )
     assert response.status_code == 400
     assert Value.objects.count() == values_count
 
 
 def test_missing(db, client):
-    '''
+    """
     A set cannot be copied when copy_set_value is not provided.
-    '''
+    """
     client.login(username='user', password='user')
 
     user = User.objects.get(username='user')
@@ -158,8 +162,7 @@ def test_missing(db, client):
         'set_index': 0,
         'text': 'new',
     }
-    response = client.post(url, data=json.dumps(data),
-                                content_type="application/json")
+    response = client.post(url, data=json.dumps(data), content_type='application/json')
     assert response.status_code == 400
     assert Value.objects.count() == values_count
 
@@ -172,18 +175,21 @@ def test_copy_set_without_catalog(db, client):
     value = project.values.filter(snapshot=None).first()
     original_ids = set(project.values.values_list('id', flat=True))
     client.login(username='owner', password='owner')
-    response = client.post(reverse(urlnames['copy-set'], args=[project.pk]), {
-        'copy_set_value': value.pk,
-    })
+    response = client.post(
+        reverse(urlnames['copy-set'], args=[project.pk]),
+        {
+            'copy_set_value': value.pk,
+        },
+    )
     assert response.status_code == 409
     assert response.json() == {'detail': 'This project has no catalog.'}
     assert set(project.values.values_list('id', flat=True)) == original_ids
 
 
 def test_reuse(db, client):
-    '''
+    """
     A set can be copied (imported) into an already existing set.
-    '''
+    """
     client.login(username='user', password='user')
 
     user = User.objects.get(username='user')
@@ -203,18 +209,19 @@ def test_reuse(db, client):
         'id': set_value.id,
     }
 
-    response = client.post(url, data=json.dumps(dict(**data, copy_set_value=copy_set_value.id)),
-                                content_type="application/json")
+    response = client.post(
+        url, data=json.dumps(dict(**data, copy_set_value=copy_set_value.id)), content_type='application/json'
+    )
     assert response.status_code == 201
     assert Value.objects.count() == values_count + set_values_count + 1  # one is the created set/id value
     assert Project.objects.get(id=other_project_id).values.count() == set_values_count + 1
 
 
 def test_reuse_preserve_values(db, client):
-    '''
+    """
     Importing a set preserves non-empty target answers instead of overwriting them,
     but fills empty target answers.
-    '''
+    """
     client.login(username='user', password='user')
 
     user = User.objects.get(username='user')
@@ -258,8 +265,9 @@ def test_reuse_preserve_values(db, client):
         'id': set_value.id,
     }
 
-    response = client.post(url, data=json.dumps(dict(**data, copy_set_value=copy_set_value.id)),
-                                content_type="application/json")
+    response = client.post(
+        url, data=json.dumps(dict(**data, copy_set_value=copy_set_value.id)), content_type='application/json'
+    )
     assert response.status_code == 201
     assert Value.objects.count() == values_count + set_values_count + 1  # one is the created set/id value
     assert Project.objects.get(id=other_project_id).values.count() == set_values_count + 1
@@ -268,20 +276,23 @@ def test_reuse_preserve_values(db, client):
     empty_value.refresh_from_db()
 
     assert non_empty_value.text == non_empty_text
-    assert empty_value.text == Value.objects.get(
-        project_id=copy_set_value.project.id,
-        snapshot=None,
-        attribute=empty_attribute,
-        set_prefix=copy_set_value.set_prefix,
-        set_index=copy_set_value.set_index,
-    ).text
+    assert (
+        empty_value.text
+        == Value.objects.get(
+            project_id=copy_set_value.project.id,
+            snapshot=None,
+            attribute=empty_attribute,
+            set_prefix=copy_set_value.set_prefix,
+            set_index=copy_set_value.set_index,
+        ).text
+    )
 
 
 @pytest.mark.parametrize('missing_id', ['wrong', 10000])
 def test_reuse_not_found(db, client, missing_id):
-    '''
+    """
     A set cannot be imported when copy_set_value does not exist.
-    '''
+    """
     client.login(username='user', password='user')
 
     user = User.objects.get(username='user')
@@ -301,8 +312,9 @@ def test_reuse_not_found(db, client, missing_id):
         'id': set_value.id,
     }
 
-    response = client.post(url, data=json.dumps(dict(**data, copy_set_value=missing_id)),
-                                content_type="application/json")
+    response = client.post(
+        url, data=json.dumps(dict(**data, copy_set_value=missing_id)), content_type='application/json'
+    )
     assert response.status_code == 404
     assert Value.objects.count() == values_count + 1  # one is the created set/id value
     assert Project.objects.get(id=other_project_id).values.count() == 1
@@ -310,9 +322,9 @@ def test_reuse_not_found(db, client, missing_id):
 
 @pytest.mark.parametrize('invalid_id', ['', None])
 def test_reuse_invalid(db, client, invalid_id):
-    '''
+    """
     A set cannot be imported when copy_set_value is empty or None.
-    '''
+    """
     client.login(username='user', password='user')
 
     user = User.objects.get(username='user')
@@ -332,8 +344,9 @@ def test_reuse_invalid(db, client, invalid_id):
         'id': set_value.id,
     }
 
-    response = client.post(url, data=json.dumps(dict(**data, copy_set_value=invalid_id)),
-                                content_type="application/json")
+    response = client.post(
+        url, data=json.dumps(dict(**data, copy_set_value=invalid_id)), content_type='application/json'
+    )
     assert response.status_code == 400
     assert Value.objects.count() == values_count + 1  # one is the created set/id value
     assert Project.objects.get(id=other_project_id).values.count() == 1
@@ -341,9 +354,9 @@ def test_reuse_invalid(db, client, invalid_id):
 
 @pytest.mark.parametrize('missing_id', ['wrong', 10000])
 def test_reuse_set_value_not_found(db, client, missing_id):
-    '''
+    """
     A set cannot be imported when the provided set_value does not exist.
-    '''
+    """
     client.login(username='user', password='user')
 
     user = User.objects.get(username='user')
@@ -360,17 +373,18 @@ def test_reuse_set_value_not_found(db, client, missing_id):
         'id': missing_id,
     }
 
-    response = client.post(url, data=json.dumps(dict(**data, copy_set_value=copy_set_value.id)),
-                                content_type="application/json")
+    response = client.post(
+        url, data=json.dumps(dict(**data, copy_set_value=copy_set_value.id)), content_type='application/json'
+    )
     assert response.status_code == 404
     assert Value.objects.count() == values_count
     assert Project.objects.get(id=other_project_id).values.count() == 0
 
 
 def test_reuse_filter(db, client):
-    '''
+    """
     A set can be copied (imported) into an already existing set.
-    '''
+    """
     client.login(username='user', password='user')
 
     user = User.objects.get(username='user')
@@ -396,21 +410,22 @@ def test_reuse_filter(db, client):
         'set_index': 0,
         'text': 'new',
     }
-    response = client.post(url, data=json.dumps(dict(**data, copy_set_value=set_value_id)),
-                                content_type="application/json")
+    response = client.post(
+        url, data=json.dumps(dict(**data, copy_set_value=set_value_id)), content_type='application/json'
+    )
     assert response.status_code == 201
     assert Value.objects.get(
         project=other_project_id,
         snapshot=None,
         **data,
     )
-    assert Value.objects.count() == values_count + set_values_count + 1 - 2 # one is for set/id and two are skipped
+    assert Value.objects.count() == values_count + set_values_count + 1 - 2  # one is for set/id and two are skipped
 
 
 def test_project_in_post(db, client):
-    '''
+    """
     A provided project in the post request must not be used.
-    '''
+    """
     client.login(username='user', password='user')
 
     user = User.objects.get(username='user')
@@ -433,11 +448,17 @@ def test_project_in_post(db, client):
         'set_index': 2,
         'text': 'new',
     }
-    response = client.post(url, data=json.dumps(dict(
-        **data,
-        copy_set_value=set_value_id,
-        project=11,  # Project: Other
-    )), content_type="application/json")
+    response = client.post(
+        url,
+        data=json.dumps(
+            dict(
+                **data,
+                copy_set_value=set_value_id,
+                project=11,  # Project: Other
+            )
+        ),
+        content_type='application/json',
+    )
 
     assert response.status_code == 201
     assert len(response.json()) == set_values_count + 1
@@ -450,9 +471,9 @@ def test_project_in_post(db, client):
 
 
 def test_snapshot_in_post(db, client):
-    '''
+    """
     A provided snapshot in the post request must not be used.
-    '''
+    """
     client.login(username='user', password='user')
 
     user = User.objects.get(username='user')
@@ -475,11 +496,17 @@ def test_snapshot_in_post(db, client):
         'set_index': 2,
         'text': 'new',
     }
-    response = client.post(url, data=json.dumps(dict(
-        **data,
-        copy_set_value=set_value_id,
-        snapshot=snapshot_id,
-    )), content_type="application/json")
+    response = client.post(
+        url,
+        data=json.dumps(
+            dict(
+                **data,
+                copy_set_value=set_value_id,
+                snapshot=snapshot_id,
+            )
+        ),
+        content_type='application/json',
+    )
 
     assert response.status_code == 201
     assert len(response.json()) == set_values_count + 1
@@ -492,9 +519,9 @@ def test_snapshot_in_post(db, client):
 
 
 def test_cross_project(db, client):
-    '''
+    """
     The value provided in the POST data must not be from another project.
-    '''
+    """
     client.login(username='user', password='user')
     set_value = Value.objects.get(id=set_value_id)
 
@@ -525,10 +552,16 @@ def test_cross_project(db, client):
         'set_index': other_set_value.set_index,
         'text': 'new',
     }
-    response = client.post(url, data=json.dumps(dict(
-        **data,
-        copy_set_value=set_value_id,
-    )), content_type="application/json")
+    response = client.post(
+        url,
+        data=json.dumps(
+            dict(
+                **data,
+                copy_set_value=set_value_id,
+            )
+        ),
+        content_type='application/json',
+    )
 
     assert response.status_code == 404
     assert Value.objects.count() == values_count
@@ -544,18 +577,21 @@ def test_copy_set_from_project_without_catalog(db, client):
     value = source.values.filter(snapshot=None).first()
     original_ids = set(target.values.values_list('id', flat=True))
     client.login(username='owner', password='owner')
-    response = client.post(reverse(urlnames['copy-set'], args=[target.pk]), {
-        'copy_set_value': value.pk,
-    })
+    response = client.post(
+        reverse(urlnames['copy-set'], args=[target.pk]),
+        {
+            'copy_set_value': value.pk,
+        },
+    )
     assert response.status_code == 409
     assert response.json() == {'detail': 'The source project has no catalog.'}
     assert set(target.values.values_list('id', flat=True)) == original_ids
 
 
 def test_missing_attribute(db, client):
-    '''
+    """
     An attribute needs to be provided in the POST data.
-    '''
+    """
     client.login(username='user', password='user')
     set_value = Value.objects.get(id=set_value_id)
 
@@ -574,10 +610,16 @@ def test_missing_attribute(db, client):
         'set_index': 2,
         'text': 'new',
     }
-    response = client.post(url, data=json.dumps(dict(
-        **data,
-        copy_set_value=set_value_id,
-    )), content_type="application/json")
+    response = client.post(
+        url,
+        data=json.dumps(
+            dict(
+                **data,
+                copy_set_value=set_value_id,
+            )
+        ),
+        content_type='application/json',
+    )
 
     assert response.status_code == 400
 

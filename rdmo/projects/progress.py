@@ -7,17 +7,13 @@ def compute_navigation(project):
     navigation = []
     for section_node in answer_tree['elements']:
         navigation_section = {
-            key: section_node.get(key)
-            for key in ['id', 'uri', 'title', 'show', 'first', 'count', 'total']
+            key: section_node.get(key) for key in ['id', 'uri', 'title', 'show', 'first', 'count', 'total']
         }
 
         navigation_section['pages'] = []
 
         for page_node in section_node['elements']:
-            navigation_page = {
-                key: page_node.get(key)
-                for key in ['id', 'uri', 'title', 'show', 'count', 'total']
-            }
+            navigation_page = {key: page_node.get(key) for key in ['id', 'uri', 'title', 'show', 'count', 'total']}
             navigation_section['pages'].append(navigation_page)
 
         navigation.append(navigation_section)

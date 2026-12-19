@@ -18,35 +18,35 @@ fields_to_be_changed = (('comment',),)
 
 test_optionset = {
     'original': {
-        "uri": "http://example.com/terms/options/one_two_three",
-        "options": [
+        'uri': 'http://example.com/terms/options/one_two_three',
+        'options': [
             'http://example.com/terms/options/one_two_three/one',
             'http://example.com/terms/options/one_two_three/two',
             'http://example.com/terms/options/one_two_three/three',
-            ],
-        },
-    }
+        ],
+    },
+}
 
 OPTIONSET_URIS = {
-    "http://example.com/terms/options/condition": [
-        "http://example.com/terms/options/condition/other",
+    'http://example.com/terms/options/condition': [
+        'http://example.com/terms/options/condition/other',
     ],
-    "http://example.com/terms/options/one_two_three": [
-        "http://example.com/terms/options/one_two_three/one",
-        "http://example.com/terms/options/one_two_three/two",
-        "http://example.com/terms/options/one_two_three/three",
+    'http://example.com/terms/options/one_two_three': [
+        'http://example.com/terms/options/one_two_three/one',
+        'http://example.com/terms/options/one_two_three/two',
+        'http://example.com/terms/options/one_two_three/three',
     ],
-    "http://example.com/terms/options/one_two_three_other": [
-        "http://example.com/terms/options/one_two_three_other/one",
-        "http://example.com/terms/options/one_two_three_other/two",
-        "http://example.com/terms/options/one_two_three_other/three",
-        "http://example.com/terms/options/one_two_three_other/text",
-        "http://example.com/terms/options/one_two_three_other/textarea",
+    'http://example.com/terms/options/one_two_three_other': [
+        'http://example.com/terms/options/one_two_three_other/one',
+        'http://example.com/terms/options/one_two_three_other/two',
+        'http://example.com/terms/options/one_two_three_other/three',
+        'http://example.com/terms/options/one_two_three_other/text',
+        'http://example.com/terms/options/one_two_three_other/textarea',
     ],
-    "http://example.com/terms/options/plugin": [],
+    'http://example.com/terms/options/plugin': [],
 }
 LEGACY_SKIP_URIS = [
-    "http://example.com/terms/options/one_two_three_other/textarea",
+    'http://example.com/terms/options/one_two_three_other/textarea',
 ]
 
 
@@ -66,9 +66,13 @@ def test_create_optionsets(db, settings, delete_all_objects):
         db_options = Option.objects.filter(uri__in=options_uris)
         db_options_uris = db_options.values_list('uri', flat=True)
         assert set(db_options_uris) == set(options_uris)
-        db_ordered_options_uris = db_optionset.options.filter(uri__in=options_uris).order_by(
-                                        'option_optionsets__order').values_list('uri',flat=True)
+        db_ordered_options_uris = (
+            db_optionset.options.filter(uri__in=options_uris)
+            .order_by('option_optionsets__order')
+            .values_list('uri', flat=True)
+        )
         assert options_uris == list(db_ordered_options_uris)
+
 
 def test_update_optionsets(db, settings, delete_all_objects):
     delete_all_objects(OptionSet, Option)
@@ -140,15 +144,21 @@ def test_update_optionsets_from_changed_xml(db, settings, delete_all_objects):
     test_optionset_changed_options = test_optionset['original']['options'][::-1]
 
     assert optionset_element
-    assert "options" in optionset_element[ImportElementFields.DIFF]
-    assert optionset_element[ImportElementFields.DIFF]['options'][ImportElementFields.CURRENT] == test_optionset['original']['options']  # noqa: E501
-    assert optionset_element[ImportElementFields.DIFF]['options'][ImportElementFields.NEW] == test_optionset_changed_options  # noqa: E501
+    assert 'options' in optionset_element[ImportElementFields.DIFF]
+    assert (
+        optionset_element[ImportElementFields.DIFF]['options'][ImportElementFields.CURRENT]
+        == test_optionset['original']['options']
+    )
+    assert (
+        optionset_element[ImportElementFields.DIFF]['options'][ImportElementFields.NEW]
+        == test_optionset_changed_options
+    )
 
     # now save the elements_1
     _imported_elements_1_save = import_elements(elements_1, save=True)
     # get the ordered options (via .optionset_options) for this optionset from the db
     optionset_1 = OptionSet.objects.get(uri=test_optionset['original']['uri'])
-    optionset_1_options = optionset_1.optionset_options.order_by('order').values_list('option__uri',flat=True)
+    optionset_1_options = optionset_1.optionset_options.order_by('order').values_list('option__uri', flat=True)
     for _test, _db in zip(test_optionset_changed_options, optionset_1_options, strict=True):
         assert _test == _db
 
@@ -226,8 +236,11 @@ def test_create_legacy_options(db, settings, delete_all_objects):
         db_options = Option.objects.filter(uri__in=options_uris)
         db_options_uris = db_options.values_list('uri', flat=True)
         assert set(db_options_uris) == set(options_uris)
-        db_ordered_options_uris = db_optionset.options.filter(uri__in=options_uris).order_by(
-                                        'option_optionsets__order').values_list('uri',flat=True)
+        db_ordered_options_uris = (
+            db_optionset.options.filter(uri__in=options_uris)
+            .order_by('option_optionsets__order')
+            .values_list('uri', flat=True)
+        )
         assert options_uris == list(db_ordered_options_uris)
 
 

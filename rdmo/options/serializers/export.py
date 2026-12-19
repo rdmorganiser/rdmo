@@ -7,7 +7,6 @@ from ..models import Option, OptionSet, OptionSetOption
 
 
 class OptionExportSerializer(TranslationSerializerMixin, serializers.ModelSerializer):
-
     class Meta:
         model = Option
         fields = (
@@ -26,7 +25,6 @@ class OptionExportSerializer(TranslationSerializerMixin, serializers.ModelSerial
 
 
 class OptionSetOptionExportSerializer(serializers.ModelSerializer):
-
     option = OptionExportSerializer()
 
     class Meta:
@@ -38,7 +36,6 @@ class OptionSetOptionExportSerializer(serializers.ModelSerializer):
 
 
 class OptionSetExportSerializer(serializers.ModelSerializer):
-
     optionset_options = OptionSetOptionExportSerializer(many=True)
     conditions = ConditionExportSerializer(many=True)
 

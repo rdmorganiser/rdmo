@@ -16,7 +16,6 @@ logger = logging.getLogger(__name__)
 
 
 class RecursiveField(serializers.Serializer):
-
     def to_representation(self, value):
         serializer = self.parent.parent.__class__(value, context=self.context)
         return serializer.data
@@ -34,7 +33,6 @@ class ChoicesSerializer(serializers.Serializer):
 
 
 class MarkdownSerializerMixin(serializers.Serializer):
-
     markdown_fields = ()
 
     def to_representation(self, instance):
@@ -48,7 +46,6 @@ class MarkdownSerializerMixin(serializers.Serializer):
 
 
 class TranslationSerializerMixin:
-
     def __init__(self, *args, **kwargs):
         super().__init__(*args, **kwargs)
 
@@ -75,7 +72,6 @@ class TranslationSerializerMixin:
 
 
 class ThroughModelSerializerMixin:
-
     def validate(self, attrs):
         attrs = super().validate(attrs)
         self.check_parent_object_permissions(attrs)
@@ -137,9 +133,12 @@ class ThroughModelSerializerMixin:
                     items.remove(item)
                 except StopIteration:
                     # create a new item
-                    new_data = dict({
-                        source_name: instance,
-                    }, **data)
+                    new_data = dict(
+                        {
+                            source_name: instance,
+                        },
+                        **data,
+                    )
                     new_item = through_model(**new_data)
                     new_item.save()
 
@@ -168,11 +167,13 @@ class ThroughModelSerializerMixin:
             for parent in parents:
                 max_order = getattr(parent, through_name).aggregate(order=Max('order'))['order']
                 order = 0 if max_order is None else max_order + 1
-                through_model(**{
-                    source_name: parent,
-                    target_name: instance,
-                    'order': order,
-                }).save()
+                through_model(
+                    **{
+                        source_name: parent,
+                        target_name: instance,
+                        'order': order,
+                    }
+                ).save()
 
         return instance
 
@@ -191,14 +192,16 @@ class ThroughModelSerializerMixin:
 
             through_model = parent_model_info.reverse_relations[through_name].related_model
 
-            parent_fields.append((
-                field_name,
-                source_name,
-                target_name,
-                through_name,
-                through_model,
-                data.get(field_name),
-            ))
+            parent_fields.append(
+                (
+                    field_name,
+                    source_name,
+                    target_name,
+                    through_name,
+                    through_model,
+                    data.get(field_name),
+                )
+            )
 
         return parent_fields
 
@@ -222,14 +225,12 @@ class ThroughModelSerializerMixin:
 
 
 class ElementModelSerializerMixin(serializers.ModelSerializer):
-
     def get_model(self, obj) -> str:
         # return the model name in the form "domain.attribute"
         return str(self.Meta.model._meta)
 
 
 class ElementWarningSerializerMixin(serializers.ModelSerializer):
-
     def get_warning(self, obj) -> str:
         missing_languages = any(get_language_warning(obj, field_name) for field_name in self.Meta.warning_fields)
         if missing_languages:
@@ -241,7 +242,7 @@ class ElementWarningSerializerMixin(serializers.ModelSerializer):
 
 
 class ReadOnlyObjectPermissionSerializerMixin:
-    '''
+    """
     A mixin class for Serializers that adds a boolean field with the name read_only.
     It checks the object permissions based on the model of the serializer.
 
@@ -254,7 +255,7 @@ class ReadOnlyObjectPermissionSerializerMixin:
         read_only = serializers.SerializerMethodField(read_only=True)
     and the field to fields:
         read_only
-    '''
+    """
 
     OBJECT_PERMISSION_ACTION_NAMES = ('change', 'delete')
 
@@ -263,13 +264,13 @@ class ReadOnlyObjectPermissionSerializerMixin:
         if request is None:
             return False
         user = request.user
-        perms = (get_object_permission(self.Meta.model, action_name)
-                 for action_name in self.OBJECT_PERMISSION_ACTION_NAMES)
+        perms = (
+            get_object_permission(self.Meta.model, action_name) for action_name in self.OBJECT_PERMISSION_ACTION_NAMES
+        )
         return not all(user.has_perm(perm, obj) for perm in perms)
 
 
 class SiteSerializer(serializers.ModelSerializer):
-
     current = serializers.SerializerMethodField()
 
     class Meta:
@@ -286,7 +287,6 @@ class SiteSerializer(serializers.ModelSerializer):
 
 
 class GroupSerializer(serializers.ModelSerializer):
-
     class Meta:
         model = Group
         fields = (

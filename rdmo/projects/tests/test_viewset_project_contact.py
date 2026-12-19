@@ -48,6 +48,7 @@ urlnames = {
 projects = [1, 2, 3, 4, 5, 12]
 conditions = [1]
 
+
 @pytest.mark.parametrize('username,password', users)
 @pytest.mark.parametrize('project_id', projects)
 def test_contact_get(db, client, username, password, project_id):
@@ -79,9 +80,15 @@ def test_contact_get_without_catalog(db, client, settings):
     settings.PROJECT_CONTACT = True
     value = project.values.filter(snapshot=None).first()
     client.login(username='owner', password='owner')
-    response = client.get(reverse(urlnames['contact'], args=[project.pk]), {
-        'page': 1, 'questionset': 1, 'question': 1, 'values': [value.pk],
-    })
+    response = client.get(
+        reverse(urlnames['contact'], args=[project.pk]),
+        {
+            'page': 1,
+            'questionset': 1,
+            'question': 1,
+            'values': [value.pk],
+        },
+    )
     assert response.status_code == 200
     assert response.json()['subject']
     assert response.json()['message']
@@ -172,10 +179,13 @@ def test_contact_post(db, client, username, password, project_id):
     client.login(username=username, password=password)
 
     url = reverse(urlnames['contact'], args=[project_id])
-    response = client.post(url, {
-        'subject': 'Test subject',
-        'message': 'Test message',
-    })
+    response = client.post(
+        url,
+        {
+            'subject': 'Test subject',
+            'message': 'Test message',
+        },
+    )
 
     if project_id in view_project_permission_map.get(username, []):
         assert response.status_code == 204
@@ -221,10 +231,13 @@ def test_contact_post_mail_send_error(db, client, mocker):
     )
 
     url = reverse(urlnames['contact'], args=[1])
-    response = client.post(url, {
-        'subject': 'Test subject',
-        'message': 'Test message',
-    })
+    response = client.post(
+        url,
+        {
+            'subject': 'Test subject',
+            'message': 'Test message',
+        },
+    )
 
     assert response.status_code == 400
     assert response.json()['non_field_errors'][0] == f'Could not send e-mail: {reason}'

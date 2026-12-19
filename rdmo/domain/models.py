@@ -9,9 +9,9 @@ from rdmo.core.utils import join_url
 
 
 class Attribute(MPTTModel):
-
     uri = models.URLField(
-        max_length=640, blank=True,
+        max_length=640,
+        blank=True,
         verbose_name=_('URI'),
         help_text=_('The Uniform Resource Identifier of this attribute (auto-generated).'),
     )
@@ -21,12 +21,14 @@ class Attribute(MPTTModel):
         help_text=_('The prefix for the URI of this attribute.'),
     )
     key = models.SlugField(
-        max_length=128, blank=True,
+        max_length=128,
+        blank=True,
         verbose_name=_('Key'),
         help_text=_('The internal identifier of this attribute.'),
     )
     path = models.CharField(
-        max_length=512, db_index=True,
+        max_length=512,
+        db_index=True,
         verbose_name=_('Path'),
         help_text=_('The path part of the URI of this attribute (auto-generated).'),
     )
@@ -41,19 +43,25 @@ class Attribute(MPTTModel):
         help_text=_('Designates whether this attribute (and its descendants) can be changed.'),
     )
     editors = models.ManyToManyField(
-        Site, related_name='attributes_as_editor', blank=True,
+        Site,
+        related_name='attributes_as_editor',
+        blank=True,
         verbose_name=_('Editors'),
         help_text=_('The sites that can edit this attribute (in a multi site setup).'),
     )
     parent = TreeForeignKey(
-        'self', null=True, blank=True,
-        on_delete=models.CASCADE, related_name='children', db_index=True,
+        'self',
+        null=True,
+        blank=True,
+        on_delete=models.CASCADE,
+        related_name='children',
+        db_index=True,
         verbose_name=_('Parent attribute'),
         help_text=_('Parent attribute in the domain model.'),
     )
 
     class Meta:
-        ordering = ('uri', )
+        ordering = ('uri',)
         verbose_name = _('Attribute')
         verbose_name_plural = _('Attributes')
 

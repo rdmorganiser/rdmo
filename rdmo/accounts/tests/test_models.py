@@ -2,9 +2,7 @@ import pytest
 
 from django.contrib.auth import get_user_model
 
-normal_users = (
-    ('user', 'user', 'user@example.com'),
-)
+normal_users = (('user', 'user', 'user@example.com'),)
 
 site_editors = (
     ('editor', 'editor', 'editor@example.com'),
@@ -16,9 +14,7 @@ site_reviewers = (
     ('example-reviewer', 'example-reviewer', 'example-reviewer@example.com'),
 )
 
-site_managers = (
-    ('site', 'site', 'site@example.com'),
-)
+site_managers = (('site', 'site', 'site@example.com'),)
 
 
 @pytest.mark.parametrize('username,password,email', normal_users)

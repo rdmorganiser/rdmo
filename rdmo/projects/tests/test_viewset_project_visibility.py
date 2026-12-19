@@ -18,6 +18,7 @@ users = (
 
 project_id = 12
 
+
 @pytest.mark.parametrize('username,password', users)
 def test_project_visibility_get(db, client, username, password):
     client.login(username=username, password=password)
@@ -262,7 +263,7 @@ def test_project_visibility_post_delete_site_last(db, client, settings, username
 
     project.refresh_from_db()
 
-    if username in ['admin','site', 'api']:
+    if username in ['admin', 'site', 'api']:
         assert response.status_code == 204
         with pytest.raises(Visibility.DoesNotExist):
             assert project.visibility

@@ -55,8 +55,11 @@ def test_list(db, client, username, password):
         if username == 'user':
             assert sorted([item['id'] for item in response_items]) == issues_visible
         else:
-            values_list = Issue.objects.filter(project__in=view_issue_permission_map.get(username, [])) \
-                                       .order_by('id').values_list('id', flat=True)
+            values_list = (
+                Issue.objects.filter(project__in=view_issue_permission_map.get(username, []))
+                .order_by('id')
+                .values_list('id', flat=True)
+            )
             assert sorted([item['id'] for item in response_items]) == list(values_list)
 
         assert all(isinstance(item['resolve'], bool) for item in response_items)

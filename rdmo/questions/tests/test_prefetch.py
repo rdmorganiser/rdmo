@@ -33,18 +33,18 @@ from .test_viewset_question import urlnames as question_urlnames
 def test_prefetch_many_catalog_sections(db, django_assert_max_num_queries, django_assert_num_queries):
     catalog = create_element(Catalog, 'query-safety-catalog-sections')
     sections = list(reversed(create_elements(Section, 1100, 'query-safety-catalog-sections-child')))
-    CatalogSection.objects.bulk_create([
-        CatalogSection(catalog=catalog, section=section, order=order)
-        for order, section in enumerate(sections)
-    ])
+    CatalogSection.objects.bulk_create(
+        [CatalogSection(catalog=catalog, section=section, order=order) for order, section in enumerate(sections)]
+    )
     expected_sections = [(section.pk, order) for order, section in enumerate(sections)]
 
     with django_assert_max_num_queries(20):
         catalog = Catalog.objects.prefetch_elements().get(pk=catalog.pk)
 
     with django_assert_num_queries(0):
-        actual_sections = [(catalog_section.section.pk, catalog_section.order)
-                           for catalog_section in catalog.catalog_sections.all()]
+        actual_sections = [
+            (catalog_section.section.pk, catalog_section.order) for catalog_section in catalog.catalog_sections.all()
+        ]
         element_ids = [element.pk for element in catalog.elements]
 
     assert actual_sections == expected_sections
@@ -55,18 +55,16 @@ def test_prefetch_many_catalog_sections(db, django_assert_max_num_queries, djang
 def test_prefetch_many_section_pages(db, django_assert_max_num_queries, django_assert_num_queries):
     section = create_element(Section, 'query-safety-section-pages')
     pages = list(reversed(create_elements(Page, 1100, 'query-safety-section-pages-child')))
-    SectionPage.objects.bulk_create([
-        SectionPage(section=section, page=page, order=order)
-        for order, page in enumerate(pages)
-    ])
+    SectionPage.objects.bulk_create(
+        [SectionPage(section=section, page=page, order=order) for order, page in enumerate(pages)]
+    )
     expected_pages = [(page.pk, order) for order, page in enumerate(pages)]
 
     with django_assert_max_num_queries(20):
         section = Section.objects.prefetch_elements().get(pk=section.pk)
 
     with django_assert_num_queries(0):
-        actual_pages = [(section_page.page.pk, section_page.order)
-                        for section_page in section.section_pages.all()]
+        actual_pages = [(section_page.page.pk, section_page.order) for section_page in section.section_pages.all()]
         element_ids = [element.pk for element in section.elements]
 
     assert actual_pages == expected_pages
@@ -77,18 +75,18 @@ def test_prefetch_many_section_pages(db, django_assert_max_num_queries, django_a
 def test_prefetch_many_page_questions(db, django_assert_max_num_queries, django_assert_num_queries):
     page = create_element(Page, 'query-safety-page-questions')
     questions = list(reversed(create_elements(Question, 1100, 'query-safety-page-questions-child')))
-    PageQuestion.objects.bulk_create([
-        PageQuestion(page=page, question=question, order=order)
-        for order, question in enumerate(questions)
-    ])
+    PageQuestion.objects.bulk_create(
+        [PageQuestion(page=page, question=question, order=order) for order, question in enumerate(questions)]
+    )
     expected_questions = [(question.pk, order) for order, question in enumerate(questions)]
 
     with django_assert_max_num_queries(20):
         page = Page.objects.prefetch_elements().get(pk=page.pk)
 
     with django_assert_num_queries(0):
-        actual_questions = [(page_question.question.pk, page_question.order)
-                            for page_question in page.page_questions.all()]
+        actual_questions = [
+            (page_question.question.pk, page_question.order) for page_question in page.page_questions.all()
+        ]
         element_ids = [element.pk for element in page.elements]
 
     assert actual_questions == expected_questions
@@ -99,18 +97,22 @@ def test_prefetch_many_page_questions(db, django_assert_max_num_queries, django_
 def test_prefetch_many_page_questionsets(db, django_assert_max_num_queries, django_assert_num_queries):
     page = create_element(Page, 'query-safety-page-questionsets')
     questionsets = list(reversed(create_elements(QuestionSet, 1100, 'query-safety-page-questionsets-child')))
-    PageQuestionSet.objects.bulk_create([
-        PageQuestionSet(page=page, questionset=questionset, order=order)
-        for order, questionset in enumerate(questionsets)
-    ])
+    PageQuestionSet.objects.bulk_create(
+        [
+            PageQuestionSet(page=page, questionset=questionset, order=order)
+            for order, questionset in enumerate(questionsets)
+        ]
+    )
     expected_questionsets = [(questionset.pk, order) for order, questionset in enumerate(questionsets)]
 
     with django_assert_max_num_queries(20):
         page = Page.objects.prefetch_elements().get(pk=page.pk)
 
     with django_assert_num_queries(0):
-        actual_questionsets = [(page_questionset.questionset.pk, page_questionset.order)
-                               for page_questionset in page.page_questionsets.all()]
+        actual_questionsets = [
+            (page_questionset.questionset.pk, page_questionset.order)
+            for page_questionset in page.page_questionsets.all()
+        ]
         element_ids = [element.pk for element in page.elements]
 
     assert actual_questionsets == expected_questionsets
@@ -121,18 +123,22 @@ def test_prefetch_many_page_questionsets(db, django_assert_max_num_queries, djan
 def test_prefetch_many_questionset_questions(db, django_assert_max_num_queries, django_assert_num_queries):
     questionset = create_element(QuestionSet, 'query-safety-questionset-questions')
     questions = list(reversed(create_elements(Question, 1100, 'query-safety-questionset-questions-child')))
-    QuestionSetQuestion.objects.bulk_create([
-        QuestionSetQuestion(questionset=questionset, question=question, order=order)
-        for order, question in enumerate(questions)
-    ])
+    QuestionSetQuestion.objects.bulk_create(
+        [
+            QuestionSetQuestion(questionset=questionset, question=question, order=order)
+            for order, question in enumerate(questions)
+        ]
+    )
     expected_questions = [(question.pk, order) for order, question in enumerate(questions)]
 
     with django_assert_max_num_queries(20):
         questionset = QuestionSet.objects.prefetch_elements().get(pk=questionset.pk)
 
     with django_assert_num_queries(0):
-        actual_questions = [(questionset_question.question.pk, questionset_question.order)
-                            for questionset_question in questionset.questionset_questions.all()]
+        actual_questions = [
+            (questionset_question.question.pk, questionset_question.order)
+            for questionset_question in questionset.questionset_questions.all()
+        ]
         element_ids = [element.pk for element in questionset.elements]
 
     assert actual_questions == expected_questions
@@ -142,13 +148,21 @@ def test_prefetch_many_questionset_questions(db, django_assert_max_num_queries, 
 @pytest.mark.performance
 def test_prefetch_many_questionset_questionsets(db, django_assert_max_num_queries, django_assert_num_queries):
     parent_questionset = create_element(QuestionSet, 'query-safety-questionset-questionsets')
-    child_questionsets = list(reversed(create_elements(
-        QuestionSet, 1100, 'query-safety-questionset-questionsets-child',
-    )))
-    QuestionSetQuestionSet.objects.bulk_create([
-        QuestionSetQuestionSet(parent=parent_questionset, questionset=child_questionset, order=order)
-        for order, child_questionset in enumerate(child_questionsets)
-    ])
+    child_questionsets = list(
+        reversed(
+            create_elements(
+                QuestionSet,
+                1100,
+                'query-safety-questionset-questionsets-child',
+            )
+        )
+    )
+    QuestionSetQuestionSet.objects.bulk_create(
+        [
+            QuestionSetQuestionSet(parent=parent_questionset, questionset=child_questionset, order=order)
+            for order, child_questionset in enumerate(child_questionsets)
+        ]
+    )
     expected_child_questionsets = [
         (child_questionset.pk, order) for order, child_questionset in enumerate(child_questionsets)
     ]
@@ -157,8 +171,10 @@ def test_prefetch_many_questionset_questionsets(db, django_assert_max_num_querie
         parent_questionset = QuestionSet.objects.prefetch_elements().get(pk=parent_questionset.pk)
 
     with django_assert_num_queries(0):
-        actual_child_questionsets = [(questionset_questionset.questionset.pk, questionset_questionset.order)
-                                     for questionset_questionset in parent_questionset.questionset_questionsets.all()]
+        actual_child_questionsets = [
+            (questionset_questionset.questionset.pk, questionset_questionset.order)
+            for questionset_questionset in parent_questionset.questionset_questionsets.all()
+        ]
         element_ids = [element.pk for element in parent_questionset.elements]
 
     assert actual_child_questionsets == expected_child_questionsets
@@ -245,21 +261,26 @@ def test_prefetch_many_question_attributes_and_defaults(db, django_assert_max_nu
     for index, option in enumerate(options):
         attribute = Attribute.objects.create(uri_prefix=URI_PREFIX, key=f'query-safety-question-attribute-{index}')
         question = create_element(
-            Question, f'query-safety-question-references-{index}', attribute=attribute, default_option=option,
+            Question,
+            f'query-safety-question-references-{index}',
+            attribute=attribute,
+            default_option=option,
         )
         questions.append(question)
         expected_references[question.pk] = (attribute.pk, option.pk)
 
     question_ids = [question.pk for question in questions]
     with django_assert_max_num_queries(4):
-        questions = list(Question.objects.filter(pk__in=question_ids).select_related(
-            'attribute', 'default_option',
-        ).prefetch_elements())
+        questions = list(
+            Question.objects.filter(pk__in=question_ids)
+            .select_related(
+                'attribute',
+                'default_option',
+            )
+            .prefetch_elements()
+        )
     with django_assert_num_queries(0):
-        actual_references = {
-            question.pk: (question.attribute.pk, question.default_option.pk)
-            for question in questions
-        }
+        actual_references = {question.pk: (question.attribute.pk, question.default_option.pk) for question in questions}
 
     assert actual_references == expected_references
 
@@ -271,7 +292,10 @@ def test_prefetch_question_options_and_default(db, django_assert_num_queries):
     optionset = create_element(OptionSet, 'question-options-set')
     OptionSetOption.objects.create(optionset=optionset, option=option, order=1)
     question = create_element(
-        Question, 'question-options', attribute=attribute, default_option=default_option,
+        Question,
+        'question-options',
+        attribute=attribute,
+        default_option=default_option,
     )
     question.optionsets.add(optionset)
 
@@ -281,22 +305,29 @@ def test_prefetch_question_options_and_default(db, django_assert_num_queries):
         assert question.attribute.uri == attribute.uri
         assert question.default_option.uri == default_option.uri
         assert question.default_option.text_lang1 == default_option.text_lang1
-        loaded_optionset, = question.optionsets.all()
+        (loaded_optionset,) = question.optionsets.all()
         assert loaded_optionset.pk == optionset.pk
-        assert [(association.option.uri, association.option.text_lang1, association.order)
-                for association in loaded_optionset.optionset_options.all()] == [(option.uri, option.text_lang1, 1)]
+        assert [
+            (association.option.uri, association.option.text_lang1, association.order)
+            for association in loaded_optionset.optionset_options.all()
+        ] == [(option.uri, option.text_lang1, 1)]
 
 
 @pytest.mark.performance
 def test_question_export_default_option_without_expansion(
-    db, admin_client, django_assert_max_num_queries, django_assert_num_queries,
+    db,
+    admin_client,
+    django_assert_max_num_queries,
+    django_assert_num_queries,
 ):
     default_option = create_element(Option, 'query-safety-question-export-default')
     other_option = create_element(Option, 'query-safety-question-export-other')
     optionset = create_element(OptionSet, 'query-safety-question-export-optionset')
     OptionSetOption.objects.create(optionset=optionset, option=other_option, order=1)
     question = create_element(
-        Question, 'query-safety-question-export', default_option=default_option,
+        Question,
+        'query-safety-question-export',
+        default_option=default_option,
         help_lang1='Question export help',
     )
     question.optionsets.add(optionset)
@@ -329,14 +360,19 @@ def test_question_export_default_option_without_expansion(
 
 @pytest.mark.performance
 def test_page_export_default_option_without_expansion(
-    db, admin_client, django_assert_max_num_queries, django_assert_num_queries,
+    db,
+    admin_client,
+    django_assert_max_num_queries,
+    django_assert_num_queries,
 ):
     default_option = create_element(Option, 'query-safety-page-export-default')
     other_option = create_element(Option, 'query-safety-page-export-other')
     optionset = create_element(OptionSet, 'query-safety-page-export-optionset')
     OptionSetOption.objects.create(optionset=optionset, option=other_option, order=1)
     question = create_element(
-        Question, 'query-safety-page-export-question', default_option=default_option,
+        Question,
+        'query-safety-page-export-question',
+        default_option=default_option,
         help_lang1='Page question export help',
     )
     question.optionsets.add(optionset)
@@ -379,8 +415,11 @@ def test_prefetch_condition_references(db, django_assert_max_num_queries, django
     source = Attribute.objects.create(uri_prefix=URI_PREFIX, key='query-safety-condition-source')
     option = create_element(Option, 'query-safety-condition-option')
     condition = Condition.objects.create(
-        uri_prefix=URI_PREFIX, uri_path='query-safety-condition', source=source,
-        target_option=option, relation=RelationTypes.RELATION_EQUAL,
+        uri_prefix=URI_PREFIX,
+        uri_path='query-safety-condition',
+        source=source,
+        target_option=option,
+        relation=RelationTypes.RELATION_EQUAL,
     )
     question = create_element(Question, 'query-safety-condition-question')
     question.conditions.add(condition)
@@ -388,8 +427,10 @@ def test_prefetch_condition_references(db, django_assert_max_num_queries, django
     with django_assert_max_num_queries(3):
         question = Question.objects.prefetch_elements().get(pk=question.pk)
     with django_assert_num_queries(0):
-        references = [(condition.uri, condition.source.uri, condition.target_option.uri)
-                      for condition in question.conditions.all()]
+        references = [
+            (condition.uri, condition.source.uri, condition.target_option.uri)
+            for condition in question.conditions.all()
+        ]
 
     assert references == [(condition.uri, source.uri, option.uri)]
 
@@ -399,10 +440,9 @@ def test_prefetch_condition_references(db, django_assert_max_num_queries, django
 def test_prefetch_page_query_count(db, django_assert_num_queries, question_count):
     page = create_element(Page, 'query-safety-page-query-count')
     questions = create_elements(Question, question_count, 'query-safety-page-query-count-question')
-    PageQuestion.objects.bulk_create([
-        PageQuestion(page=page, question=question, order=order)
-        for order, question in enumerate(questions)
-    ])
+    PageQuestion.objects.bulk_create(
+        [PageQuestion(page=page, question=question, order=order) for order, question in enumerate(questions)]
+    )
     expected_questions = [question.pk for question in questions]
 
     with django_assert_num_queries(5):
@@ -434,13 +474,13 @@ def test_prefetch_optionset_conditions(db, django_assert_num_queries, through_pa
 
     with django_assert_num_queries(0):
         if through_page:
-            association, = loaded.page_questions.all()
+            (association,) = loaded.page_questions.all()
             assert association.order == 0
             loaded = association.question
         assert loaded.pk == question.pk
-        loaded_optionset, = loaded.optionsets.all()
+        (loaded_optionset,) = loaded.optionsets.all()
         assert loaded_optionset.pk == optionset.pk
-        loaded_condition, = loaded_optionset.conditions.all()
+        (loaded_condition,) = loaded_optionset.conditions.all()
         assert loaded_condition.pk == condition.pk
         assert loaded_condition.source.uri == source.uri
         assert loaded_condition.target_option.uri == option.uri

@@ -50,12 +50,19 @@ urlnames = {
 
 projects = [1, 2, 3, 4, 5, 12]
 values = [
-    1, 2, 3, 4, 5, 6, 7, 238,  # from Test <1>
-    242,                       # from Parent <2>
-    247,                       # from Child1 <3>
-    248,                       # from Child2 <4>
-    249,                       # from Child11 <5>
-    456,                        # from Internal <12>
+    1,
+    2,
+    3,
+    4,
+    5,
+    6,
+    7,
+    238,  # from Test <1>
+    242,  # from Parent <2>
+    247,  # from Child1 <3>
+    248,  # from Child2 <4>
+    249,  # from Child11 <5>
+    456,  # from Internal <12>
 ]
 values_visible = [456]
 
@@ -95,9 +102,12 @@ def test_list(db, client, username, password, project_id):
         if username == 'user':
             assert sorted([item['id'] for item in response.json()]) == values_visible
         else:
-            values_list = Value.objects.filter(project_id=project_id) \
-                                       .filter(snapshot_id=None) \
-                                       .order_by('id').values_list('id', flat=True)
+            values_list = (
+                Value.objects.filter(project_id=project_id)
+                .filter(snapshot_id=None)
+                .order_by('id')
+                .values_list('id', flat=True)
+            )
             assert sorted([item['id'] for item in response.json()]) == list(values_list)
 
     else:
@@ -246,8 +256,9 @@ def test_update(db, client, username, password, value_id):
     if value.project_id in change_value_permission_map.get(username, []):
         assert response.status_code == 200
         assert isinstance(response.json(), dict)
-        assert response.json().get('id') in Value.objects.filter(project_id=value.project_id) \
-                                                         .values_list('id', flat=True)
+        assert response.json().get('id') in Value.objects.filter(project_id=value.project_id).values_list(
+            'id', flat=True
+        )
 
     elif value.project_id in view_value_permission_map.get(username, []):
         assert response.status_code == 403
@@ -289,7 +300,7 @@ def test_copy_set(db, client, username, password, value_id, set_values_count):
         'set_index': 2,
         'text': 'new',
     }
-    response = client.post(url, data=json.dumps(dict(**data, copy_set_value=value_id)), content_type="application/json")
+    response = client.post(url, data=json.dumps(dict(**data, copy_set_value=value_id)), content_type='application/json')
 
     if set_value.project_id in copy_value_permission_map.get(username, []):
         assert response.status_code == 201
@@ -319,7 +330,10 @@ def test_copy_set_excludes_sibling_prefix(db, client, set_prefix):
     set_value = Value.objects.get(id=85)
     attribute = Attribute.objects.get(uri='http://example.com/terms/domain/blocks/a')
     Value.objects.create(
-        project=set_value.project, attribute=attribute, set_prefix=set_prefix, text='Sibling answer',
+        project=set_value.project,
+        attribute=attribute,
+        set_prefix=set_prefix,
+        text='Sibling answer',
     )
 
     # Act: copy tab 2 into a new tab with index 2.
@@ -336,7 +350,11 @@ def test_copy_set_excludes_sibling_prefix(db, client, set_prefix):
     # Assert: copying succeeds without copying the sibling's answer.
     assert response.status_code == 201
     assert not Value.objects.filter(
-        project=set_value.project, snapshot=None, attribute=attribute, set_prefix='2', text='Sibling answer',
+        project=set_value.project,
+        snapshot=None,
+        attribute=attribute,
+        set_prefix='2',
+        text='Sibling answer',
     ).exists()
 
 
@@ -397,7 +415,10 @@ def test_delete_set_preserves_sibling_prefix(db, client, set_prefix):
     set_value = Value.objects.get(id=85)
     attribute = Attribute.objects.get(uri='http://example.com/terms/domain/blocks/a')
     sibling_value = Value.objects.create(
-        project=set_value.project, attribute=attribute, set_prefix=set_prefix, text='Sibling answer',
+        project=set_value.project,
+        attribute=attribute,
+        set_prefix=set_prefix,
+        text='Sibling answer',
     )
 
     # Act: delete tab 2 through the set endpoint.

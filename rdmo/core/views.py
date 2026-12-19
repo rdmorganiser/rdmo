@@ -33,12 +33,18 @@ def home(request):
         if settings.LOGIN_FORM:
             if settings.ACCOUNT or settings.SOCIALACCOUNT:
                 from rdmo.accounts.account import LoginForm
-                return render(request, 'core/home.html', {
-                    'form': LoginForm(),
-                    'signup_url': reverse("account_signup"),
-                })
+
+                return render(
+                    request,
+                    'core/home.html',
+                    {
+                        'form': LoginForm(),
+                        'signup_url': reverse('account_signup'),
+                    },
+                )
             else:
                 from django.contrib.auth.forms import AuthenticationForm
+
                 return render(request, 'core/home.html', {'form': AuthenticationForm()})
         else:
             return render(request, 'core/home.html')
@@ -61,18 +67,18 @@ def api(request):
 
     context['module_urls'] = [
         request.build_absolute_uri(reverse(f'v1-{name}:api-root'))
-            for name in [
-                'accounts',
-                'conditions',
-                'core',
-                'domain',
-                'management',
-                'options',
-                'projects',
-                'questions',
-                'tasks',
-                'views',
-            ]
+        for name in [
+            'accounts',
+            'conditions',
+            'core',
+            'domain',
+            'management',
+            'options',
+            'projects',
+            'questions',
+            'tasks',
+            'views',
+        ]
     ]
 
     return render(request, 'core/api.html', context)
@@ -116,7 +122,6 @@ def internal_server_error(request):
 
 
 class CSRFViewMixin(View):
-
     @method_decorator(ensure_csrf_cookie)
     def get(self, request, *args, **kwargs):
         return super().get(self, request, *args, **kwargs)
@@ -128,7 +133,6 @@ class CSRFViewMixin(View):
 
 
 class StoreIdViewMixin(View):
-
     def get_context_data(self, **kwargs):
         context = super().get_context_data(**kwargs)
         context['store_id'] = self.get_store_id()
@@ -140,7 +144,6 @@ class StoreIdViewMixin(View):
 
 
 class RedirectViewMixin(View):
-
     def post(self, request, *args, **kwargs):
         if 'cancel' in request.POST:
             return HttpResponseRedirect(get_next(request))
@@ -163,7 +166,6 @@ class RedirectViewMixin(View):
 
 
 class PermissionRedirectMixin:
-
     def handle_no_permission(self):
         if self.request.user.is_authenticated:
             raise PermissionDenied(self.get_permission_denied_message())
@@ -183,8 +185,9 @@ class ChoicesViewSet(mixins.ListModelMixin, viewsets.GenericViewSet):
 
 
 class SettingsViewSet(viewsets.GenericViewSet):
-
     def list(self, request, *args, **kwargs):
-        return Response({
-            'default_uri_prefix': settings.DEFAULT_URI_PREFIX,
-        })
+        return Response(
+            {
+                'default_uri_prefix': settings.DEFAULT_URI_PREFIX,
+            }
+        )

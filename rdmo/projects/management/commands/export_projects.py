@@ -17,7 +17,6 @@ logger = logging.getLogger(__name__)
 
 
 class Command(BaseCommand):
-
     def add_arguments(self, parser):
         parser.add_argument('--answers', action='store_true', help='Export the answers instead of a project')
         parser.add_argument('--view', help='Export a specific view instead of a project')
@@ -37,14 +36,22 @@ class Command(BaseCommand):
 
     def get_queryset(self):
         return Project.objects.prefetch_related(
-            Prefetch('catalog__sections__questionsets',
-                     queryset=QuestionSet.objects.select_related('attribute')),
-            Prefetch('catalog__sections__questionsets__questions',
-                     queryset=Question.objects.select_related('attribute')),
-            Prefetch('catalog__sections__questionsets__questionsets',
-                     queryset=QuestionSet.objects.select_related('attribute')),
-            Prefetch('catalog__sections__questionsets__questionsets__questions',
-                     queryset=Question.objects.select_related('attribute')),
+            Prefetch(
+                'catalog__sections__questionsets',
+                queryset=QuestionSet.objects.select_related('attribute'),
+            ),
+            Prefetch(
+                'catalog__sections__questionsets__questions',
+                queryset=Question.objects.select_related('attribute'),
+            ),
+            Prefetch(
+                'catalog__sections__questionsets__questionsets',
+                queryset=QuestionSet.objects.select_related('attribute'),
+            ),
+            Prefetch(
+                'catalog__sections__questionsets__questionsets__questions',
+                queryset=Question.objects.select_related('attribute'),
+            ),
         )
 
     def export_answers(self):
@@ -57,8 +64,11 @@ class Command(BaseCommand):
             nodes = []
             project.prefetch_catalog()
             if project.catalog:
-                nodes = flatten_answer_tree_data(project.get_answer_tree(
-                    snapshot=current_snapshot, verbose=get_answer_tree_verbose(include_answers=True)))
+                nodes = flatten_answer_tree_data(
+                    project.get_answer_tree(
+                        snapshot=current_snapshot, verbose=get_answer_tree_verbose(include_answers=True)
+                    )
+                )
 
             context = {
                 'project': project,
@@ -70,8 +80,9 @@ class Command(BaseCommand):
                 'resource_path': get_value_path(project, current_snapshot),
             }
 
-            response = render_to_format(None, context['format'], context['title'],
-                                        'projects/project_answers_export.html', context)
+            response = render_to_format(
+                None, context['format'], context['title'], 'projects/project_answers_export.html', context
+            )
             self.write_file(self.path / str(project.id) / 'answers', response)
 
     def export_view(self, key):
@@ -97,8 +108,9 @@ class Command(BaseCommand):
                 'resource_path': get_value_path(project, current_snapshot),
             }
 
-            response = render_to_format(None, context['format'], context['title'],
-                                        'projects/project_view_export.html', context)
+            response = render_to_format(
+                None, context['format'], context['title'], 'projects/project_view_export.html', context
+            )
             self.write_file(self.path / str(project.id) / key, response)
 
     def export_projects(self):

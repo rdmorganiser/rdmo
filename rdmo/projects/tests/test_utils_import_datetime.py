@@ -18,8 +18,8 @@ valid_dates = [
 ]
 
 invalid_dates = [
-    None,          # missing
-    '',            # empty
+    None,  # missing
+    '',  # empty
     'not a date',  # malformed
 ]
 

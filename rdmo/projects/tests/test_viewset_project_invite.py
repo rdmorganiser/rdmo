@@ -59,8 +59,7 @@ def test_list(db, client, username, password, project_id):
         if username == 'user':
             assert sorted([item['id'] for item in response.json()]) == []
         else:
-            values_list = Invite.objects.filter(project_id=project_id) \
-                                        .order_by('id').values_list('id', flat=True)
+            values_list = Invite.objects.filter(project_id=project_id).order_by('id').values_list('id', flat=True)
             assert sorted([item['id'] for item in response.json()]) == list(values_list)
     else:
         assert response.status_code == 404
@@ -204,7 +203,13 @@ def test_create_with_lookup_as_username(db, client, settings, project_send_invit
 @pytest.mark.parametrize('username,password', users)
 @pytest.mark.parametrize('project_id', projects)
 def test_create_with_lookup_as_email_on_existing_user(
-    db, client, settings, project_send_invite, username, password, project_id,
+    db,
+    client,
+    settings,
+    project_send_invite,
+    username,
+    password,
+    project_id,
 ):
     settings.PROJECT_SEND_INVITE = project_send_invite
 
@@ -248,7 +253,13 @@ def test_create_with_lookup_as_email_on_existing_user(
 @pytest.mark.parametrize('username,password', users)
 @pytest.mark.parametrize('project_id', projects)
 def test_create_with_lookup_as_email_on_non_existing_user(
-    db, client, settings, project_send_invite, username, password, project_id,
+    db,
+    client,
+    settings,
+    project_send_invite,
+    username,
+    password,
+    project_id,
 ):
     settings.PROJECT_SEND_INVITE = project_send_invite
 
@@ -282,7 +293,6 @@ def test_create_with_lookup_as_email_on_non_existing_user(
             assert not Invite.objects.exists()
             assert len(mail.outbox) == 0
     else:
-
         if project_id in view_invite_permission_map.get(username, []):
             assert response.status_code == 403
         else:
@@ -303,10 +313,13 @@ def test_create_email_mail_send_error(db, client, settings, mocker):
     )
 
     url = reverse(urlnames['list'], args=[1])
-    response = client.post(url, {
-        'email': 'name@non-existent-domain.abc',
-        'role': 'guest',
-    })
+    response = client.post(
+        url,
+        {
+            'email': 'name@non-existent-domain.abc',
+            'role': 'guest',
+        },
+    )
 
     assert response.status_code == 400
     assert response.json()['non_field_errors'][0] == f'Could not send e-mail: {reason}'
@@ -353,10 +366,13 @@ def test_create_error_user_and_email(db, client):
 
 
 @pytest.mark.parametrize('project_send_invite', [True, False])
-@pytest.mark.parametrize('lookup,expected_error', [
-    ('nosuchuser', 'No user found.'),
-    ('bad@mail', 'Enter a valid email address.'),
-])
+@pytest.mark.parametrize(
+    'lookup,expected_error',
+    [
+        ('nosuchuser', 'No user found.'),
+        ('bad@mail', 'Enter a valid email address.'),
+    ],
+)
 def test_create_lookup_error_invalid(db, client, settings, lookup, expected_error, project_send_invite):
     settings.PROJECT_SEND_INVITE = project_send_invite
     client.login(username='owner', password='owner')

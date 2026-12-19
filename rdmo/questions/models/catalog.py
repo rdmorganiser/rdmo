@@ -14,11 +14,11 @@ from ..prefetch import get_catalog_prefetch_lookups
 
 
 class Catalog(Model, TranslationMixin):
-
     objects = CatalogManager()
 
     uri = models.URLField(
-        max_length=800, blank=True,
+        max_length=800,
+        blank=True,
         verbose_name=_('URI'),
         help_text=_('The Uniform Resource Identifier of this catalog (auto-generated).'),
     )
@@ -28,7 +28,8 @@ class Catalog(Model, TranslationMixin):
         help_text=_('The prefix for the URI of this catalog.'),
     )
     uri_path = models.CharField(
-        max_length=512, blank=True,
+        max_length=512,
+        blank=True,
         verbose_name=_('URI Path'),
         help_text=_('The path for the URI of this catalog.'),
     )
@@ -48,47 +49,59 @@ class Catalog(Model, TranslationMixin):
         help_text=_('The position of this catalog in lists.'),
     )
     sections = models.ManyToManyField(
-        'Section', through='CatalogSection', blank=True, related_name='catalogs',
+        'Section',
+        through='CatalogSection',
+        blank=True,
+        related_name='catalogs',
         verbose_name=_('Sections'),
         help_text=_('The sections of this catalog.'),
     )
     sites = models.ManyToManyField(
-        Site, blank=True,
+        Site,
+        blank=True,
         verbose_name=_('Sites'),
         help_text=_('The sites this catalog belongs to (in a multi site setup).'),
     )
     editors = models.ManyToManyField(
-        Site, related_name='catalogs_as_editor', blank=True,
+        Site,
+        related_name='catalogs_as_editor',
+        blank=True,
         verbose_name=_('Editors'),
         help_text=_('The sites that can edit this catalog (in a multi site setup).'),
     )
     groups = models.ManyToManyField(
-        Group, blank=True,
+        Group,
+        blank=True,
         verbose_name=_('Group'),
         help_text=_('The groups for which this catalog is active.'),
     )
     title_lang1 = models.CharField(
-        max_length=256, blank=True,
+        max_length=256,
+        blank=True,
         verbose_name=_('Title (primary)'),
         help_text=_('The title for this catalog (in the primary language).'),
     )
     title_lang2 = models.CharField(
-        max_length=256, blank=True,
+        max_length=256,
+        blank=True,
         verbose_name=_('Title (secondary)'),
         help_text=_('The title for this catalog (in the secondary language).'),
     )
     title_lang3 = models.CharField(
-        max_length=256, blank=True,
+        max_length=256,
+        blank=True,
         verbose_name=_('Title (tertiary)'),
         help_text=_('The title for this catalog (in the tertiary language).'),
     )
     title_lang4 = models.CharField(
-        max_length=256, blank=True,
+        max_length=256,
+        blank=True,
         verbose_name=_('Title (quaternary)'),
         help_text=_('The title for this catalog (in the quaternary language).'),
     )
     title_lang5 = models.CharField(
-        max_length=256, blank=True,
+        max_length=256,
+        blank=True,
         verbose_name=_('Title (quinary)'),
         help_text=_('The title for this catalog (in the quinary language).'),
     )
@@ -124,7 +137,7 @@ class Catalog(Model, TranslationMixin):
     )
 
     class Meta:
-        ordering = ('uri', )
+        ordering = ('uri',)
         verbose_name = _('Catalog')
         verbose_name_plural = _('Catalogs')
 
@@ -162,36 +175,46 @@ class Catalog(Model, TranslationMixin):
     @cached_property
     def pages(self):
         from . import Page
+
         return [descendant for descendant in self.descendants if isinstance(descendant, Page)]
 
     @cached_property
     def questionsets(self):
         from . import QuestionSet
+
         return [descendant for descendant in self.descendants if isinstance(descendant, QuestionSet)]
 
     @cached_property
     def questions(self):
         from . import Question
+
         return [descendant for descendant in self.descendants if isinstance(descendant, Question)]
 
     @cached_property
     def conditions(self):
         from . import Page, Question, QuestionSet
 
-        pages_conditions_subquery = Page.objects.filter_by_catalog(self) \
-                                                .filter(conditions=models.OuterRef('pk'))
-        questionsets_conditions_subquery = QuestionSet.objects.filter_by_catalog(self) \
-                                                              .filter(conditions=models.OuterRef('pk'))
-        questions_conditions_subquery = Question.objects.filter_by_catalog(self) \
-                                                        .filter(conditions=models.OuterRef('pk'))
+        pages_conditions_subquery = Page.objects.filter_by_catalog(self).filter(conditions=models.OuterRef('pk'))
 
-        return Condition.objects.annotate(
-            has_page=models.Exists(pages_conditions_subquery),
-            has_questionset=models.Exists(questionsets_conditions_subquery),
-            has_question=models.Exists(questions_conditions_subquery),
-        ).filter(
-            models.Q(has_page=True) | models.Q(has_questionset=True) | models.Q(has_question=True),
-        ).distinct().select_related('source', 'target_option')
+        questionsets_conditions_subquery = QuestionSet.objects.filter_by_catalog(self).filter(
+            conditions=models.OuterRef('pk')
+        )
+        questions_conditions_subquery = Question.objects.filter_by_catalog(self).filter(
+            conditions=models.OuterRef('pk')
+        )
+
+        return (
+            Condition.objects.annotate(
+                has_page=models.Exists(pages_conditions_subquery),
+                has_questionset=models.Exists(questionsets_conditions_subquery),
+                has_question=models.Exists(questions_conditions_subquery),
+            )
+            .filter(
+                models.Q(has_page=True) | models.Q(has_questionset=True) | models.Q(has_question=True),
+            )
+            .distinct()
+            .select_related('source', 'target_option')
+        )
 
     @cached_property
     def optional_questions(self):

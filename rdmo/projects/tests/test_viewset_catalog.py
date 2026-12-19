@@ -23,7 +23,7 @@ view_project_catalog_permission_map = {  # id, available
     'user': [(1, True)],
     'editor': [(1, True)],
     'reviewer': [(1, True)],
-    'api': [(1, True),(2, False)],
+    'api': [(1, True), (2, False)],
     'site': [(1, True)],
 }
 
@@ -32,6 +32,7 @@ urlnames = {
 }
 
 other_sites_catalogs = [(3, True), (4, True)]
+
 
 @pytest.mark.parametrize('username,password', users)
 def test_list(db, client, username, password):
@@ -44,7 +45,7 @@ def test_list(db, client, username, password):
         assert response.status_code == 200
         data = response.json()
         assert isinstance(data, list)
-        assert view_project_catalog_permission_map[username] == [(i['id'],i['available']) for i in data]
+        assert view_project_catalog_permission_map[username] == [(i['id'], i['available']) for i in data]
     else:
         assert response.status_code == 401
 
@@ -64,11 +65,11 @@ def test_list_with_cleared_sites(db, client, settings, username, password):
         data = response.json()
         assert isinstance(data, list)
         catalogs = view_project_catalog_permission_map[username] + other_sites_catalogs
-        if any(not available for _id,available in catalogs):  # api sees an available=False catalog
+        if any(not available for _id, available in catalogs):  # api sees an available=False catalog
             catalogs = sorted(
                 catalogs,
                 key=lambda i: (not i[1], i[0]),
             )
-        assert catalogs == [(i['id'],i['available']) for i in data]
+        assert catalogs == [(i['id'], i['available']) for i in data]
     else:
         assert response.status_code == 401

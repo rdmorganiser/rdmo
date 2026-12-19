@@ -14,8 +14,13 @@ def create_conditions(count, uri_path):
         root = Attribute.objects.create(uri_prefix=URI_PREFIX, key=path)
         source = Attribute.objects.create(uri_prefix=URI_PREFIX, key='source', parent=root)
         option = Option.objects.create(uri_prefix=URI_PREFIX, uri_path=path, text_lang1=f'Option {path}')
-        conditions.append(Condition.objects.create(
-            uri_prefix=URI_PREFIX, uri_path=path, source=source,
-            relation=RelationTypes.RELATION_EQUAL, target_option=option,
-        ))
+        conditions.append(
+            Condition.objects.create(
+                uri_prefix=URI_PREFIX,
+                uri_path=path,
+                source=source,
+                relation=RelationTypes.RELATION_EQUAL,
+                target_option=option,
+            )
+        )
     return conditions

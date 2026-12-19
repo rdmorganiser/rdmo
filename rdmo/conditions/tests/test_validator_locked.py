@@ -10,23 +10,17 @@ from ..validators import ConditionLockedValidator
 
 
 def test_create(db):
-    ConditionLockedValidator()({
-        'locked': False,
-    })
+    ConditionLockedValidator()({'locked': False})
 
 
 def test_create_locked(db):
-    ConditionLockedValidator()({
-        'locked': True,
-    })
+    ConditionLockedValidator()({'locked': True})
 
 
 def test_update(db):
     condition = Condition.objects.first()
 
-    ConditionLockedValidator(condition)({
-        'locked': False,
-    })
+    ConditionLockedValidator(condition)({'locked': False})
 
 
 def test_update_error(db):
@@ -35,17 +29,13 @@ def test_update_error(db):
     condition.save()
 
     with pytest.raises(ValidationError):
-        ConditionLockedValidator(condition)({
-            'locked': True,
-        })
+        ConditionLockedValidator(condition)({'locked': True})
 
 
 def test_update_lock(db):
     condition = Condition.objects.first()
 
-    ConditionLockedValidator(condition)({
-        'locked': True,
-    })
+    ConditionLockedValidator(condition)({'locked': True})
 
 
 def test_update_unlock(db):
@@ -53,27 +43,21 @@ def test_update_unlock(db):
     condition.locked = True
     condition.save()
 
-    ConditionLockedValidator(condition)({
-        'locked': False,
-    })
+    ConditionLockedValidator(condition)({'locked': False})
 
 
 def test_serializer_create(db):
     validator = ConditionLockedValidator()
     serializer = ConditionSerializer()
 
-    validator({
-        'locked': False,
-    }, serializer)
+    validator({'locked': False}, serializer)
 
 
 def test_serializer_create_locked(db):
     validator = ConditionLockedValidator()
     serializer = ConditionSerializer()
 
-    validator({
-        'locked': True,
-    }, serializer)
+    validator({'locked': True}, serializer)
 
 
 def test_serializer_update(db):
@@ -94,9 +78,7 @@ def test_serializer_update_error(db):
     serializer = ConditionSerializer(instance=condition)
 
     with pytest.raises(RestFrameworkValidationError):
-        validator({
-            'locked': True,
-        }, serializer)
+        validator({'locked': True}, serializer)
 
 
 def test_serializer_update_lock(db):
@@ -105,9 +87,7 @@ def test_serializer_update_lock(db):
     validator = ConditionLockedValidator()
     serializer = ConditionSerializer(instance=condition)
 
-    validator({
-        'locked': True,
-    }, serializer)
+    validator({'locked': True}, serializer)
 
 
 def test_serializer_update_unlock(db):
@@ -118,6 +98,4 @@ def test_serializer_update_unlock(db):
     validator = ConditionLockedValidator()
     serializer = ConditionSerializer(instance=condition)
 
-    validator({
-        'locked': False,
-    }, serializer)
+    validator({'locked': False}, serializer)

@@ -13,7 +13,6 @@ from .serializers.v1 import CurrentUserSerializer, UserSerializer
 
 
 class UserViewSetMixin:
-
     def get_users_for_user(self, user):
         if user.is_authenticated:
             if user.has_perm('auth.view_user'):
@@ -24,7 +23,7 @@ class UserViewSetMixin:
 
 
 class UserViewSet(UserViewSetMixin, ReadOnlyModelViewSet):
-    permission_classes = (HasModelPermission | HasObjectPermission, )
+    permission_classes = (HasModelPermission | HasObjectPermission,)
     serializer_class = UserSerializer
 
     filter_backends = (DjangoFilterBackend,)
@@ -37,11 +36,9 @@ class UserViewSet(UserViewSetMixin, ReadOnlyModelViewSet):
     )
 
     def get_queryset(self):
-        return self.get_users_for_user(self.request.user) \
-                   .prefetch_related('groups',
-                                     'role__member', 'role__manager',
-                                     'role__editor', 'role__reviewer',
-                                     'memberships')
+        return self.get_users_for_user(self.request.user).prefetch_related(
+            'groups', 'role__member', 'role__manager', 'role__editor', 'role__reviewer', 'memberships'
+        )
 
     @action(
         detail=False,

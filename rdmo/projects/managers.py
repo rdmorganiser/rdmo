@@ -1,4 +1,3 @@
-
 from django.conf import settings
 from django.db import models
 from django.db.models import Q
@@ -10,7 +9,6 @@ from rdmo.core.managers import CurrentSiteManagerMixin
 
 
 class ProjectQuerySet(TreeQuerySet):
-
     def around(self, project_id):
         page_size = settings.PROJECT_TABLE_PAGE_SIZE
         offset = 0
@@ -20,7 +18,7 @@ class ProjectQuerySet(TreeQuerySet):
             # Leave a few preceding options visible above the selected project in the menu.
             offset = max(0, self.filter(before).count() - min(3, page_size // 2))
 
-        return self.order_by('title', 'id')[offset:offset + page_size]
+        return self.order_by('title', 'id')[offset : offset + page_size]
 
     def filter_user(self, user, filter_for_user=False):
         if user.is_authenticated:
@@ -72,7 +70,6 @@ class ProjectQuerySet(TreeQuerySet):
 
 
 class MembershipQuerySet(models.QuerySet):
-
     def filter_current_site(self):
         return self.filter(project__site=settings.SITE_ID)
 
@@ -84,6 +81,7 @@ class MembershipQuerySet(models.QuerySet):
                 return self.filter_current_site()
             else:
                 from .models import Project
+
                 projects = Project.objects.filter_user(user)
                 return self.filter(project__in=projects)
         else:
@@ -91,7 +89,6 @@ class MembershipQuerySet(models.QuerySet):
 
 
 class IssueQuerySet(models.QuerySet):
-
     def filter_current_site(self):
         return self.filter(project__site=settings.SITE_ID)
 
@@ -103,6 +100,7 @@ class IssueQuerySet(models.QuerySet):
                 return self.filter_current_site()
             else:
                 from .models import Project
+
                 projects = Project.objects.filter_user(user)
                 return self.filter(project__in=projects)
         else:
@@ -110,7 +108,6 @@ class IssueQuerySet(models.QuerySet):
 
 
 class IntegrationQuerySet(models.QuerySet):
-
     def filter_current_site(self):
         return self.filter(project__site=settings.SITE_ID)
 
@@ -122,6 +119,7 @@ class IntegrationQuerySet(models.QuerySet):
                 return self.filter_current_site()
             else:
                 from .models import Project
+
                 projects = Project.objects.filter_user(user)
                 return self.filter(project__in=projects)
         else:
@@ -129,7 +127,6 @@ class IntegrationQuerySet(models.QuerySet):
 
 
 class InviteQuerySet(models.QuerySet):
-
     def filter_current_site(self):
         return self.filter(project__site=settings.SITE_ID)
 
@@ -141,6 +138,7 @@ class InviteQuerySet(models.QuerySet):
                 return self.filter_current_site()
             else:
                 from .models import Project
+
                 projects = Project.objects.filter(memberships__user=user, memberships__role='owner')
                 return self.filter(project__in=projects)
         else:
@@ -148,7 +146,6 @@ class InviteQuerySet(models.QuerySet):
 
 
 class SnapshotQuerySet(models.QuerySet):
-
     def filter_current_site(self):
         return self.filter(project__site=settings.SITE_ID)
 
@@ -160,6 +157,7 @@ class SnapshotQuerySet(models.QuerySet):
                 return self.filter_current_site()
             else:
                 from .models import Project
+
                 projects = Project.objects.filter_user(user)
                 return self.filter(project__in=projects)
         else:
@@ -167,7 +165,6 @@ class SnapshotQuerySet(models.QuerySet):
 
 
 class ValueQuerySet(models.QuerySet):
-
     def filter_current_site(self):
         return self.filter(project__site=settings.SITE_ID)
 
@@ -179,6 +176,7 @@ class ValueQuerySet(models.QuerySet):
                 return self.filter_current_site()
             else:
                 from .models import Project
+
                 projects = Project.objects.filter_user(user)
                 return self.filter(project__in=projects)
         else:
@@ -206,19 +204,19 @@ class ValueQuerySet(models.QuerySet):
         }
 
         # construct the set_prefix for descendants for this set
-        descendants_set_prefix = \
+        descendants_set_prefix = (
             f'{set_value.set_prefix}|{set_value.set_index}' if set_value.set_prefix else str(set_value.set_index)
+        )
 
         # collect all values for this set and all descendants
         return self.filter(project=set_value.project, snapshot=set_value.snapshot, attribute__in=attributes).filter(
-            Q(set_prefix=set_value.set_prefix, set_index=set_value.set_index) |
-            Q(set_prefix=descendants_set_prefix) |
-            Q(set_prefix__startswith=f'{descendants_set_prefix}|'),
+            Q(set_prefix=set_value.set_prefix, set_index=set_value.set_index)
+            | Q(set_prefix=descendants_set_prefix)
+            | Q(set_prefix__startswith=f'{descendants_set_prefix}|'),
         )
 
 
 class ProjectManager(CurrentSiteManagerMixin, TreeManager):
-
     def get_queryset(self):
         return ProjectQuerySet(self.model, using=self._db)
 
@@ -235,15 +233,13 @@ class ProjectManager(CurrentSiteManagerMixin, TreeManager):
         # collect the constraints for all projects
         filters = Q()
         for project in projects:
-            filters |= (Q(tree_id=project.tree_id) & Q(lft__lt=project.lft) & Q(rght__gt=project.rght))
+            filters |= Q(tree_id=project.tree_id) & Q(lft__lt=project.lft) & Q(rght__gt=project.rght)
 
         # Fetch all ancestors in one query
         ancestors = self.filter(filters).order_by('tree_id', 'lft')
 
         # Index by descendant id
-        prefetched_ancestors = {
-            project.id: [] for project in projects
-        }
+        prefetched_ancestors = {project.id: [] for project in projects}
         for ancestor in ancestors:
             for project in projects:
                 if ancestor.tree_id == project.tree_id and ancestor.lft < project.lft and ancestor.rght > project.rght:
@@ -257,7 +253,6 @@ class ProjectManager(CurrentSiteManagerMixin, TreeManager):
 
 
 class MembershipManager(CurrentSiteManagerMixin, models.Manager):
-
     def get_queryset(self):
         return MembershipQuerySet(self.model, using=self._db)
 
@@ -266,7 +261,6 @@ class MembershipManager(CurrentSiteManagerMixin, models.Manager):
 
 
 class IssueManager(CurrentSiteManagerMixin, models.Manager):
-
     def get_queryset(self):
         return IssueQuerySet(self.model, using=self._db)
 
@@ -278,7 +272,6 @@ class IssueManager(CurrentSiteManagerMixin, models.Manager):
 
 
 class IntegrationManager(CurrentSiteManagerMixin, models.Manager):
-
     def get_queryset(self):
         return IntegrationQuerySet(self.model, using=self._db)
 
@@ -287,7 +280,6 @@ class IntegrationManager(CurrentSiteManagerMixin, models.Manager):
 
 
 class InviteManager(CurrentSiteManagerMixin, models.Manager):
-
     def get_queryset(self):
         return InviteQuerySet(self.model, using=self._db)
 
@@ -296,7 +288,6 @@ class InviteManager(CurrentSiteManagerMixin, models.Manager):
 
 
 class SnapshotManager(CurrentSiteManagerMixin, models.Manager):
-
     def get_queryset(self):
         return SnapshotQuerySet(self.model, using=self._db)
 
@@ -305,7 +296,6 @@ class SnapshotManager(CurrentSiteManagerMixin, models.Manager):
 
 
 class ValueManager(CurrentSiteManagerMixin, models.Manager):
-
     def get_queryset(self):
         return ValueQuerySet(self.model, using=self._db)
 

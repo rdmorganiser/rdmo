@@ -18,21 +18,14 @@ users = (
 )
 
 status_map = {
-    'list': {
-        'editor': 405, 'reviewer': 403, 'api': 405, 'user': 403, 'anonymous': 401,
-    },
-    'create': {
-        'editor': 200, 'reviewer': 403, 'api': 200, 'user': 403, 'anonymous': 401,
-    },
-    'create_error': {
-        'editor': 400, 'reviewer': 403, 'api': 400, 'user': 403, 'anonymous': 401,
-    },
+    'list': {'editor': 405, 'reviewer': 403, 'api': 405, 'user': 403, 'anonymous': 401},
+    'create': {'editor': 200, 'reviewer': 403, 'api': 200, 'user': 403, 'anonymous': 401},
+    'create_error': {'editor': 400, 'reviewer': 403, 'api': 400, 'user': 403, 'anonymous': 401},
 }
 
 urlnames = {
     'list': 'v1-management:upload-list',
 }
-
 
 
 @pytest.mark.parametrize('username,password', users)
@@ -124,5 +117,5 @@ def test_create_error(db, client, username, password, xml_file_path, error_messa
 
     assert response.status_code == status_map['create_error'][username], response.json()
     if response.status_code == 400:
-        response_msg = " ".join(response.json()['file'])
+        response_msg = ' '.join(response.json()['file'])
         assert error_message in response_msg

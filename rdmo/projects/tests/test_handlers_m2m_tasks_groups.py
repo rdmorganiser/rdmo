@@ -62,10 +62,13 @@ def test_project_tasks_sync_when_updating_task_groups(settings):
 
 
 @pytest.mark.django_db
-@pytest.mark.parametrize('arrange,field', [
-    (arrange_projects_groups_and_tasks, 'tasks'),
-    (arrange_projects_groups_and_views, 'views'),
-])
+@pytest.mark.parametrize(
+    'arrange,field',
+    [
+        (arrange_projects_groups_and_tasks, 'tasks'),
+        (arrange_projects_groups_and_views, 'views'),
+    ],
+)
 def test_project_sync_with_any_owner_group_overlap(settings, arrange, field):
     setattr(settings, f'PROJECT_{field.upper()}_SYNC', True)
     settings.MULTISITE = False

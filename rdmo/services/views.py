@@ -27,13 +27,23 @@ def oauth_callback(request, provider_key):
             return provider.client.callback()
 
     if not found:
-        return render(request, 'core/error.html', {
-            'title': _('OAuth authorization not successful'),
-            'errors': [_('The service could not be found.')],
-        }, status=404)
+        return render(
+            request,
+            'core/error.html',
+            {
+                'title': _('OAuth authorization not successful'),
+                'errors': [_('The service could not be found.')],
+            },
+            status=404,
+        )
 
     # e.g. if the callback is opened again after the authorization was completed
-    return render(request, 'core/error.html', {
-        'title': _('OAuth authorization not successful'),
-        'errors': [_('No authorization was started for this service, or it was already completed.')],
-    }, status=400)
+    return render(
+        request,
+        'core/error.html',
+        {
+            'title': _('OAuth authorization not successful'),
+            'errors': [_('No authorization was started for this service, or it was already completed.')],
+        },
+        status=400,
+    )

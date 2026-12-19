@@ -15,21 +15,11 @@ users = (
 )
 
 status_map = {
-    'list': {
-        'editor': 200, 'reviewer': 200, 'api': 200, 'user': 403, 'anonymous': 401,
-    },
-    'detail': {
-        'editor': 200, 'reviewer': 200, 'api': 200, 'user': 404, 'anonymous': 401,
-    },
-    'create': {
-        'editor': 201, 'reviewer': 403, 'api': 201, 'user': 403, 'anonymous': 401,
-    },
-    'update': {
-        'editor': 200, 'reviewer': 403, 'api': 200, 'user': 404, 'anonymous': 401,
-    },
-    'delete': {
-        'editor': 204, 'reviewer': 403, 'api': 204, 'user': 404, 'anonymous': 401,
-    },
+    'list': {'editor': 200, 'reviewer': 200, 'api': 200, 'user': 403, 'anonymous': 401},
+    'detail': {'editor': 200, 'reviewer': 200, 'api': 200, 'user': 404, 'anonymous': 401},
+    'create': {'editor': 201, 'reviewer': 403, 'api': 201, 'user': 403, 'anonymous': 401},
+    'update': {'editor': 200, 'reviewer': 403, 'api': 200, 'user': 404, 'anonymous': 401},
+    'delete': {'editor': 204, 'reviewer': 403, 'api': 204, 'user': 404, 'anonymous': 401},
 }
 
 urlnames = {
@@ -156,10 +146,13 @@ def test_create_m2m(db, client, username, password):
     instances = OptionSet.objects.all()
 
     for instance in instances:
-        optionset_options = [{
-            'option': optionset_option.option.id,
-            'order': optionset_option.order,
-        } for optionset_option in instance.optionset_options.all()[:1]]
+        optionset_options = [
+            {
+                'option': optionset_option.option.id,
+                'order': optionset_option.order,
+            }
+            for optionset_option in instance.optionset_options.all()[:1]
+        ]
         conditions = [condition.pk for condition in instance.conditions.all()[:1]]
 
         url = reverse(urlnames['list'])
@@ -176,10 +169,13 @@ def test_create_m2m(db, client, username, password):
 
         if response.status_code == 201:
             new_instance = OptionSet.objects.get(id=response.json().get('id'))
-            assert optionset_options == [{
-                'option': optionset_option.option.id,
-                'order': optionset_option.order,
-            } for optionset_option in new_instance.optionset_options.all()]
+            assert optionset_options == [
+                {
+                    'option': optionset_option.option.id,
+                    'order': optionset_option.order,
+                }
+                for optionset_option in new_instance.optionset_options.all()
+            ]
             assert conditions == [condition.pk for condition in new_instance.conditions.all()]
 
 
@@ -189,10 +185,13 @@ def test_update(db, client, username, password):
     instances = OptionSet.objects.all()
 
     for instance in instances:
-        optionset_options = [{
-            'option': optionset_option.option.id,
-            'order': optionset_option.order,
-        } for optionset_option in instance.optionset_options.all()]
+        optionset_options = [
+            {
+                'option': optionset_option.option.id,
+                'order': optionset_option.order,
+            }
+            for optionset_option in instance.optionset_options.all()
+        ]
         conditions = [condition.pk for condition in instance.conditions.all()]
 
         url = reverse(urlnames['detail'], args=[instance.pk])
@@ -206,10 +205,13 @@ def test_update(db, client, username, password):
         assert response.status_code == status_map['update'][username], response.json()
 
         instance.refresh_from_db()
-        assert optionset_options == [{
-            'option': optionset_option.option.id,
-            'order': optionset_option.order,
-        } for optionset_option in instance.optionset_options.all()]
+        assert optionset_options == [
+            {
+                'option': optionset_option.option.id,
+                'order': optionset_option.order,
+            }
+            for optionset_option in instance.optionset_options.all()
+        ]
         assert conditions == [condition.pk for condition in instance.conditions.all()]
 
 
@@ -219,10 +221,13 @@ def test_update_m2m(db, client, username, password):
     instances = OptionSet.objects.all()
 
     for instance in instances:
-        optionset_options = [{
-            'option': optionset_option.option.id,
-            'order': optionset_option.order,
-        } for optionset_option in instance.optionset_options.all()[:1]]
+        optionset_options = [
+            {
+                'option': optionset_option.option.id,
+                'order': optionset_option.order,
+            }
+            for optionset_option in instance.optionset_options.all()[:1]
+        ]
         conditions = [condition.pk for condition in instance.conditions.all()[:1]]
 
         url = reverse(urlnames['detail'], args=[instance.pk])
@@ -239,10 +244,13 @@ def test_update_m2m(db, client, username, password):
 
         if response.status_code == 200:
             instance.refresh_from_db()
-            assert optionset_options == [{
-                'option': optionset_option.option.id,
-                'order': optionset_option.order,
-            } for optionset_option in instance.optionset_options.all()]
+            assert optionset_options == [
+                {
+                    'option': optionset_option.option.id,
+                    'order': optionset_option.order,
+                }
+                for optionset_option in instance.optionset_options.all()
+            ]
             assert conditions == [condition.pk for condition in instance.conditions.all()]
 
 
@@ -252,10 +260,13 @@ def test_update_m2m_order(db, client, username, password):
     instances = OptionSet.objects.all()
 
     for instance in instances:
-        optionset_options = [{
-            'option': optionset_option.option.id,
-            'order': optionset_option.order,
-        } for optionset_option in instance.optionset_options.all().order_by('-order')]
+        optionset_options = [
+            {
+                'option': optionset_option.option.id,
+                'order': optionset_option.order,
+            }
+            for optionset_option in instance.optionset_options.all().order_by('-order')
+        ]
 
         url = reverse(urlnames['detail'], args=[instance.pk])
         data = {
@@ -270,10 +281,13 @@ def test_update_m2m_order(db, client, username, password):
 
         if response.status_code == 200:
             instance.refresh_from_db()
-            assert optionset_options == [{
-                'option': optionset_option.option.id,
-                'order': optionset_option.order,
-            } for optionset_option in instance.optionset_options.all().order_by('-order')]
+            assert optionset_options == [
+                {
+                    'option': optionset_option.option.id,
+                    'order': optionset_option.order,
+                }
+                for optionset_option in instance.optionset_options.all().order_by('-order')
+            ]
 
 
 @pytest.mark.parametrize('username,password', users)

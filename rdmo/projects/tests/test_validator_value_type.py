@@ -28,7 +28,7 @@ data = (
     ('boolean', '1'),
     ('boolean', 'f'),
     ('boolean', 't'),
-    ('boolean', 'TrUe'),   # spellchecker:disable-line
+    ('boolean', 'TrUe'),  # spellchecker:disable-line
     ('boolean', 'FaLsE'),  # spellchecker:disable-line
     ('boolean', 'true'),
     ('boolean', 'false'),

@@ -7,19 +7,25 @@ from rdmo.questions.models import Page
 
 
 class Continuation(Model):
-
     project = models.ForeignKey(
-        'Project', on_delete=models.CASCADE, related_name='+',
+        'Project',
+        on_delete=models.CASCADE,
+        related_name='+',
         verbose_name=_('Project'),
         help_text=_('The project for this continuation.'),
     )
     user = models.ForeignKey(
-        settings.AUTH_USER_MODEL, on_delete=models.CASCADE, related_name='+',
+        settings.AUTH_USER_MODEL,
+        on_delete=models.CASCADE,
+        related_name='+',
         verbose_name=_('User'),
         help_text=_('The user for this continuation.'),
     )
     page = models.ForeignKey(
-        Page, null=True, on_delete=models.CASCADE, related_name='+',
+        Page,
+        null=True,
+        on_delete=models.CASCADE,
+        related_name='+',
         verbose_name=_('Page'),
         help_text=_('The page for this continuation.'),
     )

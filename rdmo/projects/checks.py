@@ -59,7 +59,7 @@ def check_project_import_plugins(app_configs, **kwargs):
                     f'the "render" and "submit" methods, which are needed together for the '
                     f'form or preview of the import.',
                     hint='Add the missing method, or remove the other one, if the plugin '
-                         'imports uploaded files directly in its "upload" method.',
+                    'imports uploaded files directly in its "upload" method.',
                     id='projects.E004',
                 ),
             )
@@ -82,7 +82,7 @@ def check_project_import_plugins(app_configs, **kwargs):
                     f'method but "accept" is not a non-empty dict, the plugin would '
                     f'not accept any uploaded files.',
                     hint='Set "accept" to a dict of accepted mime types, e.g. '
-                         '{"application/xml": [".xml"]}, or remove the "upload" method.',
+                    '{"application/xml": [".xml"]}, or remove the "upload" method.',
                     id='projects.E006',
                 ),
             )
@@ -296,8 +296,7 @@ def check_project_fields_questions(app_configs, **kwargs):
         elif attribute_ids[uri] is None:
             errors.append(
                 Warning(
-                    f'PROJECT_FIELDS key "{key}": the question "{uri}" has no attribute, '
-                    f'the field is not displayed.',
+                    f'PROJECT_FIELDS key "{key}": the question "{uri}" has no attribute, the field is not displayed.',
                     hint='Add an attribute to the question.',
                     id='projects.W305',
                 ),

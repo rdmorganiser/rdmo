@@ -73,6 +73,8 @@ def test_raise_validation_error():
     validator = InstanceValidator()
 
     with pytest.raises(ValidationError):
-        validator.raise_validation_error({
-            'foo': 'bar',
-        })
+        validator.raise_validation_error(
+            {
+                'foo': 'bar',
+            }
+        )

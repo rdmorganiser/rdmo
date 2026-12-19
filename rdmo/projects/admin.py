@@ -22,7 +22,6 @@ from .validators import ProjectParentValidator
 
 
 class ProjectAdminForm(forms.ModelForm):
-
     class Meta:
         model = Project
         fields = [
@@ -33,7 +32,6 @@ class ProjectAdminForm(forms.ModelForm):
             'catalog',
             'views',
         ]
-
 
     def clean(self):
         super().clean()
@@ -82,15 +80,11 @@ class VisibilityAdmin(admin.ModelAdmin):
 
     @admin.display(description=_('Sites'))
     def sites_list_display(self, obj):
-        return _('all Sites') if obj.sites.count() == 0 else ', '.join([
-            site.domain for site in obj.sites.all()
-        ])
+        return _('all Sites') if obj.sites.count() == 0 else ', '.join([site.domain for site in obj.sites.all()])
 
     @admin.display(description=_('Groups'))
     def groups_list_display(self, obj):
-        return _('all Groups') if obj.groups.count() == 0 else ', '.join([
-            group.name for group in obj.groups.all()
-        ])
+        return _('all Groups') if obj.groups.count() == 0 else ', '.join([group.name for group in obj.groups.all()])
 
 
 @admin.register(Integration)
@@ -116,7 +110,7 @@ class InviteAdmin(admin.ModelAdmin):
 class IssueAdmin(admin.ModelAdmin):
     search_fields = ('project__title', 'task__uri', 'status')
     list_display = ('project', 'task', 'status')
-    list_filter = ('status', )
+    list_filter = ('status',)
 
 
 @admin.register(IssueResource)
@@ -151,9 +145,20 @@ class SnapshotAdmin(admin.ModelAdmin):
 @admin.register(Value)
 class ValueAdmin(admin.ModelAdmin):
     search_fields = ('attribute__uri', 'project__title', 'snapshot__title', 'project__user__username')
-    list_display = ('attribute', 'set_prefix', 'set_index', 'collection_index', 'set_collection', 'value_type',
-                    'project_title', 'project_owners', 'snapshot_title', 'updated', 'created')
-    list_filter = ('value_type', )
+    list_display = (
+        'attribute',
+        'set_prefix',
+        'set_index',
+        'collection_index',
+        'set_collection',
+        'value_type',
+        'project_title',
+        'project_owners',
+        'snapshot_title',
+        'updated',
+        'created',
+    )
+    list_filter = ('value_type',)
 
     def get_queryset(self, request):
         return Value.objects.prefetch_related(

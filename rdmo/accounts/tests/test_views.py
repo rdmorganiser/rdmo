@@ -49,7 +49,7 @@ boolean_toggle = (True, False)
 
 @pytest.fixture(autouse=True, scope='module')
 def _reload_urls_at_teardown():
-    '''Clear the url cache after the test function.'''
+    """Clear the url cache after the test function."""
     yield
     reload_urls('rdmo.accounts.urls')
 
@@ -496,8 +496,9 @@ def test_remove_a_user_without_usable_password_post(db, client, settings, django
 
 
 @pytest.mark.parametrize('profile_delete', boolean_toggle)
-def test_remove_a_user_without_usable_password_post_invalid_email(db, client, settings,
-                                                                  django_user_model, profile_delete):
+def test_remove_a_user_without_usable_password_post_invalid_email(
+    db, client, settings, django_user_model, profile_delete
+):
     settings.PROFILE_DELETE = profile_delete
     reload_urls('rdmo.accounts.urls')
 
@@ -523,8 +524,9 @@ def test_remove_a_user_without_usable_password_post_invalid_email(db, client, se
 
 
 @pytest.mark.parametrize('profile_delete', boolean_toggle)
-def test_remove_a_user_without_usable_password_post_empty_email(db, client, settings,
-                                                                django_user_model, profile_delete):
+def test_remove_a_user_without_usable_password_post_empty_email(
+    db, client, settings, django_user_model, profile_delete
+):
     settings.PROFILE_DELETE = profile_delete
     reload_urls('rdmo.accounts.urls')
 
@@ -551,8 +553,9 @@ def test_remove_a_user_without_usable_password_post_empty_email(db, client, sett
 
 
 @pytest.mark.parametrize('profile_delete', boolean_toggle)
-def test_remove_a_user_without_usable_password_post_invalid_consent(db, client, settings,
-                                                                    django_user_model, profile_delete):
+def test_remove_a_user_without_usable_password_post_invalid_consent(
+    db, client, settings, django_user_model, profile_delete
+):
     settings.PROFILE_DELETE = profile_delete
     reload_urls('rdmo.accounts.urls')
 
@@ -585,14 +588,17 @@ def test_signup(db, client, settings, account_signup):
 
     url = reverse('account_signup')
 
-    response = client.post(url, {
-        'email': 'test@example.com',
-        'username': 'test',
-        'first_name': 'test',
-        'last_name': 'test',
-        'password1': 'test',
-        'password2': 'test',
-    })
+    response = client.post(
+        url,
+        {
+            'email': 'test@example.com',
+            'username': 'test',
+            'first_name': 'test',
+            'last_name': 'test',
+            'password1': 'test',
+            'password2': 'test',
+        },
+    )
 
     if settings.ACCOUNT_SIGNUP:
         assert response.status_code == 302
@@ -607,14 +613,17 @@ def test_signup_next(db, client, settings, account_signup):
     reload_urls('rdmo.accounts.urls')
 
     url = reverse('account_signup') + '?next=/about/'
-    response = client.post(url, {
-        'email': 'test@example.com',
-        'username': 'test',
-        'first_name': 'test',
-        'last_name': 'test',
-        'password1': 'test',
-        'password2': 'test',
-    })
+    response = client.post(
+        url,
+        {
+            'email': 'test@example.com',
+            'username': 'test',
+            'first_name': 'test',
+            'last_name': 'test',
+            'password1': 'test',
+            'password2': 'test',
+        },
+    )
 
     if settings.ACCOUNT_SIGNUP:
         assert response.status_code == 302

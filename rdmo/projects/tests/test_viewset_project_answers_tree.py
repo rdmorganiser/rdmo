@@ -38,6 +38,7 @@ urlnames = {
     'answers-tree-snapshot': 'v1-projects:project-answers-snapshot',
 }
 
+
 @pytest.mark.parametrize('username,password', users)
 @pytest.mark.parametrize('project_id', projects)
 def test_view(db, client, username, password, project_id):

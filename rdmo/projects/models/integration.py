@@ -8,9 +8,10 @@ from ..managers import IntegrationManager
 
 
 class Integration(models.Model):
-
     project = models.ForeignKey(
-        'Project', on_delete=models.CASCADE, related_name='integrations',
+        'Project',
+        on_delete=models.CASCADE,
+        related_name='integrations',
         verbose_name=_('Project'),
         help_text=_('The project for this integration.'),
     )
@@ -27,7 +28,7 @@ class Integration(models.Model):
     objects = IntegrationManager()
 
     class Meta:
-        ordering = ('project__title', )
+        ordering = ('project__title',)
         verbose_name = _('Integration')
         verbose_name_plural = _('Integrations')
 
@@ -63,9 +64,10 @@ class Integration(models.Model):
 
 
 class IntegrationOption(models.Model):
-
     integration = models.ForeignKey(
-        'Integration', on_delete=models.CASCADE, related_name='options',
+        'Integration',
+        on_delete=models.CASCADE,
+        related_name='options',
         verbose_name=_('Integration'),
         help_text=_('The integration for this integration option.'),
     )
@@ -85,7 +87,7 @@ class IntegrationOption(models.Model):
     )
 
     class Meta:
-        ordering = ('integration__project__title', )
+        ordering = ('integration__project__title',)
         verbose_name = _('Integration option')
         verbose_name_plural = _('Integration options')
 

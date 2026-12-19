@@ -7,7 +7,6 @@ from mptt.utils import get_cached_trees
 
 
 class ProjectWrapper:
-
     def __init__(self, project, snapshot=None):
         self._project = project
         self._catalog = project.catalog
@@ -101,6 +100,7 @@ class ProjectWrapper:
     @cached_property
     def _conditions(self):
         from rdmo.conditions.models import Condition
+
         return list(Condition.objects.select_related('source', 'target_option'))
 
     def _get_values(self, attribute, set_prefix='*', set_index='*', index='*'):
@@ -152,14 +152,18 @@ class ProjectWrapper:
     def _resolve_condition(self, condition, set_prefix=None, set_index=None):
         # caches the result of the check in the wrapper
         if self._resolved_conditions[condition.id][set_prefix][set_index] == []:
-            self._resolved_conditions[condition.id][set_prefix][set_index] = \
-                condition.resolve(self._values, set_prefix, set_index)
+            self._resolved_conditions[condition.id][set_prefix][set_index] = condition.resolve(
+                self._values, set_prefix, set_index
+            )
 
         return self._resolved_conditions[condition.id][set_prefix][set_index]
 
     def _build_tree(self, projects):
-        return [{
-            'id': project.id,
-            'level': project.level,
-            'children': self.build_tree(project.get_children()),
-        } for project in projects]
+        return [
+            {
+                'id': project.id,
+                'level': project.level,
+                'children': self.build_tree(project.get_children()),
+            }
+            for project in projects
+        ]

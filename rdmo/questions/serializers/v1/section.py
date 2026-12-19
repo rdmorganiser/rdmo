@@ -15,7 +15,6 @@ from .page import PageNestedSerializer
 
 
 class SectionPageSerializer(serializers.ModelSerializer):
-
     class Meta:
         model = SectionPage
         fields = (
@@ -24,11 +23,15 @@ class SectionPageSerializer(serializers.ModelSerializer):
         )
 
 
-class SectionSerializer(ThroughModelSerializerMixin, TranslationSerializerMixin,
-                        ElementModelSerializerMixin, ElementWarningSerializerMixin,
-                        ReadOnlyObjectPermissionSerializerMixin, MarkdownSerializerMixin,
-                        serializers.ModelSerializer):
-
+class SectionSerializer(
+    ThroughModelSerializerMixin,
+    TranslationSerializerMixin,
+    ElementModelSerializerMixin,
+    ElementWarningSerializerMixin,
+    ReadOnlyObjectPermissionSerializerMixin,
+    MarkdownSerializerMixin,
+    serializers.ModelSerializer,
+):
     markdown_fields = ('title', 'help')
 
     model = serializers.SerializerMethodField()
@@ -61,12 +64,8 @@ class SectionSerializer(ThroughModelSerializerMixin, TranslationSerializerMixin,
             'title',
             'short_title',
         )
-        parent_fields = (
-            ('catalogs', 'catalog', 'section', 'catalog_sections'),
-        )
-        through_fields = (
-            ('pages', 'section', 'page', 'section_pages'),
-        )
+        parent_fields = (('catalogs', 'catalog', 'section', 'catalog_sections'),)
+        through_fields = (('pages', 'section', 'page', 'section_pages'),)
         extra_kwargs = {
             'uri_path': {'required': True},
         }
@@ -74,9 +73,7 @@ class SectionSerializer(ThroughModelSerializerMixin, TranslationSerializerMixin,
             SectionUniqueURIValidator(),
             SectionLockedValidator(),
         )
-        warning_fields = (
-            'title',
-        )
+        warning_fields = ('title',)
 
 
 class SectionNestedSerializer(
@@ -110,9 +107,7 @@ class SectionNestedSerializer(
             'read_only',
             'elements',
         )
-        warning_fields = (
-            'title',
-        )
+        warning_fields = ('title',)
 
     def get_elements(self, obj):
         for element in obj.elements:
@@ -120,7 +115,6 @@ class SectionNestedSerializer(
 
 
 class SectionIndexSerializer(ElementModelSerializerMixin, serializers.ModelSerializer):
-
     model = serializers.SerializerMethodField()
 
     class Meta:

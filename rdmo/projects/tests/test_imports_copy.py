@@ -41,7 +41,8 @@ def test_copy_project(db, files):
     )
     for snapshot_copy, snapshot in zip(
         project_copy.snapshots.values(*snapshot_fields),
-        project.snapshots.values(*snapshot_fields), strict=True,
+        project.snapshots.values(*snapshot_fields),
+        strict=True,
     ):
         assert snapshot_copy == snapshot
 
@@ -66,7 +67,8 @@ def test_copy_project(db, files):
     )
     for value_copy, value in zip(
         project_copy.values.filter(snapshot=None).order_by(*ordering),
-        project.values.filter(snapshot=None).order_by(*ordering), strict=True,
+        project.values.filter(snapshot=None).order_by(*ordering),
+        strict=True,
     ):
         for field in value_fields:
             assert getattr(value_copy, field) == getattr(value, field), field
@@ -78,15 +80,15 @@ def test_copy_project(db, files):
                 f'/projects/{project_copy.id}/values/{value_copy.id}/',
             )
             assert value_copy.file.size == value.file.size
-            assert compute_checksum(value_copy.file.open('rb').read()) == \
-                   compute_checksum(value.file.open('rb').read())
+            assert compute_checksum(value_copy.file.open('rb').read()) == compute_checksum(value.file.open('rb').read())
         else:
             assert not value.file
 
     for snapshot_copy, snapshot in zip(project_copy.snapshots.all(), project.snapshots.all(), strict=True):
         for value_copy, value in zip(
             project_copy.values.filter(snapshot=snapshot_copy).order_by(*ordering),
-            project.values.filter(snapshot=snapshot).order_by(*ordering), strict=True,
+            project.values.filter(snapshot=snapshot).order_by(*ordering),
+            strict=True,
         ):
             for field in value_fields:
                 assert getattr(value_copy, field) == getattr(value, field)
@@ -98,8 +100,9 @@ def test_copy_project(db, files):
                     f'/projects/{project_copy.id}/snapshot/{snapshot.id}/values/{value_copy.id}/',
                 )
                 assert value_copy.file.size == value.file.size
-                assert compute_checksum(value_copy.file.open('rb').read()) == \
-                       compute_checksum(value.file.open('rb').read())
+                assert compute_checksum(value_copy.file.open('rb').read()) == compute_checksum(
+                    value.file.open('rb').read()
+                )
             else:
                 assert not value.file
 
@@ -118,6 +121,8 @@ def test_copy_project_without_catalog(db, files):
     assert (project_copy.progress_count, project_copy.progress_total) == (None, None)
 
     # the values and snapshots are still copied
-    assert project_copy.values.filter(snapshot=None).count() == \
-        project.values.filter(snapshot=None).exclude(attribute=None).count()
+    assert (
+        project_copy.values.filter(snapshot=None).count()
+        == project.values.filter(snapshot=None).exclude(attribute=None).count()
+    )
     assert project_copy.snapshots.count() == project.snapshots.count()

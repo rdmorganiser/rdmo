@@ -36,6 +36,7 @@ urlnames = {
     'questions-export': 'v1-projects:project-questions-export',
 }
 
+
 @pytest.mark.parametrize('username,password', users)
 @pytest.mark.parametrize('project_id', projects)
 def test_view(db, client, username, password, project_id):
@@ -205,7 +206,7 @@ def test_view_includes_help_text(db, client, include_help):
     url = reverse(urlnames['questions'], args=[project_id])
 
     response = client.get(url, {'include_help': 'true'} if include_help else {})
-    content = response.data["html"]
+    content = response.data['html']
 
     assert include_help == ('class="help-text' in content)
 

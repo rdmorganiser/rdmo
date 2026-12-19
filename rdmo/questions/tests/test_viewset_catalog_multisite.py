@@ -14,66 +14,128 @@ from .test_viewset_catalog import export_formats, urlnames
 STATUS_CODES = {
     'detail': {
         'https://foo.example.com/terms/questions/foo-catalog': {
-            'user': 404, 'reviewer': 200, 'editor': 200,
-            'example-reviewer': 200, 'example-editor': 200, 'foo-user': 404,
-            'foo-reviewer': 200, 'foo-editor': 200, 'bar-user': 404,
-            'bar-reviewer': 404, 'bar-editor': 404, 'anonymous': 401,
+            'user': 404,
+            'reviewer': 200,
+            'editor': 200,
+            'example-reviewer': 200,
+            'example-editor': 200,
+            'foo-user': 404,
+            'foo-reviewer': 200,
+            'foo-editor': 200,
+            'bar-user': 404,
+            'bar-reviewer': 404,
+            'bar-editor': 404,
+            'anonymous': 401,
         },
         'https://bar.example.com/terms/questions/bar-catalog': {
-            'user': 404, 'reviewer': 200, 'editor': 200,
-            'example-reviewer': 200, 'example-editor': 200, 'foo-user': 404,
-            'foo-reviewer': 404, 'foo-editor': 404, 'bar-user': 404,
-            'bar-reviewer': 200, 'bar-editor': 200, 'anonymous': 401,
+            'user': 404,
+            'reviewer': 200,
+            'editor': 200,
+            'example-reviewer': 200,
+            'example-editor': 200,
+            'foo-user': 404,
+            'foo-reviewer': 404,
+            'foo-editor': 404,
+            'bar-user': 404,
+            'bar-reviewer': 200,
+            'bar-editor': 200,
+            'anonymous': 401,
         },
     },
     'update': {
         'https://foo.example.com/terms/questions/foo-catalog': {
-            'user': 404, 'reviewer': 403, 'editor': 200,
-            'example-reviewer': 404, 'example-editor': 404, 'foo-user': 404,
-            'foo-reviewer': 403, 'foo-editor': 200, 'bar-user': 404,
-            'bar-reviewer': 404, 'bar-editor': 404, 'anonymous': 401,
+            'user': 404,
+            'reviewer': 403,
+            'editor': 200,
+            'example-reviewer': 404,
+            'example-editor': 404,
+            'foo-user': 404,
+            'foo-reviewer': 403,
+            'foo-editor': 200,
+            'bar-user': 404,
+            'bar-reviewer': 404,
+            'bar-editor': 404,
+            'anonymous': 401,
         },
         'https://bar.example.com/terms/questions/bar-catalog': {
-            'user': 404, 'reviewer': 403, 'editor': 200,
-            'example-reviewer': 404, 'example-editor': 404, 'foo-user': 404,
-            'foo-reviewer': 404, 'foo-editor': 404, 'bar-user': 404,
-            'bar-reviewer': 403, 'bar-editor': 200, 'anonymous': 401,
+            'user': 404,
+            'reviewer': 403,
+            'editor': 200,
+            'example-reviewer': 404,
+            'example-editor': 404,
+            'foo-user': 404,
+            'foo-reviewer': 404,
+            'foo-editor': 404,
+            'bar-user': 404,
+            'bar-reviewer': 403,
+            'bar-editor': 200,
+            'anonymous': 401,
         },
     },
     'delete': {
         'https://foo.example.com/terms/questions/foo-catalog': {
-            'user': 404, 'reviewer': 403, 'editor': 204,
-            'example-reviewer': 404, 'example-editor': 404, 'foo-user': 404,
-            'foo-reviewer': 403, 'foo-editor': 204, 'bar-user': 404,
-            'bar-reviewer': 404, 'bar-editor': 404, 'anonymous': 401,
+            'user': 404,
+            'reviewer': 403,
+            'editor': 204,
+            'example-reviewer': 404,
+            'example-editor': 404,
+            'foo-user': 404,
+            'foo-reviewer': 403,
+            'foo-editor': 204,
+            'bar-user': 404,
+            'bar-reviewer': 404,
+            'bar-editor': 404,
+            'anonymous': 401,
         },
         'https://bar.example.com/terms/questions/bar-catalog': {
-            'user': 404, 'reviewer': 403, 'editor': 204,
-            'example-reviewer': 404, 'example-editor': 404, 'foo-user': 404,
-            'foo-reviewer': 404, 'foo-editor': 404, 'bar-user': 404,
-            'bar-reviewer': 403, 'bar-editor': 204, 'anonymous': 401,
+            'user': 404,
+            'reviewer': 403,
+            'editor': 204,
+            'example-reviewer': 404,
+            'example-editor': 404,
+            'foo-user': 404,
+            'foo-reviewer': 404,
+            'foo-editor': 404,
+            'bar-user': 404,
+            'bar-reviewer': 403,
+            'bar-editor': 204,
+            'anonymous': 401,
         },
     },
     'toggle-site': {
         'https://foo.example.com/terms/questions/foo-catalog': {
-            'user': 403, 'reviewer': 403, 'editor': 200,
-            'example-reviewer': 403, 'example-editor': 200, 'foo-user': 403,
-            'foo-reviewer': 403, 'foo-editor': 403, 'bar-user': 403,
-            'bar-reviewer': 403, 'bar-editor': 403, 'anonymous': 401,
+            'user': 403,
+            'reviewer': 403,
+            'editor': 200,
+            'example-reviewer': 403,
+            'example-editor': 200,
+            'foo-user': 403,
+            'foo-reviewer': 403,
+            'foo-editor': 403,
+            'bar-user': 403,
+            'bar-reviewer': 403,
+            'bar-editor': 403,
+            'anonymous': 401,
         },
         'https://bar.example.com/terms/questions/bar-catalog': {
-            'user': 403, 'reviewer': 403, 'editor': 200,
-            'example-reviewer': 403, 'example-editor': 200, 'foo-user': 403,
-            'foo-reviewer': 403, 'foo-editor': 403, 'bar-user': 403,
-            'bar-reviewer': 403, 'bar-editor': 403, 'anonymous': 401,
+            'user': 403,
+            'reviewer': 403,
+            'editor': 200,
+            'example-reviewer': 403,
+            'example-editor': 200,
+            'foo-user': 403,
+            'foo-reviewer': 403,
+            'foo-editor': 403,
+            'bar-user': 403,
+            'bar-reviewer': 403,
+            'bar-editor': 403,
+            'anonymous': 401,
         },
     },
 }
 
 
 urlnames['catalog-toggle-site'] = 'v1-questions:catalog-toggle-site'
-
-
 
 
 @pytest.mark.parametrize('username,password', users)
@@ -118,9 +180,9 @@ def test_detail(db, client, username, password):
     for instance in instances:
         url = reverse(urlnames['detail'], args=[instance.pk])
         response = client.get(url)
-        assert response.status_code == (
-            STATUS_CODES['detail'].get(instance.uri, status_map['detail'])[username]
-        ), response.json()
+        assert response.status_code == (STATUS_CODES['detail'].get(instance.uri, status_map['detail'])[username]), (
+            response.json()
+        )
 
 
 @pytest.mark.parametrize('username,password', users)
@@ -131,9 +193,9 @@ def test_nested(db, client, username, password):
     for instance in instances:
         url = reverse(urlnames['nested'], args=[instance.pk])
         response = client.get(url)
-        assert response.status_code == (
-            STATUS_CODES['detail'].get(instance.uri, status_map['detail'])[username]
-        ), response.json()
+        assert response.status_code == (STATUS_CODES['detail'].get(instance.uri, status_map['detail'])[username]), (
+            response.json()
+        )
 
 
 @pytest.mark.parametrize('username,password', users)
@@ -161,10 +223,13 @@ def test_create_m2m(db, client, username, password):
     instances = Catalog.objects.all()
 
     for instance in instances:
-        catalog_sections = [{
-            'section': section.section.id,
-            'order': section.order,
-        } for section in instance.catalog_sections.all()[:1]]
+        catalog_sections = [
+            {
+                'section': section.section.id,
+                'order': section.order,
+            }
+            for section in instance.catalog_sections.all()[:1]
+        ]
 
         url = reverse(urlnames['list'])
         data = {
@@ -181,10 +246,13 @@ def test_create_m2m(db, client, username, password):
 
         if response.status_code == 201:
             new_instance = Catalog.objects.get(id=response.json().get('id'))
-            assert catalog_sections == [{
-                'section': section.section.id,
-                'order': section.order,
-            } for section in new_instance.catalog_sections.all()]
+            assert catalog_sections == [
+                {
+                    'section': section.section.id,
+                    'order': section.order,
+                }
+                for section in new_instance.catalog_sections.all()
+            ]
 
 
 @pytest.mark.parametrize('username,password', users)
@@ -193,10 +261,13 @@ def test_update(db, client, username, password):
     instances = Catalog.objects.all()
 
     for instance in instances:
-        catalog_sections = [{
-            'section': section.section.id,
-            'order': section.order,
-        } for section in instance.catalog_sections.all()]
+        catalog_sections = [
+            {
+                'section': section.section.id,
+                'order': section.order,
+            }
+            for section in instance.catalog_sections.all()
+        ]
 
         url = reverse(urlnames['detail'], args=[instance.pk])
         data = {
@@ -208,15 +279,18 @@ def test_update(db, client, username, password):
             'title_de': instance.title_lang2,
         }
         response = client.put(url, data, content_type='application/json')
-        assert response.status_code == (
-            STATUS_CODES['update'].get(instance.uri, status_map['update'])[username]
-        ), response.json()
+        assert response.status_code == (STATUS_CODES['update'].get(instance.uri, status_map['update'])[username]), (
+            response.json()
+        )
 
         instance.refresh_from_db()
-        assert catalog_sections == [{
-            'section': section.section.id,
-            'order': section.order,
-        } for section in instance.catalog_sections.all()]
+        assert catalog_sections == [
+            {
+                'section': section.section.id,
+                'order': section.order,
+            }
+            for section in instance.catalog_sections.all()
+        ]
 
 
 @pytest.mark.parametrize('username,password', users)
@@ -225,10 +299,13 @@ def test_update_m2m(db, client, username, password):
     instances = Catalog.objects.all()
 
     for instance in instances:
-        catalog_sections = [{
-            'section': section.section.id,
-            'order': section.order,
-        } for section in instance.catalog_sections.all()[:1]]
+        catalog_sections = [
+            {
+                'section': section.section.id,
+                'order': section.order,
+            }
+            for section in instance.catalog_sections.all()[:1]
+        ]
 
         url = reverse(urlnames['detail'], args=[instance.pk])
         data = {
@@ -241,16 +318,19 @@ def test_update_m2m(db, client, username, password):
             'sections': catalog_sections,
         }
         response = client.put(url, data, content_type='application/json')
-        assert response.status_code == (
-            STATUS_CODES['update'].get(instance.uri, status_map['update'])[username]
-        ), response.json()
+        assert response.status_code == (STATUS_CODES['update'].get(instance.uri, status_map['update'])[username]), (
+            response.json()
+        )
 
         if response.status_code == 200:
             instance.refresh_from_db()
-            assert catalog_sections == [{
-                'section': section.section.id,
-                'order': section.order,
-            } for section in instance.catalog_sections.all()]
+            assert catalog_sections == [
+                {
+                    'section': section.section.id,
+                    'order': section.order,
+                }
+                for section in instance.catalog_sections.all()
+            ]
 
 
 @pytest.mark.parametrize('username,password', users)
@@ -261,9 +341,9 @@ def test_delete(db, client, username, password):
     for instance in instances:
         url = reverse(urlnames['detail'], args=[instance.pk])
         response = client.delete(url)
-        assert response.status_code == (
-            STATUS_CODES['delete'].get(instance.uri, status_map['delete'])[username]
-        ), response.json()
+        assert response.status_code == (STATUS_CODES['delete'].get(instance.uri, status_map['delete'])[username]), (
+            response.json()
+        )
 
 
 @pytest.mark.parametrize('username,password', users)
@@ -306,8 +386,8 @@ def test_update_catalog_toggle_site(db, client, username, password, add_or_remov
         url = reverse(urlnames['catalog-toggle-site'], kwargs={'pk': instance.pk})
 
         response = client.post(url, {}, content_type='application/json')
-        assert response.status_code == (
-            STATUS_CODES['toggle-site'].get(instance.uri, status_map['toggle-site'])[username]
+        assert (
+            response.status_code == (STATUS_CODES['toggle-site'].get(instance.uri, status_map['toggle-site'])[username])
         ), response.json()
         instance.refresh_from_db()
         after_put_has_current_site = instance.sites.filter(id=current_site.id).exists()

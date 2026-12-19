@@ -63,8 +63,11 @@ def compute_answers_document_nodes(project, snapshot, include_answers, include_h
         return []
     elif include_answers:
         return flatten_answer_tree_data(
-            project.get_answer_tree(snapshot=snapshot,
-                verbose=get_answer_tree_verbose(include_answers=include_answers, include_help=include_help)))
+            project.get_answer_tree(
+                snapshot=snapshot,
+                verbose=get_answer_tree_verbose(include_answers=include_answers, include_help=include_help),
+            )
+        )
     else:
         return flatten_catalog_nodes(project.catalog, include_help)
 
@@ -74,12 +77,12 @@ def flatten_catalog_nodes(node, include_help=False):
     # fields follow `rdmo/projects/answers.py::compute_element_node` and `rdmo/projects/answers.py::get_verbose_fields`
     yield {
         'model': node._meta.label_lower,
-        'title': markdown2html(getattr(node,'title', '')),
-        'text': markdown2html(getattr(node,'text', '')),
-        'help': markdown2html(getattr(node,'help', '')) if include_help else '',
+        'title': markdown2html(getattr(node, 'title', '')),
+        'text': markdown2html(getattr(node, 'text', '')),
+        'help': markdown2html(getattr(node, 'help', '')) if include_help else '',
     }
 
-    if hasattr(node, "elements"):
+    if hasattr(node, 'elements'):
         for child_node in node.elements:
             yield from flatten_catalog_nodes(child_node, include_help)
 
@@ -127,29 +130,45 @@ def render_attachments(request, project, data):
     if data['attachments_answers']:
         nodes = compute_answers_document_nodes(project, snapshot, include_answers=True, include_help=False)
         response = render_to_format(
-            request, attachments_format, project.title, 'projects/project_answers_export.html', {
+            request,
+            attachments_format,
+            project.title,
+            'projects/project_answers_export.html',
+            {
                 'project': project,
                 'snapshot': snapshot,
                 'answer_tree_nodes': nodes,
                 'include_answers': True,
             },
         )
-        attachments.append((
-            f'{project.title}-answers.{attachments_format}', response.content, get_mimetype(response),
-        ))
+        attachments.append(
+            (
+                f'{project.title}-answers.{attachments_format}',
+                response.content,
+                get_mimetype(response),
+            )
+        )
 
     for view in data['attachments_views']:
         response = render_to_format(
-            request, attachments_format, project.title, 'projects/project_view_export.html', {
+            request,
+            attachments_format,
+            project.title,
+            'projects/project_view_export.html',
+            {
                 'project': project,
                 'snapshot': snapshot,
                 'html': view.render(project, snapshot),
                 'resource_path': get_value_path(project, snapshot),
             },
         )
-        attachments.append((
-            f'{project.title}-{view.title}.{attachments_format}', response.content, get_mimetype(response),
-        ))
+        attachments.append(
+            (
+                f'{project.title}-{view.title}.{attachments_format}',
+                response.content,
+                get_mimetype(response),
+            )
+        )
 
     for value in data['attachments_files']:
         with value.file.open('rb') as file:
@@ -203,11 +222,7 @@ def check_conditions(conditions, attribute_values_map, set_prefix=None, set_inde
 def check_options(catalog, value):
     # loop over all values of a question and check if value.option matches the optionsets of the question
     for question in filter(lambda q: q.attribute == value.attribute, catalog.questions):
-        question_options = [
-            option.id
-            for optionset in question.optionsets.all()
-            for option in optionset.options.all()
-        ]
+        question_options = [option.id for optionset in question.optionsets.all() for option in optionset.options.all()]
 
         # fail if question requires an option but value has none
         if question_options and value.option is None:
@@ -257,10 +272,12 @@ def send_invite_email(request, invite):
 
 def compute_set_prefix_from_set_value(set_value, value):
     set_prefix_length = len(set_value.set_prefix.split('|')) if set_value.set_prefix else 0
-    return '|'.join([
-        str(set_value.set_index) if (index == set_prefix_length) else value
-        for index, value in enumerate(value.set_prefix.split('|'))
-    ])
+    return '|'.join(
+        [
+            str(set_value.set_index) if (index == set_prefix_length) else value
+            for index, value in enumerate(value.set_prefix.split('|'))
+        ]
+    )
 
 
 def get_contact_message(request, project):
@@ -278,10 +295,12 @@ def get_contact_message(request, project):
     if page_id and project.catalog is not None:
         page = project.catalog.get_page(page_id)
         if page:
-            context.update({
-                'page': page,
-                'page_url': request.build_absolute_uri(f'{project_url}interview/{page_id}/'),
-            })
+            context.update(
+                {
+                    'page': page,
+                    'page_url': request.build_absolute_uri(f'{project_url}interview/{page_id}/'),
+                }
+            )
 
     questionset_id = request.GET.get('questionset')
     if questionset_id and project.catalog is not None:
@@ -336,9 +355,13 @@ def get_issue_send_content(request, issue):
 
 
 def send_contact_message(request, subject, message):
-    send_mail(subject, message,
-              to=settings.PROJECT_CONTACT_RECIPIENTS,
-              cc=[request.user.email], reply_to=[request.user.email])
+    send_mail(
+        subject,
+        message,
+        to=settings.PROJECT_CONTACT_RECIPIENTS,
+        cc=[request.user.email],
+        reply_to=[request.user.email],
+    )
 
 
 def get_project_fields():
@@ -352,7 +375,9 @@ def get_project_fields():
         for question in Question.objects.filter(
             uri__in=settings.PROJECT_FIELDS.values(),
             attribute__isnull=False,
-        ).select_related('attribute').prefetch_related(
+        )
+        .select_related('attribute')
+        .prefetch_related(
             'conditions',
             'optionsets__optionset_options__option',
             'optionsets__conditions',

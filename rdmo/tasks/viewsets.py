@@ -24,7 +24,7 @@ from .serializers.v1 import TaskIndexSerializer, TaskSerializer
 
 
 class TaskViewSet(ElementToggleCurrentSiteViewSetMixin, ModelViewSet):
-    permission_classes = (HasModelPermission | HasObjectPermission, )
+    permission_classes = (HasModelPermission | HasObjectPermission,)
     serializer_class = TaskSerializer
 
     filter_backends = (SearchFilter, DjangoFilterBackend)
@@ -49,17 +49,21 @@ class TaskViewSet(ElementToggleCurrentSiteViewSetMixin, ModelViewSet):
                 condition_prefetch('conditions'),
             )
         else:
-            return queryset.select_related(
-                'start_attribute',
-                'end_attribute',
-            ).prefetch_related(
-                'catalogs',
-                'sites',
-                'editors',
-                'groups',
-                'conditions',
-            ).annotate(
-                projects_count=models.Count('projects'),
+            return (
+                queryset.select_related(
+                    'start_attribute',
+                    'end_attribute',
+                )
+                .prefetch_related(
+                    'catalogs',
+                    'sites',
+                    'editors',
+                    'groups',
+                    'conditions',
+                )
+                .annotate(
+                    projects_count=models.Count('projects'),
+                )
             )
 
     @action(detail=False)
@@ -80,9 +84,15 @@ class TaskViewSet(ElementToggleCurrentSiteViewSetMixin, ModelViewSet):
             xml = TaskRenderer().render(serializer.data, context=self.get_export_flags())
             return XMLResponse(xml, name='tasks')
         else:
-            return render_to_format(self.request, export_format, 'tasks', 'tasks/export/tasks.html', {
-                'tasks': queryset,
-            })
+            return render_to_format(
+                self.request,
+                export_format,
+                'tasks',
+                'tasks/export/tasks.html',
+                {
+                    'tasks': queryset,
+                },
+            )
 
     @action(detail=True, url_path='export(?:/(?P<export_format>[a-z]+))?')
     def detail_export(self, request, pk=None, export_format='xml'):
@@ -96,7 +106,11 @@ class TaskViewSet(ElementToggleCurrentSiteViewSetMixin, ModelViewSet):
             return XMLResponse(xml, name=instance.uri_path)
         else:
             return render_to_format(
-                self.request, export_format, instance.uri_path, 'tasks/export/tasks.html', {
+                self.request,
+                export_format,
+                instance.uri_path,
+                'tasks/export/tasks.html',
+                {
                     'tasks': [instance],
                 },
             )
@@ -125,10 +139,10 @@ class TaskViewSet(ElementToggleCurrentSiteViewSetMixin, ModelViewSet):
 
 
 class TaskTypeViewSet(ChoicesViewSet):
-    permission_classes = (IsAuthenticated, )
+    permission_classes = (IsAuthenticated,)
     queryset = TaskTypes.choices
 
 
 class TaskAreaViewSet(ChoicesViewSet):
-    permission_classes = (IsAuthenticated, )
+    permission_classes = (IsAuthenticated,)
     queryset = TaskAreas.choices

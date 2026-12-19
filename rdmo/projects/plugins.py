@@ -6,7 +6,7 @@ import iso8601
 
 
 class ProjectValues:
-    '''
+    """
     Read access to the values of a project (or one of its snapshots) for plugins. All values
     are fetched with one query on first access and filtered in Python afterwards, therefore
     the instance should be cached in the plugin:
@@ -16,7 +16,7 @@ class ProjectValues:
             @cached_property
             def values(self):
                 return ProjectValues(self.project, self.snapshot)
-    '''
+    """
 
     def __init__(self, project, snapshot=None):
         self.project = project

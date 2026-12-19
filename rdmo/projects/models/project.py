@@ -20,22 +20,29 @@ from ..managers import ProjectManager
 
 
 class Project(MPTTModel, Model):
-
     objects = ProjectManager()
 
     parent = TreeForeignKey(
-        'self', null=True, blank=True,
-        on_delete=models.DO_NOTHING, related_name='children', db_index=True,
+        'self',
+        null=True,
+        blank=True,
+        on_delete=models.DO_NOTHING,
+        related_name='children',
+        db_index=True,
         verbose_name=_('Parent project'),
         help_text=_('The parent project of this project.'),
     )
     user = models.ManyToManyField(
-        settings.AUTH_USER_MODEL, through='Membership', related_name='projects',
+        settings.AUTH_USER_MODEL,
+        through='Membership',
+        related_name='projects',
         verbose_name=_('User'),
         help_text=_('The list of users for this project.'),
     )
     site = models.ForeignKey(
-        Site, on_delete=models.SET_NULL, null=True,
+        Site,
+        on_delete=models.SET_NULL,
+        null=True,
         verbose_name=_('Site'),
         help_text=_('The site this project belongs to (in a multi site setup).'),
     )
@@ -50,17 +57,25 @@ class Project(MPTTModel, Model):
         help_text=_('A description for this project (optional).'),
     )
     catalog = models.ForeignKey(
-        Catalog, related_name='projects', on_delete=models.SET_NULL, null=True,
+        Catalog,
+        related_name='projects',
+        on_delete=models.SET_NULL,
+        null=True,
         verbose_name=_('Catalog'),
         help_text=_('The catalog which will be used for this project.'),
     )
     tasks = models.ManyToManyField(
-        Task, blank=True, through='Issue', related_name='projects',
+        Task,
+        blank=True,
+        through='Issue',
+        related_name='projects',
         verbose_name=_('Tasks'),
         help_text=_('The tasks that will be used for this project.'),
     )
     views = models.ManyToManyField(
-        View, blank=True, related_name='projects',
+        View,
+        blank=True,
+        related_name='projects',
         verbose_name=_('Views'),
         help_text=_('The views that will be used for this project.'),
     )
@@ -81,7 +96,7 @@ class Project(MPTTModel, Model):
         verbose_name_plural = _('Projects')
 
     class MPTTMeta:
-        order_insertion_by = ('title', )
+        order_insertion_by = ('title',)
 
     def __str__(self):
         return self.title
@@ -174,7 +189,10 @@ class Project(MPTTModel, Model):
 
         verbose = verbose or ()
         values = self.values.filter(snapshot=snapshot).order_by(
-            'attribute_id', 'set_prefix', 'set_index', 'collection_index',
+            'attribute_id',
+            'set_prefix',
+            'set_index',
+            'collection_index',
         )
         if 'value' in verbose:
             values = values.select_related('option')
@@ -194,11 +212,7 @@ class Project(MPTTModel, Model):
     def get_prefetched_members(self, role=None):
         try:
             # prefetched_memberships is created by the Prefetch call in the viewset
-            return [
-                membership.user
-                for membership in self.prefetched_memberships
-                if role in [None, membership.role]
-            ]
+            return [membership.user for membership in self.prefetched_memberships if role in [None, membership.role]]
         except AttributeError:
             # membership_list does not exist
             return self.user.filter(memberships__role=role) if role is not None else self.user.all()

@@ -14,7 +14,6 @@ from ..models import Role
 
 
 class UserSiteSerializer(serializers.ModelSerializer):
-
     class Meta:
         model = Site
         fields = (
@@ -25,7 +24,6 @@ class UserSiteSerializer(serializers.ModelSerializer):
 
 
 class UserGroupSerializer(serializers.ModelSerializer):
-
     class Meta:
         model = Group
         fields = (
@@ -35,7 +33,6 @@ class UserGroupSerializer(serializers.ModelSerializer):
 
 
 class UserRoleSerializer(serializers.ModelSerializer):
-
     member = UserSiteSerializer(many=True)
     manager = UserSiteSerializer(many=True)
     editor = UserSiteSerializer(many=True)
@@ -53,7 +50,6 @@ class UserRoleSerializer(serializers.ModelSerializer):
 
 
 class UserMembershipSerializer(serializers.ModelSerializer):
-
     class Meta:
         model = Membership
         fields = (
@@ -64,7 +60,6 @@ class UserMembershipSerializer(serializers.ModelSerializer):
 
 
 class UserSerializer(serializers.ModelSerializer):
-
     groups = UserGroupSerializer(many=True)
     role = UserRoleSerializer()
     memberships = UserMembershipSerializer(many=True)
@@ -150,11 +145,13 @@ class UserLookupSerializer(serializers.Serializer):
     first_name = serializers.CharField(source='user.first_name', read_only=True)
     last_name = serializers.CharField(source='user.last_name', read_only=True)
     lookup = serializers.CharField(
-        required=False, write_only=True, help_text=_("The username or e-mail of the user."),
+        required=False,
+        write_only=True,
+        help_text=_('The username or e-mail of the user.'),
     )
 
     def validate_lookup(self, value: str) -> str:
-        if "@" in value:
+        if '@' in value:
             validator = EmailValidator()
             try:
                 validator(value)
@@ -173,16 +170,12 @@ class UserLookupSerializer(serializers.Serializer):
             try:
                 user = User.objects.get(email__iexact=value)
             except User.DoesNotExist as e:
-                if (
-                    "@" in value and
-                    self.Meta.model is Invite and
-                    settings.PROJECT_SEND_INVITE
-                ):
+                if '@' in value and self.Meta.model is Invite and settings.PROJECT_SEND_INVITE:
                     # return an email when invite send is allowed
                     return None, value
-                raise serializers.ValidationError({"lookup": _("No user found.")}) from e
+                raise serializers.ValidationError({'lookup': _('No user found.')}) from e
             except User.MultipleObjectsReturned as e:
-                raise serializers.ValidationError({"lookup": _("Multiple users found with that e-mail.")}) from e
+                raise serializers.ValidationError({'lookup': _('Multiple users found with that e-mail.')}) from e
             else:
                 return user, user.email
         except User.MultipleObjectsReturned as e:

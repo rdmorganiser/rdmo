@@ -9,12 +9,13 @@ from ..managers import SnapshotManager
 
 
 class Snapshot(Model):
-
     objects = SnapshotManager()
 
     project = models.ForeignKey(
-        'Project', related_name='snapshots',
-        on_delete=models.CASCADE, null=True,
+        'Project',
+        related_name='snapshots',
+        on_delete=models.CASCADE,
+        null=True,
         verbose_name=_('Project'),
         help_text=_('The project this snapshot belongs to.'),
     )

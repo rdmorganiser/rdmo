@@ -30,11 +30,11 @@ from .serializers.v1 import (
 
 
 class OptionSetViewSet(ModelViewSet):
-    permission_classes = (HasModelPermission | HasObjectPermission, )
+    permission_classes = (HasModelPermission | HasObjectPermission,)
     serializer_class = OptionSetSerializer
 
     filter_backends = (SearchFilter, DjangoFilterBackend)
-    search_fields = ('uri', )
+    search_fields = ('uri',)
     filterset_fields = (
         'uri',
         'uri_prefix',
@@ -87,9 +87,15 @@ class OptionSetViewSet(ModelViewSet):
             xml = OptionSetRenderer().render(serializer.data, context=self.get_export_flags())
             return XMLResponse(xml, name='optionsets')
         else:
-            return render_to_format(self.request, export_format, 'optionsets', 'options/export/optionsets.html', {
-                'optionsets': queryset,
-            })
+            return render_to_format(
+                self.request,
+                export_format,
+                'optionsets',
+                'options/export/optionsets.html',
+                {
+                    'optionsets': queryset,
+                },
+            )
 
     @action(detail=True, url_path='export(?:/(?P<export_format>[a-z]+))?')
     def detail_export(self, request, pk=None, export_format='xml'):
@@ -103,7 +109,11 @@ class OptionSetViewSet(ModelViewSet):
             return XMLResponse(xml, name=instance.uri_path)
         else:
             return render_to_format(
-                self.request, export_format, instance.uri_path, 'options/export/optionsets.html', {
+                self.request,
+                export_format,
+                instance.uri_path,
+                'options/export/optionsets.html',
+                {
                     'optionsets': [instance],
                 },
             )
@@ -119,15 +129,13 @@ class OptionSetViewSet(ModelViewSet):
     def get_export_serializer_context(self, optionsets):
         return {
             'attribute_map': get_attribute_map(
-                condition.source_id
-                for optionset in optionsets
-                for condition in optionset.conditions.all()
+                condition.source_id for optionset in optionsets for condition in optionset.conditions.all()
             ),
         }
 
 
 class OptionViewSet(ModelViewSet):
-    permission_classes = (HasModelPermission | HasObjectPermission, )
+    permission_classes = (HasModelPermission | HasObjectPermission,)
     serializer_class = OptionSerializer
 
     filter_backends = (SearchFilter, DjangoFilterBackend)
@@ -147,14 +155,18 @@ class OptionViewSet(ModelViewSet):
         if self.action in ['index']:
             return queryset
         else:
-            return queryset.annotate(
-                values_count=models.Count('values'),
-            ).annotate(
-                projects_count=models.Count('values__project', distinct=True),
-            ).prefetch_related(
-                'optionsets',
-                'conditions',
-                'editors',
+            return (
+                queryset.annotate(
+                    values_count=models.Count('values'),
+                )
+                .annotate(
+                    projects_count=models.Count('values__project', distinct=True),
+                )
+                .prefetch_related(
+                    'optionsets',
+                    'conditions',
+                    'editors',
+                )
             )
 
     @action(detail=False)
@@ -171,9 +183,15 @@ class OptionViewSet(ModelViewSet):
             xml = OptionRenderer().render(serializer.data)
             return XMLResponse(xml, name='options')
         else:
-            return render_to_format(self.request, export_format, 'options', 'options/export/options.html', {
-                'options': queryset,
-            })
+            return render_to_format(
+                self.request,
+                export_format,
+                'options',
+                'options/export/options.html',
+                {
+                    'options': queryset,
+                },
+            )
 
     @action(detail=True, url_path='export(?:/(?P<export_format>[a-z]+))?')
     def detail_export(self, request, pk=None, export_format='xml'):
@@ -184,19 +202,23 @@ class OptionViewSet(ModelViewSet):
             return XMLResponse(xml, name=instance.uri_path)
         else:
             return render_to_format(
-                self.request, export_format, instance.uri_path, 'options/export/options.html', {
+                self.request,
+                export_format,
+                instance.uri_path,
+                'options/export/options.html',
+                {
                     'options': [instance],
                 },
             )
 
 
 class AdditionalInputsViewSet(ChoicesViewSet):
-    permission_classes = (IsAuthenticated, )
+    permission_classes = (IsAuthenticated,)
     queryset = Option.ADDITIONAL_INPUT_CHOICES
 
 
 class ProviderViewSet(ChoicesViewSet):
-    permission_classes = (IsAuthenticated, )
+    permission_classes = (IsAuthenticated,)
 
     def get_queryset(self):
         return [(key, plugin.label) for key, plugin in get_plugins('OPTIONSET_PROVIDERS').items()]

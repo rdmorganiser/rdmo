@@ -66,8 +66,7 @@ def test_list(db, client, username, password, project_id):
             assert all('user' in item for item in response_data)
             assert all('email' in item['user'] for item in response_data)
         else:
-            values_list = Membership.objects.filter(project_id=project_id) \
-                                            .order_by('id').values_list('id', flat=True)
+            values_list = Membership.objects.filter(project_id=project_id).order_by('id').values_list('id', flat=True)
             assert sorted([item['id'] for item in response_data]) == list(values_list)
             assert all('user' in item for item in response_data)
             assert all('email' in item['user'] for item in response_data)
@@ -169,10 +168,13 @@ def test_create_lookup(db, client, username, password, project_id, membership_ro
         assert response.status_code == 404
 
 
-@pytest.mark.parametrize('lookup,expected_error', [
-    ('nosuchuser', 'No user found.'),
-    ('bad@mail', 'Enter a valid email address.'),
-])
+@pytest.mark.parametrize(
+    'lookup,expected_error',
+    [
+        ('nosuchuser', 'No user found.'),
+        ('bad@mail', 'Enter a valid email address.'),
+    ],
+)
 def test_create_lookup_error_invalid(db, client, lookup, expected_error):
     client.login(username='site', password='site')
     url = reverse(urlnames['list'], args=[1])

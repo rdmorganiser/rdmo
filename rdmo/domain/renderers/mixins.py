@@ -1,5 +1,4 @@
 class AttributeRendererMixin:
-
     def render_attribute(self, xml, attribute, include_children=True):
         if attribute['uri'] not in self.uris:
             self.uris.add(attribute['uri'])

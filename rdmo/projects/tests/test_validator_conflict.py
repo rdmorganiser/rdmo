@@ -11,7 +11,7 @@ from ..serializers.v1 import ValueSerializer
 from ..validators import ValueConflictValidator
 
 project_id = 1
-attribute_path = attribute__path='individual/single/text'
+attribute_path = attribute__path = 'individual/single/text'
 option_path = 'one_two_three/one'
 
 
@@ -29,12 +29,15 @@ def test_serializer_create(db):
     serializer = ValueSerializer()
     serializer.context['view'] = MockedView()
 
-    validator({
-        'attribute': value.attribute,
-        'set_prefix': value.set_prefix,
-        'set_index': value.set_index,
-        'collection_index': value.collection_index + 1,
-    }, serializer)
+    validator(
+        {
+            'attribute': value.attribute,
+            'set_prefix': value.set_prefix,
+            'set_index': value.set_index,
+            'collection_index': value.collection_index + 1,
+        },
+        serializer,
+    )
 
 
 def test_serializer_create_error(db):
@@ -52,12 +55,15 @@ def test_serializer_create_error(db):
     serializer.context['view'] = MockedView()
 
     with pytest.raises(RestFrameworkValidationError):
-        validator({
-            'attribute': value.attribute,
-            'set_prefix': value.set_prefix,
-            'set_index': value.set_index,
-            'collection_index': value.collection_index,
-        }, serializer)
+        validator(
+            {
+                'attribute': value.attribute,
+                'set_prefix': value.set_prefix,
+                'set_index': value.set_index,
+                'collection_index': value.collection_index,
+            },
+            serializer,
+        )
 
 
 def test_serializer_update(db):
@@ -65,7 +71,7 @@ def test_serializer_update(db):
 
     class MockedRequest:
         data = {
-            'updated': value.updated .isoformat(),
+            'updated': value.updated.isoformat(),
         }
 
     class MockedView:
@@ -77,12 +83,15 @@ def test_serializer_update(db):
     serializer.instance = value
     serializer.context['view'] = MockedView()
 
-    validator({
-        'attribute': value.attribute,
-        'set_prefix': value.set_prefix,
-        'set_index': value.set_index,
-        'collection_index': value.collection_index,
-    }, serializer)
+    validator(
+        {
+            'attribute': value.attribute,
+            'set_prefix': value.set_prefix,
+            'set_index': value.set_index,
+            'collection_index': value.collection_index,
+        },
+        serializer,
+    )
 
 
 def test_serializer_update_error(db):
@@ -103,12 +112,15 @@ def test_serializer_update_error(db):
     serializer.context['view'] = MockedView()
 
     with pytest.raises(RestFrameworkValidationError):
-        validator({
-            'attribute': value.attribute,
-            'set_prefix': value.set_prefix,
-            'set_index': value.set_index,
-            'collection_index': value.collection_index,
-        }, serializer)
+        validator(
+            {
+                'attribute': value.attribute,
+                'set_prefix': value.set_prefix,
+                'set_index': value.set_index,
+                'collection_index': value.collection_index,
+            },
+            serializer,
+        )
 
 
 def test_serializer_update_missing_updated(db):
@@ -126,12 +138,15 @@ def test_serializer_update_missing_updated(db):
     serializer.instance = value
     serializer.context['view'] = MockedView()
 
-    validator({
-        'attribute': value.attribute,
-        'set_prefix': value.set_prefix,
-        'set_index': value.set_index,
-        'collection_index': value.collection_index,
-    }, serializer)
+    validator(
+        {
+            'attribute': value.attribute,
+            'set_prefix': value.set_prefix,
+            'set_index': value.set_index,
+            'collection_index': value.collection_index,
+        },
+        serializer,
+    )
 
 
 def test_serializer_create_checkbox(db):
@@ -156,13 +171,16 @@ def test_serializer_create_checkbox(db):
     serializer = ValueSerializer()
     serializer.context['view'] = MockedView()
 
-    validator({
-        'attribute': value.attribute,
-        'set_prefix': value.set_prefix,
-        'set_index': value.set_index,
-        'collection_index': value.collection_index,
-        'option': option.id,
-    }, serializer)
+    validator(
+        {
+            'attribute': value.attribute,
+            'set_prefix': value.set_prefix,
+            'set_index': value.set_index,
+            'collection_index': value.collection_index,
+            'option': option.id,
+        },
+        serializer,
+    )
 
 
 def test_serializer_create_checkbox_error(db):
@@ -187,13 +205,16 @@ def test_serializer_create_checkbox_error(db):
     serializer.context['view'] = MockedView()
 
     with pytest.raises(RestFrameworkValidationError):
-        validator({
-            'attribute': value.attribute,
-            'set_prefix': value.set_prefix,
-            'set_index': value.set_index,
-            'collection_index': value.collection_index,
-            'option': value.option,
-        }, serializer)
+        validator(
+            {
+                'attribute': value.attribute,
+                'set_prefix': value.set_prefix,
+                'set_index': value.set_index,
+                'collection_index': value.collection_index,
+                'option': value.option,
+            },
+            serializer,
+        )
 
 
 def test_serializer_create_checkbox_text(db):
@@ -218,12 +239,15 @@ def test_serializer_create_checkbox_text(db):
     serializer.context['view'] = MockedView()
 
     with pytest.raises(RestFrameworkValidationError):
-        validator({
-            'attribute': value.attribute,
-            'set_prefix': value.set_prefix,
-            'set_index': value.set_index,
-            'collection_index': value.collection_index,
-        }, serializer)
+        validator(
+            {
+                'attribute': value.attribute,
+                'set_prefix': value.set_prefix,
+                'set_index': value.set_index,
+                'collection_index': value.collection_index,
+            },
+            serializer,
+        )
 
 
 def test_serializer_create_checkbox_external_id(db):
@@ -257,14 +281,17 @@ def test_serializer_create_checkbox_external_id(db):
     serializer = ValueSerializer()
     serializer.context['view'] = MockedView()
 
-    validator({
-        'attribute': value.attribute,
-        'set_prefix': value.set_prefix,
-        'set_index': value.set_index,
-        'collection_index': 11,
-        'option': None,
-        'external_id': 'provider-value-2',
-    }, serializer)
+    validator(
+        {
+            'attribute': value.attribute,
+            'set_prefix': value.set_prefix,
+            'set_index': value.set_index,
+            'collection_index': 11,
+            'option': None,
+            'external_id': 'provider-value-2',
+        },
+        serializer,
+    )
 
 
 def test_serializer_create_checkbox_external_id_error(db):
@@ -299,11 +326,14 @@ def test_serializer_create_checkbox_external_id_error(db):
     serializer.context['view'] = MockedView()
 
     with pytest.raises(RestFrameworkValidationError):
-        validator({
-            'attribute': value.attribute,
-            'set_prefix': value.set_prefix,
-            'set_index': value.set_index,
-            'collection_index': 11,
-            'option': None,
-            'external_id': 'provider-value-1',
-        }, serializer)
+        validator(
+            {
+                'attribute': value.attribute,
+                'set_prefix': value.set_prefix,
+                'set_index': value.set_index,
+                'collection_index': 11,
+                'option': None,
+                'external_id': 'provider-value-1',
+            },
+            serializer,
+        )

@@ -2,7 +2,6 @@ from rdmo.core.utils import get_languages
 
 
 class CatalogRendererMixin:
-
     def render_catalog(self, xml, catalog):
         if catalog['uri'] not in self.uris:
             self.uris.add(catalog['uri'])
@@ -19,10 +18,15 @@ class CatalogRendererMixin:
 
             xml.startElement('sections', {})
             for catalog_section in catalog['catalog_sections']:
-                self.render_text_element(xml, 'section', {
-                    'dc:uri': catalog_section['section']['uri'],
-                    'order': str(catalog_section['order']),
-                }, None)
+                self.render_text_element(
+                    xml,
+                    'section',
+                    {
+                        'dc:uri': catalog_section['section']['uri'],
+                        'order': str(catalog_section['order']),
+                    },
+                    None,
+                )
             xml.endElement('sections')
 
             xml.endElement('catalog')
@@ -33,7 +37,6 @@ class CatalogRendererMixin:
 
 
 class SectionRendererMixin:
-
     def render_section(self, xml, section):
         if section['uri'] not in self.uris:
             self.uris.add(section['uri'])
@@ -49,10 +52,15 @@ class SectionRendererMixin:
 
             xml.startElement('pages', {})
             for section_page in section['section_pages']:
-                self.render_text_element(xml, 'page', {
-                    'dc:uri': section_page['page']['uri'],
-                    'order': str(section_page['order']),
-                }, None)
+                self.render_text_element(
+                    xml,
+                    'page',
+                    {
+                        'dc:uri': section_page['page']['uri'],
+                        'order': str(section_page['order']),
+                    },
+                    None,
+                )
             xml.endElement('pages')
 
             xml.endElement('section')
@@ -63,7 +71,6 @@ class SectionRendererMixin:
 
 
 class PageRendererMixin:
-
     def render_page(self, xml, page):
         if page['uri'] not in self.uris:
             self.uris.add(page['uri'])
@@ -81,29 +88,35 @@ class PageRendererMixin:
             self.render_text_element(xml, 'is_collection', {}, page['is_collection'])
 
             for lang_code, _lang_string, _lang_field in get_languages():
-                self.render_text_element(xml, 'title', {'lang': lang_code},
-                                         page[f'title_{lang_code}'])
-                self.render_text_element(xml, 'short_title', {'lang': lang_code},
-                                         page[f'short_title_{lang_code}'])
-                self.render_text_element(xml, 'help', {'lang': lang_code},
-                                         page[f'help_{lang_code}'])
-                self.render_text_element(xml, 'verbose_name', {'lang': lang_code},
-                                         page[f'verbose_name_{lang_code}'])
+                self.render_text_element(xml, 'title', {'lang': lang_code}, page[f'title_{lang_code}'])
+                self.render_text_element(xml, 'short_title', {'lang': lang_code}, page[f'short_title_{lang_code}'])
+                self.render_text_element(xml, 'help', {'lang': lang_code}, page[f'help_{lang_code}'])
+                self.render_text_element(xml, 'verbose_name', {'lang': lang_code}, page[f'verbose_name_{lang_code}'])
 
             xml.startElement('questionsets', {})
             for page_questionset in page['page_questionsets']:
-                self.render_text_element(xml, 'questionset', {
-                    'dc:uri': page_questionset['questionset']['uri'],
-                    'order': str(page_questionset['order']),
-                }, None)
+                self.render_text_element(
+                    xml,
+                    'questionset',
+                    {
+                        'dc:uri': page_questionset['questionset']['uri'],
+                        'order': str(page_questionset['order']),
+                    },
+                    None,
+                )
             xml.endElement('questionsets')
 
             xml.startElement('questions', {})
             for page_question in page['page_questions']:
-                self.render_text_element(xml, 'question', {
-                    'dc:uri': page_question['question']['uri'],
-                    'order': str(page_question['order']),
-                }, None)
+                self.render_text_element(
+                    xml,
+                    'question',
+                    {
+                        'dc:uri': page_question['question']['uri'],
+                        'order': str(page_question['order']),
+                    },
+                    None,
+                )
             xml.endElement('questions')
 
             xml.startElement('conditions', {})
@@ -131,7 +144,6 @@ class PageRendererMixin:
 
 
 class QuestionSetRendererMixin:
-
     def render_questionset(self, xml, questionset):
         if questionset['uri'] not in self.uris:
             self.uris.add(questionset['uri'])
@@ -149,27 +161,36 @@ class QuestionSetRendererMixin:
             self.render_text_element(xml, 'is_collection', {}, questionset['is_collection'])
 
             for lang_code, _lang_string, _lang_field in get_languages():
-                self.render_text_element(xml, 'title', {'lang': lang_code},
-                                         questionset[f'title_{lang_code}'])
-                self.render_text_element(xml, 'help', {'lang': lang_code},
-                                         questionset[f'help_{lang_code}'])
-                self.render_text_element(xml, 'verbose_name', {'lang': lang_code},
-                                         questionset[f'verbose_name_{lang_code}'])
+                self.render_text_element(xml, 'title', {'lang': lang_code}, questionset[f'title_{lang_code}'])
+                self.render_text_element(xml, 'help', {'lang': lang_code}, questionset[f'help_{lang_code}'])
+                self.render_text_element(
+                    xml, 'verbose_name', {'lang': lang_code}, questionset[f'verbose_name_{lang_code}']
+                )
 
             xml.startElement('questionsets', {})
             for questionset_questionset in questionset['questionset_questionsets']:
-                self.render_text_element(xml, 'questionset', {
-                    'dc:uri':  questionset_questionset['questionset']['uri'],
-                    'order': str(questionset_questionset['order']),
-                }, None)
+                self.render_text_element(
+                    xml,
+                    'questionset',
+                    {
+                        'dc:uri': questionset_questionset['questionset']['uri'],
+                        'order': str(questionset_questionset['order']),
+                    },
+                    None,
+                )
             xml.endElement('questionsets')
 
             xml.startElement('questions', {})
             for questionset_question in questionset['questionset_questions']:
-                self.render_text_element(xml, 'question', {
-                    'dc:uri': questionset_question['question']['uri'],
-                    'order': str(questionset_question['order']),
-                }, None)
+                self.render_text_element(
+                    xml,
+                    'question',
+                    {
+                        'dc:uri': questionset_question['question']['uri'],
+                        'order': str(questionset_question['order']),
+                    },
+                    None,
+                )
             xml.endElement('questions')
 
             xml.startElement('conditions', {})
@@ -197,7 +218,6 @@ class QuestionSetRendererMixin:
 
 
 class QuestionRendererMixin:
-
     def render_question(self, xml, question):
         if question['uri'] not in self.uris:
             self.uris.add(question['uri'])
@@ -216,14 +236,14 @@ class QuestionRendererMixin:
             self.render_text_element(xml, 'is_optional', {}, question['is_optional'])
 
             for lang_code, _lang_string, _lang_field in get_languages():
-                self.render_text_element(xml, 'help', {'lang': lang_code},
-                                         question[f'help_{lang_code}'])
-                self.render_text_element(xml, 'text', {'lang': lang_code},
-                                         question[f'text_{lang_code}'])
-                self.render_text_element(xml, 'default_text', {'lang': lang_code},
-                                         question[f'default_text_{lang_code}'])
-                self.render_text_element(xml, 'verbose_name', {'lang': lang_code},
-                                         question[f'verbose_name_{lang_code}'])
+                self.render_text_element(xml, 'help', {'lang': lang_code}, question[f'help_{lang_code}'])
+                self.render_text_element(xml, 'text', {'lang': lang_code}, question[f'text_{lang_code}'])
+                self.render_text_element(
+                    xml, 'default_text', {'lang': lang_code}, question[f'default_text_{lang_code}']
+                )
+                self.render_text_element(
+                    xml, 'verbose_name', {'lang': lang_code}, question[f'verbose_name_{lang_code}']
+                )
 
             self.render_text_element(xml, 'default_option', {'dc:uri': question['default_option']}, None)
             self.render_text_element(xml, 'default_external_id', {}, question['default_external_id'])

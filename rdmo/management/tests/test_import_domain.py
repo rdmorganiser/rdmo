@@ -15,6 +15,7 @@ from .helpers_xml import read_xml_and_parse_to_root_and_elements
 
 fields_to_be_changed = (('comment',),)
 
+
 def test_create_domain(db, settings):
     Attribute.objects.all().delete()
 
@@ -59,7 +60,7 @@ def test_update_attributes_with_changed_fields(db, settings, updated_fields):
 
     # compare two ordered lists with "updated_and_changed" dicts
     for test, imported in zip(changed_elements, imported_and_changed, strict=True):
-       assert test[ImportElementFields.DIFF] == imported[ImportElementFields.DIFF]
+        assert test[ImportElementFields.DIFF] == imported[ImportElementFields.DIFF]
 
 
 def test_create_legacy_domain(db, settings):

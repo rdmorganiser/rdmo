@@ -15,12 +15,12 @@ from .helpers_import_elements import (
 fields_to_be_changed = (('comment',),)
 
 TEST_CATALOG_SECTIONS_URIS = {
-    "http://example.com/terms/questions/catalog/individual",
-    "http://example.com/terms/questions/catalog/collections",
-    "http://example.com/terms/questions/catalog/set",
-    "http://example.com/terms/questions/catalog/conditions",
-    "http://example.com/terms/questions/catalog/options",
-    "http://example.com/terms/questions/catalog/blocks",
+    'http://example.com/terms/questions/catalog/individual',
+    'http://example.com/terms/questions/catalog/collections',
+    'http://example.com/terms/questions/catalog/set',
+    'http://example.com/terms/questions/catalog/conditions',
+    'http://example.com/terms/questions/catalog/options',
+    'http://example.com/terms/questions/catalog/blocks',
 }
 
 
@@ -42,7 +42,7 @@ def test_create_catalogs(db, settings, shuffle, delete_all_objects):
     assert all(element['updated'] is False for element in imported_elements)
 
     # check that all elements ended up in the catalog
-    catalog = Catalog.objects.prefetch_elements().get(uri="http://example.com/terms/questions/catalog")
+    catalog = Catalog.objects.prefetch_elements().get(uri='http://example.com/terms/questions/catalog')
     catalog_sections = catalog.sections.all()
     catalog_sections_uris = set(catalog_sections.values_list('uri', flat=True))
     assert catalog_sections_uris == TEST_CATALOG_SECTIONS_URIS
@@ -53,6 +53,7 @@ def test_create_catalogs(db, settings, shuffle, delete_all_objects):
     assert sections_pages_questionsets.distinct().count() == 3
     sections_pages_questions = Page.objects.filter(id__in=sections_pages).values_list('questions')
     assert sections_pages_questions.distinct().count() == 85
+
 
 def test_update_catalogs(db, settings):
     xml_file = Path(settings.BASE_DIR) / 'xml' / 'elements' / 'catalogs.xml'
@@ -83,7 +84,7 @@ def test_update_catalogs_with_changed_fields(db, settings, updated_fields, delet
     assert len(imported_and_changed) == len(changed_elements)
     # compare two ordered lists with "updated_and_changed" dicts
     for test, imported in zip(changed_elements, imported_and_changed, strict=True):
-       assert test[ImportElementFields.DIFF] == imported[ImportElementFields.DIFF]
+        assert test[ImportElementFields.DIFF] == imported[ImportElementFields.DIFF]
 
 
 def test_create_sections(db, settings, delete_all_objects):
@@ -130,7 +131,7 @@ def test_update_sections_with_changed_fields(db, settings, updated_fields, delet
     assert len(imported_and_changed) == len(changed_elements)
     # compare two ordered lists with "updated_and_changed" dicts
     for test, imported in zip(changed_elements, imported_and_changed, strict=True):
-       assert test[ImportElementFields.DIFF] == imported[ImportElementFields.DIFF]
+        assert test[ImportElementFields.DIFF] == imported[ImportElementFields.DIFF]
 
 
 def test_create_pages(db, settings, delete_all_objects):
@@ -176,7 +177,7 @@ def test_update_pages_with_changed_fields(db, settings, updated_fields, delete_a
     assert len(imported_and_changed) == len(changed_elements)
     # compare two ordered lists with "updated_and_changed" dicts
     for test, imported in zip(changed_elements, imported_and_changed, strict=True):
-       assert test[ImportElementFields.DIFF] == imported[ImportElementFields.DIFF]
+        assert test[ImportElementFields.DIFF] == imported[ImportElementFields.DIFF]
 
 
 def test_create_questionsets(db, settings, delete_all_objects):
@@ -224,7 +225,7 @@ def test_update_questionsets_with_changed_fields(db, settings, updated_fields, d
     assert len(imported_and_changed) == len(changed_elements)
     # compare two ordered lists with "updated_and_changed" dicts
     for test, imported in zip(changed_elements, imported_and_changed, strict=True):
-       assert test[ImportElementFields.DIFF] == imported[ImportElementFields.DIFF]
+        assert test[ImportElementFields.DIFF] == imported[ImportElementFields.DIFF]
 
 
 @pytest.mark.parametrize('shuffle', [True, False])
@@ -269,7 +270,7 @@ def test_update_questions_with_changed_fields(db, settings, updated_fields, dele
     assert len(imported_and_changed) == len(changed_elements)
     # compare two ordered lists with "updated_and_changed" dicts
     for test, imported in zip(changed_elements, imported_and_changed, strict=True):
-       assert test[ImportElementFields.DIFF] == imported[ImportElementFields.DIFF]
+        assert test[ImportElementFields.DIFF] == imported[ImportElementFields.DIFF]
 
 
 @pytest.mark.parametrize('shuffle', [True, False])

@@ -12,9 +12,11 @@ from ..validators import AttributeLockedValidator, AttributeParentValidator, Att
 log = logging.getLogger(__name__)
 
 
-class BaseAttributeSerializer(ElementModelSerializerMixin, ReadOnlyObjectPermissionSerializerMixin,
-                              serializers.ModelSerializer):
-
+class BaseAttributeSerializer(
+    ElementModelSerializerMixin,
+    ReadOnlyObjectPermissionSerializerMixin,
+    serializers.ModelSerializer,
+):
     model = serializers.SerializerMethodField()
     read_only = serializers.SerializerMethodField(read_only=True)
 
@@ -34,7 +36,6 @@ class BaseAttributeSerializer(ElementModelSerializerMixin, ReadOnlyObjectPermiss
 
 
 class AttributeSerializer(BaseAttributeSerializer):
-
     parent = serializers.PrimaryKeyRelatedField(queryset=Attribute.objects.all(), default=None, allow_null=True)
 
     conditions = serializers.PrimaryKeyRelatedField(queryset=Condition.objects.all(), required=False, many=True)
@@ -77,15 +78,14 @@ class AttributeSerializer(BaseAttributeSerializer):
 
 
 class AttributeListSerializer(BaseAttributeSerializer):
-
     class Meta(BaseAttributeSerializer.Meta):
         fields = (
             *BaseAttributeSerializer.Meta.fields,
             'is_leaf_node',
         )
 
-class AttributeNestedSerializer(AttributeListSerializer):
 
+class AttributeNestedSerializer(AttributeListSerializer):
     elements = serializers.SerializerMethodField()
 
     class Meta(AttributeListSerializer.Meta):
@@ -96,12 +96,10 @@ class AttributeNestedSerializer(AttributeListSerializer):
 
     def get_elements(self, obj):
         # get the children from the cached mptt tree
-        return AttributeNestedSerializer(obj.get_children(), many=True,
-                                         read_only=True, context=self.context).data
+        return AttributeNestedSerializer(obj.get_children(), many=True, read_only=True, context=self.context).data
 
 
 class AttributeIndexSerializer(ElementModelSerializerMixin, serializers.ModelSerializer):
-
     model = serializers.SerializerMethodField()
 
     class Meta:

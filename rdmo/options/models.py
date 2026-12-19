@@ -13,9 +13,9 @@ from rdmo.core.utils import join_url
 
 
 class OptionSet(models.Model):
-
     uri = models.URLField(
-        max_length=800, blank=True,
+        max_length=800,
+        blank=True,
         verbose_name=_('URI'),
         help_text=_('The Uniform Resource Identifier of this option set (auto-generated).'),
     )
@@ -25,7 +25,8 @@ class OptionSet(models.Model):
         help_text=_('The prefix for the URI of this option set.'),
     )
     uri_path = models.CharField(
-        max_length=512, blank=True,
+        max_length=512,
+        blank=True,
         verbose_name=_('URI Path'),
         help_text=_('The path for the URI of this option set.'),
     )
@@ -45,28 +46,36 @@ class OptionSet(models.Model):
         help_text=_('The position of this option set in lists.'),
     )
     editors = models.ManyToManyField(
-        Site, related_name='optionsets_as_editor', blank=True,
+        Site,
+        related_name='optionsets_as_editor',
+        blank=True,
         verbose_name=_('Editors'),
         help_text=_('The sites that can edit this option set (in a multi site setup).'),
     )
     provider_key = models.SlugField(
-        max_length=128, blank=True,
+        max_length=128,
+        blank=True,
         verbose_name=_('Provider'),
         help_text=_('The provider for this optionset. If set, it will create dynamic options for this optionset.'),
     )
     options = models.ManyToManyField(
-        'Option', through='OptionSetOption', blank=True, related_name='optionsets',
+        'Option',
+        through='OptionSetOption',
+        blank=True,
+        related_name='optionsets',
         verbose_name=_('Options'),
         help_text=_('The list of options for this option set.'),
     )
     conditions = models.ManyToManyField(
-        Condition, blank=True, related_name='optionsets',
+        Condition,
+        blank=True,
+        related_name='optionsets',
         verbose_name=_('Conditions'),
         help_text=_('The list of conditions evaluated for this option set.'),
     )
 
     class Meta:
-        ordering = ('uri', )
+        ordering = ('uri',)
         verbose_name = _('Option set')
         verbose_name_plural = _('Option sets')
 
@@ -124,12 +133,15 @@ class OptionSet(models.Model):
 
 
 class OptionSetOption(models.Model):
-
     optionset = models.ForeignKey(
-        'OptionSet', on_delete=models.CASCADE, related_name='optionset_options',
+        'OptionSet',
+        on_delete=models.CASCADE,
+        related_name='optionset_options',
     )
     option = models.ForeignKey(
-        'Option', on_delete=models.CASCADE, related_name='option_optionsets',
+        'Option',
+        on_delete=models.CASCADE,
+        related_name='option_optionsets',
     )
     order = models.IntegerField(
         default=0,
@@ -143,7 +155,6 @@ class OptionSetOption(models.Model):
 
 
 class Option(models.Model, TranslationMixin):
-
     ADDITIONAL_INPUT_NONE = ''
     ADDITIONAL_INPUT_TEXT = 'text'
     ADDITIONAL_INPUT_TEXTAREA = 'textarea'
@@ -154,7 +165,8 @@ class Option(models.Model, TranslationMixin):
     )
 
     uri = models.URLField(
-        max_length=800, blank=True,
+        max_length=800,
+        blank=True,
         verbose_name=_('URI'),
         help_text=_('The Uniform Resource Identifier of this option (auto-generated).'),
     )
@@ -164,7 +176,8 @@ class Option(models.Model, TranslationMixin):
         help_text=_('The prefix for the URI of this option.'),
     )
     uri_path = models.CharField(
-        max_length=512, blank=True,
+        max_length=512,
+        blank=True,
         verbose_name=_('URI Path'),
         help_text=_('The path for the URI of this option.'),
     )
@@ -179,118 +192,143 @@ class Option(models.Model, TranslationMixin):
         help_text=_('Designates whether this option can be changed.'),
     )
     editors = models.ManyToManyField(
-        Site, related_name='options_as_editor', blank=True,
+        Site,
+        related_name='options_as_editor',
+        blank=True,
         verbose_name=_('Editors'),
         help_text=_('The sites that can edit this option (in a multi site setup).'),
     )
     text_lang1 = models.CharField(
-        max_length=256, blank=True,
+        max_length=256,
+        blank=True,
         verbose_name=_('Text (primary)'),
         help_text=_('The text for this option (in the primary language).'),
     )
     text_lang2 = models.CharField(
-        max_length=256, blank=True,
+        max_length=256,
+        blank=True,
         verbose_name=_('Text (secondary)'),
         help_text=_('The text for this option (in the secondary language).'),
     )
     text_lang3 = models.CharField(
-        max_length=256, blank=True,
+        max_length=256,
+        blank=True,
         verbose_name=_('Text (tertiary)'),
         help_text=_('The text for this option (in the tertiary language).'),
     )
     text_lang4 = models.CharField(
-        max_length=256, blank=True,
+        max_length=256,
+        blank=True,
         verbose_name=_('Text (quaternary)'),
         help_text=_('The text for this option (in the quaternary language).'),
     )
     text_lang5 = models.CharField(
-        max_length=256, blank=True,
+        max_length=256,
+        blank=True,
         verbose_name=_('Text (quinary)'),
         help_text=_('The text for this option (in the quinary language).'),
     )
     help_lang1 = models.TextField(
-        blank=True, default="",
+        blank=True,
+        default='',
         verbose_name=_('Help (primary)'),
         help_text=_('The help text for this option (in the primary language).'),
     )
     help_lang2 = models.TextField(
-        blank=True, default="",
+        blank=True,
+        default='',
         verbose_name=_('Help (secondary)'),
         help_text=_('The help text for this option (in the secondary language).'),
     )
     help_lang3 = models.TextField(
-        blank=True, default="",
+        blank=True,
+        default='',
         verbose_name=_('Help (tertiary)'),
         help_text=_('The help text for this option (in the tertiary language).'),
     )
     help_lang4 = models.TextField(
-        blank=True, default="",
+        blank=True,
+        default='',
         verbose_name=_('Help (quaternary)'),
         help_text=_('The help text for this option (in the quaternary language).'),
     )
     help_lang5 = models.TextField(
-        blank=True, default="",
+        blank=True,
+        default='',
         verbose_name=_('Help (quinary)'),
         help_text=_('The help text for this option (in the quinary language).'),
     )
     default_text_lang1 = models.TextField(
-        blank=True, default="",
+        blank=True,
+        default='',
         verbose_name=_('Default text value (primary)'),
         help_text=_('The default text value for the additional input of this option (in the primary language).'),
     )
     default_text_lang2 = models.TextField(
-        blank=True, default="",
+        blank=True,
+        default='',
         verbose_name=_('Default text value (secondary)'),
         help_text=_('The default text value for the additional input of this option (in the secondary language).'),
     )
     default_text_lang3 = models.TextField(
-        blank=True, default="",
+        blank=True,
+        default='',
         verbose_name=_('Default text value (tertiary)'),
         help_text=_('The default text value for the additional input of this option (in the tertiary language).'),
     )
     default_text_lang4 = models.TextField(
-        blank=True, default="",
+        blank=True,
+        default='',
         verbose_name=_('Default text value (quaternary)'),
         help_text=_('The default text value for the additional input of this option (in the quaternary language).'),
     )
     default_text_lang5 = models.TextField(
-        blank=True, default="",
+        blank=True,
+        default='',
         verbose_name=_('Default text value (quinary)'),
         help_text=_('The default text value for the additional input of this option (in the quinary language).'),
     )
     view_text_lang1 = models.TextField(
-        blank=True, default="",
+        blank=True,
+        default='',
         verbose_name=_('View text (primary)'),
         help_text=_('The view text for this option (in the primary language).'),
     )
     view_text_lang2 = models.TextField(
-        blank=True, default="",
+        blank=True,
+        default='',
         verbose_name=_('View text (secondary)'),
         help_text=_('The view text for this option (in the secondary language).'),
     )
     view_text_lang3 = models.TextField(
-        blank=True, default="",
+        blank=True,
+        default='',
         verbose_name=_('View text (tertiary)'),
         help_text=_('The view text for this option (in the tertiary language).'),
     )
     view_text_lang4 = models.TextField(
-        blank=True, default="",
+        blank=True,
+        default='',
         verbose_name=_('View text (quaternary)'),
         help_text=_('The view text for this option (in the quaternary language).'),
     )
     view_text_lang5 = models.TextField(
-        blank=True, default="",
+        blank=True,
+        default='',
         verbose_name=_('View text (quinary)'),
         help_text=_('The view text for this option (in the quinary language).'),
     )
     additional_input = models.CharField(
-        max_length=256, blank=True, default=ADDITIONAL_INPUT_NONE, choices=ADDITIONAL_INPUT_CHOICES,
+        max_length=256,
+        blank=True,
+        default=ADDITIONAL_INPUT_NONE,
+        choices=ADDITIONAL_INPUT_CHOICES,
         verbose_name=_('Additional input'),
         help_text=_('Designates whether an additional input is possible for this option.'),
     )
 
     class Meta:
-        ordering = ('uri', )
+        ordering = ('uri',)
         verbose_name = _('Option')
         verbose_name_plural = _('Options')
 

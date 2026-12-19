@@ -45,8 +45,15 @@ def get_numbers(context, attribute, set_prefix='*', set_index='*', index='*', pr
 @register.simple_tag(takes_context=True)
 def get_value(context, attribute, set_prefix='', set_index=0, index=0, project=None):
     try:
-        return get_values(context, attribute, set_prefix=set_prefix, set_index=set_index,
-                          index=index, project=project)[0]
+        values = get_values(
+            context,
+            attribute,
+            set_prefix=set_prefix,
+            set_index=set_index,
+            index=index,
+            project=project,
+        )
+        return values[0]
     except IndexError:
         return None
 
@@ -78,8 +85,15 @@ def get_set_value(context, set, attribute, set_prefix='', index=0, project=None)
         return None
 
     try:
-        return get_values(context, attribute, set_prefix=set_prefix, set_index=set_index,
-                          index=index, project=project)[0]
+        values = get_values(
+            context,
+            attribute,
+            set_prefix=set_prefix,
+            set_index=set_index,
+            index=index,
+            project=project,
+        )
+        return values[0]
     except IndexError:
         return None
 
@@ -95,9 +109,9 @@ def get_set_prefixes(context, attribute, project=None):
 @register.simple_tag(takes_context=True)
 def get_set_indexes(context, attribute, set_prefix='', project=None):
     try:
-        return sorted({
-            value['set_index'] for value in get_values(context, attribute, set_prefix=set_prefix, project=project)
-        })
+        return sorted(
+            {value['set_index'] for value in get_values(context, attribute, set_prefix=set_prefix, project=project)}
+        )
     except IndexError:
         return None
 
@@ -130,17 +144,23 @@ def join_values_inline(values=None, separator=',', separator_last=', and', separ
         return values[0]['value_and_unit']
 
     if len(values) == 2:
-        return f"{values[0]['value_and_unit']} {separator_two} {values[1]['value_and_unit']}"
+        return f'{values[0]["value_and_unit"]} {separator_two} {values[1]["value_and_unit"]}'
 
-    separators = [separator]*(len(values)-2) + [separator_last] + ['']
-    text = " ".join(v['value_and_unit'] + s for v,s in zip(values, separators, strict=True))
+    separators = [separator] * (len(values) - 2) + [separator_last] + ['']
+    text = ' '.join(v['value_and_unit'] + s for v, s in zip(values, separators, strict=True))
     return text
 
 
 @register.inclusion_tag('views/tags/value.html', takes_context=True)
 def render_value(context, attribute, set_prefix='', set_index=0, index=0, project=None):
-    context['value'] = get_value(context, attribute, set_prefix=set_prefix, set_index=set_index,
-                                 index=index, project=project)
+    context['value'] = get_value(
+        context,
+        attribute,
+        set_prefix=set_prefix,
+        set_index=set_index,
+        index=index,
+        project=project,
+    )
     return context
 
 
@@ -202,8 +222,14 @@ def get_labels(context, element, set_prefix='', set_index=0, project=None):
 
             if ancestor['attribute']:
                 # get attribute value
-                value = get_value(context, ancestor['attribute'], set_prefix=set_prefix, set_index=set_index,
-                                  index=0, project=project)
+                value = get_value(
+                    context,
+                    ancestor['attribute'],
+                    set_prefix=set_prefix,
+                    set_index=set_index,
+                    index=0,
+                    project=project,
+                )
                 if value:
                     set_label = '"{}"'.format(value['value'])
 
