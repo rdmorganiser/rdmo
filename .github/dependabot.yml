@@ -59,15 +59,12 @@ updates:
   - javascript
   - type:maintenance
   ignore:
-  - dependency-name: react-bootstrap # rdmo still uses bootstrap 3, which is not supported by react-bootstrap > 0.33.1
   - dependency-name: "*"
     update-types: ["version-update:semver-patch"] # ignore patch versions for all JavaScript dependencies
   - dependency-name: react-redux
     update-types: ["version-update:semver-major"] # ignore major for react-redux
   - dependency-name: eslint
-    update-types: ["version-update:semver-major"] # keep eslint 8.56.0 for now
-  - dependency-name: jquery
-    update-types: [ "version-update:semver-major" ] # keep jQuery 3.x until Bootstrap is upgraded
+    update-types: ["version-update:semver-major"] # keep ESLint on 8.x
   groups:
     react:
       patterns:

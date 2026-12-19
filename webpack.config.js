@@ -81,7 +81,7 @@ const configList = [
 ]
 
 // base config for all endpoints
-const baseConfig = {
+const getBaseConfig = (mode) => ({
   resolve: {
     alias: {
       rdmo: path.resolve(__dirname, './rdmo/')
@@ -95,10 +95,6 @@ const baseConfig = {
     new MiniCssExtractPlugin({
       filename: 'css/[name].css',
       chunkFilename: 'css/[id].css'
-    }),
-    new webpack.ProvidePlugin({
-      $: 'jquery',
-      jQuery: 'jquery'
     })
   ],
   module: {
@@ -107,7 +103,12 @@ const baseConfig = {
         test: /\.(js|jsx)$/,
         exclude: /(node_modules|bower_components)/,
         loader: 'babel-loader',
-        options: { presets: ['@babel/env', '@babel/preset-react'] }
+        options: {
+          presets: ['@babel/env', ['@babel/preset-react', {
+            runtime: 'automatic',
+            development: mode === 'development'
+          }]]
+        }
       },
       {
         test: /\.s?css$/,
@@ -131,18 +132,15 @@ const baseConfig = {
       },
       {
         test: /(fonts|files)[\\/].*\.(svg|woff2?|ttf|eot|otf)(\?.*)?$/,
-        loader: 'file-loader',
-        type: 'javascript/auto',
-        options: {
-          name: '[name].[ext]',
-          outputPath: 'fonts',
-          postTransformPublicPath: (p) => `'../' + ${p}`,
-          esModule: false,
+        type: 'asset/resource',
+        generator: {
+          filename: 'fonts/[name][ext]',
+          publicPath: '../'  // urls are relative to css/[name].css, i.e. ../fonts/[name][ext]
         }
       }
     ]
   }
-}
+})
 
 // special config for development
 const developmentConfig = {
@@ -188,6 +186,8 @@ const ignoreKnownDependencyWarnings = {
 
 // combine config depending on the provided --mode command line option
 module.exports = (env, argv) => {
+  const baseConfig = getBaseConfig(argv.mode)
+
   return configList.map(config => {
     switch (argv.mode) {
 
