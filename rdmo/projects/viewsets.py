@@ -776,6 +776,8 @@ class ProjectViewSet(ModelViewSet):
                 'answer_tree_nodes': nodes,
                 'include_help': include_help,
                 'include_answers': True,
+                'format': export_format,
+                'resource_path': get_value_path(project, snapshot),
             },
         )
 
@@ -927,7 +929,7 @@ class ProjectViewSet(ModelViewSet):
             {
                 'project': project,
                 'snapshot': snapshot,
-                'html': view.render(project, snapshot),
+                'html': view.render(project, snapshot, export_format=export_format),
                 'resource_path': get_value_path(project, snapshot),
             },
         )
