@@ -45,6 +45,14 @@ else:
         },
     }
 
+LANGUAGES = (
+    ('en', _('English')),
+    ('de', _('German')),
+    ('fr', _('French')),
+    ('it', _('Italian')),
+    ('es', _('Spanish')),
+)
+
 PASSWORD_HASHERS = ('django.contrib.auth.hashers.MD5PasswordHasher',)
 
 FIXTURE_DIRS = (BASE_DIR / 'fixtures',)
