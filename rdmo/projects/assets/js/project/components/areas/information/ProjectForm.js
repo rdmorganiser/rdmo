@@ -393,7 +393,7 @@ const ProjectForm = ({
         {
           mode === 'edit' && isNil(project.catalog) && !disabled && (
             <div className="form-text mt-2">
-              <Template template="project_view_missing_catalog_info" />
+              <Template template="project_information_catalog_missing_warning" />
             </div>
           )
         }
@@ -401,7 +401,7 @@ const ProjectForm = ({
         {
           unavailableCatalog && !disabled && (
             <div className="form-text mt-2">
-              <Template template="project_view_no_catalog_info" />
+              <Template template="project_information_catalog_unavailable_warning" />
             </div>
           )
         }

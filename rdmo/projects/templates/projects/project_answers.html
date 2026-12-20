@@ -2,7 +2,7 @@
 {% load view_tags %}
 
 {% if not project.catalog %}
-    {% include 'projects/project_view_missing_catalog_info.html' %}
+    {% include 'projects/project_information_catalog_missing_warning.html' %}
 {% endif %}
 
 {% for node in answer_tree_nodes %}
