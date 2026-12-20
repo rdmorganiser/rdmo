@@ -2,7 +2,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: RDMO\n"
 "Report-Msgid-Bugs-To: \n"
-"POT-Creation-Date: 2026-12-20 14:34+0100\n"
+"POT-Creation-Date: 2026-12-20 19:21+0100\n"
 "PO-Revision-Date: 2025-12-12 13:00+0100\n"
 "Last-Translator: Jochen Klar <mail@jochenklar.de>\n"
 "Language-Team: RDMO <rdmo-team@listserv.dfn.de>\n"
@@ -1984,7 +1984,7 @@ msgstr "Geschlossen"
 msgid "The project for this issue."
 msgstr "Das Projekt, zu dem dieses Issue gehört."
 
-#: projects/models/issue.py:34 tasks/constants.py:6 tasks/models.py:199
+#: projects/models/issue.py:34 tasks/constants.py:7 tasks/models.py:199
 msgid "Task"
 msgstr "Aufgabe"
 
@@ -2136,7 +2136,7 @@ msgstr "Eine Beschreibung für diesen Snapshot (optional)."
 msgid "Snapshot"
 msgstr "Snapshot"
 
-#: projects/models/snapshot.py:36 tasks/constants.py:15
+#: projects/models/snapshot.py:36 tasks/constants.py:16
 msgid "Snapshots"
 msgstr "Snapshots"
 
@@ -3301,7 +3301,7 @@ msgid "Maximum value for this question."
 msgstr "Maximaler Wert für diese Frage."
 
 #: questions/models/question.py:237
-#: questions/templates/questions/export/question.html:62 tasks/constants.py:8
+#: questions/templates/questions/export/question.html:62
 msgid "Step"
 msgstr "Schrittgröße"
 
@@ -3647,27 +3647,32 @@ msgstr ""
 "Für diesen Service wurde keine Autorisierung gestartet, oder sie wurde "
 "bereits abgeschlossen."
 
-#: tasks/constants.py:7
+#: tasks/constants.py:8
 msgid "Recommendation"
 msgstr "Empfehlung"
 
 #: tasks/constants.py:9
+msgctxt "task type"
+msgid "Step"
+msgstr "Schritt"
+
+#: tasks/constants.py:10
 msgid "Guidance"
 msgstr "Hinweis"
 
-#: tasks/constants.py:13
+#: tasks/constants.py:14
 msgid "Questionnaire"
 msgstr "Fragebogen"
 
-#: tasks/constants.py:14
+#: tasks/constants.py:15
 msgid "Documents"
 msgstr "Dokumente"
 
-#: tasks/constants.py:16
+#: tasks/constants.py:17
 msgid "Information"
 msgstr "Information"
 
-#: tasks/constants.py:17
+#: tasks/constants.py:18
 msgid "Members"
 msgstr "Mitglieder"
 
