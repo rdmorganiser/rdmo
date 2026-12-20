@@ -5,10 +5,10 @@ import { useDispatch, useSelector } from 'react-redux'
 import Html from 'rdmo/core/assets/js/components/Html'
 import Modal from 'rdmo/core/assets/js/components/Modal'
 
-import { deleteProjectInvite, deleteProjectMember, leaveProject } from '../../../actions/membershipActions'
+import { deleteProjectInvite, deleteProjectMember, leaveProject } from '../../../actions/memberActions'
 import { useFieldErrors } from '../../../hooks'
 
-const MembershipDeleteModal = ({
+const MemberDeleteModal = ({
   type, show, person, onClose, isAdminOrSiteManager = false,
   isCurrentUser = false
 }) => {
@@ -18,8 +18,8 @@ const MembershipDeleteModal = ({
 
   const name = person.user?.full_name || person.email || ''
 
-  const text = (type == 'memberships') ? (
-    isCurrentUser ? gettext('Leave project') : gettext('Delete membership')
+  const text = (type == 'members') ? (
+    isCurrentUser ? gettext('Leave project') : gettext('Delete member')
   ) : gettext('Delete invite')
 
   return (
@@ -30,7 +30,7 @@ const MembershipDeleteModal = ({
       onSubmit={
         async () => {
           try {
-            if (type == 'memberships') {
+            if (type == 'members') {
               isCurrentUser ? (
                 await dispatch(leaveProject(person.id, { redirect: !isAdminOrSiteManager }))
               ) : await dispatch(deleteProjectMember(person.id))
@@ -53,7 +53,7 @@ const MembershipDeleteModal = ({
               'somebody will need to invite you!'),
             [project?.title ?? '']
           ) : (
-            (type == 'memberships') ? interpolate(
+            (type == 'members') ? interpolate(
               gettext('You are about to remove the user <b>%s</b> from the project <b>%s</b>.'),
               [name, project?.title ?? '']
             ) : interpolate(
@@ -72,8 +72,8 @@ const MembershipDeleteModal = ({
   )
 }
 
-MembershipDeleteModal.propTypes = {
-  type: PropTypes.oneOf(['memberships', 'invites']),
+MemberDeleteModal.propTypes = {
+  type: PropTypes.oneOf(['members', 'invites']),
   show: PropTypes.bool.isRequired,
   person: PropTypes.shape({
     id: PropTypes.number.isRequired,
@@ -91,4 +91,4 @@ MembershipDeleteModal.propTypes = {
   isCurrentUser: PropTypes.bool,
 }
 
-export default MembershipDeleteModal
+export default MemberDeleteModal

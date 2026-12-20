@@ -13,7 +13,7 @@ import Documents from './areas/Documents'
 import Document from './areas/documents/Document'
 import Information from './areas/Information'
 import Integrations from './areas/Integrations'
-import Memberships from './areas/Memberships'
+import Members from './areas/Members'
 import Questionnaire from './areas/Questionnaire'
 import Snapshots from './areas/Snapshots'
 import Transfer from './areas/Transfer'
@@ -46,8 +46,8 @@ const Main = () => {
         }
       case 'information':
         return <Information />
-      case 'memberships':
-        return <Memberships />
+      case 'members':
+        return <Members />
       case 'transfer':
         return !isNil(exportKey) ? <Export /> : (!isNil(importKey) ? <Import /> : <Transfer />)
       case 'integrations':

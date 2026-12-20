@@ -49,7 +49,7 @@ const Sidebar = () => {
       title: gettext('Settings'),
       items: [
         { area: 'information', label: areaLabels.information, icon: 'bi-info-square' },
-        { area: 'memberships', label: areaLabels.memberships, icon: 'bi-people' },
+        { area: 'members', label: areaLabels.members, icon: 'bi-people' },
         { area: 'transfer', label: transferLabel, icon: 'bi-arrow-down-up' },
         { area: 'integrations', label: areaLabels.integrations, icon: 'bi-wrench'},
       ],

@@ -33,7 +33,7 @@ import importReducer from '../reducers/importSlice'
 import integrationReducer from '../reducers/integrationSlice'
 import issueReducer from '../reducers/issueSlice'
 import locationReducer from '../reducers/locationSlice'
-import membershipReducer from '../reducers/membershipSlice'
+import memberReducer from '../reducers/memberSlice'
 import previousLocationReducer from '../reducers/previousLocationSlice'
 import progressReducer from '../reducers/progressSlice'
 import projectErrorsReducer from '../reducers/projectErrorsSlice'
@@ -71,7 +71,7 @@ export default function configureStore() {
       project: projectReducer,
       projectErrors: projectErrorsReducer,
       progress: progressReducer,
-      membership: membershipReducer,
+      member: memberReducer,
       snapshot: snapshotReducer,
       document: documentReducer,
       issue: issueReducer,

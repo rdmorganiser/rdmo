@@ -9,13 +9,13 @@ import { selectPermissions } from 'rdmo/projects/assets/js/common/selectors/perm
 import Html from 'rdmo/core/assets/js/components/Html'
 import Template from 'rdmo/core/assets/js/components/Template'
 
-import { createProjectMember, sendProjectInvite } from '../../../actions/membershipActions'
+import { createProjectMember, sendProjectInvite } from '../../../actions/memberActions'
 import { clearProjectErrors } from '../../../actions/projectActions'
 import { useFieldErrors } from '../../../hooks'
 
 const initialForm = { lookup: '', role: 'author' }
 
-const MembershipInviteModal = ({ show, onClose }) => {
+const MemberInviteModal = ({ show, onClose }) => {
   const dispatch = useDispatch()
   const templates = useSelector((state) => state.templates)
   const errors = useFieldErrors()
@@ -160,9 +160,9 @@ const MembershipInviteModal = ({ show, onClose }) => {
   )
 }
 
-MembershipInviteModal.propTypes = {
+MemberInviteModal.propTypes = {
   show: PropTypes.bool.isRequired,
   onClose: PropTypes.func.isRequired,
 }
 
-export default MembershipInviteModal
+export default MemberInviteModal

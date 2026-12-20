@@ -14,7 +14,7 @@ import { fetchExport, fetchExports } from './exportActions'
 import { clearUploadError, fetchImport, fetchImports } from './importActions'
 import { fetchProjectIssues } from './issueActions'
 import { setLocation, setPreviousLocation } from './locationActions'
-import { fetchProjectInvites, fetchProjectMemberships } from './membershipActions'
+import { fetchProjectInvites, fetchProjectMembers } from './memberActions'
 import { fetchNavigation, fetchProgress } from './progressActions'
 import { fetchCatalogs, fetchProject, fetchProjectHierarchy } from './projectActions'
 import { fetchContinue, fetchPage, storeDefaultValues } from './questionnaireActions'
@@ -93,9 +93,9 @@ export function navigateDashboard(location, back = null) {
             }
           }
           break
-        case 'memberships':
+        case 'members':
           dispatch(rolesActions.fetchRoles())
-          dispatch(fetchProjectMemberships())
+          dispatch(fetchProjectMembers())
           if (permissions.can_view_invite) {
             dispatch(fetchProjectInvites())
           }

@@ -3,7 +3,7 @@ import { createSlice } from '@reduxjs/toolkit'
 import { actions as documentActions } from './documentSlice'
 import { actions as integrationActions } from './integrationSlice'
 import { actions as issueActions } from './issueSlice'
-import { actions as membershipActions } from './membershipSlice'
+import { actions as memberActions } from './memberSlice'
 import { actions as progressActions } from './progressSlice'
 import { actions as projectActions } from './projectSlice'
 import { actions as snapshotActions } from './snapshotSlice'
@@ -50,24 +50,24 @@ const projectErrorsSlice = createSlice({
     builder.addCase(issueActions.sendProjectIssueIntegrationInit, clearErrors)
     builder.addCase(issueActions.sendProjectIssueIntegrationError, appendError)
 
-    builder.addCase(membershipActions.fetchProjectMembershipsInit, clearErrors)
-    builder.addCase(membershipActions.fetchProjectMembershipsError, appendError)
-    builder.addCase(membershipActions.fetchProjectInvitesInit, clearErrors)
-    builder.addCase(membershipActions.fetchProjectInvitesError, appendError)
-    builder.addCase(membershipActions.createProjectMemberInit, clearErrors)
-    builder.addCase(membershipActions.createProjectMemberError, appendError)
-    builder.addCase(membershipActions.updateProjectMemberInit, clearErrors)
-    builder.addCase(membershipActions.updateProjectMemberError, appendError)
-    builder.addCase(membershipActions.deleteProjectMemberInit, clearErrors)
-    builder.addCase(membershipActions.deleteProjectMemberError, appendError)
-    builder.addCase(membershipActions.sendInviteInit, clearErrors)
-    builder.addCase(membershipActions.sendInviteError, appendError)
-    builder.addCase(membershipActions.updateProjectInviteInit, clearErrors)
-    builder.addCase(membershipActions.updateProjectInviteError, appendError)
-    builder.addCase(membershipActions.deleteProjectInviteInit, clearErrors)
-    builder.addCase(membershipActions.deleteProjectInviteError, appendError)
-    builder.addCase(membershipActions.leaveProjectInit, clearErrors)
-    builder.addCase(membershipActions.leaveProjectError, appendError)
+    builder.addCase(memberActions.fetchProjectMembersInit, clearErrors)
+    builder.addCase(memberActions.fetchProjectMembersError, appendError)
+    builder.addCase(memberActions.fetchProjectInvitesInit, clearErrors)
+    builder.addCase(memberActions.fetchProjectInvitesError, appendError)
+    builder.addCase(memberActions.createProjectMemberInit, clearErrors)
+    builder.addCase(memberActions.createProjectMemberError, appendError)
+    builder.addCase(memberActions.updateProjectMemberInit, clearErrors)
+    builder.addCase(memberActions.updateProjectMemberError, appendError)
+    builder.addCase(memberActions.deleteProjectMemberInit, clearErrors)
+    builder.addCase(memberActions.deleteProjectMemberError, appendError)
+    builder.addCase(memberActions.sendInviteInit, clearErrors)
+    builder.addCase(memberActions.sendInviteError, appendError)
+    builder.addCase(memberActions.updateProjectInviteInit, clearErrors)
+    builder.addCase(memberActions.updateProjectInviteError, appendError)
+    builder.addCase(memberActions.deleteProjectInviteInit, clearErrors)
+    builder.addCase(memberActions.deleteProjectInviteError, appendError)
+    builder.addCase(memberActions.leaveProjectInit, clearErrors)
+    builder.addCase(memberActions.leaveProjectError, appendError)
 
     builder.addCase(progressActions.fetchNavigationInit, clearErrors)
     builder.addCase(progressActions.fetchNavigationError, appendError)

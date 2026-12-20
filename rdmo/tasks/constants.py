@@ -14,4 +14,4 @@ class TaskAreas(models.TextChoices):
     DOCUMENTS = 'documents', _('Documents')
     SNAPSHOTS = 'snapshots', _('Snapshots')
     INFORMATION = 'information', _('Information')
-    MEMBERSHIPS = 'memberships', _('Memberships')
+    MEMBERS = 'members', _('Members')

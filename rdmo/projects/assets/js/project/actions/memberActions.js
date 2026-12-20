@@ -2,30 +2,30 @@ import { addToPending, removeFromPending } from 'rdmo/core/assets/js/actions/pen
 import { serializeError } from 'rdmo/core/assets/js/utils/errors'
 import { baseUrl } from 'rdmo/core/assets/js/utils/meta'
 
-import { actions } from '../reducers/membershipSlice'
+import { actions } from '../reducers/memberSlice'
 import { actions as projectActions } from '../reducers/projectSlice'
 import { projectId } from '../utils/meta'
 
 import ProjectApi from '../api/ProjectApi'
 
-export function fetchProjectMemberships() {
+export function fetchProjectMembers() {
   return function (dispatch) {
-    dispatch(addToPending('fetchProjectMemberships'))
-    dispatch(actions.fetchProjectMembershipsInit())
+    dispatch(addToPending('fetchProjectMembers'))
+    dispatch(actions.fetchProjectMembersInit())
 
     return Promise.all([
-      ProjectApi.fetchProjectMemberships(projectId),
-      ProjectApi.fetchProjectMembershipHierarchy(projectId)
+      ProjectApi.fetchProjectMembers(projectId),
+      ProjectApi.fetchProjectMemberHierarchy(projectId)
     ])
-      .then(([memberships, membershipHierarchy]) => {
-        const allMemberships = [...memberships, ...membershipHierarchy]
-        dispatch(actions.fetchProjectMembershipsSuccess(allMemberships))
-        return allMemberships
+      .then(([members, memberHierarchy]) => {
+        const allMembers = [...members, ...memberHierarchy]
+        dispatch(actions.fetchProjectMembersSuccess(allMembers))
+        return allMembers
       })
       .catch(error => {
-        dispatch(actions.fetchProjectMembershipsError(serializeError(error)))
+        dispatch(actions.fetchProjectMembersError(serializeError(error)))
       })
-      .finally(() => dispatch(removeFromPending('fetchProjectMemberships')))
+      .finally(() => dispatch(removeFromPending('fetchProjectMembers')))
   }
 }
 
@@ -64,16 +64,16 @@ export function createProjectMember(data) {
   }
 }
 
-export function updateProjectMember(membershipId, data) {
+export function updateProjectMember(memberId, data) {
   return function (dispatch) {
     dispatch(addToPending('updateProjectMember'))
     dispatch(actions.updateProjectMemberInit())
 
-    return ProjectApi.updateMember(projectId, membershipId, data)
+    return ProjectApi.updateMember(projectId, memberId, data)
       .then(member => {
-        dispatch(actions.updateProjectMemberSuccess({ ...member, id: membershipId }))
+        dispatch(actions.updateProjectMemberSuccess({ ...member, id: memberId }))
 
-        // membership updates can lead to a permission change for owner <-> last owner cases
+        // member updates can lead to a permission change for owner <-> last owner cases
         // project with permissions needs to be fetched
         return ProjectApi.fetchProject(projectId)
           .then(project => {
@@ -91,15 +91,15 @@ export function updateProjectMember(membershipId, data) {
   }
 }
 
-export function deleteProjectMember(membershipId) {
+export function deleteProjectMember(memberId) {
   return function (dispatch) {
     dispatch(addToPending('deleteProjectMember'))
     dispatch(actions.deleteProjectMemberInit())
 
-    return ProjectApi.deleteMember(projectId, membershipId)
+    return ProjectApi.deleteMember(projectId, memberId)
       .then(() => {
         dispatch(removeFromPending('deleteProjectMember'))
-        dispatch(actions.deleteProjectMemberSuccess(membershipId))
+        dispatch(actions.deleteProjectMemberSuccess(memberId))
       })
       .catch(error => {
         dispatch(removeFromPending('deleteProjectMember'))
@@ -163,7 +163,7 @@ export function deleteProjectInvite(inviteId) {
   }
 }
 
-export function leaveProject(membershipId, { redirect = false } = {}) {
+export function leaveProject(memberId, { redirect = false } = {}) {
   return function (dispatch) {
     dispatch(addToPending('leaveProject'))
     dispatch(actions.leaveProjectInit())
@@ -171,7 +171,7 @@ export function leaveProject(membershipId, { redirect = false } = {}) {
     return ProjectApi.leaveProject(projectId)
       .then(() => {
         dispatch(removeFromPending('leaveProject'))
-        dispatch(actions.leaveProjectSuccess(membershipId))
+        dispatch(actions.leaveProjectSuccess(memberId))
         if (redirect) {
           window.location.href = `${baseUrl}/projects/`
           return

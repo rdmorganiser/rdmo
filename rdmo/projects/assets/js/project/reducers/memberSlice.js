@@ -1,25 +1,25 @@
 import { createSlice } from '@reduxjs/toolkit'
 
 const initialState = {
-  memberships: null,
+  members: null,
   invites: null
 }
 
-const removeMembership = (state, action) => {
-  state.memberships = state.memberships?.filter(m => m.id !== action.payload)
+const removeMember = (state, action) => {
+  state.members = state.members?.filter(m => m.id !== action.payload)
 }
 
 const keepState = state => state
 
-const membershipSlice = createSlice({
-  name: 'membership',
+const memberSlice = createSlice({
+  name: 'member',
   initialState,
   reducers: {
-    fetchProjectMembershipsInit: keepState,
-    fetchProjectMembershipsSuccess(state, action) {
-      state.memberships = action.payload
+    fetchProjectMembersInit: keepState,
+    fetchProjectMembersSuccess(state, action) {
+      state.members = action.payload
     },
-    fetchProjectMembershipsError: keepState,
+    fetchProjectMembersError: keepState,
     fetchProjectInvitesInit: keepState,
     fetchProjectInvitesSuccess(state, action) {
       state.invites = action.payload
@@ -27,18 +27,18 @@ const membershipSlice = createSlice({
     fetchProjectInvitesError: keepState,
     createProjectMemberInit: keepState,
     createProjectMemberSuccess(state, action) {
-      state.memberships = [...(state.memberships || []), action.payload]
+      state.members = [...(state.members || []), action.payload]
     },
     createProjectMemberError: keepState,
     updateProjectMemberInit: keepState,
     updateProjectMemberSuccess(state, action) {
-      state.memberships = state.memberships?.map(m => (
+      state.members = state.members?.map(m => (
         m.id == action.payload.id ? { ...m, role: action.payload.role } : m
       ))
     },
     updateProjectMemberError: keepState,
     deleteProjectMemberInit: keepState,
-    deleteProjectMemberSuccess: removeMembership,
+    deleteProjectMemberSuccess: removeMember,
     deleteProjectMemberError: keepState,
     sendInviteInit: keepState,
     sendInviteSuccess(state, action) {
@@ -58,11 +58,11 @@ const membershipSlice = createSlice({
     },
     deleteProjectInviteError: keepState,
     leaveProjectInit: keepState,
-    leaveProjectSuccess: removeMembership,
+    leaveProjectSuccess: removeMember,
     leaveProjectError: keepState
   }
 })
 
-export const actions = membershipSlice.actions
+export const actions = memberSlice.actions
 
-export default membershipSlice.reducer
+export default memberSlice.reducer

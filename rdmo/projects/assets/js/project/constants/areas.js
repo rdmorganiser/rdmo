@@ -3,6 +3,6 @@ export const areaLabels = {
   documents: gettext('Documents'),
   snapshots: gettext('Snapshots'),
   information: gettext('Project information'),
-  memberships: gettext('Membership'),
+  members: gettext('Project members'),
   integrations: gettext('Integrations')
 }

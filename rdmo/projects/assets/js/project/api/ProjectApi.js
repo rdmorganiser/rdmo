@@ -34,11 +34,11 @@ export default class ProjectApi extends BaseApi {
     return this.get(`/api/v1/projects/projects/${projectId}/issues/${issueId}/send-content/`)
   }
 
-  static fetchProjectMemberships(projectId) {
+  static fetchProjectMembers(projectId) {
     return this.get(`/api/v1/projects/projects/${projectId}/memberships/`)
   }
 
-  static fetchProjectMembershipHierarchy(projectId) {
+  static fetchProjectMemberHierarchy(projectId) {
     return this.get(`/api/v1/projects/projects/${projectId}/memberships/hierarchy/`)
   }
 

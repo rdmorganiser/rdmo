@@ -8,11 +8,11 @@ import { selectPermissions } from 'rdmo/projects/assets/js/common/selectors/perm
 
 import Select from 'rdmo/core/assets/js/components/Select'
 
-import { updateProjectInvite, updateProjectMember } from '../../../actions/membershipActions'
+import { updateProjectInvite, updateProjectMember } from '../../../actions/memberActions'
 
-import MembershipDeleteModal from './MembershipDeleteModal'
+import MemberDeleteModal from './MemberDeleteModal'
 
-const MembershipTable = ({ persons, type }) => {
+const MemberTable = ({ persons, type }) => {
   const dispatch = useDispatch()
   const currentUser = useSelector((state) => state.user.currentUser)
   const perms = useSelector(selectPermissions)
@@ -32,7 +32,7 @@ const MembershipTable = ({ persons, type }) => {
     closeConfirm()
   }
 
-  const uniquePersons = (type === 'memberships') ? persons.filter(
+  const uniquePersons = (type === 'members') ? persons.filter(
     (p, i, arr) => arr.findIndex(x => x.user?.id === p.user?.id) === i
   ) : persons
 
@@ -53,7 +53,7 @@ const MembershipTable = ({ persons, type }) => {
               const isCurrentUser = person.user?.id === currentUser?.id
               const isOwner = isCurrentUser && person.role == 'owner'
 
-              const showMemberAction = (type === 'memberships') && (
+              const showMemberAction = (type === 'members') && (
                 isCurrentUser ? perms.can_leave_project : perms.can_delete_membership
               )
               const showInviteAction = (type === 'invites') && perms.can_delete_invite
@@ -88,7 +88,7 @@ const MembershipTable = ({ persons, type }) => {
                           onChange={
                             (newRole) => {
                               if (!newRole) return
-                              (type === 'memberships') ? (
+                              (type === 'members') ? (
                                 dispatch(updateProjectMember(person.id, { role: newRole }))
                               ) : dispatch(updateProjectInvite(person.id, { role: newRole }))
                             }
@@ -96,7 +96,7 @@ const MembershipTable = ({ persons, type }) => {
                           isClearable={false}
                           isDisabled={
                             (
-                              (type === 'memberships') ? (
+                              (type === 'members') ? (
                                 !perms.can_change_membership || (isOwner && !isAdminOrSiteManager)
                               ) : !perms.can_change_invite
                             )
@@ -130,7 +130,7 @@ const MembershipTable = ({ persons, type }) => {
       </table>
       {
         modalState && (
-          <MembershipDeleteModal
+          <MemberDeleteModal
             type={type}
             show={showConfirm}
             person={modalState.person}
@@ -144,9 +144,9 @@ const MembershipTable = ({ persons, type }) => {
   )
 }
 
-MembershipTable.propTypes = {
+MemberTable.propTypes = {
   persons: PropTypes.array.isRequired,
-  type: PropTypes.oneOf(['memberships', 'invites'])
+  type: PropTypes.oneOf(['members', 'invites'])
 }
 
-export default MembershipTable
+export default MemberTable
