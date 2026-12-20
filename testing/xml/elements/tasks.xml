@@ -1,5 +1,5 @@
 <?xml version="1.0" encoding="UTF-8"?>
-<rdmo xmlns:dc="http://purl.org/dc/elements/1.1/" created="2026-10-02T16:28:42.541175+02:00" required="2.1.0" version="2.5.1">
+<rdmo xmlns:dc="http://purl.org/dc/elements/1.1/" created="2026-12-20T23:20:09.770344+01:00" required="2.1.0" version="3.0.0">
 	<task dc:uri="http://example.com/terms/tasks/guidance/create-snapshot">
 		<uri_prefix>http://example.com/terms</uri_prefix>
 		<uri_path>guidance/create-snapshot</uri_path>
@@ -11,6 +11,12 @@
 		<text lang="en">Save a snapshot to view or restore later.</text>
 		<title lang="de">Zwischenstand speichern</title>
 		<text lang="de">Speichern Sie einen Zwischenstand, um ihn später wieder zu betrachten oder wiederherzustellen.</text>
+		<title lang="fr">Créer un instantané</title>
+		<text lang="fr">Enregistrez un instantané pour le consulter ou le restaurer plus tard.</text>
+		<title lang="it">Creare un'istantanea</title>
+		<text lang="it">Salvare un'istantanea da visualizzare o ripristinare in seguito.</text>
+		<title lang="es">Crear instantánea</title>
+		<text lang="es">Guarde una instantánea para verla o restaurarla más tarde.</text>
 		<start_attribute/>
 		<end_attribute/>
 		<days_before/>
@@ -29,6 +35,12 @@
 		<text lang="en">Invite additional people to collaborate on creating your data management plan.</text>
 		<title lang="de">Teammitglieder einladen</title>
 		<text lang="de">Laden Sie weitere Personen ein, an der Erstellung Ihres Datenmanagementplans mitzuwirken.</text>
+		<title lang="fr">Inviter des membres de l'équipe</title>
+		<text lang="fr">Invitez d'autres personnes à collaborer à l'élaboration de votre plan de gestion des données.</text>
+		<title lang="it">Invitare membri del team</title>
+		<text lang="it">Invitare altre persone a collaborare alla stesura del proprio piano di gestione dei dati.</text>
+		<title lang="es">Invitar a miembros del equipo</title>
+		<text lang="es">Invite a más personas a colaborar en la elaboración de su plan de gestión de datos.</text>
 		<start_attribute/>
 		<end_attribute/>
 		<days_before/>
@@ -47,6 +59,12 @@
 		<text lang="en"/>
 		<title lang="de">Nachnutzungsszenarien betrachten</title>
 		<text lang="de"/>
+		<title lang="fr">Envisager des scénarios de réutilisation</title>
+		<text lang="fr"/>
+		<title lang="it">Valutare scenari di riutilizzo</title>
+		<text lang="it"/>
+		<title lang="es">Considerar escenarios de reutilización</title>
+		<text lang="es"/>
 		<start_attribute/>
 		<end_attribute/>
 		<days_before/>
@@ -65,6 +83,12 @@
 		<text lang="en">Fill out the selected questionnaire as completely as possible.</text>
 		<title lang="de">Fragen beantworten</title>
 		<text lang="de">Füllen Sie den ausgewählten Fragebogen soweit es Ihnen möglich ist aus.</text>
+		<title lang="fr">Répondre aux questions</title>
+		<text lang="fr">Remplissez le questionnaire sélectionné de la manière la plus complète possible.</text>
+		<title lang="it">Rispondere alle domande</title>
+		<text lang="it">Compilare il questionario selezionato nel modo più completo possibile.</text>
+		<title lang="es">Responder a las preguntas</title>
+		<text lang="es">Complete el cuestionario seleccionado de la forma más completa posible.</text>
 		<start_attribute/>
 		<end_attribute/>
 		<days_before/>
@@ -83,6 +107,12 @@
 		<text lang="en">Export your data management plan in various formats.</text>
 		<title lang="de">Datenmanagementplan exportieren</title>
 		<text lang="de">Exportieren Sie Ihren Datenmanagementplan in verschiedenen Formaten.</text>
+		<title lang="fr">Exporter le plan de gestion des données</title>
+		<text lang="fr">Exportez votre plan de gestion des données dans différents formats.</text>
+		<title lang="it">Esportare il piano di gestione dei dati</title>
+		<text lang="it">Esportare il proprio piano di gestione dei dati in vari formati.</text>
+		<title lang="es">Exportar el plan de gestión de datos</title>
+		<text lang="es">Exporte su plan de gestión de datos en varios formatos.</text>
 		<start_attribute/>
 		<end_attribute/>
 		<days_before/>
@@ -101,6 +131,12 @@
 		<text lang="en">Lorem ipsum dolor sit amet, consetetur sadipscing elitr, sed diam nonumy eirmod tempor invidunt ut labore et dolore magna aliquyam erat, sed diam voluptua. At vero eos et accusam et justo duo dolores et ea rebum. Stet clita kasd gubergren, no sea takimata sanctus est. Lorem ipsum dolor sit amet. Lorem ipsum dolor sit amet, consetetur sadipscing elitr, sed diam nonumy eirmod tempor invidunt ut labore et dolore magna aliquyam erat, sed diam voluptua. At vero eos et accusam et justo duo dolores et ea rebum. Stet clita kasd gubergren, no sea takimata sanctus est. Lorem ipsum dolor sit amet.</text>
 		<title lang="de">Text ist nicht &quot;test&quot;</title>
 		<text lang="de">Lorem ipsum dolor sit amet, consetetur sadipscing elitr, sed diam nonumy eirmod tempor invidunt ut labore et dolore magna aliquyam erat, sed diam voluptua. At vero eos et accusam et justo duo dolores et ea rebum. Stet clita kasd gubergren, no sea takimata sanctus est. Lorem ipsum dolor sit amet. Lorem ipsum dolor sit amet, consetetur sadipscing elitr, sed diam nonumy eirmod tempor invidunt ut labore et dolore magna aliquyam erat, sed diam voluptua. At vero eos et accusam et justo duo dolores et ea rebum. Stet clita kasd gubergren, no sea takimata sanctus est. Lorem ipsum dolor sit amet.</text>
+		<title lang="fr">Le texte n'est pas « test »</title>
+		<text lang="fr">Lorem ipsum dolor sit amet, consetetur sadipscing elitr, sed diam nonumy eirmod tempor invidunt ut labore et dolore magna aliquyam erat, sed diam voluptua. At vero eos et accusam et justo duo dolores et ea rebum. Stet clita kasd gubergren, no sea takimata sanctus est. Lorem ipsum dolor sit amet. Lorem ipsum dolor sit amet, consetetur sadipscing elitr, sed diam nonumy eirmod tempor invidunt ut labore et dolore magna aliquyam erat, sed diam voluptua. At vero eos et accusam et justo duo dolores et ea rebum. Stet clita kasd gubergren, no sea takimata sanctus est. Lorem ipsum dolor sit amet.</text>
+		<title lang="it">Il testo non è “test”</title>
+		<text lang="it">Lorem ipsum dolor sit amet, consetetur sadipscing elitr, sed diam nonumy eirmod tempor invidunt ut labore et dolore magna aliquyam erat, sed diam voluptua. At vero eos et accusam et justo duo dolores et ea rebum. Stet clita kasd gubergren, no sea takimata sanctus est. Lorem ipsum dolor sit amet. Lorem ipsum dolor sit amet, consetetur sadipscing elitr, sed diam nonumy eirmod tempor invidunt ut labore et dolore magna aliquyam erat, sed diam voluptua. At vero eos et accusam et justo duo dolores et ea rebum. Stet clita kasd gubergren, no sea takimata sanctus est. Lorem ipsum dolor sit amet.</text>
+		<title lang="es">El texto no es «test»</title>
+		<text lang="es">Lorem ipsum dolor sit amet, consetetur sadipscing elitr, sed diam nonumy eirmod tempor invidunt ut labore et dolore magna aliquyam erat, sed diam voluptua. At vero eos et accusam et justo duo dolores et ea rebum. Stet clita kasd gubergren, no sea takimata sanctus est. Lorem ipsum dolor sit amet. Lorem ipsum dolor sit amet, consetetur sadipscing elitr, sed diam nonumy eirmod tempor invidunt ut labore et dolore magna aliquyam erat, sed diam voluptua. At vero eos et accusam et justo duo dolores et ea rebum. Stet clita kasd gubergren, no sea takimata sanctus est. Lorem ipsum dolor sit amet.</text>
 		<start_attribute/>
 		<end_attribute/>
 		<days_before>0</days_before>
@@ -123,7 +159,13 @@
 		<text lang="en">Lorem ipsum dolor sit amet, consetetur sadipscing elitr, sed diam nonumy eirmod tempor invidunt ut labore et dolore magna aliquyam erat, sed diam voluptua. At vero eos et accusam et justo duo dolores et ea rebum. Stet clita kasd gubergren, no sea takimata sanctus est. Lorem ipsum dolor sit amet. Lorem ipsum dolor sit amet, consetetur sadipscing elitr, sed diam nonumy eirmod tempor invidunt ut labore et dolore magna aliquyam erat, sed diam voluptua. At vero eos et accusam et justo duo dolores et ea rebum. Stet clita kasd gubergren, no sea takimata sanctus est. Lorem ipsum dolor sit amet.</text>
 		<title lang="de">Text ist &quot;test&quot;</title>
 		<text lang="de">Lorem ipsum dolor sit amet, consetetur sadipscing elitr, sed diam nonumy eirmod tempor invidunt ut labore et dolore magna aliquyam erat, sed diam voluptua. At vero eos et accusam et justo duo dolores et ea rebum. Stet clita kasd gubergren, no sea takimata sanctus est. Lorem ipsum dolor sit amet. Lorem ipsum dolor sit amet, consetetur sadipscing elitr, sed diam nonumy eirmod tempor invidunt ut labore et dolore magna aliquyam erat, sed diam voluptua. At vero eos et accusam et justo duo dolores et ea rebum. Stet clita kasd gubergren, no sea takimata sanctus est. Lorem ipsum dolor sit amet.</text>
-		<start_attribute dc:uri="http://example.com/terms/domain/set/collection/url"/>
+		<title lang="fr">Le texte est « test »</title>
+		<text lang="fr">Lorem ipsum dolor sit amet, consetetur sadipscing elitr, sed diam nonumy eirmod tempor invidunt ut labore et dolore magna aliquyam erat, sed diam voluptua. At vero eos et accusam et justo duo dolores et ea rebum. Stet clita kasd gubergren, no sea takimata sanctus est. Lorem ipsum dolor sit amet. Lorem ipsum dolor sit amet, consetetur sadipscing elitr, sed diam nonumy eirmod tempor invidunt ut labore et dolore magna aliquyam erat, sed diam voluptua. At vero eos et accusam et justo duo dolores et ea rebum. Stet clita kasd gubergren, no sea takimata sanctus est. Lorem ipsum dolor sit amet.</text>
+		<title lang="it">Il testo è “test”</title>
+		<text lang="it">Lorem ipsum dolor sit amet, consetetur sadipscing elitr, sed diam nonumy eirmod tempor invidunt ut labore et dolore magna aliquyam erat, sed diam voluptua. At vero eos et accusam et justo duo dolores et ea rebum. Stet clita kasd gubergren, no sea takimata sanctus est. Lorem ipsum dolor sit amet. Lorem ipsum dolor sit amet, consetetur sadipscing elitr, sed diam nonumy eirmod tempor invidunt ut labore et dolore magna aliquyam erat, sed diam voluptua. At vero eos et accusam et justo duo dolores et ea rebum. Stet clita kasd gubergren, no sea takimata sanctus est. Lorem ipsum dolor sit amet.</text>
+		<title lang="es">El texto es «test»</title>
+		<text lang="es">Lorem ipsum dolor sit amet, consetetur sadipscing elitr, sed diam nonumy eirmod tempor invidunt ut labore et dolore magna aliquyam erat, sed diam voluptua. At vero eos et accusam et justo duo dolores et ea rebum. Stet clita kasd gubergren, no sea takimata sanctus est. Lorem ipsum dolor sit amet. Lorem ipsum dolor sit amet, consetetur sadipscing elitr, sed diam nonumy eirmod tempor invidunt ut labore et dolore magna aliquyam erat, sed diam voluptua. At vero eos et accusam et justo duo dolores et ea rebum. Stet clita kasd gubergren, no sea takimata sanctus est. Lorem ipsum dolor sit amet.</text>
+		<start_attribute dc:uri="http://example.com/terms/domain/individual/single/datetime"/>
 		<end_attribute dc:uri="http://example.com/terms/domain/individual/collection/datetime"/>
 		<days_before>1</days_before>
 		<days_after>2</days_after>
@@ -132,46 +174,6 @@
 		</conditions>
 		<catalogs>
 			<catalog dc:uri="http://example.com/terms/questions/catalog"/>
-		</catalogs>
-	</task>
-	<task dc:uri="https://bar.example.com/terms/tasks/bar-task">
-		<uri_prefix>https://bar.example.com/terms</uri_prefix>
-		<uri_path>bar-task</uri_path>
-		<dc:comment/>
-		<order>0</order>
-		<task_type>task</task_type>
-		<task_area/>
-		<title lang="en">bar-task</title>
-		<text lang="en"/>
-		<title lang="de">bar-task</title>
-		<text lang="de"/>
-		<start_attribute/>
-		<end_attribute/>
-		<days_before/>
-		<days_after/>
-		<conditions/>
-		<catalogs>
-			<catalog dc:uri="https://bar.example.com/terms/questions/bar-catalog"/>
-		</catalogs>
-	</task>
-	<task dc:uri="https://foo.example.com/terms/tasks/foo-task">
-		<uri_prefix>https://foo.example.com/terms</uri_prefix>
-		<uri_path>foo-task</uri_path>
-		<dc:comment/>
-		<order>0</order>
-		<task_type>task</task_type>
-		<task_area/>
-		<title lang="en">foo-task</title>
-		<text lang="en"/>
-		<title lang="de">foo-task</title>
-		<text lang="de"/>
-		<start_attribute/>
-		<end_attribute/>
-		<days_before/>
-		<days_after/>
-		<conditions/>
-		<catalogs>
-			<catalog dc:uri="https://foo.example.com/terms/questions/foo-catalog"/>
 		</catalogs>
 	</task>
 </rdmo>

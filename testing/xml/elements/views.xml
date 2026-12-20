@@ -1,13 +1,20 @@
 <?xml version="1.0" encoding="UTF-8"?>
-<rdmo xmlns:dc="http://purl.org/dc/elements/1.1/" created="2023-04-20T09:40:06.795538+02:00" version="2.0.0">
+<rdmo xmlns:dc="http://purl.org/dc/elements/1.1/" created="2026-12-20T23:20:15.047942+01:00" required="2.1.0" version="3.0.0">
 	<view dc:uri="http://example.com/terms/views/view_a">
 		<uri_prefix>http://example.com/terms</uri_prefix>
 		<uri_path>view_a</uri_path>
 		<dc:comment/>
-		<title lang="en">View A</title>
-		<help lang="en">Lorem ipsum dolor sit amet, consetetur sadipscing elitr, sed diam nonumy eirmod tempor invidunt ut labore et dolore magna aliquyam erat, sed diam voluptua.</help>
-		<title lang="de">Ansicht A</title>
-		<help lang="de">Lorem ipsum dolor sit amet, consetetur sadipscing elitr, sed diam nonumy eirmod tempor invidunt ut labore et dolore magna aliquyam erat, sed diam voluptua.</help>
+		<order>0</order>
+		<title lang="en">All answers</title>
+		<help lang="en">This view shows the answers to all single questions, collections and sets of the test catalogue.</help>
+		<title lang="de">Alle Antworten</title>
+		<help lang="de">Diese Ansicht zeigt die Antworten auf alle einzelnen Fragen, Sammlungen und Sets des Testkatalogs.</help>
+		<title lang="fr">Toutes les réponses</title>
+		<help lang="fr">Cette vue affiche les réponses à toutes les questions individuelles, collections et ensembles du catalogue de test.</help>
+		<title lang="it">Tutte le risposte</title>
+		<help lang="it">Questa vista mostra le risposte a tutte le domande singole, collezioni e set del catalogo di prova.</help>
+		<title lang="es">Todas las respuestas</title>
+		<help lang="es">Esta vista muestra las respuestas a todas las preguntas individuales, colecciones y conjuntos del catálogo de prueba.</help>
 		<catalogs>
 			<catalog dc:uri="http://example.com/terms/questions/catalog"/>
 		</catalogs>
@@ -53,8 +60,6 @@
 &lt;ul&gt;
     {% render_value_list 'individual/collection/file' %}
 &lt;/ul&gt;
-
-&lt;h2&gt;Individual&lt;/h2&gt;
 
 &lt;h3&gt;Single&lt;/h3&gt;
 
@@ -144,7 +149,7 @@
 
 {% endfor %}
 
-&lt;h3&gt;Collection&lt;/h3&gt;
+&lt;h3&gt;Single&lt;/h3&gt;
 
 {% for set in sets %}
 
@@ -193,28 +198,113 @@
 		<uri_prefix>http://example.com/terms</uri_prefix>
 		<uri_path>view_b</uri_path>
 		<dc:comment/>
-		<title lang="en">View B</title>
-		<help lang="en">Lorem ipsum dolor sit amet, consetetur sadipscing elitr, sed diam nonumy eirmod tempor invidunt ut labore et dolore magna aliquyam erat, sed diam voluptua.</help>
-		<title lang="de">Ansicht B</title>
-		<help lang="de">Lorem ipsum dolor sit amet, consetetur sadipscing elitr, sed diam nonumy eirmod tempor invidunt ut labore et dolore magna aliquyam erat, sed diam voluptua.</help>
+		<order>0</order>
+		<title lang="en">Blocks</title>
+		<help lang="en">This view shows the answers in the blocks of questions, including the nested blocks.</help>
+		<title lang="de">Blöcke</title>
+		<help lang="de">Diese Ansicht zeigt die Antworten in den Fragenblöcken einschließlich der verschachtelten Blöcke.</help>
+		<title lang="fr">Blocs</title>
+		<help lang="fr">Cette vue affiche les réponses des blocs de questions, y compris les blocs imbriqués.</help>
+		<title lang="it">Blocchi</title>
+		<help lang="it">Questa vista mostra le risposte nei blocchi di domande, compresi i blocchi annidati.</help>
+		<title lang="es">Bloques</title>
+		<help lang="es">Esta vista muestra las respuestas de los bloques de preguntas, incluidos los bloques anidados.</help>
 		<catalogs>
 			<catalog dc:uri="http://example.com/terms/questions/catalog"/>
 		</catalogs>
 		<template>{% load view_tags %}
 
-&lt;h2&gt;Empty&lt;/h2&gt;</template>
+&lt;h2&gt;Blocks&lt;/h2&gt;
+
+{% get_values 'set/id' index=0 as sets %}
+
+{% for set in sets %}
+{% with set_prefix=set.set_index|stringformat:'d' %}
+{% get_set_indexes 'blocks/a' set_prefix=set_prefix as block_indexes %}
+{% if block_indexes %}
+
+&lt;h3&gt;{{ set.value }}&lt;/h3&gt;
+
+{% for block_index in block_indexes %}
+
+&lt;h4&gt;Block {{ block_index|add:1 }}&lt;/h4&gt;
+
+&lt;p&gt;
+    {% render_value 'blocks/a' set_prefix=set_prefix set_index=block_index %}
+&lt;/p&gt;
+&lt;p&gt;
+    {% render_value 'blocks/b' set_prefix=set_prefix set_index=block_index %}
+&lt;/p&gt;
+&lt;ul&gt;
+    {% render_value_list 'blocks/c' set_prefix=set_prefix set_index=block_index %}
+&lt;/ul&gt;
+&lt;p&gt;
+    {% render_value 'blocks/z' set_prefix=set_prefix set_index=block_index %}
+&lt;/p&gt;
+
+{% with block_prefix=block_index|stringformat:'d' %}
+{% with nested_prefix=set_prefix|add:'|'|add:block_prefix %}
+{% get_set_indexes 'blocks/y' set_prefix=nested_prefix as nested_indexes %}
+{% for nested_index in nested_indexes %}
+
+&lt;h5&gt;Nested block {{ nested_index|add:1 }}&lt;/h5&gt;
+
+&lt;p&gt;
+    {% render_value 'blocks/y' set_prefix=nested_prefix set_index=nested_index %}
+&lt;/p&gt;
+
+{% endfor %}
+{% endwith %}
+{% endwith %}
+
+{% endfor %}
+
+{% endif %}
+{% endwith %}
+{% endfor %}</template>
 	</view>
 	<view dc:uri="http://example.com/terms/views/view_c">
 		<uri_prefix>http://example.com/terms</uri_prefix>
 		<uri_path>view_c</uri_path>
 		<dc:comment/>
-		<title lang="en">Project Test View C</title>
-		<help lang="en">Lorem ipsum dolor sit amet, consetetur sadipscing elitr, sed diam nonumy eirmod tempor invidunt ut labore et dolore magna aliquyam erat, sed diam voluptua.</help>
-		<title lang="de">Projekt Test Ansicht C</title>
-		<help lang="de">Lorem ipsum dolor sit amet, consetetur sadipscing elitr, sed diam nonumy eirmod tempor invidunt ut labore et dolore magna aliquyam erat, sed diam voluptua.</help>
+		<order>0</order>
+		<title lang="en">Project overview</title>
+		<help lang="en">This view shows the title, description and catalogue of the project. It is available for all catalogues, but it is marked as unavailable, so it is only added to projects whose members are all allowed to see unavailable views.</help>
+		<title lang="de">Projektübersicht</title>
+		<help lang="de">Diese Ansicht zeigt den Titel, die Beschreibung und den Katalog des Projekts. Sie gilt für alle Kataloge, ist aber als nicht verfügbar markiert und wird daher nur zu Projekten hinzugefügt, deren Mitglieder alle nicht verfügbare Ansichten sehen dürfen.</help>
+		<title lang="fr">Aperçu du projet</title>
+		<help lang="fr">Cette vue affiche le titre, la description et le catalogue du projet. Elle est disponible pour tous les catalogues, mais elle est marquée comme indisponible : elle n'est donc ajoutée qu'aux projets dont tous les membres peuvent voir les vues indisponibles.</help>
+		<title lang="it">Panoramica del progetto</title>
+		<help lang="it">Questa vista mostra il titolo, la descrizione e il catalogo del progetto. È disponibile per tutti i cataloghi, ma è contrassegnata come non disponibile, quindi viene aggiunta solo ai progetti i cui membri possono tutti vedere le viste non disponibili.</help>
+		<title lang="es">Resumen del proyecto</title>
+		<help lang="es">Esta vista muestra el título, la descripción y el catálogo del proyecto. Está disponible para todos los catálogos, pero está marcada como no disponible, por lo que solo se añade a los proyectos en los que todos los miembros pueden ver las vistas no disponibles.</help>
 		<catalogs/>
 		<template>{% load view_tags %}
 
-&lt;h2&gt;Empty&lt;/h2&gt;</template>
+&lt;h2&gt;{{ project.title }}&lt;/h2&gt;
+
+{% if project.description %}
+&lt;p&gt;{{ project.description }}&lt;/p&gt;
+{% endif %}
+
+{% if project.has_catalog %}
+&lt;p&gt;Catalogue: {{ project.catalog.title }}&lt;/p&gt;
+{% endif %}
+
+{% if project.snapshot %}
+&lt;p&gt;Snapshot: {{ project.snapshot.title }}&lt;/p&gt;
+{% endif %}
+
+{% if project.children %}
+
+&lt;h3&gt;Child projects&lt;/h3&gt;
+
+&lt;ul&gt;
+    {% for child in project.children %}
+    &lt;li&gt;{{ child.title }}&lt;/li&gt;
+    {% endfor %}
+&lt;/ul&gt;
+
+{% endif %}</template>
 	</view>
 </rdmo>

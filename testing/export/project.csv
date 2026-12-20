@@ -1,93 +1,93 @@
-Text?,,Lorem ipsum dolor sit amet
-Textarea?,,"Lorem ipsum dolor sit amet, consetetur sadipscing elitr, sed diam nonumy eirmod tempor invidunt ut labore et dolore magna aliquyam erat, sed diam voluptua. At vero eos et accusam et justo duo dolores et ea rebum. Stet clita kasd gubergren, no sea takimata sanctus est. Lorem ipsum dolor sit amet. Lorem ipsum dolor sit amet, consetetur sadipscing elitr, sed diam nonumy eirmod tempor invidunt ut labore et dolore magna aliquyam erat, sed diam voluptua. At vero eos et accusam et justo duo dolores et ea rebum. Stet clita kasd gubergren, no sea takimata sanctus est. Lorem ipsum dolor sit amet."
-Yes or no?,,Yes
-Radio buttons?,,Text: Lorem ipsum
-Select drop-down?,,One
-Range slider?,,37
-File?,,rdmo-logo.svg
-Date picker?,,2018-01-01
-Text?,,"Lorem ipsum dolor sit amet, consetetur sadipscing elitr; sed diam nonumy eirmod tempor invidunt ut labore et dolore magna aliquyam erat, sed diam voluptua"
-Textarea?,,"Lorem ipsum dolor sit amet, consetetur sadipscing elitr, sed diam nonumy eirmod tempor invidunt ut labore et dolore magna aliquyam erat, sed diam voluptua. At vero eos et accusam et justo duo dolores et ea rebum. Stet clita kasd gubergren, no sea takimata sanctus est. Lorem ipsum dolor sit amet.; Lorem ipsum dolor sit amet, consetetur sadipscing elitr, sed diam nonumy eirmod tempor invidunt ut labore et dolore magna aliquyam erat, sed diam voluptua. At vero eos et accusam et justo duo dolores et ea rebum. Stet clita kasd gubergren, no sea takimata sanctus est. Lorem ipsum dolor sit amet."
-Yes or no?,,Yes; No; Yes
-Radio buttons?,,One; Two; Three
-Select drop-down?,,One; Two; Three
-Range slider?,,0; 50; 100
-Date picker?,,2017-04-01; 2017-04-02; 2017-04-03
-File?,,test.txt; favicon.png
-Checkbox?,,One; Three
-Text?,,Lorem ipsum dolor sit amet
-Textarea?,,"Lorem ipsum dolor sit amet, consetetur sadipscing elitr, sed diam nonumy eirmod tempor invidunt ut labore et dolore magna aliquyam erat, sed diam voluptua. At vero eos et accusam et justo duo dolores et ea rebum. Stet clita kasd gubergren, no sea takimata sanctus est. Lorem ipsum dolor sit amet. Lorem ipsum dolor sit amet, consetetur sadipscing elitr, sed diam nonumy eirmod tempor invidunt ut labore et dolore magna aliquyam erat, sed diam voluptua. At vero eos et accusam et justo duo dolores et ea rebum. Stet clita kasd gubergren, no sea takimata sanctus est. Lorem ipsum dolor sit amet."
-Yes or no?,,Yes
-Radio buttons?,,Text: Lorem ipsum
-Select drop-down?,,One
-Range slider?,,37
-Date picker?,,2018-01-01
-File?,,rdmo-logo.svg
-Text?,,"Lorem ipsum dolor sit amet, consetetur sadipscing elitr; sed diam nonumy eirmod tempor invidunt ut labore et dolore magna aliquyam erat, sed diam voluptua"
-Textarea?,,"Lorem ipsum dolor sit amet, consetetur sadipscing elitr, sed diam nonumy eirmod tempor invidunt ut labore et dolore magna aliquyam erat, sed diam voluptua. At vero eos et accusam et justo duo dolores et ea rebum. Stet clita kasd gubergren, no sea takimata sanctus est. Lorem ipsum dolor sit amet.; Lorem ipsum dolor sit amet, consetetur sadipscing elitr, sed diam nonumy eirmod tempor invidunt ut labore et dolore magna aliquyam erat, sed diam voluptua. At vero eos et accusam et justo duo dolores et ea rebum. Stet clita kasd gubergren, no sea takimata sanctus est. Lorem ipsum dolor sit amet."
-Yes or no?,,Yes; No; Yes
-Radio buttons?,,One; Two; Three
-Select drop-down?,,One; Two; Three
-Range slider?,,0; 50; 100
-Date picker?,,2017-04-01; 2017-04-02; 2017-04-03
-File?,,test.txt; favicon.png
-Checkbox?,,One; Three
-Text?,"Set ""First""","Lorem ipsum dolor sit amet, consetetur sadipscing elitr"
-Text?,"Set ""Second""","Lorem ipsum dolor sit amet, consetetur sadipscing elitr"
-Textarea?,"Set ""First""","Lorem ipsum dolor sit amet, consetetur sadipscing elitr, sed diam nonumy eirmod tempor invidunt ut labore et dolore magna aliquyam erat, sed diam voluptua. At vero eos et accusam et justo duo dolores et ea rebum. Stet clita kasd gubergren, no sea takimata sanctus est. Lorem ipsum dolor sit amet. Lorem ipsum dolor sit amet, consetetur sadipscing elitr, sed diam nonumy eirmod tempor invidunt ut labore et dolore magna aliquyam erat, sed diam voluptua. At vero eos et accusam et justo duo dolores et ea rebum. Stet clita kasd gubergren, no sea takimata sanctus est. Lorem ipsum dolor sit amet."
-Textarea?,"Set ""Second""","Lorem ipsum dolor sit amet, consetetur sadipscing elitr, sed diam nonumy eirmod tempor invidunt ut labore et dolore magna aliquyam erat, sed diam voluptua. At vero eos et accusam et justo duo dolores et ea rebum. Stet clita kasd gubergren, no sea takimata sanctus est. Lorem ipsum dolor sit amet. Lorem ipsum dolor sit amet, consetetur sadipscing elitr, sed diam nonumy eirmod tempor invidunt ut labore et dolore magna aliquyam erat, sed diam voluptua. At vero eos et accusam et justo duo dolores et ea rebum. Stet clita kasd gubergren, no sea takimata sanctus est. Lorem ipsum dolor sit amet."
-Yes or no?,"Set ""First""",Yes
-Yes or no?,"Set ""Second""",No
-Radio buttons?,"Set ""First""",One
-Radio buttons?,"Set ""Second""",Two
-Select drop-down?,"Set ""First""",One
-Select drop-down?,"Set ""Second""",Two
-Range slider?,"Set ""First""",1
-Range slider?,"Set ""Second""",2
-Date picker?,"Set ""First""",2018-01-07
-Date picker?,"Set ""Second""",2018-02-07
-Text?,"Set ""First""","Lorem ipsum dolor sit amet, consetetur sadipscing elitr"
-Text?,"Set ""Second""","Lorem ipsum dolor sit amet, consetetur sadipscing elitr"
-Textarea?,"Set ""First""","Lorem ipsum dolor sit amet, consetetur sadipscing elitr, sed diam nonumy eirmod tempor invidunt ut labore et dolore magna aliquyam erat, sed diam voluptua. At vero eos et accusam et justo duo dolores et ea rebum. Stet clita kasd gubergren, no sea takimata sanctus est. Lorem ipsum dolor sit amet. Lorem ipsum dolor sit amet, consetetur sadipscing elitr, sed diam nonumy eirmod tempor invidunt ut labore et dolore magna aliquyam erat, sed diam voluptua. At vero eos et accusam et justo duo dolores et ea rebum. Stet clita kasd gubergren, no sea takimata sanctus est. Lorem ipsum dolor sit amet."
-Textarea?,"Set ""Second""","Lorem ipsum dolor sit amet, consetetur sadipscing elitr, sed diam nonumy eirmod tempor invidunt ut labore et dolore magna aliquyam erat, sed diam voluptua. At vero eos et accusam et justo duo dolores et ea rebum. Stet clita kasd gubergren, no sea takimata sanctus est. Lorem ipsum dolor sit amet. Lorem ipsum dolor sit amet, consetetur sadipscing elitr, sed diam nonumy eirmod tempor invidunt ut labore et dolore magna aliquyam erat, sed diam voluptua. At vero eos et accusam et justo duo dolores et ea rebum. Stet clita kasd gubergren, no sea takimata sanctus est. Lorem ipsum dolor sit amet."
-Yes or no?,"Set ""First""",Yes; No; Yes
-Yes or no?,"Set ""Second""",No; Yes; No
-Radio buttons?,"Set ""First""",One; Two; Three
-Radio buttons?,"Set ""Second""",Three; Two; One
-Select drop-down?,"Set ""First""",One; Two
-Select drop-down?,"Set ""Second""",Three
-Range slider?,"Set ""First""",16; 31
-Range slider?,"Set ""Second""",86
-Date picker?,"Set ""First""",2018-01-07; 2018-02-07
-Date picker?,"Set ""Second""",2018-10-07; 2018-11-07
-Checkbox?,"Set ""First""",Two; Three
-Checkbox?,"Set ""Second""",One
-Text,,test
-Option,,One
-text_contains?,,test
-text_equal?,,test
-text_not_empty?,,test
-option_equal?,,One
-option_not_empty?,,One
-A?,"Set ""First"" Block #1",a0
-A?,"Set ""First"" Block #2",a1
-A?,"Set ""Second"" Block #1",
-A?,"Set ""Second"" Block #2",
-A?,"Set ""Second"" Block #3",
-B?,"Set ""First"" Block #1",b1
-B?,"Set ""First"" Block #2",b1
-B?,"Set ""Second"" Block #1",
-B?,"Set ""Second"" Block #2",
-B?,"Set ""Second"" Block #3",
-C?,"Set ""First"" Block #1",c01; c02
-C?,"Set ""First"" Block #2",c10; c11
-C?,"Set ""Second"" Block #1",
-C?,"Set ""Second"" Block #2",
-C?,"Set ""Second"" Block #3",
-Y?,"Set ""First"" Block #1 Set #1",Three
-Y?,"Set ""First"" Block #2 Set #1",Three
-Y?,"Set ""Second"" Block #1 Set #1",Three
-Y?,"Set ""Second"" Block #2 Set #1",Three
-Y?,"Set ""Second"" Block #3 Set #1",One
-Y?,"Set ""Second"" Block #3 Set #2",Two
-Y?,"Set ""Second"" Block #3 Set #3",Three
+Please enter a short text.,,Lorem ipsum dolor sit amet
+Please enter a longer text.,,"Lorem ipsum dolor sit amet, consetetur sadipscing elitr, sed diam nonumy eirmod tempor invidunt ut labore et dolore magna aliquyam erat, sed diam voluptua. At vero eos et accusam et justo duo dolores et ea rebum. Stet clita kasd gubergren, no sea takimata sanctus est. Lorem ipsum dolor sit amet. Lorem ipsum dolor sit amet, consetetur sadipscing elitr, sed diam nonumy eirmod tempor invidunt ut labore et dolore magna aliquyam erat, sed diam voluptua. At vero eos et accusam et justo duo dolores et ea rebum. Stet clita kasd gubergren, no sea takimata sanctus est. Lorem ipsum dolor sit amet."
+Please answer with yes or no.,,Yes
+Please choose one of the options.,,Text: Lorem ipsum
+Please select an option from the drop-down menu.,,One
+Please choose a value between 0 and 120.,,37
+Please upload a file.,,rdmo-logo.svg
+Please pick a date.,,2018-01-01
+Please enter one or more short texts.,,"Lorem ipsum dolor sit amet, consetetur sadipscing elitr; sed diam nonumy eirmod tempor invidunt ut labore et dolore magna aliquyam erat, sed diam voluptua"
+Please enter one or more longer texts.,,"Lorem ipsum dolor sit amet, consetetur sadipscing elitr, sed diam nonumy eirmod tempor invidunt ut labore et dolore magna aliquyam erat, sed diam voluptua. At vero eos et accusam et justo duo dolores et ea rebum. Stet clita kasd gubergren, no sea takimata sanctus est. Lorem ipsum dolor sit amet.; Lorem ipsum dolor sit amet, consetetur sadipscing elitr, sed diam nonumy eirmod tempor invidunt ut labore et dolore magna aliquyam erat, sed diam voluptua. At vero eos et accusam et justo duo dolores et ea rebum. Stet clita kasd gubergren, no sea takimata sanctus est. Lorem ipsum dolor sit amet."
+Please answer one or more times with yes or no.,,Yes; No; Yes
+Please choose one of the options for each answer.,,One; Two; Three
+Please select an option from the drop-down menu for each answer.,,One; Two; Three
+Please choose one or more values between 0 and 120.,,0; 50; 100
+Please pick one or more dates.,,2017-04-01; 2017-04-02; 2017-04-03
+Please upload one or more files.,,test.txt; favicon.png
+Please tick all options that apply.,,One; Three
+Please enter a short text.,,Lorem ipsum dolor sit amet
+Please enter a longer text.,,"Lorem ipsum dolor sit amet, consetetur sadipscing elitr, sed diam nonumy eirmod tempor invidunt ut labore et dolore magna aliquyam erat, sed diam voluptua. At vero eos et accusam et justo duo dolores et ea rebum. Stet clita kasd gubergren, no sea takimata sanctus est. Lorem ipsum dolor sit amet. Lorem ipsum dolor sit amet, consetetur sadipscing elitr, sed diam nonumy eirmod tempor invidunt ut labore et dolore magna aliquyam erat, sed diam voluptua. At vero eos et accusam et justo duo dolores et ea rebum. Stet clita kasd gubergren, no sea takimata sanctus est. Lorem ipsum dolor sit amet."
+Please answer with yes or no.,,Yes
+Please choose one of the options.,,Text: Lorem ipsum
+Please select an option from the drop-down menu.,,One
+Please choose a value between 0 and 120.,,37
+Please pick a date.,,2018-01-01
+Please upload a file.,,rdmo-logo.svg
+Please enter one or more short texts.,,"Lorem ipsum dolor sit amet, consetetur sadipscing elitr; sed diam nonumy eirmod tempor invidunt ut labore et dolore magna aliquyam erat, sed diam voluptua"
+Please enter one or more longer texts.,,"Lorem ipsum dolor sit amet, consetetur sadipscing elitr, sed diam nonumy eirmod tempor invidunt ut labore et dolore magna aliquyam erat, sed diam voluptua. At vero eos et accusam et justo duo dolores et ea rebum. Stet clita kasd gubergren, no sea takimata sanctus est. Lorem ipsum dolor sit amet.; Lorem ipsum dolor sit amet, consetetur sadipscing elitr, sed diam nonumy eirmod tempor invidunt ut labore et dolore magna aliquyam erat, sed diam voluptua. At vero eos et accusam et justo duo dolores et ea rebum. Stet clita kasd gubergren, no sea takimata sanctus est. Lorem ipsum dolor sit amet."
+Please answer one or more times with yes or no.,,Yes; No; Yes
+Please choose one of the options for each answer.,,One; Two; Three
+Please select an option from the drop-down menu for each answer.,,One; Two; Three
+Please choose one or more values between 0 and 120.,,0; 50; 100
+Please pick one or more dates.,,2017-04-01; 2017-04-02; 2017-04-03
+Please upload one or more files.,,test.txt; favicon.png
+Please tick all options that apply.,,One; Three
+Please enter a short text.,"Set ""First""","Lorem ipsum dolor sit amet, consetetur sadipscing elitr"
+Please enter a short text.,"Set ""Second""","Lorem ipsum dolor sit amet, consetetur sadipscing elitr"
+Please enter a longer text.,"Set ""First""","Lorem ipsum dolor sit amet, consetetur sadipscing elitr, sed diam nonumy eirmod tempor invidunt ut labore et dolore magna aliquyam erat, sed diam voluptua. At vero eos et accusam et justo duo dolores et ea rebum. Stet clita kasd gubergren, no sea takimata sanctus est. Lorem ipsum dolor sit amet. Lorem ipsum dolor sit amet, consetetur sadipscing elitr, sed diam nonumy eirmod tempor invidunt ut labore et dolore magna aliquyam erat, sed diam voluptua. At vero eos et accusam et justo duo dolores et ea rebum. Stet clita kasd gubergren, no sea takimata sanctus est. Lorem ipsum dolor sit amet."
+Please enter a longer text.,"Set ""Second""","Lorem ipsum dolor sit amet, consetetur sadipscing elitr, sed diam nonumy eirmod tempor invidunt ut labore et dolore magna aliquyam erat, sed diam voluptua. At vero eos et accusam et justo duo dolores et ea rebum. Stet clita kasd gubergren, no sea takimata sanctus est. Lorem ipsum dolor sit amet. Lorem ipsum dolor sit amet, consetetur sadipscing elitr, sed diam nonumy eirmod tempor invidunt ut labore et dolore magna aliquyam erat, sed diam voluptua. At vero eos et accusam et justo duo dolores et ea rebum. Stet clita kasd gubergren, no sea takimata sanctus est. Lorem ipsum dolor sit amet."
+Please answer with yes or no.,"Set ""First""",Yes
+Please answer with yes or no.,"Set ""Second""",No
+Please choose one of the options.,"Set ""First""",One
+Please choose one of the options.,"Set ""Second""",Two
+Please select an option from the drop-down menu.,"Set ""First""",One
+Please select an option from the drop-down menu.,"Set ""Second""",Two
+Please choose a value between 0 and 120.,"Set ""First""",1
+Please choose a value between 0 and 120.,"Set ""Second""",2
+Please pick a date.,"Set ""First""",2018-01-07
+Please pick a date.,"Set ""Second""",2018-02-07
+Please enter one or more short texts.,"Set ""First""","Lorem ipsum dolor sit amet, consetetur sadipscing elitr"
+Please enter one or more short texts.,"Set ""Second""","Lorem ipsum dolor sit amet, consetetur sadipscing elitr"
+Please enter one or more longer texts.,"Set ""First""","Lorem ipsum dolor sit amet, consetetur sadipscing elitr, sed diam nonumy eirmod tempor invidunt ut labore et dolore magna aliquyam erat, sed diam voluptua. At vero eos et accusam et justo duo dolores et ea rebum. Stet clita kasd gubergren, no sea takimata sanctus est. Lorem ipsum dolor sit amet. Lorem ipsum dolor sit amet, consetetur sadipscing elitr, sed diam nonumy eirmod tempor invidunt ut labore et dolore magna aliquyam erat, sed diam voluptua. At vero eos et accusam et justo duo dolores et ea rebum. Stet clita kasd gubergren, no sea takimata sanctus est. Lorem ipsum dolor sit amet."
+Please enter one or more longer texts.,"Set ""Second""","Lorem ipsum dolor sit amet, consetetur sadipscing elitr, sed diam nonumy eirmod tempor invidunt ut labore et dolore magna aliquyam erat, sed diam voluptua. At vero eos et accusam et justo duo dolores et ea rebum. Stet clita kasd gubergren, no sea takimata sanctus est. Lorem ipsum dolor sit amet. Lorem ipsum dolor sit amet, consetetur sadipscing elitr, sed diam nonumy eirmod tempor invidunt ut labore et dolore magna aliquyam erat, sed diam voluptua. At vero eos et accusam et justo duo dolores et ea rebum. Stet clita kasd gubergren, no sea takimata sanctus est. Lorem ipsum dolor sit amet."
+Please answer one or more times with yes or no.,"Set ""First""",Yes; No; Yes
+Please answer one or more times with yes or no.,"Set ""Second""",No; Yes; No
+Please choose one of the options for each answer.,"Set ""First""",One; Two; Three
+Please choose one of the options for each answer.,"Set ""Second""",Three; Two; One
+Please select an option from the drop-down menu for each answer.,"Set ""First""",One; Two
+Please select an option from the drop-down menu for each answer.,"Set ""Second""",Three
+Please choose one or more values between 0 and 120.,"Set ""First""",16; 31
+Please choose one or more values between 0 and 120.,"Set ""Second""",86
+Please pick one or more dates.,"Set ""First""",2018-01-07; 2018-02-07
+Please pick one or more dates.,"Set ""Second""",2018-10-07; 2018-11-07
+Please tick all options that apply.,"Set ""First""",Two; Three
+Please tick all options that apply.,"Set ""Second""",One
+Please enter a text to control the conditions.,,test
+Please choose an option to control the conditions.,,One
+"The text contains ""test"". Please enter another text.",,test
+"The text is ""test"". Please enter another text.",,test
+The text is not empty. Please enter another text.,,test
+"The option ""One"" has been selected. Please choose another option.",,One
+An option has been selected. Please choose another option.,,One
+Please enter the first text of this block.,"Set ""First"" Block #1",a0
+Please enter the first text of this block.,"Set ""First"" Block #2",a1
+Please enter the first text of this block.,"Set ""Second"" Block #1",
+Please enter the first text of this block.,"Set ""Second"" Block #2",
+Please enter the first text of this block.,"Set ""Second"" Block #3",
+Please enter the second text of this block.,"Set ""First"" Block #1",b1
+Please enter the second text of this block.,"Set ""First"" Block #2",b1
+Please enter the second text of this block.,"Set ""Second"" Block #1",
+Please enter the second text of this block.,"Set ""Second"" Block #2",
+Please enter the second text of this block.,"Set ""Second"" Block #3",
+Please enter one or more further texts for this block.,"Set ""First"" Block #1",c01; c02
+Please enter one or more further texts for this block.,"Set ""First"" Block #2",c10; c11
+Please enter one or more further texts for this block.,"Set ""Second"" Block #1",
+Please enter one or more further texts for this block.,"Set ""Second"" Block #2",
+Please enter one or more further texts for this block.,"Set ""Second"" Block #3",
+Please select or enter an option for this nested block.,"Set ""First"" Block #1 Set #1",Three
+Please select or enter an option for this nested block.,"Set ""First"" Block #2 Set #1",Three
+Please select or enter an option for this nested block.,"Set ""Second"" Block #1 Set #1",Three
+Please select or enter an option for this nested block.,"Set ""Second"" Block #2 Set #1",Three
+Please select or enter an option for this nested block.,"Set ""Second"" Block #3 Set #1",One
+Please select or enter an option for this nested block.,"Set ""Second"" Block #3 Set #2",Two
+Please select or enter an option for this nested block.,"Set ""Second"" Block #3 Set #3",Three
