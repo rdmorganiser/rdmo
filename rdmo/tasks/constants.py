@@ -1,11 +1,12 @@
 from django.db import models
 from django.utils.translation import gettext_lazy as _
+from django.utils.translation import pgettext_lazy
 
 
 class TaskTypes(models.TextChoices):
     TASK = 'task', _('Task')
     RECOMMENDATION = 'recommendation', _('Recommendation')
-    STEP = 'step', _('Step')
+    STEP = 'step', pgettext_lazy('task type', 'Step')
     GUIDANCE = 'guidance', _('Guidance')
 
 
