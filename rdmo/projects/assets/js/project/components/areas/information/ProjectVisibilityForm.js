@@ -100,8 +100,8 @@ const ProjectVisibilityForm = () => {
         </span>
       </div>
 
-      <div className="help-text mb-3">
-        <Template template="project_view_visibility_help" />
+      <div className="form-text mb-2">
+        <Template template="project_information_visibility_help" />
       </div>
 
       {
@@ -137,7 +137,7 @@ const ProjectVisibilityForm = () => {
               )
             }
 
-            <div className="d-flex gap-2">
+            <div className="d-flex gap-2 mt-2">
               {
                 (canUpdateVisibility || canSetVisibility) && (
                   <button
@@ -168,13 +168,13 @@ const ProjectVisibilityForm = () => {
             </div>
           </>
         ) : ownSite ? (
-          <div className="mb-3">
+          <>
             {
               ownSiteIsVisible ? (
                 projectPerms.can_delete_visibility && (
                   <button
                     type="button"
-                    className="btn btn-danger"
+                    className="btn btn-danger mt-2"
                     disabled={isSubmitting}
                     onClick={handleDelete}
                   >
@@ -185,7 +185,7 @@ const ProjectVisibilityForm = () => {
                 canAddOwnSite && (
                   <button
                     type="button"
-                    className="btn btn-primary"
+                    className="btn btn-primary mt-2"
                     disabled={isSubmitting}
                     onClick={handleSave}
                   >
@@ -194,7 +194,7 @@ const ProjectVisibilityForm = () => {
                 )
               )
             }
-          </div>
+          </>
         ) : null
 
       }

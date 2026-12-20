@@ -322,7 +322,7 @@ const ProjectForm = ({
         className="mb-3"
         inputRef={titleInputRef}
         label={gettext('Title')}
-        help={<Template template="project_view_title_help" />}
+        help={<Template template="project_information_title_help" />}
         value={formData.title || ''}
         onChange={(value) => handleChange('title', value)}
         errors={errors.title}
@@ -332,7 +332,7 @@ const ProjectForm = ({
       <Textarea
         className="mb-3"
         label={gettext('Description')}
-        help={<Template template="project_view_description_help" />}
+        help={<Template template="project_information_description_help" />}
         rows={4}
         value={formData.description || ''}
         onChange={(value) => handleChange('description', value)}
@@ -357,7 +357,7 @@ const ProjectForm = ({
 
       <div className="mb-3">
         <label>{gettext('Catalog')}</label>
-        <div className="form-text mb-2"><Template template="project_view_catalog_help" /></div>
+        <div className="form-text mb-2"><Template template="project_information_catalog_help" /></div>
         {
           selectCatalog == 'select' ? (
             <Select
@@ -439,7 +439,7 @@ const ProjectForm = ({
           )
         }
         <div className="form-text mb-2">
-          <Template template="project_view_parent_help" />
+          <Template template="project_information_parent_help" />
         </div>
 
         <AsyncSelect

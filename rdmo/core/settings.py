@@ -280,18 +280,18 @@ TEMPLATES_API = [
     'projects/project_view_guest_info.html',
     'projects/project_view_author_info.html',
     'projects/project_view_owner_info.html',
-    'projects/project_view_parent_help.html',
-    'projects/project_view_description_help.html',
-    'projects/project_view_title_help.html',
+    'projects/project_information_parent_help.html',
+    'projects/project_information_description_help.html',
+    'projects/project_information_title_help.html',
     'projects/project_view_snapshot_description_help.html',
-    'projects/project_view_visibility_help.html',
+    'projects/project_information_visibility_help.html',
     'projects/project_view_no_catalog_info.html',
     'projects/project_view_missing_catalog_info.html',
     'projects/project_issue_send_info.html',
     'projects/project_issue_config_info.html',
     'projects/project_questionnaire_management_help.html',
     'projects/project_questionnaire_overview_count_tooltip.html',
-    'projects/project_view_catalog_help.html',
+    'projects/project_information_catalog_help.html',
 ]
 
 TEMPLATES_EXECUTE_SCRIPT_TAGS = False

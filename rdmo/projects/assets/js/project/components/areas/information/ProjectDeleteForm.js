@@ -15,11 +15,11 @@ const ProjectDeleteForm = () => {
     <div>
       <h3 className="mb-2">{gettext('Delete project')}</h3>
 
-      <p className="help-text mb-3">
+      <div className="form-text mb-2">
         {gettext('This action cannot be undone. The project will be permanently removed!')}
-      </p>
+      </div>
 
-      <button className="btn btn-danger" onClick={openConfirm}>
+      <button className="btn btn-danger mt-2" onClick={openConfirm}>
         {gettext('Delete project')}
       </button>
 
