@@ -27,7 +27,7 @@ const PageHeadFormModal = ({
       onSubmit()
     } else {
       if (isEmpty(values.text)) {
-        setErrors(['This field may not be blank.'])
+        setErrors([gettext('This field may not be blank.')])
       } else {
         onSubmit(values.text, values.value)
       }

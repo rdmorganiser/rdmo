@@ -1714,7 +1714,7 @@ class ProjectPageViewSet(ProjectNestedViewSetMixin, RetrieveModelMixin, GenericV
             # if no page was found, we are probably at the end of the catalog
             return Response(
                 {
-                    'detail': 'No Page matches the given query.',
+                    'detail': _('No Page matches the given query.'),
                     'done': True,
                 },
                 status=status.HTTP_404_NOT_FOUND,

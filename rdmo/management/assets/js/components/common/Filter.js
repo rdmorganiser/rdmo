@@ -49,7 +49,7 @@ const FilterSite = ({ value, options, onChange, label = 'Filter sites', allLabel
       <select
         className="form-select" value={value} aria-label={label}
         onChange={event => onChange(event.target.value)}>
-        <option value="">{gettext(allLabel)}</option>
+        <option value="">{allLabel}</option>
         {
           options.map((option, index) => <option value={option.id} key={index}>{option.name}</option>)
         }

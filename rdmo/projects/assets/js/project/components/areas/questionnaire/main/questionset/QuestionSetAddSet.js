@@ -11,6 +11,8 @@ const QuestionSetAddSet = ({ questionset, sets, setPrefix }) => {
   const dispatch = useDispatch()
   const readOnly = useSelector(selectReadOnly)
 
+  const title = gettext('Add block')
+
   const handleClick = () => {
     const lastSet = maxBy(sets, (s) => s.set_index)
     const setIndex = lastSet ? lastSet.set_index + 1 : 0
@@ -25,7 +27,8 @@ const QuestionSetAddSet = ({ questionset, sets, setPrefix }) => {
   return !readOnly && questionset.is_collection && (
     <button
       type="button" className="btn btn-outline-success btn-sm add-set-button"
-      title={'Add block'} aria-label={'Add block'}
+      title={title}
+      aria-label={title}
       onClick={handleClick}
     >
       <div className="d-flex align-items-center gap-2">

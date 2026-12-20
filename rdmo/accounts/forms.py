@@ -47,7 +47,7 @@ class RemoveForm(forms.Form):
 
 class AcceptConsentForm(forms.Form):
     consent = forms.BooleanField(
-        label='I agree to the terms of use',
+        label=_('I agree to the terms of use'),
         required=True,
     )
 

@@ -7,7 +7,7 @@
                     <h5 class="modal-title">
                     {% trans 'Terms of use' %}
                     </h5>
-                    <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Close"></button>
+                    <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="{% trans 'Close' %}"></button>
                 </div>
                 <div class="modal-body">
                     {% get_current_language as lang %}
@@ -22,7 +22,7 @@
                         {% trans 'I agree to the terms of use' %}
                     </button>
                     <button type="button" class="btn btn-secondary" data-bs-dismiss="modal">
-                        Close
+                        {% trans 'Close' %}
                     </button>
                 </div>
             </div>

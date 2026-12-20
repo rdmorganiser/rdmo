@@ -53,7 +53,7 @@ const Main = () => {
       case 'integrations':
         return <Integrations />
       default:
-        return <h2>Page Not Found</h2>
+        return <h2>{gettext('Page not found')}</h2>
     }
   }
 

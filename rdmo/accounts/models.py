@@ -18,8 +18,8 @@ class ConsentFieldValue(RDMOTimeStampedModel):
 
     consent = models.BooleanField(
         default=False,
-        help_text='Designates whether the user has agreed to the terms of use.',
-        verbose_name='Consent',
+        help_text=_('Designates whether the user has agreed to the terms of use.'),
+        verbose_name=_('Consent'),
     )
 
     class Meta:
