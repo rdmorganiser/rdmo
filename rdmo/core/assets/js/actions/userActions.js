@@ -23,5 +23,5 @@ export function fetchCurrentUserSuccess(currentUser) {
 }
 
 export function fetchCurrentUserError(error) {
-  return errorActions.setError('currentUser', error, gettext('Current user'))
+  return errorActions.setError('currentUser', error, gettext('User account'))
 }

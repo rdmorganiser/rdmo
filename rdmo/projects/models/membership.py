@@ -26,7 +26,7 @@ class Membership(models.Model):
         on_delete=models.CASCADE,
         related_name='memberships',
         verbose_name=_('User'),
-        help_text=_('The user for this membership.'),
+        help_text=_('The user account for this membership.'),
     )
     role = models.CharField(
         max_length=12,

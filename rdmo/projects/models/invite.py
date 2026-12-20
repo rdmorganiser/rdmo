@@ -24,7 +24,7 @@ class Invite(models.Model):
         on_delete=models.SET_NULL,
         null=True,
         verbose_name=_('User'),
-        help_text=_('The user for this membership.'),
+        help_text=_('The user account for this invite.'),
     )
     email = models.EmailField(
         blank=True,

@@ -19,7 +19,7 @@ class Continuation(Model):
         on_delete=models.CASCADE,
         related_name='+',
         verbose_name=_('User'),
-        help_text=_('The user for this continuation.'),
+        help_text=_('The user account for this continuation.'),
     )
     page = models.ForeignKey(
         Page,

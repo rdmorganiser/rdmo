@@ -3,17 +3,17 @@
 
 {% block main %}
 
-    <h1>{% trans "Account connections" %}</h1>
+    <h1>{% trans "External account connections" %}</h1>
 
     <div class="mb-4">
 
-        <h2>{% trans 'Current connections' %}</h2>
+        <h2>{% trans 'Current external account connections' %}</h2>
 
         {% if form.accounts %}
 
         <p>
             {% blocktrans trimmed %}
-            You can sign in to your account using any of the following third party accounts:
+            You can sign in to your user account using any of the following external accounts:
             {% endblocktrans %}
         </p>
 
@@ -54,7 +54,7 @@
         {% else %}
 
         <p>
-            {% trans 'You currently have no social network accounts connected to this account.' %}
+            {% trans 'You currently have no external accounts connected to your user account.' %}
         </p>
 
         {% endif %}
@@ -63,7 +63,7 @@
 
     <div class="mb-4">
 
-        <h2>{% trans 'Add an additional account' %}</h2>
+        <h2>{% trans 'Add an external account connection' %}</h2>
 
         <div class="d-flex flex-wrap align-items-start gap-2">
             {% include "socialaccount/snippets/provider_list.html" with process="connect" %}

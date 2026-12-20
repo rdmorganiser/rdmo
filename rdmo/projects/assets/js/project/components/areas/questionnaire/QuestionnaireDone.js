@@ -20,7 +20,7 @@ const QuestionnaireDone = () => {
 
   const submitLabel = (
     <span className="d-inline-flex align-items-center gap-2">
-      {gettext('To Documents')} <i className="bi bi-arrow-right"></i>
+      {gettext('Documents')} <i className="bi bi-arrow-right"></i>
     </span>
   )
 

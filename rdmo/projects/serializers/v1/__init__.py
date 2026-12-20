@@ -465,7 +465,7 @@ class ProjectMembershipCreateSerializer(UserLookupSerializer, serializers.ModelS
 
         user = data.get('user')
         if not user:
-            raise serializers.ValidationError(_('User must be provided via `user` or `lookup`.'))
+            raise serializers.ValidationError(_('User account must be provided via `user` or `lookup`.'))
 
         return data
 
@@ -652,9 +652,11 @@ class ProjectInviteCreateSerializer(UserLookupSerializer, serializers.ModelSeria
         email = data.get('email')
 
         if not user and not email and not lookup:
-            raise serializers.ValidationError(_('Either user, e-mail or lookup needs to be provided.'))
+            raise serializers.ValidationError(
+                _('Either a user account, an e-mail address or a lookup must be provided.')
+            )
         elif user and email and not lookup:
-            raise serializers.ValidationError(_('User and e-mail are mutually exclusive.'))
+            raise serializers.ValidationError(_('User account and e-mail address are mutually exclusive.'))
 
         if user:
             data['email'] = user.email
