@@ -48,7 +48,7 @@ const EditTask = ({ task }) => {
           <strong className="flex-grow-1 text-center text-sm-start">
             {task.id ? gettext('Edit task') : gettext('Create task')}
           </strong>
-          <ReadOnlyIcon title={gettext('This task is read only')} show={task.read_only} />
+          <ReadOnlyIcon title={gettext('This task is read-only')} show={task.read_only} />
           <BackButton />
           <SaveButton elementAction={elementAction} onClick={storeTask} disabled={task.read_only} />
           <SaveButton elementAction={elementAction} onClick={storeTask} disabled={task.read_only} back={true}/>

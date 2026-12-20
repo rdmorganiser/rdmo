@@ -26,7 +26,7 @@ const FilterUriPrefix = ({ value, options, onChange }) => {
   return (
     <div className="form-group mb-lg-0 mb-2">
       <select
-        className="form-select" value={value} aria-label={gettext('Filter URI prefix')}
+        className="form-select" value={value} aria-label={gettext('Filter by URI prefix')}
         onChange={event => onChange(event.target.value)}>
         <option value="">{gettext('All URI prefixes')}</option>
         {

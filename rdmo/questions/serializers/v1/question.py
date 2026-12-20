@@ -114,7 +114,7 @@ class QuestionSerializer(
                 }
             )
         elif widget_type == 'date' and not value_type == VALUE_TYPE_DATETIME:
-            message = _('If the "Date picker" widget is used, the value type must be "Datetime".')
+            message = _('If the "Date picker" widget is used, the value type must be "Date and time".')
             raise serializers.ValidationError(
                 {
                     'widget_type': message,

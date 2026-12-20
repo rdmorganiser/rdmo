@@ -116,7 +116,7 @@ All user-facing strings are written in English in the code and translated using 
 * *Option set* and *question set* are written as two words.
 * Accounts in RDMO are called *user accounts*, e.g. *No user account found.* (not *user*). Accounts from third-party providers (e.g. via OpenID Connect) are called *external accounts* (not *third-party accounts* or *social network accounts*).
 * Labels and buttons use sentence case and read naturally, e.g. *Filter by URI prefix*, *View nested page*, *Create page* vs. *Create new page*.
-* Model help texts are full sentences, e.g. *The title for this project.* Boolean fields start with *Determines whether …*.
+* Model help texts are full sentences, e.g. *The title for this project.* Boolean fields start with *Designates whether …*, as in Django itself.
 * Use a formal tone without contractions: *do not* instead of *don't*, *Are you sure you want to …?*
 * Use the present perfect for things that have happened (*An error has occurred.*) and put the condition first (*If you have not received it …, please contact us.*).
 * No Oxford comma. Use *e.g.* for examples. Write an ellipsis with a space before it: *Loading ...*

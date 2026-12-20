@@ -6,12 +6,12 @@
 
 {% block main %}
 
-<h1>{% trans "Login Cancelled" %}</h1>
+<h1>{% trans "Login cancelled" %}</h1>
 
 {% url 'account_login' as login_url %}
 
 <p>
-    {% blocktrans %}You decided to cancel logging in to our site using one of your existing accounts. If this was a mistake, please proceed to <a href="{{login_url}}">sign in</a>.{% endblocktrans %}
+    {% blocktrans %}You decided to cancel logging in to our site using one of your existing accounts. If this was a mistake, please proceed to <a href="{{ login_url }}">log in</a>.{% endblocktrans %}
 </p>
 
 {% endblock %}

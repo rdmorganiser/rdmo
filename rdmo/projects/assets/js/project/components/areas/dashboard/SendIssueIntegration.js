@@ -72,7 +72,7 @@ const SendIssueIntegration = ({
         integrations.length > 1 && (
           <Select
             label={gettext('Integration')}
-            placeholder={gettext('Select an integration...')}
+            placeholder={gettext('Select an integration ...')}
             isDisabled={disabled}
             options={integrationOptions}
             value={value}

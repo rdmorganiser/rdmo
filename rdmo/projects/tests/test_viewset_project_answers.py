@@ -271,7 +271,7 @@ def test_view_includes_answers(db, client):
     assert 'title' not in data
     assert 'help' not in data
     assert 'Answers for' not in data['html']
-    assert 'we have summarized the information' not in data['html']
+    assert 'a summary of the project information' not in data['html']
 
 
 @pytest.mark.parametrize('export_format', export_formats)
@@ -288,7 +288,7 @@ def test_view_export_includes_answers(db, client, export_format):
 
     # the export still contains the title, the description is only shown with include_help
     assert 'Answers to' in content
-    assert 'we have summarized the information' not in content
+    assert 'a summary of the project information' not in content
 
 
 @pytest.mark.parametrize('include_help', [True, False])
@@ -320,7 +320,7 @@ def test_view_export_includes_help_text(db, client, export_format, include_help)
     content = response.content.decode()
 
     assert include_help == ('class="help-text' in content)
-    assert include_help == ('we have summarized the information' in content)
+    assert include_help == ('a summary of the project information' in content)
 
 
 @pytest.mark.parametrize('snapshot_id', snapshots)

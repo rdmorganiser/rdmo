@@ -24,13 +24,13 @@ class Catalog(Model, TranslationMixin):
     )
     uri_prefix = models.URLField(
         max_length=256,
-        verbose_name=_('URI Prefix'),
+        verbose_name=_('URI prefix'),
         help_text=_('The prefix for the URI of this catalog.'),
     )
     uri_path = models.CharField(
         max_length=512,
         blank=True,
-        verbose_name=_('URI Path'),
+        verbose_name=_('URI path'),
         help_text=_('The path for the URI of this catalog.'),
     )
     comment = models.TextField(
@@ -60,14 +60,14 @@ class Catalog(Model, TranslationMixin):
         Site,
         blank=True,
         verbose_name=_('Sites'),
-        help_text=_('The sites this catalog belongs to (in a multi site setup).'),
+        help_text=_('The sites this catalog belongs to (in a multi-site setup).'),
     )
     editors = models.ManyToManyField(
         Site,
         related_name='catalogs_as_editor',
         blank=True,
         verbose_name=_('Editors'),
-        help_text=_('The sites that can edit this catalog (in a multi site setup).'),
+        help_text=_('The sites that can edit this catalog (in a multi-site setup).'),
     )
     groups = models.ManyToManyField(
         Group,
@@ -78,56 +78,56 @@ class Catalog(Model, TranslationMixin):
     title_lang1 = models.CharField(
         max_length=256,
         blank=True,
-        verbose_name=_('Title (primary)'),
+        verbose_name=_('Title (primary language)'),
         help_text=_('The title for this catalog (in the primary language).'),
     )
     title_lang2 = models.CharField(
         max_length=256,
         blank=True,
-        verbose_name=_('Title (secondary)'),
+        verbose_name=_('Title (secondary language)'),
         help_text=_('The title for this catalog (in the secondary language).'),
     )
     title_lang3 = models.CharField(
         max_length=256,
         blank=True,
-        verbose_name=_('Title (tertiary)'),
+        verbose_name=_('Title (tertiary language)'),
         help_text=_('The title for this catalog (in the tertiary language).'),
     )
     title_lang4 = models.CharField(
         max_length=256,
         blank=True,
-        verbose_name=_('Title (quaternary)'),
+        verbose_name=_('Title (quaternary language)'),
         help_text=_('The title for this catalog (in the quaternary language).'),
     )
     title_lang5 = models.CharField(
         max_length=256,
         blank=True,
-        verbose_name=_('Title (quinary)'),
+        verbose_name=_('Title (quinary language)'),
         help_text=_('The title for this catalog (in the quinary language).'),
     )
     help_lang1 = models.TextField(
         blank=True,
-        verbose_name=_('Help (primary)'),
+        verbose_name=_('Help (primary language)'),
         help_text=_('The help text for this catalog (in the primary language).'),
     )
     help_lang2 = models.TextField(
         blank=True,
-        verbose_name=_('Help (secondary)'),
+        verbose_name=_('Help (secondary language)'),
         help_text=_('The help text for this catalog (in the secondary language).'),
     )
     help_lang3 = models.TextField(
         blank=True,
-        verbose_name=_('Help (tertiary)'),
+        verbose_name=_('Help (tertiary language)'),
         help_text=_('The help text for this catalog (in the tertiary language).'),
     )
     help_lang4 = models.TextField(
         blank=True,
-        verbose_name=_('Help (quaternary)'),
+        verbose_name=_('Help (quaternary language)'),
         help_text=_('The help text for this catalog (in the quaternary language).'),
     )
     help_lang5 = models.TextField(
         blank=True,
-        verbose_name=_('Help (quinary)'),
+        verbose_name=_('Help (quinary language)'),
         help_text=_('The help text for this catalog (in the quinary language).'),
     )
     available = models.BooleanField(

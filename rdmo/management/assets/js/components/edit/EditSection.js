@@ -49,7 +49,7 @@ const EditSection = ({ section }) => {
           <strong className="flex-grow-1 text-center text-sm-start">
             {section.id ? gettext('Edit section') : gettext('Create section')}
           </strong>
-          <ReadOnlyIcon title={gettext('This section is read only')} show={section.read_only} />
+          <ReadOnlyIcon title={gettext('This section is read-only')} show={section.read_only} />
           <BackButton />
           <SaveButton elementAction={elementAction} onClick={storeSection} disabled={section.read_only} />
           <SaveButton elementAction={elementAction} onClick={storeSection} disabled={section.read_only} back={true}/>

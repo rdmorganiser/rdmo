@@ -37,7 +37,7 @@ const Option = ({ option, parent, display = 'list', indent = 0, filter = false, 
         </div>
 
         <div className="d-flex align-items-center gap-1">
-          <ReadOnlyIcon title={gettext('This option is read only')} show={option.read_only} />
+          <ReadOnlyIcon title={gettext('This option is read-only')} show={option.read_only} />
           <EditLink title={gettext('Edit option')} href={editUrl} onClick={fetchEdit} />
           <CopyLink title={gettext('Copy option')} onClick={fetchCopy} />
           <LockedLink

@@ -20,7 +20,7 @@ const DeleteCatalogModal = ({ catalog, info, show, onClose, onDelete }) => (
     </p>
     {info}
     <p className="text-danger">
-      {gettext('Those projects will not be usable afterwards.')} {gettext('This action cannot be undone!')}
+      {gettext('These projects will then no longer be usable.')} {gettext('This action cannot be undone!')}
     </p>
   </Modal>
 )

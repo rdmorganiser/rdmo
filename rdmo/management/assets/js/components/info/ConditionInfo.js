@@ -38,8 +38,8 @@ const ConditionInfo = ({ condition }) => {
       <p className="mb-1">
         <Html html={
           interpolate(ngettext(
-            'This condition is used for <b>one optionset</b>.',
-            'This condition is used for <b>%s optionsets</b>.',
+            'This condition is used for <b>one option set</b>.',
+            'This condition is used for <b>%s option sets</b>.',
             optionsets.length), [optionsets.length])
         } />
         {optionsets.length > 0 && <ExtendLink extend={extendOptionSets} onClick={toggleOptionSets} />}
@@ -74,8 +74,8 @@ const ConditionInfo = ({ condition }) => {
       <p className="mb-1">
         <Html html={
           interpolate(ngettext(
-            'This condition is used for <b>one questionset</b>.',
-            'This condition is used for <b>%s questionsets</b>.',
+            'This condition is used for <b>one question set</b>.',
+            'This condition is used for <b>%s question sets</b>.',
             questionsets.length), [questionsets.length])
         } />
         {questionsets.length > 0 && <ExtendLink extend={extendQuestionSets} onClick={toggleQuestionSets} />}

@@ -121,7 +121,7 @@ const ProjectFilters = ({ catalogs, isAdminOrSiteManager }) => {
               {
                 isAdminOrSiteManager && (
                   <div className="col-md-4">
-                    <label className="form-label text-muted">{gettext('Filter by created date')}</label>
+                    <label className="form-label text-muted">{gettext('Filter by creation date')}</label>
                     <div className="projects-datepicker">
                       <div className="row">
                         <div className="col-md-6">

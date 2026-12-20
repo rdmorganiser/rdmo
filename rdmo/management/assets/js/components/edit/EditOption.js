@@ -43,7 +43,7 @@ const EditOption = ({ option }) => {
           <strong className="flex-grow-1 text-center text-sm-start">
             {option.id ? gettext('Edit option') : gettext('Create option')}
           </strong>
-          <ReadOnlyIcon title={gettext('This option is read only')} show={option.read_only} />
+          <ReadOnlyIcon title={gettext('This option is read-only')} show={option.read_only} />
           <BackButton />
           <SaveButton elementAction={elementAction} onClick={storeOption} disabled={option.read_only} />
           <SaveButton elementAction={elementAction} onClick={storeOption} disabled={option.read_only} back={true}/>

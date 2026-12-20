@@ -22,7 +22,7 @@ const UriPrefix = ({ element, onChange }) => {
 
         <button
           type="button" className="btn btn-sm btn-light border"
-          title={gettext('Insert default URI Prefix')} aria-label={gettext('Insert default URI Prefix')}
+          title={gettext('Insert default URI prefix')} aria-label={gettext('Insert default URI prefix')}
           onClick={() => onChange('uri_prefix', settings.default_uri_prefix)}>
           <span className="bi bi-magic"></span>
         </button>

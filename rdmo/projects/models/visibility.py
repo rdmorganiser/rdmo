@@ -19,7 +19,7 @@ class Visibility(Model):
         Site,
         blank=True,
         verbose_name=_('Sites'),
-        help_text=_('The sites for which the project is visible (in a multi site setup).'),
+        help_text=_('The sites for which the project is visible (in a multi-site setup).'),
     )
     groups = models.ManyToManyField(
         Group,

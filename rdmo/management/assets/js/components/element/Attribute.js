@@ -44,9 +44,9 @@ const Attribute = ({
           onClick={() => fetchEdit()} />
 
         <div className="d-flex align-items-center gap-1">
-          <ReadOnlyIcon title={gettext('This attribute is read only')} show={attribute.read_only} />
+          <ReadOnlyIcon title={gettext('This attribute is read-only')} show={attribute.read_only} />
           <NestedLink
-            title={gettext('View attribute nested')} href={nestedUrl} onClick={fetchNested}
+            title={gettext('View nested attribute')} href={nestedUrl} onClick={fetchNested}
             show={!attribute.is_leaf_node} />
           <EditLink title={gettext('Edit attribute')} href={editUrl} onClick={fetchEdit} />
           <CopyLink title={gettext('Copy attribute')} onClick={fetchCopy} />
