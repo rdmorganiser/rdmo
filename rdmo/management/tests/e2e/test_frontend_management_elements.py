@@ -24,9 +24,7 @@ def test_management_navigation(page: Page, helper: ModelHelper) -> None:
     page.get_by_role('link', name=name, exact=True).click()
 
     # make sure the browser opened a new page
-    url_name = name.lower()
-    url_name = url_name.replace(' ', '')
-    expect(page).to_have_url(re.compile(rf'.*/{url_name}/'))
+    expect(page).to_have_url(re.compile(rf'.*/{helper.url}/'))
 
     item_in_ui = page.locator('.list-group > .list-group-item').first
     expect(item_in_ui).to_be_visible()
