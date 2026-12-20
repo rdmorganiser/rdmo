@@ -289,7 +289,7 @@ TEMPLATES_API = [
     'projects/project_information_catalog_unavailable_warning.html',
     'projects/project_information_catalog_missing_warning.html',
     'projects/project_dashboard_send_issue_help.html',
-    'projects/project_questionnaire_management_help.html',
+    'projects/project_questionnaire_management_tooltip.html',
     'projects/project_questionnaire_overview_count_tooltip.html',
     'projects/project_information_catalog_help.html',
 ]

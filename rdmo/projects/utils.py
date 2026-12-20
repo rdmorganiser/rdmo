@@ -349,8 +349,8 @@ def get_issue_send_content(request, issue):
     }
 
     return {
-        'subject': render_to_string('projects/issue_send_subject.txt', context, request=request),
-        'message': render_to_string('projects/issue_send_message.txt', context, request=request),
+        'subject': render_to_string('projects/email/project_issue_send_subject.txt', context, request=request),
+        'message': render_to_string('projects/email/project_issue_send_message.txt', context, request=request),
     }
 
 
