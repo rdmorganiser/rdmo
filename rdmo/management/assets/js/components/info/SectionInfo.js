@@ -26,8 +26,8 @@ const SectionInfo = ({ section }) => {
       <p className="mb-1">
         <Html html={
           interpolate(ngettext(
-            'This section is used in <b>one catalog</b>.',
-            'This section is used in <b>%s catalogs</b>.',
+            'This section is used in <b>one catalogue</b>.',
+            'This section is used in <b>%s catalogues</b>.',
             catalogs.length), [catalogs.length])
         } />
         {catalogs.length > 0 && <ExtendLink extend={showCatalogs} onClick={toggleCatalogs} />}

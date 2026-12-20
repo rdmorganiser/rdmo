@@ -3,7 +3,7 @@ from django.utils.translation import gettext_lazy as _
 from rest_framework import status
 from rest_framework.exceptions import APIException, NotFound
 
-CATALOG_MISSING_DETAIL = _('This project has no catalog.')
+CATALOG_MISSING_DETAIL = _('This project has no catalogue.')
 CATALOG_MISSING_CODE = 'catalog_missing'
 
 

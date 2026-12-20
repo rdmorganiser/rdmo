@@ -61,7 +61,7 @@ const EditSection = ({ section }) => {
           <div className="card-body border-bottom">
             <Html html={
               interpolate(gettext(
-                'This section will be added to the catalog <code class="code-questions">%s</code>.'),
+                'This section will be added to the catalogue <code class="code-questions">%s</code>.'),
               [parent.catalog.uri])
             } />
           </div>

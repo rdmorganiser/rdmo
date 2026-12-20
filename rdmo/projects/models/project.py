@@ -61,8 +61,8 @@ class Project(MPTTModel, Model):
         related_name='projects',
         on_delete=models.SET_NULL,
         null=True,
-        verbose_name=_('Catalog'),
-        help_text=_('The catalog which will be used for this project.'),
+        verbose_name=_('Catalogue'),
+        help_text=_('The catalogue which will be used for this project.'),
     )
     tasks = models.ManyToManyField(
         Task,

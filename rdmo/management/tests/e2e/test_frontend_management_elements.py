@@ -129,8 +129,8 @@ def test_management_navigation_filters(page_multisite: Page) -> None:
     expect(page.get_by_role('heading', name='Management')).to_be_visible()
 
     # add search to filter
-    page.get_by_role('textbox', name='Filter catalogs').click()
-    page.get_by_role('textbox', name='Filter catalogs').fill('bar')
+    page.get_by_role('textbox', name='Filter catalogues').click()
+    page.get_by_role('textbox', name='Filter catalogues').fill('bar')
 
     # filter URI prefix
     page.get_by_label('Filter by URI prefix').select_option('https://bar.example.com/terms')

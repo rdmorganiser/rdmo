@@ -52,10 +52,10 @@ class View(models.Model, TranslationMixin):
     catalogs = models.ManyToManyField(
         Catalog,
         blank=True,
-        verbose_name=_('Catalogs'),
+        verbose_name=_('Catalogues'),
         help_text=_(
-            'The catalogs with which this view can be used. An empty list means that this '
-            'view can be used with any catalog.'
+            'The catalogues with which this view can be used. An empty list means that this '
+            'view can be used with any catalogue.'
         ),
     )
     sites = models.ManyToManyField(

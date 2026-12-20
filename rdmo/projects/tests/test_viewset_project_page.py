@@ -63,7 +63,7 @@ def test_detail_without_catalog(db, client):
     response = client.get(url)
 
     assert response.status_code == 404
-    assert response.json() == {'detail': 'This project has no catalog.'}
+    assert response.json() == {'detail': 'This project has no catalogue.'}
 
 
 def test_detail_order_in_page(db, client):
@@ -171,7 +171,7 @@ def test_continue_without_catalog(db, client):
     response = client.get(url)
 
     assert response.status_code == 404
-    assert response.json() == {'detail': 'This project has no catalog.'}
+    assert response.json() == {'detail': 'This project has no catalogue.'}
 
 
 @pytest.mark.parametrize('unavailable_on_site', [False, True])
@@ -218,4 +218,4 @@ def test_continue_empty_catalog(db, client):
     response = client.get(url)
 
     assert response.status_code == 404
-    assert response.json() == {'detail': 'This catalog has no sections.'}
+    assert response.json() == {'detail': 'This catalogue has no sections.'}

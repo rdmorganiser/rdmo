@@ -108,6 +108,7 @@ All user-facing strings are written in English in the code and translated using 
 
 ### English
 
+* Use British English spelling, e.g. *catalogue*, *customise*, *authorisation*, *colour*, *cancelled*, *grey* (as in *Organiser*). In the code (e.g. model, field and variable names, URLs), *catalog* is used.
 * Write *email*, never *e-mail*. Use *email address* when the address is meant.
 * *Log in* is the verb, *login* the noun. Use *log in* instead of *sign in*; *sign up* is used for registration.
 * *Delete* is used for permanent deletion, *remove* for taking something out of something else, and *update* for editing.

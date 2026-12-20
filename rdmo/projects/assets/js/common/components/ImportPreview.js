@@ -117,7 +117,7 @@ const ImportPreview = ({ project, onSubmit }) => {
                   />
                   <ImportField
                     id="catalog"
-                    label={gettext('Catalog')}
+                    label={gettext('Catalogue')}
                     currentValue={project.current?.catalog?.title}
                     importedValue={project.catalog?.title}
                     changed={project.changed?.catalog}

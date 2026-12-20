@@ -48,19 +48,19 @@ class XMLImportMixin:
         if project.catalog is None:
             project._errors = {
                 'catalog': [
-                    _('No catalog is available for this project.'),
+                    _('No catalogue is available for this project.'),
                 ],
             }
         elif catalog_uri is None:
             project._warnings = {
                 'catalog': [
-                    _('The file does not contain a catalog. The first available catalog will be used instead.'),
+                    _('The file does not contain a catalogue. The first available catalogue will be used instead.'),
                 ],
             }
         elif project.catalog.uri != catalog_uri:
             project._warnings = {
                 'catalog': [
-                    _('The catalog %s is not available. The first available catalog will be used instead.')
+                    _('The catalogue %s is not available. The first available catalogue will be used instead.')
                     % catalog_uri,
                 ],
             }

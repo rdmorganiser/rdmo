@@ -101,11 +101,11 @@ const ProjectFilters = ({ catalogs, isAdminOrSiteManager }) => {
           <div className="mt-2">
             <div className="row">
               <div className={`col-md-${isAdminOrSiteManager ? 2 : 4}`}>
-                <label className="form-label text-secondary">{gettext('Filter by catalog')}</label>
+                <label className="form-label text-secondary">{gettext('Filter by catalogue')}</label>
                 <Select
                   onChange={handleCatalogFilterChange}
                   options={catalogOptions ?? []}
-                  placeholder={gettext('Select catalog')}
+                  placeholder={gettext('Select catalogue')}
                   value={selectedCatalog}
                 />
               </div>

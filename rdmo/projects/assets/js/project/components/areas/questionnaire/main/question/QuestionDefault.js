@@ -5,7 +5,7 @@ import { isDefaultValue } from '../../../../../utils/value'
 
 const QuestionDefault = ({ question, value }) => {
   return isDefaultValue(question, value) && (
-    <div title={gettext('This is a default answer that can be customized.')}>
+    <div title={gettext('This is a default answer that can be customised.')}>
       <code className="code-default">{gettext('Default answer')}</code>
     </div>
   )

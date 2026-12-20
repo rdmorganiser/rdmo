@@ -46,7 +46,7 @@ const NestedCatalog = ({ catalog }) => {
               <div className="col-sm-8">
                 <FilterString
                   value={filterString} onChange={setFilterString}
-                  label={gettext('Filter catalogs')} />
+                  label={gettext('Filter catalogues')} />
               </div>
               <div className="col-sm-4">
                 <FilterUriPrefix
@@ -60,7 +60,7 @@ const NestedCatalog = ({ catalog }) => {
               label={gettext('Show URIs')} autoClose="outside"
               items={
                 [
-                  { label: gettext('Catalogs'), active: displayUriCatalogs, onClick: toggleDisplayUriCatalogs },
+                  { label: gettext('Catalogues'), active: displayUriCatalogs, onClick: toggleDisplayUriCatalogs },
                   { label: gettext('Sections'), active: displayUriSections, onClick: toggleDisplayUriSections },
                   { label: gettext('Pages'), active: displayUriPages, onClick: toggleDisplayUriPages },
                   {

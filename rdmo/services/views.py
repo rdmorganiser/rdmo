@@ -31,7 +31,7 @@ def oauth_callback(request, provider_key):
             request,
             'core/error.html',
             {
-                'title': _('OAuth authorization not successful'),
+                'title': _('OAuth authorisation not successful'),
                 'errors': [_('The service could not be found.')],
             },
             status=404,
@@ -42,8 +42,8 @@ def oauth_callback(request, provider_key):
         request,
         'core/error.html',
         {
-            'title': _('OAuth authorization not successful'),
-            'errors': [_('No authorization was started for this service, or it was already completed.')],
+            'title': _('OAuth authorisation not successful'),
+            'errors': [_('No authorisation was started for this service, or it was already completed.')],
         },
         status=400,
     )

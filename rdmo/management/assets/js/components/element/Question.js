@@ -130,7 +130,7 @@ const Question = ({ question, parent, display = 'list', indent = 0, filter = fal
             {
               question.warning.double_attribute && (
                 <li className="text-danger">
-                  {gettext('Error: The attribute for this question is used several times (in this catalog).')}
+                  {gettext('Error: The attribute for this question is used several times (in this catalogue).')}
                 </li>
               )
             }

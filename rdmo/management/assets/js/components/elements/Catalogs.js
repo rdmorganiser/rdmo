@@ -34,7 +34,7 @@ const Catalogs = () => {
       <div className="card-sticky">
         <div className="card-header">
           <div className="d-flex flex-column flex-sm-row align-items-sm-center gap-2">
-            <strong className="flex-grow-1 text-center text-sm-start">{gettext('Catalogs')}</strong>
+            <strong className="flex-grow-1 text-center text-sm-start">{gettext('Catalogues')}</strong>
             <BackButton />
             <NewButton onClick={createCatalog} />
           </div>
@@ -46,7 +46,7 @@ const Catalogs = () => {
               <div className={settings.multisite ? 'col-sm-4' : 'col-sm-8'}>
                 <FilterString
                   value={filterString} onChange={setFilterString}
-                  label={gettext('Filter catalogs')} />
+                  label={gettext('Filter catalogues')} />
               </div>
               <div className="col-sm-4">
                 <FilterUriPrefix
@@ -75,7 +75,7 @@ const Catalogs = () => {
             label={gettext('Show URIs')} autoClose="outside"
             items={
               [
-                { label: gettext('Catalogs'), active: displayUriCatalogs, onClick: toggleDisplayUriCatalogs }
+                { label: gettext('Catalogues'), active: displayUriCatalogs, onClick: toggleDisplayUriCatalogs }
               ]
             } />
         </div>

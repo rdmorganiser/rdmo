@@ -146,7 +146,7 @@ const ProjectForm = ({
                   className="bi bi-info-circle ms-2 position-relative"
                   tabIndex={0}
                   role="img"
-                  aria-label={gettext('Catalog help')}
+                  aria-label={gettext('Catalogue help')}
                   style={{ cursor: 'help' }}
                 />
               </Tooltip>
@@ -356,12 +356,12 @@ const ProjectForm = ({
       }
 
       <div className="mb-3">
-        <label>{gettext('Catalog')}</label>
+        <label>{gettext('Catalogue')}</label>
         <div className="form-text mb-2"><Template template="project_information_catalog_help" /></div>
         {
           selectCatalog == 'select' ? (
             <Select
-              placeholder={gettext('Select catalog')}
+              placeholder={gettext('Select catalogue')}
               isClearable={false}
               isDisabled={disabled}
               options={catalogOptions}

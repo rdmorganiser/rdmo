@@ -107,7 +107,7 @@ def test_delete_preserves_project_answers(db, client):
     client.login(username='owner', password='owner')
     response = client.get(reverse(urlnames['answers'], args=[project.pk]))
     assert response.status_code == 200
-    assert 'This project has no catalog.' in response.json()['html']
+    assert 'This project has no catalogue.' in response.json()['html']
 
 
 @pytest.mark.parametrize('username,password', users)
@@ -142,7 +142,7 @@ def test_view_without_catalog_attachments(db, client, snapshot_id):
     response = client.get(reverse(urlnames[urlname], args=args))
     assert response.status_code == 200
     data = response.json()
-    assert 'This project has no catalog.' in data['html']
+    assert 'This project has no catalogue.' in data['html']
     assert {attachment['id'] for attachment in data['attachments']} == set(
         project.values.filter(snapshot_id=snapshot_id, value_type=VALUE_TYPE_FILE).values_list('id', flat=True),
     )
@@ -163,7 +163,7 @@ def test_view_unavailable_catalog(db, client, unavailable_on_site, settings):
     response = client.get(url)
 
     assert response.status_code == 200
-    assert 'This project has no catalog.' not in response.json()['html']
+    assert 'This project has no catalogue.' not in response.json()['html']
 
 
 @pytest.mark.parametrize('username,password', users)
@@ -221,7 +221,7 @@ def test_view_export_without_catalog(db, client, snapshot_id):
     response = client.get(url)
 
     assert response.status_code == 200
-    assert 'This project has no catalog.' in response.content.decode()
+    assert 'This project has no catalogue.' in response.content.decode()
 
 
 @pytest.mark.parametrize('username,password', users)

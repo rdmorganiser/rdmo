@@ -51,10 +51,10 @@ class Task(TranslationMixin, models.Model):
     catalogs = models.ManyToManyField(
         Catalog,
         blank=True,
-        verbose_name=_('Catalogs'),
+        verbose_name=_('Catalogues'),
         help_text=_(
-            'The catalogs with which this task can be used. An empty list means that this '
-            'task can be used with any catalog.'
+            'The catalogues with which this task can be used. An empty list means that this '
+            'task can be used with any catalogue.'
         ),
     )
     sites = models.ManyToManyField(

@@ -250,10 +250,10 @@ class OauthClient:
     def callback(self):
         # handle the redirect from the authorization server
         if self.request.GET.get('state') != self.session.pop('oauth_state'):
-            return self.render_error(_('OAuth authorization not successful'), _('The state parameter did not match.'))
+            return self.render_error(_('OAuth authorisation not successful'), _('The state parameter did not match.'))
 
         if 'error' in self.request.GET:
-            return self.render_error(_('OAuth authorization not successful'), self.request.GET.get('error'))
+            return self.render_error(_('OAuth authorisation not successful'), self.request.GET.get('error'))
 
         try:
             response = self.request_token(self.get_token_data(self.request.GET.get('code')))
@@ -277,7 +277,7 @@ class OauthClient:
         if next_method:
             return getattr(self.plugin, next_method)()
 
-        return self.render_error(_('OAuth authorization successful'), _('However, no redirect could be found.'))
+        return self.render_error(_('OAuth authorisation successful'), _('However, no redirect could be found.'))
 
     def render_error(self, title, error):
         return render(

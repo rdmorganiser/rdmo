@@ -726,7 +726,7 @@ def test_update_replacement_catalog(db, client, stale_progress):
 
     response = client.get(reverse('v1-projects:project-answers', args=[project.pk]))
     assert response.status_code == 200
-    assert 'This project has no catalog.' not in response.json()['html']
+    assert 'This project has no catalogue.' not in response.json()['html']
 
     response = client.get(progress_url)
     assert response.status_code == 200
@@ -975,7 +975,7 @@ def test_options_without_catalog(db, client):
     response = client.get(url)
 
     assert response.status_code == 409
-    assert response.json() == {'detail': 'This project has no catalog.'}
+    assert response.json() == {'detail': 'This project has no catalogue.'}
     assert 'done' not in response.json()
 
 

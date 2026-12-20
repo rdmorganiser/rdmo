@@ -1527,7 +1527,7 @@ class ProjectValueViewSet(ProjectNestedViewSetMixin, ModelViewSet):
         copy_value = get_object_or_404(Value.objects.filter_user(request.user), id=copy_value_id)
         source_catalog = copy_value.project.catalog
         if source_catalog is None:
-            raise CatalogMissingConflict(_('The original project has no catalog.'))
+            raise CatalogMissingConflict(_('The original project has no catalogue.'))
 
         # when the user can see this value, collect all values for this set and its descendants
         copy_values = Value.objects.filter_user(request.user).filter_set(copy_value, source_catalog)
@@ -1724,7 +1724,7 @@ class ProjectPageViewSet(ProjectNestedViewSetMixin, RetrieveModelMixin, GenericV
     def get_continue(self, request, pk=None, parent_lookup_project=None):
         self.check_catalog()
         if not self.project.catalog.elements:
-            raise NotFound(_('This catalog has no sections.'))
+            raise NotFound(_('This catalogue has no sections.'))
 
         if not self.project.catalog.pages:
             return Response({})
