@@ -19,7 +19,7 @@ const MemberDeleteModal = ({
   const name = person.user?.full_name || person.email || ''
 
   const text = (type == 'members') ? (
-    isCurrentUser ? gettext('Leave project') : gettext('Delete member')
+    isCurrentUser ? gettext('Leave project') : gettext('Remove member')
   ) : gettext('Delete invite')
 
   return (
