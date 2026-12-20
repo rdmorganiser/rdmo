@@ -56,7 +56,7 @@ const MemberInviteModal = ({ show, onClose }) => {
       formId="invite-member-form"
     >
       <form id="invite-member-form" onSubmit={handleSubmit}>
-        <Template template="project_view_invite_member" />
+        <Template template="project_members_invite_help" />
         {/* User */}
         <div className="mb-3">
           <label className="form-label fw-bold" htmlFor="invite-lookup">
@@ -100,7 +100,7 @@ const MemberInviteModal = ({ show, onClose }) => {
                   title={
                     (
                       <Html
-                        html={templates[`project_view_${value}_info`]}
+                        html={templates[`project_members_role_${value}_help`]}
                       />
                     )
                   }
@@ -127,7 +127,7 @@ const MemberInviteModal = ({ show, onClose }) => {
         {
           perms.can_add_membership && (
             <div>
-              <Template template="project_view_invite_member_silently_help" />
+              <Template template="project_members_invite_silently_help" />
               <div className="form-check mt-1">
                 <input
                   className="form-check-input"
