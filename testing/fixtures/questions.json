@@ -3446,7 +3446,7 @@
     "fields": {
       "page": 97,
       "questionset": 95,
-      "order": 0
+      "order": 1
     }
   },
   {
@@ -3455,7 +3455,7 @@
     "fields": {
       "page": 98,
       "questionset": 96,
-      "order": 0
+      "order": 1
     }
   },
   {
@@ -3794,9 +3794,9 @@
       "verbose_name_lang5": "",
       "widget_type": "range",
       "value_type": "float",
-      "minimum": null,
-      "maximum": null,
-      "step": null,
+      "minimum": 0.0,
+      "maximum": 120.0,
+      "step": 1.0,
       "unit": "",
       "width": null,
       "editors": [],
@@ -4134,9 +4134,9 @@
       "verbose_name_lang5": "",
       "widget_type": "range",
       "value_type": "float",
-      "minimum": null,
-      "maximum": null,
-      "step": null,
+      "minimum": 0.0,
+      "maximum": 120.0,
+      "step": 1.0,
       "unit": "",
       "width": null,
       "editors": [],
@@ -4668,9 +4668,9 @@
       "verbose_name_lang5": "",
       "widget_type": "range",
       "value_type": "float",
-      "minimum": null,
-      "maximum": null,
-      "step": null,
+      "minimum": 0.0,
+      "maximum": 120.0,
+      "step": 1.0,
       "unit": "",
       "width": null,
       "editors": [],
@@ -4864,9 +4864,9 @@
       "verbose_name_lang5": "",
       "widget_type": "range",
       "value_type": "float",
-      "minimum": null,
-      "maximum": null,
-      "step": null,
+      "minimum": 0.0,
+      "maximum": 120.0,
+      "step": 1.0,
       "unit": "",
       "width": null,
       "editors": [],
@@ -5254,9 +5254,9 @@
       "verbose_name_lang5": "",
       "widget_type": "range",
       "value_type": "float",
-      "minimum": null,
-      "maximum": null,
-      "step": null,
+      "minimum": 0.0,
+      "maximum": 120.0,
+      "step": 1.0,
       "unit": "",
       "width": null,
       "editors": [],
@@ -5594,9 +5594,9 @@
       "verbose_name_lang5": "",
       "widget_type": "range",
       "value_type": "float",
-      "minimum": null,
-      "maximum": null,
-      "step": null,
+      "minimum": 0.0,
+      "maximum": 120.0,
+      "step": 1.0,
       "unit": "",
       "width": null,
       "editors": [],
@@ -6870,9 +6870,7 @@
       "unit": "",
       "width": null,
       "editors": [],
-      "optionsets": [
-        2
-      ],
+      "optionsets": [],
       "conditions": []
     }
   },
