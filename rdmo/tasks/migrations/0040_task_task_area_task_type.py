@@ -13,7 +13,7 @@ class Migration(migrations.Migration):
         migrations.AddField(
             model_name='task',
             name='task_area',
-            field=models.CharField(blank=True, choices=[('interview', 'Interview'), ('documents', 'Documents'), ('snapshots', 'Snapshots'), ('information', 'Information'), ('memberships', 'Memberships')], help_text='Area in the dashboard this task belongs to (determines which button is shown).', max_length=16, verbose_name='Task area'),
+            field=models.CharField(blank=True, choices=[('questionnaire', 'Questionnaire'), ('documents', 'Documents'), ('snapshots', 'Snapshots'), ('information', 'Information'), ('memberships', 'Memberships')], help_text='Area in the dashboard this task belongs to (determines which button is shown).', max_length=16, verbose_name='Task area'),
         ),
         migrations.AddField(
             model_name='task',

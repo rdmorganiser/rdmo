@@ -10,7 +10,7 @@ class TaskTypes(models.TextChoices):
 
 
 class TaskAreas(models.TextChoices):
-    INTERVIEW = 'interview', _('Interview')
+    QUESTIONNAIRE = 'questionnaire', _('Questionnaire')
     DOCUMENTS = 'documents', _('Documents')
     SNAPSHOTS = 'snapshots', _('Snapshots')
     INFORMATION = 'information', _('Information')

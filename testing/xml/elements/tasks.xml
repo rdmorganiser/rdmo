@@ -60,7 +60,7 @@
 		<dc:comment/>
 		<order>0</order>
 		<task_type>step</task_type>
-		<task_area>interview</task_area>
+		<task_area>questionnaire</task_area>
 		<title lang="en">Answer questions</title>
 		<text lang="en">Fill out the selected questionnaire as completely as possible.</text>
 		<title lang="de">Fragen beantworten</title>

@@ -8,13 +8,13 @@ import { projectId } from '../../../utils/meta'
 import { gatherOptions } from '../../../utils/options'
 import { getQuestionHelpId, getQuestionTextId } from '../../../utils/question'
 
-import DateInput from '../interview/main/widget/DateInput'
-import RadioInput from '../interview/main/widget/RadioInput'
-import RangeInput from '../interview/main/widget/RangeInput'
-import SelectInput from '../interview/main/widget/SelectInput'
-import TextareaInput from '../interview/main/widget/TextareaInput'
-import TextInput from '../interview/main/widget/TextInput'
-import YesNoInput from '../interview/main/widget/YesNoInput'
+import DateInput from '../questionnaire/main/widget/DateInput'
+import RadioInput from '../questionnaire/main/widget/RadioInput'
+import RangeInput from '../questionnaire/main/widget/RangeInput'
+import SelectInput from '../questionnaire/main/widget/SelectInput'
+import TextareaInput from '../questionnaire/main/widget/TextareaInput'
+import TextInput from '../questionnaire/main/widget/TextInput'
+import YesNoInput from '../questionnaire/main/widget/YesNoInput'
 
 const supportedWidgetTypes = [
   'date',

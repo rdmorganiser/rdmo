@@ -103,7 +103,7 @@ const IssueModal = ({
                       {
                         question.pages?.map((page) => {
                           const label = stripTags(interpolate(
-                            gettext('Go to question "%s" on page "%s" in the interview'),
+                            gettext('Go to question "%s" on page "%s" in the questionnaire'),
                             [question.text, page.title]
                           ))
 
@@ -113,7 +113,7 @@ const IssueModal = ({
                               <LocationLink
                                 title={label}
                                 aria-label={label}
-                                location={{ area: 'interview', pageId: page.id }}
+                                location={{ area: 'questionnaire', pageId: page.id }}
                               >
                                 <i className="bi bi-clipboard-check" aria-hidden="true"></i>
                               </LocationLink>

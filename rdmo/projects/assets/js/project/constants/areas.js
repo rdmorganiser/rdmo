@@ -1,5 +1,5 @@
 export const areaLabels = {
-  interview: gettext('Interview'),
+  questionnaire: gettext('Questionnaire'),
   documents: gettext('Documents'),
   snapshots: gettext('Snapshots'),
   information: gettext('Project information'),

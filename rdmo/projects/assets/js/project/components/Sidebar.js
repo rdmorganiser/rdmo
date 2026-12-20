@@ -40,7 +40,7 @@ const Sidebar = () => {
     {
       title: gettext('Data management plan'),
       items: [
-        { area: 'interview', label: areaLabels.interview, icon: 'bi-clipboard-check' },
+        { area: 'questionnaire', label: areaLabels.questionnaire, icon: 'bi-clipboard-check' },
         { area: 'documents', label: areaLabels.documents, icon: 'bi-file-text' },
         { area: 'snapshots', label: areaLabels.snapshots, icon: 'bi-stack' },
       ],

@@ -31,7 +31,6 @@ import documentReducer from '../reducers/documentSlice'
 import exportReducer from '../reducers/exportSlice'
 import importReducer from '../reducers/importSlice'
 import integrationReducer from '../reducers/integrationSlice'
-import interviewReducer from '../reducers/interviewSlice'
 import issueReducer from '../reducers/issueSlice'
 import locationReducer from '../reducers/locationSlice'
 import membershipReducer from '../reducers/membershipSlice'
@@ -39,6 +38,7 @@ import previousLocationReducer from '../reducers/previousLocationSlice'
 import progressReducer from '../reducers/progressSlice'
 import projectErrorsReducer from '../reducers/projectErrorsSlice'
 import projectReducer from '../reducers/projectSlice'
+import questionnaireReducer from '../reducers/questionnaireSlice'
 import snapshotReducer from '../reducers/snapshotSlice'
 import { parseLocation } from '../utils/location'
 
@@ -86,7 +86,7 @@ export default function configureStore() {
       sites: sitesReducer,
       groups: groupsReducer,
       stale: staleReducer,
-      interview: interviewReducer,
+      questionnaire: questionnaireReducer,
       contact: contactReducer,
     },
     preloadedState: initialState,
@@ -94,7 +94,7 @@ export default function configureStore() {
   })
 
   configureLeaveWarning(store, (state) => (
-    state.interview.values.some((value) => value.pending || value.dirty)
+    state.questionnaire.values.some((value) => value.pending || value.dirty)
   ))
 
   configureStaleRefresh(store, {

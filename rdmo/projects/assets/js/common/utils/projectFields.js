@@ -18,7 +18,7 @@ const isEmptyFieldValue = (value) => (
 )
 
 // the errors for a project field are nested, e.g. { text: ['...'], option: ['...'] },
-// for a conflict, the same message as in the interview is shown
+// for a conflict, the same message as in the questionnaire is shown
 const flattenFieldErrors = (errors) => Object.entries(errors ?? {}).flatMap(([key, messages]) => (
   key === 'conflict' ? [
     gettext('This field could not be saved, since somebody else did so while you were editing.' +

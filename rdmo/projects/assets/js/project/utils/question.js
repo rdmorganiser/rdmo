@@ -16,7 +16,7 @@ export const getQuestionCheckboxId = (question, set, option) => (
 
 export const hasAddValueHelp = (question, templates, readOnly) => (
   !readOnly &&
-  !isEmpty(templates.project_interview_add_value_help) &&
+  !isEmpty(templates.project_questionnaire_add_value_help) &&
   question.is_collection &&
   question.widget_type != 'checkbox'
 )
