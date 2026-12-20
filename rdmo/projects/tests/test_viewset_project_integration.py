@@ -101,8 +101,18 @@ def test_list_options_queries(db, client, django_assert_num_queries):
     assert response.status_code == 200
     items = {item['id']: item for item in response.json()}
     assert items.keys() == {first_id, second_id}
-    for item in items.values():
+    for integration_id, item in items.items():
+        expected_options = {
+            'project_url': {
+                'key': 'project_url',
+                'title': 'Project Url',
+                'value': f'https://example.com/projects/{integration_id}',
+                'secret': False,
+            },
+            'secret': {'key': 'secret', 'title': 'Secret', 'secret': True, 'configured': True},
+        }
         assert {option['key']: option for option in item['options']} == expected_options
+
     assert sum(IntegrationOption._meta.db_table in query['sql'] for query in multiple_queries) == 1
 
 
