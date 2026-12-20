@@ -486,7 +486,7 @@ def test_create_views(db, client, settings, username, password, project_id, sync
         if username in ('admin', 'api'):
             available_views = View.objects.filter(sites=site_id)
         else:
-            available_views = View.objects.filter(sites=site_id).exclude(id=view_id)
+            available_views = View.objects.filter(sites=site_id, available=True)
 
         assert {v.id for v in available_views} == {v.id for v in project.views.all()}
     else:
