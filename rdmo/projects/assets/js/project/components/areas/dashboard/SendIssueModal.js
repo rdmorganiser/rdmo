@@ -200,7 +200,7 @@ const SendIssueModal = ({
         {
           !isConfigured && (
             <p className="text-muted">
-              <Template template="project_issue_config_info" />
+              {gettext('The send task functionality is not properly configured yet.')}
             </p>
           )
         }
@@ -208,7 +208,7 @@ const SendIssueModal = ({
           isConfigured && (
             <>
               <div className="d-md-flex justify-content-between align-items-baseline gap-3">
-                <Template template="project_issue_send_info" />
+                <Template template="project_dashboard_send_issue_help" />
                 <SendIssueDropdowns
                   formData={formData}
                   setField={setField}
