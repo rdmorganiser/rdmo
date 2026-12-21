@@ -5,23 +5,43 @@ import Html from 'rdmo/core/assets/js/components/Html'
 import Img from 'rdmo/core/assets/js/components/Img'
 import Truncate from 'rdmo/core/assets/js/components/Truncate'
 
+import { LocationLink } from '../../helper'
+
 import DownloadDropdown from './DownloadDropdown'
 
-const DocumentTile = ({ title, help, onClick, onExport }) => (
-  <div className="card card-tile cursor-pointer mb-4" onClick={onClick}>
+const DocumentTile = ({ title, help, location, onExport }) => (
+  <div className="card card-tile mb-4">
     <div className="d-flex">
       <Img src="/core/img/document.png" className="document-img img-fluid" alt={gettext('Document image')} />
       <div className="card-body overflow-hidden">
-        <div className="d-flex flex-column justify-content-center h-100 foo">
+        <div className="d-flex flex-column justify-content-center h-100">
           <div>
             <h3 className="card-title mb-2">
-              <Truncate text={<Html html={title} />} selector=".card-body" />
+              {/* the stretched-link makes the whole card clickable */}
+              <Truncate
+                text={
+                  (
+                    <LocationLink
+                      title={title}
+                      location={location}
+                      className="stretched-link text-reset text-decoration-none"
+                    >
+                      <Html html={title} />
+                    </LocationLink>
+                  )
+                }
+              />
             </h3>
             <p className="card-text text-muted mb-2">
-              <Truncate text={<Html html={help} />} selector=".card-body" />
+              <Truncate text={<Html html={help} />} />
             </p>
             {
-              onExport && <DownloadDropdown onExport={onExport} align="start" />
+              onExport && (
+                // lift the dropdown above the stretched-link
+                <div className="position-relative z-2">
+                  <DownloadDropdown onExport={onExport} align="start" />
+                </div>
+              )
             }
           </div>
         </div>
@@ -33,7 +53,7 @@ const DocumentTile = ({ title, help, onClick, onExport }) => (
 DocumentTile.propTypes = {
   title: PropTypes.string.isRequired,
   help: PropTypes.string,
-  onClick: PropTypes.func,
+  location: PropTypes.object.isRequired,
   onExport: PropTypes.func
 }
 
