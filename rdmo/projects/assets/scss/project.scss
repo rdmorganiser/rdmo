@@ -330,6 +330,16 @@
     }
 }
 
+.project-questionnaire-error {
+    font-size: var(--rdmo-font-size-sm);
+    margin-top: 0.25rem;
+
+    // in a range widget, the error follows the input without a margin
+    .range-input + & {
+        margin-top: 0;
+    }
+}
+
 .project-questionnaire-management {
     code {
         font-size: var(--rdmo-font-size-xs);

@@ -6,7 +6,7 @@ import { getErrorMessage } from '../../../../../utils/question'
 
 const QuestionError = ({ value }) => {
   return !isNil(value) && !isNil(value.error) && (
-    <ul className="list-unstyled mt-2 mb-0">
+    <ul className="project-questionnaire-error list-unstyled mt-2 mb-0">
       <li className="text-danger">
         {getErrorMessage(value.error.errorType, value.error.errors, value.error.status)}
       </li>
