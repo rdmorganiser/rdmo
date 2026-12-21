@@ -23,14 +23,14 @@ class Task(TranslationMixin, models.Model):
     )
     uri_prefix = models.URLField(
         max_length=256,
-        verbose_name=_('URI Prefix'),
+        verbose_name=_('URI prefix'),
         help_text=_('The prefix for the URI of this task.'),
     )
     uri_path = models.CharField(
         max_length=512,
         blank=True,
         default='',
-        verbose_name=_('URI Path'),
+        verbose_name=_('URI path'),
         help_text=_('The path for the URI of this task.'),
     )
     comment = models.TextField(
@@ -51,24 +51,24 @@ class Task(TranslationMixin, models.Model):
     catalogs = models.ManyToManyField(
         Catalog,
         blank=True,
-        verbose_name=_('Catalogs'),
+        verbose_name=_('Catalogues'),
         help_text=_(
-            'The catalogs this task can be used with. '
-            'An empty list implies that this task can be used with every catalog.'
+            'The catalogues with which this task can be used. An empty list means that this '
+            'task can be used with any catalogue.'
         ),
     )
     sites = models.ManyToManyField(
         Site,
         blank=True,
         verbose_name=_('Sites'),
-        help_text=_('The sites this task belongs to (in a multi site setup).'),
+        help_text=_('The sites this task belongs to (in a multi-site setup).'),
     )
     editors = models.ManyToManyField(
         Site,
         related_name='tasks_as_editor',
         blank=True,
         verbose_name=_('Editors'),
-        help_text=_('The sites that can edit this task (in a multi site setup).'),
+        help_text=_('The sites that can edit this task (in a multi-site setup).'),
     )
     groups = models.ManyToManyField(
         Group,
@@ -94,56 +94,56 @@ class Task(TranslationMixin, models.Model):
     title_lang1 = models.CharField(
         max_length=256,
         blank=True,
-        verbose_name=_('Title (primary)'),
+        verbose_name=_('Title (primary language)'),
         help_text=_('The title for this task (in the primary language).'),
     )
     title_lang2 = models.CharField(
         max_length=256,
         blank=True,
-        verbose_name=_('Title (secondary)'),
+        verbose_name=_('Title (secondary language)'),
         help_text=_('The title for this task (in the secondary language).'),
     )
     title_lang3 = models.CharField(
         max_length=256,
         blank=True,
-        verbose_name=_('Title (tertiary)'),
+        verbose_name=_('Title (tertiary language)'),
         help_text=_('The title for this task (in the tertiary language).'),
     )
     title_lang4 = models.CharField(
         max_length=256,
         blank=True,
-        verbose_name=_('Title (quaternary)'),
+        verbose_name=_('Title (quaternary language)'),
         help_text=_('The title for this task (in the quaternary language).'),
     )
     title_lang5 = models.CharField(
         max_length=256,
         blank=True,
-        verbose_name=_('Title (quinary)'),
+        verbose_name=_('Title (quinary language)'),
         help_text=_('The title for this task (in the quinary language).'),
     )
     text_lang1 = models.TextField(
         blank=True,
-        verbose_name=_('Text (primary)'),
+        verbose_name=_('Text (primary language)'),
         help_text=_('The text for this task (in the primary language).'),
     )
     text_lang2 = models.TextField(
         blank=True,
-        verbose_name=_('Text (secondary)'),
+        verbose_name=_('Text (secondary language)'),
         help_text=_('The text for this task (in the secondary language).'),
     )
     text_lang3 = models.TextField(
         blank=True,
-        verbose_name=_('Text (tertiary)'),
+        verbose_name=_('Text (tertiary language)'),
         help_text=_('The text for this task (in the tertiary language).'),
     )
     text_lang4 = models.TextField(
         blank=True,
-        verbose_name=_('Text (quaternary)'),
+        verbose_name=_('Text (quaternary language)'),
         help_text=_('The text for this task (in the quaternary language).'),
     )
     text_lang5 = models.TextField(
         blank=True,
-        verbose_name=_('Text (quinary)'),
+        verbose_name=_('Text (quinary language)'),
         help_text=_('The text for this task (in the quinary language).'),
     )
     start_attribute = models.ForeignKey(
@@ -153,7 +153,7 @@ class Task(TranslationMixin, models.Model):
         on_delete=models.SET_NULL,
         related_name='tasks_as_start',
         verbose_name=_('Start date attribute'),
-        help_text=_('The attribute that is setting the start date for this task.'),
+        help_text=_('The attribute that sets the start date for this task.'),
     )
     end_attribute = models.ForeignKey(
         Attribute,
@@ -163,8 +163,8 @@ class Task(TranslationMixin, models.Model):
         related_name='tasks_as_end',
         verbose_name=_('End date attribute'),
         help_text=_(
-            'The attribute that is setting the end date for this task '
-            '(optional, if no end date attribute is given, the start date attribute sets also the end date).'
+            'The attribute that sets the end date for this task (optional). If no end date '
+            'attribute is given, the start date attribute also sets the end date.'
         ),
     )
     days_before = models.IntegerField(

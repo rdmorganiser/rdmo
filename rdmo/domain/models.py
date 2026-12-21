@@ -17,7 +17,7 @@ class Attribute(MPTTModel):
     )
     uri_prefix = models.URLField(
         max_length=256,
-        verbose_name=_('URI Prefix'),
+        verbose_name=_('URI prefix'),
         help_text=_('The prefix for the URI of this attribute.'),
     )
     key = models.SlugField(
@@ -47,7 +47,7 @@ class Attribute(MPTTModel):
         related_name='attributes_as_editor',
         blank=True,
         verbose_name=_('Editors'),
-        help_text=_('The sites that can edit this attribute (in a multi site setup).'),
+        help_text=_('The sites that can edit this attribute (in a multi-site setup).'),
     )
     parent = TreeForeignKey(
         'self',

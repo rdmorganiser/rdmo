@@ -597,7 +597,7 @@ def test_send_email_mail_error(db, client, mocker, settings):
 
     assert response.status_code == 400
     assert response.json() == {
-        'non_field_errors': ['Could not send e-mail: Test error'],
+        'non_field_errors': ['Could not send email: Test error'],
     }
     assert len(mail.outbox) == 0
     issue.refresh_from_db()

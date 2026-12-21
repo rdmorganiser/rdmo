@@ -47,9 +47,9 @@ const EditCatalog = ({ catalog }) => {
       <div className="card-header sticky-top">
         <div className="d-flex flex-column flex-sm-row align-items-sm-center gap-2">
           <strong className="flex-grow-1 text-center text-sm-start">
-            {catalog.id ? gettext('Edit catalog') : gettext('Create catalog')}
+            {catalog.id ? gettext('Edit catalogue') : gettext('Create catalogue')}
           </strong>
-          <ReadOnlyIcon title={gettext('This catalog is read only')} show={catalog.read_only} />
+          <ReadOnlyIcon title={gettext('This catalogue is read-only')} show={catalog.read_only} />
           <BackButton />
           <SaveButton elementAction={elementAction} onClick={storeCatalog} disabled={catalog.read_only} />
           <SaveButton elementAction={elementAction} onClick={storeCatalog} disabled={catalog.read_only} back={true}/>

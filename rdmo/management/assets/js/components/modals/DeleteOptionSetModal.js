@@ -5,7 +5,7 @@ import Modal from 'rdmo/core/assets/js/components/Modal'
 
 const DeleteOptionSetModal = ({ optionset, info, show, onClose, onDelete }) => (
   <Modal
-    title={gettext('Delete optionset')}
+    title={gettext('Delete option set')}
     show={show}
     onClose={onClose}
     onSubmit={onDelete}

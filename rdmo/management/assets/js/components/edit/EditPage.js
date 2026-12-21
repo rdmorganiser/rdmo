@@ -89,7 +89,7 @@ const EditPage = ({ page }) => {
           <strong className="flex-grow-1 text-center text-sm-start">
             {page.id ? gettext('Edit page') : gettext('Create page')}
           </strong>
-          <ReadOnlyIcon title={gettext('This page is read only')} show={page.read_only} />
+          <ReadOnlyIcon title={gettext('This page is read-only')} show={page.read_only} />
           <BackButton />
           <SaveButton elementAction={elementAction} onClick={storePage} disabled={page.read_only} />
           <SaveButton elementAction={elementAction} onClick={storePage} disabled={page.read_only} back={true}/>

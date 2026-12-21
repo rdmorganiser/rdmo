@@ -171,7 +171,7 @@ def test_create_lookup(db, client, username, password, project_id, membership_ro
 @pytest.mark.parametrize(
     'lookup,expected_error',
     [
-        ('nosuchuser', 'No user found.'),
+        ('nosuchuser', 'No user account found.'),
         ('bad@mail', 'Enter a valid email address.'),
     ],
 )

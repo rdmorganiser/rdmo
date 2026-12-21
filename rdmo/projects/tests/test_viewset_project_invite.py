@@ -288,7 +288,7 @@ def test_create_with_lookup_as_email_on_non_existing_user(
 
         else:
             assert response.status_code == 400
-            assert response.json()['lookup'][0] == 'No user found.'
+            assert response.json()['lookup'][0] == 'No user account found.'
 
             assert not Invite.objects.exists()
             assert len(mail.outbox) == 0
@@ -322,7 +322,7 @@ def test_create_email_mail_send_error(db, client, settings, mocker):
     )
 
     assert response.status_code == 400
-    assert response.json()['non_field_errors'][0] == f'Could not send e-mail: {reason}'
+    assert response.json()['non_field_errors'][0] == f'Could not send email: {reason}'
     assert not Invite.objects.exclude(id__in=excluded_invite_ids).exists()
 
 
@@ -335,7 +335,9 @@ def test_create_error(db, client):
     }
     response = client.post(url, data)
     assert response.status_code == 400
-    assert response.json()['non_field_errors'][0] == 'Either user, e-mail or lookup needs to be provided.'
+    assert response.json()['non_field_errors'][0] == (
+        'Either a user account, an email address or a lookup must be provided.'
+    )
 
 
 def test_create_error_user(db, client):
@@ -362,14 +364,14 @@ def test_create_error_user_and_email(db, client):
     }
     response = client.post(url, data)
     assert response.status_code == 400
-    assert response.json()['non_field_errors'][0] == 'User and e-mail are mutually exclusive.'
+    assert response.json()['non_field_errors'][0] == 'User account and email address are mutually exclusive.'
 
 
 @pytest.mark.parametrize('project_send_invite', [True, False])
 @pytest.mark.parametrize(
     'lookup,expected_error',
     [
-        ('nosuchuser', 'No user found.'),
+        ('nosuchuser', 'No user account found.'),
         ('bad@mail', 'Enter a valid email address.'),
     ],
 )

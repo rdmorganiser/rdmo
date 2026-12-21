@@ -26,7 +26,7 @@ const FilterUriPrefix = ({ value, options, onChange }) => {
   return (
     <div className="form-group mb-lg-0 mb-2">
       <select
-        className="form-select" value={value} aria-label={gettext('Filter URI prefix')}
+        className="form-select" value={value} aria-label={gettext('Filter by URI prefix')}
         onChange={event => onChange(event.target.value)}>
         <option value="">{gettext('All URI prefixes')}</option>
         {
@@ -43,13 +43,15 @@ FilterUriPrefix.propTypes = {
   onChange: PropTypes.func
 }
 
-const FilterSite = ({ value, options, onChange, label = 'Filter sites', allLabel = 'All sites' }) => {
+const FilterSite = ({
+  value, options, onChange, label = gettext('Filter by sites'), allLabel = gettext('All sites')
+}) => {
   return (
     <div className="form-group mb-lg-0 mb-2">
       <select
         className="form-select" value={value} aria-label={label}
         onChange={event => onChange(event.target.value)}>
-        <option value="">{gettext(allLabel)}</option>
+        <option value="">{allLabel}</option>
         {
           options.map((option, index) => <option value={option.id} key={index}>{option.name}</option>)
         }

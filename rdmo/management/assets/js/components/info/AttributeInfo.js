@@ -104,8 +104,8 @@ const AttributeInfo = ({ attribute }) => {
       <p className="mb-1">
         <Html html={
           interpolate(ngettext(
-            'This attribute is used in <b>one questionset</b>.',
-            'This attribute is used in <b>%s questionsets</b>.',
+            'This attribute is used in <b>one question set</b>.',
+            'This attribute is used in <b>%s question sets</b>.',
             questionsets.length), [questionsets.length])
         } />
         {questionsets.length > 0 && <ExtendLink extend={extendQuestionSets} onClick={toggleQuestionSets} />}

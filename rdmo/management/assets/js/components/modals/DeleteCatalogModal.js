@@ -5,7 +5,7 @@ import Modal from 'rdmo/core/assets/js/components/Modal'
 
 const DeleteCatalogModal = ({ catalog, info, show, onClose, onDelete }) => (
   <Modal
-    title={gettext('Delete catalog')}
+    title={gettext('Delete catalogue')}
     show={show}
     onClose={onClose}
     onSubmit={onDelete}
@@ -13,14 +13,14 @@ const DeleteCatalogModal = ({ catalog, info, show, onClose, onDelete }) => (
     submitProps={{ className: 'btn btn-danger' }}
   >
     <p>
-      {gettext('You are about to permanently delete the catalog:')}
+      {gettext('You are about to permanently delete the catalogue:')}
     </p>
     <p>
       <code className="code-questions">{catalog.uri}</code>
     </p>
     {info}
     <p className="text-danger">
-      {gettext('Those projects will not be usable afterwards.')} {gettext('This action cannot be undone!')}
+      {gettext('These projects will then no longer be usable.')} {gettext('This action cannot be undone!')}
     </p>
   </Modal>
 )

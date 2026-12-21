@@ -47,8 +47,8 @@ const QuestionInfo = ({ question }) => {
       <p className="mb-1">
         <Html html={
           interpolate(ngettext(
-            'This question set is used in <b>one question set</b>.',
-            'This question set is used in <b>%s question sets</b>.',
+            'This question is used in <b>one question set</b>.',
+            'This question is used in <b>%s question sets</b>.',
             questionsets.length), [questionsets.length])
         } />
         {questionsets.length > 0 && <ExtendLink extend={extendQuestionSet} onClick={toggleQuestionSets} />}

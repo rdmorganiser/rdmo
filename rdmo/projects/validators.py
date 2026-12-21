@@ -103,7 +103,7 @@ class ValueQuotaValidator:
         if serializer.context['view'].action == 'create' and data.get('value_type') == VALUE_TYPE_FILE:
             project = serializer.context['view'].project
             if project.file_size > human2bytes(settings.PROJECT_FILE_QUOTA):
-                raise serializers.ValidationError({'quota': [_('The file quota for this project has been reached.')]})
+                raise serializers.ValidationError({'quota': [_('You have reached the file quota for this project.')]})
 
 
 class ValueRangeValidator:
@@ -202,7 +202,7 @@ class ValueTypeValidator:
                 try:
                     datetime.fromisoformat(text)
                 except ValueError as e:
-                    raise ValidationError(_('Enter a valid datetime.')) from e
+                    raise ValidationError(_('Enter a valid date and time.')) from e
 
             elif value_type == VALUE_TYPE_EMAIL and settings.PROJECT_VALUES_VALIDATION_EMAIL:
                 EmailValidator()(text)

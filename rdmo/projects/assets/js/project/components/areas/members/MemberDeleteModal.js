@@ -19,7 +19,7 @@ const MemberDeleteModal = ({
   const name = person.user?.full_name || person.email || ''
 
   const text = (type == 'members') ? (
-    isCurrentUser ? gettext('Leave project') : gettext('Delete member')
+    isCurrentUser ? gettext('Leave project') : gettext('Remove member')
   ) : gettext('Delete invite')
 
   return (
@@ -49,8 +49,8 @@ const MemberDeleteModal = ({
       <Html
         html={
           isCurrentUser ? interpolate(
-            gettext('You are about to leave the project <b>%s</b>. If you want to access this project again, ' +
-              'somebody will need to invite you!'),
+            gettext('You are about to leave the project <b>%s</b>.' +
+                    ' To access this project again, you will need to be invited.'),
             [project?.title ?? '']
           ) : (
             (type == 'members') ? interpolate(

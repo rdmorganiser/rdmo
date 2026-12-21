@@ -106,7 +106,7 @@ class QuestionSerializer(
         value_type = data.get('value_type')
 
         if widget_type == 'checkbox' and not is_collection:
-            message = _('If the "Checkboxes" widget is used, "is_collection" must be checked.')
+            message = _('If the "Checkboxes" widget is used, the question must be a collection.')
             raise serializers.ValidationError(
                 {
                     'widget_type': message,
@@ -114,7 +114,7 @@ class QuestionSerializer(
                 }
             )
         elif widget_type == 'date' and not value_type == VALUE_TYPE_DATETIME:
-            message = _('If the "Date picker" widget is used, the value type must be "Datetime".')
+            message = _('If the "Date picker" widget is used, the value type must be "Date and time".')
             raise serializers.ValidationError(
                 {
                     'widget_type': message,

@@ -147,7 +147,7 @@ class UserLookupSerializer(serializers.Serializer):
     lookup = serializers.CharField(
         required=False,
         write_only=True,
-        help_text=_('The username or e-mail of the user.'),
+        help_text=_('The username or email address of the user account.'),
     )
 
     def validate_lookup(self, value: str) -> str:
@@ -173,12 +173,14 @@ class UserLookupSerializer(serializers.Serializer):
                 if '@' in value and self.Meta.model is Invite and settings.PROJECT_SEND_INVITE:
                     # return an email when invite send is allowed
                     return None, value
-                raise serializers.ValidationError({'lookup': _('No user found.')}) from e
+                raise serializers.ValidationError({'lookup': _('No user account found.')}) from e
             except User.MultipleObjectsReturned as e:
-                raise serializers.ValidationError({'lookup': _('Multiple users found with that e-mail.')}) from e
+                raise serializers.ValidationError(
+                    {'lookup': _('Multiple user accounts found with that email address.')}
+                ) from e
             else:
                 return user, user.email
         except User.MultipleObjectsReturned as e:
-            raise serializers.ValidationError({'lookup': _('Multiple users found with that username.')}) from e
+            raise serializers.ValidationError({'lookup': _('Multiple user accounts found with that username.')}) from e
         else:
             return user, user.email

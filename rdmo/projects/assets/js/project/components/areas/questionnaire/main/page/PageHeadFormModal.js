@@ -27,7 +27,7 @@ const PageHeadFormModal = ({
       onSubmit()
     } else {
       if (isEmpty(values.text)) {
-        setErrors(['This field may not be blank.'])
+        setErrors([gettext('This field may not be blank.')])
       } else {
         onSubmit(values.text, values.value)
       }
@@ -87,8 +87,8 @@ const PageHeadFormModal = ({
                   <p className="form-text mb-0">
                     {
                       gettext(
-                        'You can populate this tab with answers from a similar tab in any ' +
-                        'project you are allowed to access.'
+                        'You can populate this tab with answers from a similar tab in any other ' +
+                        'project that you have access to.'
                       )
                     }
                   </p>

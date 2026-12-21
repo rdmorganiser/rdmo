@@ -157,7 +157,7 @@ class ParentImport(Import):
         if ancestor.catalog_id != self.current_project.catalog_id:
             project._warnings = {
                 'non_field_warnings': [
-                    _('The selected project uses a different catalog, some answers might not be shown.'),
+                    _('The selected project uses a different catalogue, so some answers might not be shown.'),
                 ],
             }
 

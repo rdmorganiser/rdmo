@@ -49,20 +49,20 @@ const Catalog = ({
   const elementNode = (
     <div className={classNames('d-flex flex-column gap-1', { 'mb-1': backButton })}>
       <div className="d-flex flex-column flex-sm-row align-items-sm-center gap-1 gap-sm-2">
-        <strong>{gettext('Catalog')}</strong>
+        <strong>{gettext('Catalogue')}</strong>
         <div className="flex-grow-1">
           <Html html={catalog.title} />
         </div>
 
         <div className="d-flex align-items-center gap-1">
-          <ReadOnlyIcon title={gettext('This catalog is read only')} show={catalog.read_only} />
-          <NestedLink title={gettext('View catalog nested')} href={nestedUrl} onClick={fetchNested} />
-          <EditLink title={gettext('Edit catalog')} href={editUrl} onClick={fetchEdit} />
-          <CopyLink title={gettext('Copy catalog')} onClick={fetchCopy} />
+          <ReadOnlyIcon title={gettext('This catalogue is read-only')} show={catalog.read_only} />
+          <NestedLink title={gettext('View nested catalogue')} href={nestedUrl} onClick={fetchNested} />
+          <EditLink title={gettext('Edit catalogue')} href={editUrl} onClick={fetchEdit} />
+          <CopyLink title={gettext('Copy catalogue')} onClick={fetchCopy} />
           <AddLink title={gettext('Add section')} onClick={createSection} disabled={catalog.read_only} />
           <AvailableLink
             title={
-              catalog.available ? gettext('Make catalog unavailable') : gettext('Make catalog available')
+              catalog.available ? gettext('Make catalogue unavailable') : gettext('Make catalogue available')
             }
             available={catalog.available} locked={catalog.locked} onClick={toggleAvailable}
             disabled={catalog.read_only} />
@@ -71,10 +71,10 @@ const Catalog = ({
             onClick={toggleCurrentSite}
             show={settings.multisite}/>
           <LockedLink
-            title={catalog.locked ? gettext('Unlock catalog') : gettext('Lock catalog')}
+            title={catalog.locked ? gettext('Unlock catalogue') : gettext('Lock catalogue')}
             locked={catalog.locked} onClick={toggleLocked} disabled={catalog.read_only} />
           <ExportLink
-            title={gettext('Export catalog')} exportUrl={exportUrl} full={true} />
+            title={gettext('Export catalogue')} exportUrl={exportUrl} full={true} />
         </div>
 
         {backButton && <BackButton />}

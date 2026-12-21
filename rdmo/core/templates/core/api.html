@@ -4,7 +4,7 @@
 
 {% block main %}
 
-<h1>API</h1>
+<h1>{% trans 'API' %}</h1>
 
 <p>
     {% blocktrans trimmed %}
@@ -14,30 +14,36 @@
 </p>
 
 {% if schema_url %}
-<h2>OpenAPI specification</h2>
+<h2>{% trans 'OpenAPI specification' %}</h2>
 <p>
-    The <a href="https://www.openapis.org/">OpenAPI</a>  specification is available at:
+    {% blocktrans trimmed %}
+    The <a href="https://www.openapis.org/">OpenAPI</a> specification is available at:
     <a href="{{ schema_url }}">{{ schema_url }}</a>.
+    {% endblocktrans %}
 </p>
 {% endif %}
 
 {% if swagger_url %}
-<h2>Swagger interface</h2>
+<h2>{% trans 'Swagger interface' %}</h2>
 <p>
+    {% blocktrans trimmed %}
     The <a href="https://swagger.io">Swagger</a> interface is available at:
     <a href="{{ swagger_url }}">{{ swagger_url }}</a>.
+    {% endblocktrans %}
 </p>
 {% endif %}
 
 {% if redoc_url %}
-<h2>Redoc interface</h2>
+<h2>{% trans 'Redoc interface' %}</h2>
 <p>
+    {% blocktrans trimmed %}
     The <a href="https://redocly.com">Redoc</a> interface is available at:
     <a href="{{ redoc_url }}">{{ redoc_url }}</a>.
+    {% endblocktrans %}
 </p>
 {% endif %}
 
-<h2>Module endpoints</h2>
+<h2>{% trans 'Module endpoints' %}</h2>
 
 <p>
     {% blocktrans trimmed %}

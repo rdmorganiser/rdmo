@@ -277,7 +277,7 @@ def test_get_label_not_available():
     value = SimpleNamespace(attribute_id=3, set_prefix='', set_index=0)
     label = get_label(value, {}, {}, {}, {1: set_page}, ids_by_set)
     assert 'bi-ban' in label
-    assert 'Not available in this catalog.' in label
+    assert 'Not available in this catalogue.' in label
 
 
 @pytest.mark.parametrize('method', ['put', 'patch', 'delete', 'options'])

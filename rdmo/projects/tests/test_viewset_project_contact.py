@@ -240,5 +240,5 @@ def test_contact_post_mail_send_error(db, client, mocker):
     )
 
     assert response.status_code == 400
-    assert response.json()['non_field_errors'][0] == f'Could not send e-mail: {reason}'
+    assert response.json()['non_field_errors'][0] == f'Could not send email: {reason}'
     assert len(mail.outbox) == 0

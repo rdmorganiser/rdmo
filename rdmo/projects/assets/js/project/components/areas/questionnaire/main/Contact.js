@@ -34,7 +34,7 @@ const Contact = () => {
       <Template className="help-text" template="project_questionnaire_contact_help" />
       <form onSubmit={onSubmit}>
         <div className="form-group">
-          <label htmlFor="project-questionnaire-question-contact-subject">Subject</label>
+          <label htmlFor="project-questionnaire-question-contact-subject">{gettext('Subject')}</label>
           <input
             type="text"
             id="project-questionnaire-question-contact-subject"
@@ -45,13 +45,13 @@ const Contact = () => {
           <ul className="form-text list-unstyled">
             {
               errors && errors.subject && errors.subject.map((error, errorIndex) => (
-                <li key={errorIndex} className="text-danger">{errors.subject}</li>
+                <li key={errorIndex} className="text-danger">{error}</li>
               ))
             }
           </ul>
         </div>
         <div className="form-group">
-          <label htmlFor="project-questionnaire-question-contact-message">Message</label>
+          <label htmlFor="project-questionnaire-question-contact-message">{gettext('Message')}</label>
           <textarea
             rows="12"
             id="project-questionnaire-question-contact-message"
@@ -62,7 +62,7 @@ const Contact = () => {
           <ul className="form-text list-unstyled">
             {
               errors && errors.message && errors.message.map((error, errorIndex) => (
-                <li key={errorIndex} className="text-danger">{errors.message}</li>
+                <li key={errorIndex} className="text-danger">{error}</li>
               ))
             }
           </ul>

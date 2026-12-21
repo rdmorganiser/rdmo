@@ -726,7 +726,7 @@ def test_update_replacement_catalog(db, client, stale_progress):
 
     response = client.get(reverse('v1-projects:project-answers', args=[project.pk]))
     assert response.status_code == 200
-    assert 'This project has no catalog.' not in response.json()['html']
+    assert 'This project has no catalogue.' not in response.json()['html']
 
     response = client.get(progress_url)
     assert response.status_code == 200
@@ -783,7 +783,7 @@ def test_update_project_views_not_allowed(db, client, settings):
     response = client.put(url, data, content_type='application/json')
 
     assert response.status_code == 400
-    assert 'Editing views is disabled' in ' '.join(response.json()['views'])
+    assert 'Selecting views is disabled' in ' '.join(response.json()['views'])
 
 
 @pytest.mark.parametrize('username,password', users)
@@ -975,7 +975,7 @@ def test_options_without_catalog(db, client):
     response = client.get(url)
 
     assert response.status_code == 409
-    assert response.json() == {'detail': 'This project has no catalog.'}
+    assert response.json() == {'detail': 'This project has no catalogue.'}
     assert 'done' not in response.json()
 
 

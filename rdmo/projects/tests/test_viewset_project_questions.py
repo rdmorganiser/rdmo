@@ -101,7 +101,7 @@ def test_delete_preserves_project_questions(db, client):
     client.login(username='owner', password='owner')
     response = client.get(reverse(urlnames['questions'], args=[project.pk]))
     assert response.status_code == 200
-    assert 'This project has no catalog.' in response.json()['html']
+    assert 'This project has no catalogue.' in response.json()['html']
 
 
 def test_view_has_no_attachments(db, client):
@@ -127,7 +127,7 @@ def test_view_unavailable_catalog(db, client, unavailable_on_site, settings):
     response = client.get(url)
 
     assert response.status_code == 200
-    assert 'This project has no catalog.' not in response.json()['html']
+    assert 'This project has no catalogue.' not in response.json()['html']
 
 
 @pytest.mark.parametrize('username,password', users)
@@ -158,7 +158,7 @@ def test_view_export_without_catalog(db, client):
     response = client.get(url)
 
     assert response.status_code == 200
-    assert 'This project has no catalog.' in response.content.decode()
+    assert 'This project has no catalogue.' in response.content.decode()
 
 
 def test_view_includes_questions(db, client):
@@ -176,7 +176,7 @@ def test_view_includes_questions(db, client):
     assert 'title' not in data
     assert 'help' not in data
     assert 'Questions for' not in data['html']
-    assert 'you can find all questions' not in data['html']
+    assert 'a list of all questions' not in data['html']
 
 
 @pytest.mark.parametrize('export_format', export_formats)
@@ -193,7 +193,7 @@ def test_view_export_includes_questions(db, client, export_format):
 
     # the export still contains the title, the description is only shown with include_help
     assert 'Questions from' in content
-    assert 'you can find all questions' not in content
+    assert 'a list of all questions' not in content
 
 
 @pytest.mark.parametrize('include_help', [True, False])
@@ -225,4 +225,4 @@ def test_view_export_includes_help_text(db, client, export_format, include_help)
     content = response.content.decode()
 
     assert include_help == ('class="help-text' in content)
-    assert include_help == ('you can find all questions' in content)
+    assert include_help == ('a list of all questions' in content)

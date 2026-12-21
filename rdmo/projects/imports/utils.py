@@ -227,7 +227,7 @@ def get_label(value, questions_by_attribute, parents_by_question, pages_by_quest
         return format_html('<i>{}</i>', _('%s title') % capfirst(set_name) if set_name else _('Set title'))
 
     else:
-        return format_html('<i class="bi bi-ban"></i><i>{}</i>', _('Not available in this catalog.'))
+        return format_html('<i class="bi bi-ban"></i><i>{}</i>', _('Not available in this catalogue.'))
 
 
 def get_question_label(question, parents_by_question):
@@ -419,7 +419,7 @@ def validate_project(import_project, current_project=None, include=None):
     # the project needs a catalog, either imported or from the current project
     catalog = import_project.catalog if is_included(include, 'catalog') else getattr(current_project, 'catalog', None)
     if catalog is None:
-        import_project._errors.setdefault('catalog', []).append(_('The project needs a catalog.'))
+        import_project._errors.setdefault('catalog', []).append(_('The project needs a catalogue.'))
         valid = False
 
     # the file size of the project after the import, only the values of the project count for the quota

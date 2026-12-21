@@ -393,7 +393,7 @@ def test_delete_set_without_catalog_preserves_values(db, client):
     client.login(username='owner', password='owner')
     response = client.delete(reverse(urlnames['delete-set'], args=[project.pk, value.pk]))
     assert response.status_code == 409
-    assert response.json() == {'detail': 'This project has no catalog.'}
+    assert response.json() == {'detail': 'This project has no catalogue.'}
     assert set(project.values.values_list('id', flat=True)) == original_ids
 
 

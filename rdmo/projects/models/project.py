@@ -44,7 +44,7 @@ class Project(MPTTModel, Model):
         on_delete=models.SET_NULL,
         null=True,
         verbose_name=_('Site'),
-        help_text=_('The site this project belongs to (in a multi site setup).'),
+        help_text=_('The site this project belongs to (in a multi-site setup).'),
     )
     title = models.CharField(
         max_length=256,
@@ -61,8 +61,8 @@ class Project(MPTTModel, Model):
         related_name='projects',
         on_delete=models.SET_NULL,
         null=True,
-        verbose_name=_('Catalog'),
-        help_text=_('The catalog which will be used for this project.'),
+        verbose_name=_('Catalogue'),
+        help_text=_('The catalogue which will be used for this project.'),
     )
     tasks = models.ManyToManyField(
         Task,

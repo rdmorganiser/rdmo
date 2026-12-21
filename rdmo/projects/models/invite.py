@@ -24,12 +24,12 @@ class Invite(models.Model):
         on_delete=models.SET_NULL,
         null=True,
         verbose_name=_('User'),
-        help_text=_('The user for this membership.'),
+        help_text=_('The user account for this invite.'),
     )
     email = models.EmailField(
         blank=True,
-        verbose_name=_('E-mail'),
-        help_text=_('The e-mail for this membership.'),
+        verbose_name=_('Email'),
+        help_text=_('The email address for this invite.'),
     )
     role = models.CharField(
         max_length=12,

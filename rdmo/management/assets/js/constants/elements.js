@@ -41,7 +41,7 @@ const codeClass = {
 }
 
 const verboseNames = {
-  'questions.catalog': gettext('Catalog'),
+  'questions.catalog': gettext('Catalogue'),
   'questions.section': gettext('Section'),
   'questions.page': gettext('Page'),
   'questions.questionset': gettext('Question set'),
@@ -55,7 +55,7 @@ const verboseNames = {
 }
 
 const elementLabels = {
-  catalogs: gettext('Catalogs'),
+  catalogs: gettext('Catalogues'),
   sections: gettext('Sections'),
   pages: gettext('Pages'),
   questionsets: gettext('Question sets'),

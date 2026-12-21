@@ -182,7 +182,7 @@ def test_copy_set_without_catalog(db, client):
         },
     )
     assert response.status_code == 409
-    assert response.json() == {'detail': 'This project has no catalog.'}
+    assert response.json() == {'detail': 'This project has no catalogue.'}
     assert set(project.values.values_list('id', flat=True)) == original_ids
 
 
@@ -584,7 +584,7 @@ def test_copy_set_from_project_without_catalog(db, client):
         },
     )
     assert response.status_code == 409
-    assert response.json() == {'detail': 'The source project has no catalog.'}
+    assert response.json() == {'detail': 'The original project has no catalogue.'}
     assert set(target.values.values_list('id', flat=True)) == original_ids
 
 
