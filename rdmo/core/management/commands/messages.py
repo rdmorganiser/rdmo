@@ -1,5 +1,4 @@
-import os
-import subprocess
+from contextlib import chdir
 
 from django.core.management import call_command
 from django.core.management.base import BaseCommand
@@ -36,18 +35,13 @@ class Command(BaseCommand):
             call_kwargs['locale'] = [options['locale']]
 
         # makemessages needs to run inside the rdmo package, where the locale directory is located
-        cwd = os.getcwd()
-        os.chdir('rdmo')
-        try:
+        with chdir('rdmo'):
             call_command(MakeMessagesCommand(), **call_kwargs)
             call_command(MakeMessagesCommand(), domain='djangojs', **call_kwargs)
-        finally:
-            os.chdir(cwd)
 
     def handle_compile(self, *args, **options):
-        call_args = ['django-admin', 'compilemessages']
+        call_kwargs = {} if options['locale'] is None else {'locale': [options['locale']]}
 
-        if options['locale'] is not None:
-            call_args += ['-l', options['locale']]
-
-        subprocess.check_call(call_args, cwd='rdmo')
+        # compilemessages runs inside the rdmo package as well, so that only rdmo's locale directory is compiled
+        with chdir('rdmo'):
+            call_command('compilemessages', **call_kwargs)
