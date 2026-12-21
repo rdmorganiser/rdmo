@@ -520,12 +520,6 @@ def test_copy(db, files, client, username, password, project_id):
             if key in ['title', 'description', 'catalog']:
                 assert value == data[key]
 
-            # TODO: add checks once rdmo.project.handlers is rebased
-            # elif key == 'tasks':
-            #     assert value == list(project.tasks.values_list('id', flat=True))
-            # elif key == 'views':
-            #     assert value == list(project.views.values_list('id', flat=True))
-
         assert Project.objects.count() == project_count + 1
         assert Snapshot.objects.count() == snapshot_count + project_snapshots_count
         assert Value.objects.count() == value_count + project_values_count
