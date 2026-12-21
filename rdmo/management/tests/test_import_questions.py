@@ -21,6 +21,16 @@ TEST_CATALOG_SECTIONS_URIS = {
     'http://example.com/terms/questions/catalog/conditions',
     'http://example.com/terms/questions/catalog/options',
     'http://example.com/terms/questions/catalog/blocks',
+    'http://example.com/terms/questions/validation',
+}
+
+LEGACY_TEST_CATALOG_SECTIONS_URIS = {
+    'http://example.com/terms/questions/catalog/individual',
+    'http://example.com/terms/questions/catalog/collections',
+    'http://example.com/terms/questions/catalog/set',
+    'http://example.com/terms/questions/catalog/conditions',
+    'http://example.com/terms/questions/catalog/options',
+    'http://example.com/terms/questions/catalog/blocks',
 }
 
 
@@ -32,12 +42,12 @@ def test_create_catalogs(db, settings, shuffle, delete_all_objects):
 
     _, root, imported_elements = parse_xml_and_import_elements(xml_file, shuffle_elements=shuffle)
 
-    assert len(root) == len(imported_elements) == 148
+    assert len(root) == len(imported_elements) == 186
     assert Catalog.objects.count() == 2
-    assert Section.objects.count() == 6
-    assert Page.objects.count() == 48
-    assert QuestionSet.objects.count() == 3
-    assert Question.objects.count() == 89
+    assert Section.objects.count() == 7
+    assert Page.objects.count() == 61
+    assert QuestionSet.objects.count() == 10
+    assert Question.objects.count() == 106
     assert all(element['created'] is True for element in imported_elements)
     assert all(element['updated'] is False for element in imported_elements)
 
@@ -48,11 +58,11 @@ def test_create_catalogs(db, settings, shuffle, delete_all_objects):
     assert catalog_sections_uris == TEST_CATALOG_SECTIONS_URIS
 
     sections_pages = Section.objects.filter(uri__in=catalog_sections_uris).values_list('pages')
-    assert sections_pages.distinct().count() == 48
+    assert sections_pages.distinct().count() == 61
     sections_pages_questionsets = Page.objects.filter(id__in=sections_pages).values_list('questionsets')
-    assert sections_pages_questionsets.distinct().count() == 3
+    assert sections_pages_questionsets.distinct().count() == 9
     sections_pages_questions = Page.objects.filter(id__in=sections_pages).values_list('questions')
-    assert sections_pages_questions.distinct().count() == 85
+    assert sections_pages_questions.distinct().count() == 94
 
 
 def test_update_catalogs(db, settings):
@@ -60,7 +70,7 @@ def test_update_catalogs(db, settings):
 
     _, root, imported_elements = parse_xml_and_import_elements(xml_file)
 
-    assert len(root) == len(imported_elements) == 148
+    assert len(root) == len(imported_elements) == 186
 
     assert all(element['created'] is False for element in imported_elements)
     assert all(element['updated'] is True for element in imported_elements)
@@ -72,13 +82,13 @@ def test_update_catalogs_with_changed_fields(db, settings, updated_fields, delet
 
     xml_file = Path(settings.BASE_DIR) / 'xml' / 'elements' / 'catalogs.xml'
     elements, root, imported_elements = parse_xml_and_import_elements(xml_file)
-    assert len(root) == len(imported_elements) == 148
+    assert len(root) == len(imported_elements) == 186
     # start test with fresh elements in db
     elements = _test_helper_change_fields_elements(elements, fields_to_update=updated_fields, n=75)
     changed_elements = _test_helper_filter_updated_and_changed(elements.values(), updated_fields=updated_fields)
     imported_elements = import_elements(elements)
     imported_and_changed = _test_helper_filter_updated_and_changed(imported_elements, updated_fields=updated_fields)
-    assert len(imported_elements) == 148
+    assert len(imported_elements) == 186
     assert all(element['created'] is False for element in imported_elements)
     assert all(element['updated'] is True for element in imported_elements)
     assert len(imported_and_changed) == len(changed_elements)
@@ -94,11 +104,11 @@ def test_create_sections(db, settings, delete_all_objects):
 
     _, root, imported_elements = parse_xml_and_import_elements(xml_file)
 
-    assert len(root) == len(imported_elements) == 146
-    assert Section.objects.count() == 6
-    assert Page.objects.count() == 48
-    assert QuestionSet.objects.count() == 3
-    assert Question.objects.count() == 89
+    assert len(root) == len(imported_elements) == 184
+    assert Section.objects.count() == 7
+    assert Page.objects.count() == 61
+    assert QuestionSet.objects.count() == 10
+    assert Question.objects.count() == 106
     assert all(element['created'] is True for element in imported_elements)
     assert all(element['updated'] is False for element in imported_elements)
 
@@ -108,7 +118,7 @@ def test_update_sections(db, settings):
 
     _, root, imported_elements = parse_xml_and_import_elements(xml_file)
 
-    assert len(root) == len(imported_elements) == 146
+    assert len(root) == len(imported_elements) == 184
     assert all(element['created'] is False for element in imported_elements)
     assert all(element['updated'] is True for element in imported_elements)
 
@@ -119,7 +129,7 @@ def test_update_sections_with_changed_fields(db, settings, updated_fields, delet
 
     xml_file = Path(settings.BASE_DIR) / 'xml' / 'elements' / 'sections.xml'
     elements, root, imported_elements = parse_xml_and_import_elements(xml_file)
-    assert len(root) == len(imported_elements) == 146
+    assert len(root) == len(imported_elements) == 184
     # start test with fresh elements in db
 
     elements = _test_helper_change_fields_elements(elements, fields_to_update=updated_fields, n=75)
@@ -141,10 +151,10 @@ def test_create_pages(db, settings, delete_all_objects):
 
     _, root, imported_elements = parse_xml_and_import_elements(xml_file)
 
-    assert len(root) == len(imported_elements) == 140
-    assert Page.objects.count() == 48
-    assert QuestionSet.objects.count() == 3
-    assert Question.objects.count() == 89
+    assert len(root) == len(imported_elements) == 177
+    assert Page.objects.count() == 61
+    assert QuestionSet.objects.count() == 10
+    assert Question.objects.count() == 106
     assert all(element['created'] is True for element in imported_elements)
     assert all(element['updated'] is False for element in imported_elements)
 
@@ -154,7 +164,7 @@ def test_update_pages(db, settings):
 
     _, root, imported_elements = parse_xml_and_import_elements(xml_file)
 
-    assert len(root) == len(imported_elements) == 140
+    assert len(root) == len(imported_elements) == 177
     assert all(element['created'] is False for element in imported_elements)
     assert all(element['updated'] is True for element in imported_elements)
 
@@ -165,13 +175,13 @@ def test_update_pages_with_changed_fields(db, settings, updated_fields, delete_a
 
     xml_file = Path(settings.BASE_DIR) / 'xml' / 'elements' / 'pages.xml'
     elements, root, imported_elements = parse_xml_and_import_elements(xml_file)
-    assert len(root) == len(imported_elements) == 140
+    assert len(root) == len(imported_elements) == 177
     # start test with fresh elements in db
     elements = _test_helper_change_fields_elements(elements, fields_to_update=updated_fields, n=75)
     changed_elements = _test_helper_filter_updated_and_changed(elements.values(), updated_fields=updated_fields)
     imported_elements = import_elements(elements)
     imported_and_changed = _test_helper_filter_updated_and_changed(imported_elements, updated_fields=updated_fields)
-    assert len(imported_elements) == 140
+    assert len(imported_elements) == 177
     assert all(element['created'] is False for element in imported_elements)
     assert all(element['updated'] is True for element in imported_elements)
     assert len(imported_and_changed) == len(changed_elements)
@@ -187,10 +197,9 @@ def test_create_questionsets(db, settings, delete_all_objects):
 
     _, root, imported_elements = parse_xml_and_import_elements(xml_file)
 
-    assert len(root) == 10  # two questionsets appear twice in the export file
-    assert len(imported_elements) == 8
-    assert QuestionSet.objects.count() == 3
-    assert Question.objects.count() == 5
+    assert len(root) == len(imported_elements) == 23
+    assert QuestionSet.objects.count() == 10
+    assert Question.objects.count() == 13
     assert all(element['created'] is True for element in imported_elements)
     assert all(element['updated'] is False for element in imported_elements)
 
@@ -200,8 +209,7 @@ def test_update_questionsets(db, settings):
 
     _, root, imported_elements = parse_xml_and_import_elements(xml_file)
 
-    assert len(root) == 10  # two questionsets appear twice in the export file
-    assert len(imported_elements) == 8
+    assert len(root) == len(imported_elements) == 23
     assert all(element['created'] is False for element in imported_elements)
     assert all(element['updated'] is True for element in imported_elements)
 
@@ -212,14 +220,13 @@ def test_update_questionsets_with_changed_fields(db, settings, updated_fields, d
 
     xml_file = Path(settings.BASE_DIR) / 'xml' / 'elements' / 'questionsets.xml'
     elements, root, imported_elements = parse_xml_and_import_elements(xml_file)
-    assert len(root) == 10  # two questionsets appear twice in the export file
-    assert len(imported_elements) == 8
+    assert len(root) == len(imported_elements) == 23
     # start test with fresh elements in db
     elements = _test_helper_change_fields_elements(elements, fields_to_update=updated_fields, n=5)
     changed_elements = _test_helper_filter_updated_and_changed(elements.values(), updated_fields=updated_fields)
     imported_elements = import_elements(elements)
     imported_and_changed = _test_helper_filter_updated_and_changed(imported_elements, updated_fields=updated_fields)
-    assert len(imported_elements) == 8
+    assert len(imported_elements) == 23
     assert all(element['created'] is False for element in imported_elements)
     assert all(element['updated'] is True for element in imported_elements)
     assert len(imported_and_changed) == len(changed_elements)
@@ -236,8 +243,8 @@ def test_create_questions(db, settings, shuffle, delete_all_objects):
 
     _, root, imported_elements = parse_xml_and_import_elements(xml_file, shuffle_elements=shuffle)
 
-    assert len(root) == len(imported_elements) == 89
-    assert Question.objects.count() == 89
+    assert len(root) == len(imported_elements) == 107
+    assert Question.objects.count() == 107
     assert all(element['created'] is True for element in imported_elements)
     assert all(element['updated'] is False for element in imported_elements)
 
@@ -247,7 +254,7 @@ def test_update_questions(db, settings):
 
     _, root, imported_elements = parse_xml_and_import_elements(xml_file)
 
-    assert len(root) == len(imported_elements) == 89
+    assert len(root) == len(imported_elements) == 107
     assert all(element['created'] is False for element in imported_elements)
     assert all(element['updated'] is True for element in imported_elements)
 
@@ -258,13 +265,13 @@ def test_update_questions_with_changed_fields(db, settings, updated_fields, dele
 
     xml_file = Path(settings.BASE_DIR) / 'xml' / 'elements' / 'questions.xml'
     elements, root, imported_elements = parse_xml_and_import_elements(xml_file)
-    assert len(root) == len(imported_elements) == 89
+    assert len(root) == len(imported_elements) == 107
     # start test with fresh elements in db
     elements = _test_helper_change_fields_elements(elements, fields_to_update=updated_fields, n=45)
     changed_elements = _test_helper_filter_updated_and_changed(elements.values(), updated_fields=updated_fields)
     imported_elements = import_elements(elements)
     imported_and_changed = _test_helper_filter_updated_and_changed(imported_elements, updated_fields=updated_fields)
-    assert len(imported_elements) == 89
+    assert len(imported_elements) == 107
     assert all(element['created'] is False for element in imported_elements)
     assert all(element['updated'] is True for element in imported_elements)
     assert len(imported_and_changed) == len(changed_elements)
@@ -294,7 +301,7 @@ def test_create_legacy_questions(db, settings, shuffle, delete_all_objects):
     catalog = Catalog.objects.prefetch_elements().first()
     catalog_sections = catalog.sections.all()
     catalog_sections_uris = set(catalog_sections.values_list('uri', flat=True))
-    assert catalog_sections_uris == TEST_CATALOG_SECTIONS_URIS
+    assert catalog_sections_uris == LEGACY_TEST_CATALOG_SECTIONS_URIS
     sections_pages = Section.objects.filter(uri__in=catalog_sections_uris).values_list('pages')
     assert sections_pages.distinct().count() == 48
     sections_pages_questionsets = Page.objects.filter(id__in=sections_pages).values_list('questionsets')
@@ -316,4 +323,4 @@ def test_update_legacy_questions(db, settings):
     catalog = Catalog.objects.prefetch_elements().first()
     catalog_sections = catalog.sections.all()
     catalog_sections_uris = set(catalog_sections.values_list('uri', flat=True))
-    assert catalog_sections_uris == TEST_CATALOG_SECTIONS_URIS
+    assert catalog_sections_uris == LEGACY_TEST_CATALOG_SECTIONS_URIS

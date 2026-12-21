@@ -137,8 +137,8 @@ def test_management_navigation_filters(page_multisite: Page) -> None:
     page.get_by_label('Filter by sites').select_option('3')
     page.get_by_label('Filter by editors').select_option('3')
 
-    # assert bar-catalog
-    expect(page.get_by_text('bar-catalog', exact=True)).to_be_visible()
+    # assert the bar catalogue
+    expect(page.get_by_text('Bar catalogue', exact=True)).to_be_visible()
 
     # reload
     page.reload()

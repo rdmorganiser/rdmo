@@ -250,7 +250,7 @@
       "locked": false,
       "source": 122,
       "relation": "eq",
-      "target_text": "",
+      "target_text": "foo",
       "target_option": null,
       "editors": [
         2
@@ -268,7 +268,7 @@
       "locked": false,
       "source": 123,
       "relation": "eq",
-      "target_text": "",
+      "target_text": "bar",
       "target_option": null,
       "editors": [
         3

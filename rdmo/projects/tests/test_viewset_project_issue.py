@@ -557,7 +557,7 @@ def test_send_email_snapshot_file(db, client, settings, files):
     [
         ({}, 'recipients'),
         ({'attachments_answers': ['project_answers']}, 'attachments_format'),
-        ({'attachments_views': [2], 'attachments_format': 'html'}, 'attachments_views'),
+        ({'attachments_views': [3], 'attachments_format': 'html'}, 'attachments_views'),  # unavailable view
         ({'attachments_files': [338], 'attachments_snapshot': 'current'}, 'attachments_files'),
     ],
 )

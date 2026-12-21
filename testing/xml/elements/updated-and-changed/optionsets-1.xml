@@ -18,8 +18,24 @@
 		<dc:comment/>
 		<text lang="en">Other</text>
 		<help lang="en"/>
+		<default_text lang="en"/>
+		<view_text lang="en"/>
 		<text lang="de">Sonstige</text>
 		<help lang="de"/>
+		<default_text lang="de"/>
+		<view_text lang="de"/>
+		<text lang="fr">Autre</text>
+		<help lang="fr"/>
+		<default_text lang="fr"/>
+		<view_text lang="fr"/>
+		<text lang="it">Altro</text>
+		<help lang="it"/>
+		<default_text lang="it"/>
+		<view_text lang="it"/>
+		<text lang="es">Otro</text>
+		<help lang="es"/>
+		<default_text lang="es"/>
+		<view_text lang="es"/>
 		<additional_input>text</additional_input>
 	</option>
 	<optionset dc:uri="http://example.com/terms/options/one_two_three">
@@ -40,30 +56,78 @@
 		<uri_prefix>http://example.com/terms</uri_prefix>
 		<uri_path>one_two_three/one</uri_path>
 		<dc:comment/>
-		<text lang="en">One</text>
-		<help lang="en"/>
-		<text lang="de">Eins</text>
-		<help lang="de"/>
-		<additional_input/>
+		<text lang="en">One - 3</text>
+		<help lang="en">Lorem ipsum dolor sit amet, consetetur sadipscing elitr, sed diam nonumy eirmod tempor invidunt ut labore et dolore magna aliquyam erat, sed diam voluptua. At vero eos et accusam et justo duo dolores et ea rebum. Stet clita kasd gubergren, no sea takimata sanctus est.</help>
+		<default_text lang="en"/>
+		<view_text lang="en"/>
+		<text lang="de">Eins - 3</text>
+		<help lang="de">Lorem ipsum dolor sit amet, consetetur sadipscing elitr, sed diam nonumy eirmod tempor invidunt ut labore et dolore magna aliquyam erat, sed diam voluptua. At vero eos et accusam et justo duo dolores et ea rebum. Stet clita kasd gubergren, no sea takimata sanctus est.</help>
+		<default_text lang="de"/>
+		<view_text lang="de"/>
+		<text lang="fr">Un</text>
+		<help lang="fr">Ceci est la première option.</help>
+		<default_text lang="fr"/>
+		<view_text lang="fr"/>
+		<text lang="it">Uno</text>
+		<help lang="it">Questa è la prima opzione.</help>
+		<default_text lang="it"/>
+		<view_text lang="it"/>
+		<text lang="es">Uno</text>
+		<help lang="es">Esta es la primera opción.</help>
+		<default_text lang="es"/>
+		<view_text lang="es"/>
+		<additional_input>text</additional_input>
 	</option>
 	<option dc:uri="http://example.com/terms/options/one_two_three/two">
 		<uri_prefix>http://example.com/terms</uri_prefix>
 		<uri_path>one_two_three/two</uri_path>
 		<dc:comment/>
 		<text lang="en">Two</text>
-		<help lang="en"/>
+		<help lang="en">This is the second option.</help>
+		<default_text lang="en"/>
+		<view_text lang="en"/>
 		<text lang="de">Zwei</text>
-		<help lang="de"/>
+		<help lang="de">Dies ist die zweite Option.</help>
+		<default_text lang="de"/>
+		<view_text lang="de"/>
+		<text lang="fr">Deux</text>
+		<help lang="fr">Ceci est la deuxième option.</help>
+		<default_text lang="fr"/>
+		<view_text lang="fr"/>
+		<text lang="it">Due</text>
+		<help lang="it">Questa è la seconda opzione.</help>
+		<default_text lang="it"/>
+		<view_text lang="it"/>
+		<text lang="es">Dos</text>
+		<help lang="es">Esta es la segunda opción.</help>
+		<default_text lang="es"/>
+		<view_text lang="es"/>
 		<additional_input/>
 	</option>
 	<option dc:uri="http://example.com/terms/options/one_two_three/three">
 		<uri_prefix>http://example.com/terms</uri_prefix>
 		<uri_path>one_two_three/three</uri_path>
 		<dc:comment/>
-		<text lang="en">Three</text>
-		<help lang="en"/>
-		<text lang="de">Drei</text>
-		<help lang="de"/>
+		<text lang="en">Three - 1</text>
+		<help lang="en">This is the third option.</help>
+		<default_text lang="en"/>
+		<view_text lang="en"/>
+		<text lang="de">Drei - 1</text>
+		<help lang="de">Dies ist die dritte Option.</help>
+		<default_text lang="de"/>
+		<view_text lang="de"/>
+		<text lang="fr">Trois</text>
+		<help lang="fr">Ceci est la troisième option.</help>
+		<default_text lang="fr"/>
+		<view_text lang="fr"/>
+		<text lang="it">Tre</text>
+		<help lang="it">Questa è la terza opzione.</help>
+		<default_text lang="it"/>
+		<view_text lang="it"/>
+		<text lang="es">Tres</text>
+		<help lang="es">Esta es la tercera opción.</help>
+		<default_text lang="es"/>
+		<view_text lang="es"/>
 		<additional_input/>
 	</option>
 	<optionset dc:uri="http://example.com/terms/options/one_two_three_other">
@@ -84,30 +148,78 @@
 		<uri_prefix>http://example.com/terms</uri_prefix>
 		<uri_path>one_two_three_other/one</uri_path>
 		<dc:comment/>
-		<text lang="en">One - 3</text>
-		<help lang="en">Lorem ipsum dolor sit amet, consetetur sadipscing elitr, sed diam nonumy eirmod tempor invidunt ut labore et dolore magna aliquyam erat, sed diam voluptua. At vero eos et accusam et justo duo dolores et ea rebum. Stet clita kasd gubergren, no sea takimata sanctus est.</help>
-		<text lang="de">Eins - 3</text>
-		<help lang="de">Lorem ipsum dolor sit amet, consetetur sadipscing elitr, sed diam nonumy eirmod tempor invidunt ut labore et dolore magna aliquyam erat, sed diam voluptua. At vero eos et accusam et justo duo dolores et ea rebum. Stet clita kasd gubergren, no sea takimata sanctus est.</help>
-		<additional_input>text</additional_input>
+		<text lang="en">One</text>
+		<help lang="en">This is the first option.</help>
+		<default_text lang="en"/>
+		<view_text lang="en"/>
+		<text lang="de">Eins</text>
+		<help lang="de">Dies ist die erste Option.</help>
+		<default_text lang="de"/>
+		<view_text lang="de"/>
+		<text lang="fr">Un</text>
+		<help lang="fr">Ceci est la première option.</help>
+		<default_text lang="fr"/>
+		<view_text lang="fr"/>
+		<text lang="it">Uno</text>
+		<help lang="it">Questa è la prima opzione.</help>
+		<default_text lang="it"/>
+		<view_text lang="it"/>
+		<text lang="es">Uno</text>
+		<help lang="es">Esta es la primera opción.</help>
+		<default_text lang="es"/>
+		<view_text lang="es"/>
+		<additional_input/>
 	</option>
 	<option dc:uri="http://example.com/terms/options/one_two_three_other/two">
 		<uri_prefix>http://example.com/terms</uri_prefix>
 		<uri_path>one_two_three_other/two</uri_path>
 		<dc:comment/>
 		<text lang="en">Two</text>
-		<help lang="en"/>
+		<help lang="en">This is the second option.</help>
+		<default_text lang="en"/>
+		<view_text lang="en"/>
 		<text lang="de">Zwei</text>
-		<help lang="de"/>
+		<help lang="de">Dies ist die zweite Option.</help>
+		<default_text lang="de"/>
+		<view_text lang="de"/>
+		<text lang="fr">Deux</text>
+		<help lang="fr">Ceci est la deuxième option.</help>
+		<default_text lang="fr"/>
+		<view_text lang="fr"/>
+		<text lang="it">Due</text>
+		<help lang="it">Questa è la seconda opzione.</help>
+		<default_text lang="it"/>
+		<view_text lang="it"/>
+		<text lang="es">Dos</text>
+		<help lang="es">Esta es la segunda opción.</help>
+		<default_text lang="es"/>
+		<view_text lang="es"/>
 		<additional_input/>
 	</option>
 	<option dc:uri="http://example.com/terms/options/one_two_three_other/three">
 		<uri_prefix>http://example.com/terms</uri_prefix>
 		<uri_path>one_two_three_other/three</uri_path>
 		<dc:comment/>
-		<text lang="en">Three - 1</text>
-		<help lang="en"/>
-		<text lang="de">Drei - 1</text>
-		<help lang="de"/>
+		<text lang="en">Three</text>
+		<help lang="en">This is the third option.</help>
+		<default_text lang="en"/>
+		<view_text lang="en"/>
+		<text lang="de">Drei</text>
+		<help lang="de">Dies ist die dritte Option.</help>
+		<default_text lang="de"/>
+		<view_text lang="de"/>
+		<text lang="fr">Trois</text>
+		<help lang="fr">Ceci est la troisième option.</help>
+		<default_text lang="fr"/>
+		<view_text lang="fr"/>
+		<text lang="it">Tre</text>
+		<help lang="it">Questa è la terza opzione.</help>
+		<default_text lang="it"/>
+		<view_text lang="it"/>
+		<text lang="es">Tres</text>
+		<help lang="es">Esta es la tercera opción.</help>
+		<default_text lang="es"/>
+		<view_text lang="es"/>
 		<additional_input/>
 	</option>
 	<option dc:uri="http://example.com/terms/options/one_two_three_other/text">
@@ -115,9 +227,25 @@
 		<uri_path>one_two_three_other/text</uri_path>
 		<dc:comment/>
 		<text lang="en">Text</text>
-		<help lang="en"/>
+		<help lang="en">This option has an additional text input.</help>
+		<default_text lang="en"/>
+		<view_text lang="en"/>
 		<text lang="de">Text</text>
-		<help lang="de"/>
+		<help lang="de">Diese Option hat eine zusätzliche Texteingabe.</help>
+		<default_text lang="de"/>
+		<view_text lang="de"/>
+		<text lang="fr">Texte</text>
+		<help lang="fr">Cette option possède un champ de texte supplémentaire.</help>
+		<default_text lang="fr"/>
+		<view_text lang="fr"/>
+		<text lang="it">Testo</text>
+		<help lang="it">Questa opzione ha un campo di testo aggiuntivo.</help>
+		<default_text lang="it"/>
+		<view_text lang="it"/>
+		<text lang="es">Texto</text>
+		<help lang="es">Esta opción tiene un campo de texto adicional.</help>
+		<default_text lang="es"/>
+		<view_text lang="es"/>
 		<additional_input>text</additional_input>
 	</option>
 	<option dc:uri="http://example.com/terms/options/one_two_three_other/textarea">
@@ -125,9 +253,25 @@
 		<uri_path>one_two_three_other/textarea</uri_path>
 		<dc:comment/>
 		<text lang="en">Text</text>
-		<help lang="en"/>
+		<help lang="en">This option has an additional textarea input.</help>
+		<default_text lang="en"/>
+		<view_text lang="en"/>
 		<text lang="de">Text</text>
-		<help lang="de"/>
+		<help lang="de">Diese Option hat ein zusätzliches Textfeld.</help>
+		<default_text lang="de"/>
+		<view_text lang="de"/>
+		<text lang="fr">Texte</text>
+		<help lang="fr">Cette option possède une zone de texte supplémentaire.</help>
+		<default_text lang="fr"/>
+		<view_text lang="fr"/>
+		<text lang="it">Testo</text>
+		<help lang="it">Questa opzione ha un'area di testo aggiuntiva.</help>
+		<default_text lang="it"/>
+		<view_text lang="it"/>
+		<text lang="es">Texto</text>
+		<help lang="es">Esta opción tiene un área de texto adicional.</help>
+		<default_text lang="es"/>
+		<view_text lang="es"/>
 		<additional_input>textarea</additional_input>
 	</option>
 	<optionset dc:uri="http://example.com/terms/options/plugin">

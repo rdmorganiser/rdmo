@@ -23,7 +23,7 @@ def test_create_domain(db, settings):
 
     _, root, imported_elements = parse_xml_and_import_elements(xml_file)
 
-    assert len(root) == len(imported_elements) == Attribute.objects.count() == 86
+    assert len(root) == len(imported_elements) == Attribute.objects.count() == 102
     assert all(element['created'] is True for element in imported_elements)
     assert all(element['updated'] is False for element in imported_elements)
 
@@ -53,7 +53,7 @@ def test_update_attributes_with_changed_fields(db, settings, updated_fields):
     imported_elements = import_elements(updated_elements)
     imported_and_changed = _test_helper_filter_updated_and_changed(imported_elements, updated_fields=updated_fields)
 
-    assert len(root) == len(imported_elements) == 86
+    assert len(root) == len(imported_elements) == 102
     assert all(element['created'] is False for element in imported_elements)
     assert all(element['updated'] is True for element in imported_elements)
     assert len(imported_and_changed) == len(changed_elements)

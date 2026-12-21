@@ -155,8 +155,13 @@ def test_continue(db, client, username, password, project_id):
 
     if project_id in view_questionset_permission_map.get(username, []):
         assert response.status_code == 200
-        assert response.json().get('id') == 1  # == catalog_id
-        assert response.json().get('prev_page') is None  # at start
+        if (username, project_id) == ('owner', 1):
+            # the owner has a continuation for project 1 in the fixtures
+            assert response.json().get('id') == 87
+            assert response.json().get('prev_page') is not None
+        else:
+            assert response.json().get('id') == 1  # first page of the catalog
+            assert response.json().get('prev_page') is None  # at start
     else:
         assert response.status_code == 404
 

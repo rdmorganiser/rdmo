@@ -15,7 +15,7 @@ from .helpers_xml import read_xml_and_parse_to_root_and_elements
 
 fields_to_be_changed = (('comment',),)
 
-n_tasks = 9
+n_tasks = 7
 n_legacy_tasks = 2
 
 

@@ -6,7 +6,7 @@
       "created": "2021-06-01T15:21:18.566Z",
       "updated": "2025-06-05T08:49:05.581Z",
       "project": 1,
-      "user": 1,
+      "user": 5,
       "page": 87
     }
   },
@@ -26,7 +26,7 @@
     "pk": 1,
     "fields": {
       "project": 1,
-      "title": "",
+      "title": "Integration 1",
       "provider_key": "oauth"
     }
   },
@@ -35,7 +35,7 @@
     "pk": 2,
     "fields": {
       "project": 2,
-      "title": "",
+      "title": "Integration 2",
       "provider_key": "oauth"
     }
   },
@@ -56,7 +56,7 @@
       "integration": 1,
       "key": "secret",
       "value": "super_duper_secret",
-      "secret": false
+      "secret": true
     }
   },
   {
@@ -65,7 +65,7 @@
     "fields": {
       "integration": 2,
       "key": "project_url",
-      "value": "https://example.com/projects/1",
+      "value": "https://example.com/projects/2",
       "secret": false
     }
   },
@@ -87,7 +87,7 @@
       "user": 11,
       "email": "other@example.com",
       "role": "author",
-      "token": "10159fadb66e97365a36",
+      "token": "3ac74a87bf71e5a935f1",
       "timestamp": "2023-07-10T14:06:55.112Z"
     }
   },
@@ -99,8 +99,8 @@
       "user": 4,
       "email": "user@example.com",
       "role": "author",
-      "token": "10159fadb66e97365a36",
-      "timestamp": "2023-07-10T14:06:55.112Z"
+      "token": "4f79fd1f883592a2e43b",
+      "timestamp": "2023-07-10T14:39:12.345Z"
     }
   },
   {
@@ -751,7 +751,8 @@
       "file": "",
       "value_type": "text",
       "unit": "",
-      "external_id": ""
+      "external_id": "",
+      "disabled": false
     }
   },
   {
@@ -772,7 +773,8 @@
       "file": "",
       "value_type": "text",
       "unit": "",
-      "external_id": ""
+      "external_id": "",
+      "disabled": false
     }
   },
   {
@@ -793,7 +795,8 @@
       "file": "",
       "value_type": "boolean",
       "unit": "",
-      "external_id": ""
+      "external_id": "",
+      "disabled": false
     }
   },
   {
@@ -814,7 +817,8 @@
       "file": "",
       "value_type": "option",
       "unit": "",
-      "external_id": ""
+      "external_id": "",
+      "disabled": false
     }
   },
   {
@@ -835,7 +839,8 @@
       "file": "",
       "value_type": "option",
       "unit": "",
-      "external_id": ""
+      "external_id": "",
+      "disabled": false
     }
   },
   {
@@ -856,7 +861,8 @@
       "file": "",
       "value_type": "float",
       "unit": "",
-      "external_id": ""
+      "external_id": "",
+      "disabled": false
     }
   },
   {
@@ -877,7 +883,8 @@
       "file": "",
       "value_type": "datetime",
       "unit": "",
-      "external_id": ""
+      "external_id": "",
+      "disabled": false
     }
   },
   {
@@ -898,7 +905,8 @@
       "file": "",
       "value_type": "text",
       "unit": "",
-      "external_id": ""
+      "external_id": "",
+      "disabled": false
     }
   },
   {
@@ -919,7 +927,8 @@
       "file": "",
       "value_type": "text",
       "unit": "",
-      "external_id": ""
+      "external_id": "",
+      "disabled": false
     }
   },
   {
@@ -940,7 +949,8 @@
       "file": "",
       "value_type": "text",
       "unit": "",
-      "external_id": ""
+      "external_id": "",
+      "disabled": false
     }
   },
   {
@@ -961,7 +971,8 @@
       "file": "",
       "value_type": "text",
       "unit": "",
-      "external_id": ""
+      "external_id": "",
+      "disabled": false
     }
   },
   {
@@ -982,7 +993,8 @@
       "file": "",
       "value_type": "boolean",
       "unit": "",
-      "external_id": ""
+      "external_id": "",
+      "disabled": false
     }
   },
   {
@@ -1003,7 +1015,8 @@
       "file": "",
       "value_type": "boolean",
       "unit": "",
-      "external_id": ""
+      "external_id": "",
+      "disabled": false
     }
   },
   {
@@ -1024,7 +1037,8 @@
       "file": "",
       "value_type": "boolean",
       "unit": "",
-      "external_id": ""
+      "external_id": "",
+      "disabled": false
     }
   },
   {
@@ -1045,7 +1059,8 @@
       "file": "",
       "value_type": "option",
       "unit": "",
-      "external_id": ""
+      "external_id": "",
+      "disabled": false
     }
   },
   {
@@ -1066,7 +1081,8 @@
       "file": "",
       "value_type": "option",
       "unit": "",
-      "external_id": ""
+      "external_id": "",
+      "disabled": false
     }
   },
   {
@@ -1087,7 +1103,8 @@
       "file": "",
       "value_type": "option",
       "unit": "",
-      "external_id": ""
+      "external_id": "",
+      "disabled": false
     }
   },
   {
@@ -1108,7 +1125,8 @@
       "file": "",
       "value_type": "option",
       "unit": "",
-      "external_id": ""
+      "external_id": "",
+      "disabled": false
     }
   },
   {
@@ -1129,7 +1147,8 @@
       "file": "",
       "value_type": "option",
       "unit": "",
-      "external_id": ""
+      "external_id": "",
+      "disabled": false
     }
   },
   {
@@ -1150,7 +1169,8 @@
       "file": "",
       "value_type": "option",
       "unit": "",
-      "external_id": ""
+      "external_id": "",
+      "disabled": false
     }
   },
   {
@@ -1171,7 +1191,8 @@
       "file": "",
       "value_type": "float",
       "unit": "",
-      "external_id": ""
+      "external_id": "",
+      "disabled": false
     }
   },
   {
@@ -1192,7 +1213,8 @@
       "file": "",
       "value_type": "float",
       "unit": "",
-      "external_id": ""
+      "external_id": "",
+      "disabled": false
     }
   },
   {
@@ -1213,7 +1235,8 @@
       "file": "",
       "value_type": "float",
       "unit": "",
-      "external_id": ""
+      "external_id": "",
+      "disabled": false
     }
   },
   {
@@ -1234,7 +1257,8 @@
       "file": "",
       "value_type": "datetime",
       "unit": "",
-      "external_id": ""
+      "external_id": "",
+      "disabled": false
     }
   },
   {
@@ -1255,7 +1279,8 @@
       "file": "",
       "value_type": "datetime",
       "unit": "",
-      "external_id": ""
+      "external_id": "",
+      "disabled": false
     }
   },
   {
@@ -1276,7 +1301,8 @@
       "file": "",
       "value_type": "datetime",
       "unit": "",
-      "external_id": ""
+      "external_id": "",
+      "disabled": false
     }
   },
   {
@@ -1297,7 +1323,8 @@
       "file": "",
       "value_type": "option",
       "unit": "",
-      "external_id": ""
+      "external_id": "",
+      "disabled": false
     }
   },
   {
@@ -1318,7 +1345,8 @@
       "file": "",
       "value_type": "text",
       "unit": "",
-      "external_id": ""
+      "external_id": "",
+      "disabled": false
     }
   },
   {
@@ -1339,7 +1367,8 @@
       "file": "",
       "value_type": "text",
       "unit": "",
-      "external_id": ""
+      "external_id": "",
+      "disabled": false
     }
   },
   {
@@ -1360,7 +1389,8 @@
       "file": "",
       "value_type": "text",
       "unit": "",
-      "external_id": ""
+      "external_id": "",
+      "disabled": false
     }
   },
   {
@@ -1381,7 +1411,8 @@
       "file": "",
       "value_type": "text",
       "unit": "",
-      "external_id": ""
+      "external_id": "",
+      "disabled": false
     }
   },
   {
@@ -1402,7 +1433,8 @@
       "file": "",
       "value_type": "text",
       "unit": "",
-      "external_id": ""
+      "external_id": "",
+      "disabled": false
     }
   },
   {
@@ -1423,7 +1455,8 @@
       "file": "",
       "value_type": "text",
       "unit": "",
-      "external_id": ""
+      "external_id": "",
+      "disabled": false
     }
   },
   {
@@ -1444,7 +1477,8 @@
       "file": "",
       "value_type": "option",
       "unit": "",
-      "external_id": ""
+      "external_id": "",
+      "disabled": false
     }
   },
   {
@@ -1465,7 +1499,8 @@
       "file": "",
       "value_type": "text",
       "unit": "",
-      "external_id": ""
+      "external_id": "",
+      "disabled": false
     }
   },
   {
@@ -1486,7 +1521,8 @@
       "file": "",
       "value_type": "text",
       "unit": "",
-      "external_id": ""
+      "external_id": "",
+      "disabled": false
     }
   },
   {
@@ -1507,7 +1543,8 @@
       "file": "",
       "value_type": "option",
       "unit": "",
-      "external_id": ""
+      "external_id": "",
+      "disabled": false
     }
   },
   {
@@ -1528,7 +1565,8 @@
       "file": "",
       "value_type": "boolean",
       "unit": "",
-      "external_id": ""
+      "external_id": "",
+      "disabled": false
     }
   },
   {
@@ -1549,7 +1587,8 @@
       "file": "",
       "value_type": "option",
       "unit": "",
-      "external_id": ""
+      "external_id": "",
+      "disabled": false
     }
   },
   {
@@ -1570,7 +1609,8 @@
       "file": "",
       "value_type": "float",
       "unit": "",
-      "external_id": ""
+      "external_id": "",
+      "disabled": false
     }
   },
   {
@@ -1591,7 +1631,8 @@
       "file": "",
       "value_type": "datetime",
       "unit": "",
-      "external_id": ""
+      "external_id": "",
+      "disabled": false
     }
   },
   {
@@ -1612,7 +1653,8 @@
       "file": "",
       "value_type": "boolean",
       "unit": "",
-      "external_id": ""
+      "external_id": "",
+      "disabled": false
     }
   },
   {
@@ -1633,7 +1675,8 @@
       "file": "",
       "value_type": "float",
       "unit": "",
-      "external_id": ""
+      "external_id": "",
+      "disabled": false
     }
   },
   {
@@ -1654,7 +1697,8 @@
       "file": "",
       "value_type": "option",
       "unit": "",
-      "external_id": ""
+      "external_id": "",
+      "disabled": false
     }
   },
   {
@@ -1675,7 +1719,8 @@
       "file": "",
       "value_type": "option",
       "unit": "",
-      "external_id": ""
+      "external_id": "",
+      "disabled": false
     }
   },
   {
@@ -1696,7 +1741,8 @@
       "file": "",
       "value_type": "datetime",
       "unit": "",
-      "external_id": ""
+      "external_id": "",
+      "disabled": false
     }
   },
   {
@@ -1717,7 +1763,8 @@
       "file": "",
       "value_type": "boolean",
       "unit": "",
-      "external_id": ""
+      "external_id": "",
+      "disabled": false
     }
   },
   {
@@ -1738,7 +1785,8 @@
       "file": "",
       "value_type": "boolean",
       "unit": "",
-      "external_id": ""
+      "external_id": "",
+      "disabled": false
     }
   },
   {
@@ -1759,7 +1807,8 @@
       "file": "",
       "value_type": "boolean",
       "unit": "",
-      "external_id": ""
+      "external_id": "",
+      "disabled": false
     }
   },
   {
@@ -1780,7 +1829,8 @@
       "file": "",
       "value_type": "option",
       "unit": "",
-      "external_id": ""
+      "external_id": "",
+      "disabled": false
     }
   },
   {
@@ -1801,7 +1851,8 @@
       "file": "",
       "value_type": "option",
       "unit": "",
-      "external_id": ""
+      "external_id": "",
+      "disabled": false
     }
   },
   {
@@ -1822,7 +1873,8 @@
       "file": "",
       "value_type": "option",
       "unit": "",
-      "external_id": ""
+      "external_id": "",
+      "disabled": false
     }
   },
   {
@@ -1843,7 +1895,8 @@
       "file": "",
       "value_type": "float",
       "unit": "",
-      "external_id": ""
+      "external_id": "",
+      "disabled": false
     }
   },
   {
@@ -1864,7 +1917,8 @@
       "file": "",
       "value_type": "option",
       "unit": "",
-      "external_id": ""
+      "external_id": "",
+      "disabled": false
     }
   },
   {
@@ -1885,7 +1939,8 @@
       "file": "",
       "value_type": "option",
       "unit": "",
-      "external_id": ""
+      "external_id": "",
+      "disabled": false
     }
   },
   {
@@ -1906,7 +1961,8 @@
       "file": "",
       "value_type": "float",
       "unit": "",
-      "external_id": ""
+      "external_id": "",
+      "disabled": false
     }
   },
   {
@@ -1927,7 +1983,8 @@
       "file": "",
       "value_type": "datetime",
       "unit": "",
-      "external_id": ""
+      "external_id": "",
+      "disabled": false
     }
   },
   {
@@ -1948,7 +2005,8 @@
       "file": "",
       "value_type": "datetime",
       "unit": "",
-      "external_id": ""
+      "external_id": "",
+      "disabled": false
     }
   },
   {
@@ -1969,7 +2027,8 @@
       "file": "",
       "value_type": "option",
       "unit": "",
-      "external_id": ""
+      "external_id": "",
+      "disabled": false
     }
   },
   {
@@ -1990,7 +2049,8 @@
       "file": "",
       "value_type": "option",
       "unit": "",
-      "external_id": ""
+      "external_id": "",
+      "disabled": false
     }
   },
   {
@@ -2011,7 +2071,8 @@
       "file": "",
       "value_type": "boolean",
       "unit": "",
-      "external_id": ""
+      "external_id": "",
+      "disabled": false
     }
   },
   {
@@ -2032,7 +2093,8 @@
       "file": "",
       "value_type": "boolean",
       "unit": "",
-      "external_id": ""
+      "external_id": "",
+      "disabled": false
     }
   },
   {
@@ -2053,7 +2115,8 @@
       "file": "",
       "value_type": "boolean",
       "unit": "",
-      "external_id": ""
+      "external_id": "",
+      "disabled": false
     }
   },
   {
@@ -2074,7 +2137,8 @@
       "file": "",
       "value_type": "option",
       "unit": "",
-      "external_id": ""
+      "external_id": "",
+      "disabled": false
     }
   },
   {
@@ -2095,7 +2159,8 @@
       "file": "",
       "value_type": "option",
       "unit": "",
-      "external_id": ""
+      "external_id": "",
+      "disabled": false
     }
   },
   {
@@ -2116,7 +2181,8 @@
       "file": "",
       "value_type": "option",
       "unit": "",
-      "external_id": ""
+      "external_id": "",
+      "disabled": false
     }
   },
   {
@@ -2137,7 +2203,8 @@
       "file": "",
       "value_type": "option",
       "unit": "",
-      "external_id": ""
+      "external_id": "",
+      "disabled": false
     }
   },
   {
@@ -2158,7 +2225,8 @@
       "file": "",
       "value_type": "float",
       "unit": "",
-      "external_id": ""
+      "external_id": "",
+      "disabled": false
     }
   },
   {
@@ -2179,7 +2247,8 @@
       "file": "",
       "value_type": "datetime",
       "unit": "",
-      "external_id": ""
+      "external_id": "",
+      "disabled": false
     }
   },
   {
@@ -2200,7 +2269,8 @@
       "file": "",
       "value_type": "datetime",
       "unit": "",
-      "external_id": ""
+      "external_id": "",
+      "disabled": false
     }
   },
   {
@@ -2221,7 +2291,8 @@
       "file": "",
       "value_type": "option",
       "unit": "",
-      "external_id": ""
+      "external_id": "",
+      "disabled": false
     }
   },
   {
@@ -2242,7 +2313,8 @@
       "file": "",
       "value_type": "text",
       "unit": "",
-      "external_id": ""
+      "external_id": "",
+      "disabled": false
     }
   },
   {
@@ -2263,7 +2335,8 @@
       "file": "",
       "value_type": "text",
       "unit": "",
-      "external_id": ""
+      "external_id": "",
+      "disabled": false
     }
   },
   {
@@ -2284,7 +2357,8 @@
       "file": "",
       "value_type": "text",
       "unit": "",
-      "external_id": ""
+      "external_id": "",
+      "disabled": false
     }
   },
   {
@@ -2305,7 +2379,8 @@
       "file": "",
       "value_type": "option",
       "unit": "",
-      "external_id": ""
+      "external_id": "",
+      "disabled": false
     }
   },
   {
@@ -2326,7 +2401,8 @@
       "file": "",
       "value_type": "option",
       "unit": "",
-      "external_id": ""
+      "external_id": "",
+      "disabled": false
     }
   },
   {
@@ -2347,7 +2423,8 @@
       "file": "",
       "value_type": "text",
       "unit": "",
-      "external_id": ""
+      "external_id": "",
+      "disabled": false
     }
   },
   {
@@ -2368,7 +2445,8 @@
       "file": "",
       "value_type": "boolean",
       "unit": "",
-      "external_id": ""
+      "external_id": "",
+      "disabled": false
     }
   },
   {
@@ -2389,7 +2467,8 @@
       "file": "",
       "value_type": "boolean",
       "unit": "",
-      "external_id": ""
+      "external_id": "",
+      "disabled": false
     }
   },
   {
@@ -2410,7 +2489,8 @@
       "file": "",
       "value_type": "boolean",
       "unit": "",
-      "external_id": ""
+      "external_id": "",
+      "disabled": false
     }
   },
   {
@@ -2431,7 +2511,8 @@
       "file": "",
       "value_type": "option",
       "unit": "",
-      "external_id": ""
+      "external_id": "",
+      "disabled": false
     }
   },
   {
@@ -2452,7 +2533,8 @@
       "file": "",
       "value_type": "option",
       "unit": "",
-      "external_id": ""
+      "external_id": "",
+      "disabled": false
     }
   },
   {
@@ -2473,7 +2555,8 @@
       "file": "",
       "value_type": "datetime",
       "unit": "",
-      "external_id": ""
+      "external_id": "",
+      "disabled": false
     }
   },
   {
@@ -2494,7 +2577,8 @@
       "file": "",
       "value_type": "datetime",
       "unit": "",
-      "external_id": ""
+      "external_id": "",
+      "disabled": false
     }
   },
   {
@@ -2515,7 +2599,8 @@
       "file": "",
       "value_type": "datetime",
       "unit": "",
-      "external_id": ""
+      "external_id": "",
+      "disabled": false
     }
   },
   {
@@ -2536,7 +2621,8 @@
       "file": "",
       "value_type": "option",
       "unit": "",
-      "external_id": ""
+      "external_id": "",
+      "disabled": false
     }
   },
   {
@@ -2557,7 +2643,8 @@
       "file": "",
       "value_type": "option",
       "unit": "",
-      "external_id": ""
+      "external_id": "",
+      "disabled": false
     }
   },
   {
@@ -2578,7 +2665,8 @@
       "file": "",
       "value_type": "option",
       "unit": "",
-      "external_id": ""
+      "external_id": "",
+      "disabled": false
     }
   },
   {
@@ -2599,7 +2687,8 @@
       "file": "",
       "value_type": "float",
       "unit": "",
-      "external_id": ""
+      "external_id": "",
+      "disabled": false
     }
   },
   {
@@ -2620,7 +2709,8 @@
       "file": "",
       "value_type": "float",
       "unit": "",
-      "external_id": ""
+      "external_id": "",
+      "disabled": false
     }
   },
   {
@@ -2641,7 +2731,8 @@
       "file": "",
       "value_type": "float",
       "unit": "",
-      "external_id": ""
+      "external_id": "",
+      "disabled": false
     }
   },
   {
@@ -2662,7 +2753,8 @@
       "file": "",
       "value_type": "option",
       "unit": "",
-      "external_id": ""
+      "external_id": "",
+      "disabled": false
     }
   },
   {
@@ -2683,7 +2775,8 @@
       "file": "",
       "value_type": "option",
       "unit": "",
-      "external_id": ""
+      "external_id": "",
+      "disabled": false
     }
   },
   {
@@ -2704,7 +2797,8 @@
       "file": "",
       "value_type": "option",
       "unit": "",
-      "external_id": ""
+      "external_id": "",
+      "disabled": false
     }
   },
   {
@@ -2725,7 +2819,8 @@
       "file": "",
       "value_type": "text",
       "unit": "",
-      "external_id": ""
+      "external_id": "",
+      "disabled": false
     }
   },
   {
@@ -2746,7 +2841,8 @@
       "file": "",
       "value_type": "text",
       "unit": "",
-      "external_id": ""
+      "external_id": "",
+      "disabled": false
     }
   },
   {
@@ -2767,7 +2863,8 @@
       "file": "",
       "value_type": "text",
       "unit": "",
-      "external_id": ""
+      "external_id": "",
+      "disabled": false
     }
   },
   {
@@ -2788,7 +2885,8 @@
       "file": "",
       "value_type": "text",
       "unit": "",
-      "external_id": ""
+      "external_id": "",
+      "disabled": false
     }
   },
   {
@@ -2809,7 +2907,8 @@
       "file": "",
       "value_type": "boolean",
       "unit": "",
-      "external_id": ""
+      "external_id": "",
+      "disabled": false
     }
   },
   {
@@ -2830,7 +2929,8 @@
       "file": "",
       "value_type": "datetime",
       "unit": "",
-      "external_id": ""
+      "external_id": "",
+      "disabled": false
     }
   },
   {
@@ -2851,7 +2951,8 @@
       "file": "",
       "value_type": "option",
       "unit": "",
-      "external_id": ""
+      "external_id": "",
+      "disabled": false
     }
   },
   {
@@ -2872,7 +2973,8 @@
       "file": "",
       "value_type": "float",
       "unit": "",
-      "external_id": ""
+      "external_id": "",
+      "disabled": false
     }
   },
   {
@@ -2893,7 +2995,8 @@
       "file": "",
       "value_type": "option",
       "unit": "",
-      "external_id": ""
+      "external_id": "",
+      "disabled": false
     }
   },
   {
@@ -2914,7 +3017,8 @@
       "file": "",
       "value_type": "text",
       "unit": "",
-      "external_id": ""
+      "external_id": "",
+      "disabled": false
     }
   },
   {
@@ -2935,7 +3039,8 @@
       "file": "",
       "value_type": "text",
       "unit": "",
-      "external_id": ""
+      "external_id": "",
+      "disabled": false
     }
   },
   {
@@ -2956,7 +3061,8 @@
       "file": "",
       "value_type": "boolean",
       "unit": "",
-      "external_id": ""
+      "external_id": "",
+      "disabled": false
     }
   },
   {
@@ -2977,7 +3083,8 @@
       "file": "",
       "value_type": "boolean",
       "unit": "",
-      "external_id": ""
+      "external_id": "",
+      "disabled": false
     }
   },
   {
@@ -2998,7 +3105,8 @@
       "file": "",
       "value_type": "boolean",
       "unit": "",
-      "external_id": ""
+      "external_id": "",
+      "disabled": false
     }
   },
   {
@@ -3019,7 +3127,8 @@
       "file": "",
       "value_type": "boolean",
       "unit": "",
-      "external_id": ""
+      "external_id": "",
+      "disabled": false
     }
   },
   {
@@ -3040,7 +3149,8 @@
       "file": "",
       "value_type": "boolean",
       "unit": "",
-      "external_id": ""
+      "external_id": "",
+      "disabled": false
     }
   },
   {
@@ -3061,7 +3171,8 @@
       "file": "",
       "value_type": "boolean",
       "unit": "",
-      "external_id": ""
+      "external_id": "",
+      "disabled": false
     }
   },
   {
@@ -3082,7 +3193,8 @@
       "file": "",
       "value_type": "option",
       "unit": "",
-      "external_id": ""
+      "external_id": "",
+      "disabled": false
     }
   },
   {
@@ -3103,7 +3215,8 @@
       "file": "",
       "value_type": "option",
       "unit": "",
-      "external_id": ""
+      "external_id": "",
+      "disabled": false
     }
   },
   {
@@ -3124,7 +3237,8 @@
       "file": "",
       "value_type": "option",
       "unit": "",
-      "external_id": ""
+      "external_id": "",
+      "disabled": false
     }
   },
   {
@@ -3145,7 +3259,8 @@
       "file": "",
       "value_type": "datetime",
       "unit": "",
-      "external_id": ""
+      "external_id": "",
+      "disabled": false
     }
   },
   {
@@ -3166,7 +3281,8 @@
       "file": "",
       "value_type": "datetime",
       "unit": "",
-      "external_id": ""
+      "external_id": "",
+      "disabled": false
     }
   },
   {
@@ -3187,7 +3303,8 @@
       "file": "",
       "value_type": "datetime",
       "unit": "",
-      "external_id": ""
+      "external_id": "",
+      "disabled": false
     }
   },
   {
@@ -3208,7 +3325,8 @@
       "file": "",
       "value_type": "datetime",
       "unit": "",
-      "external_id": ""
+      "external_id": "",
+      "disabled": false
     }
   },
   {
@@ -3229,7 +3347,8 @@
       "file": "",
       "value_type": "option",
       "unit": "",
-      "external_id": ""
+      "external_id": "",
+      "disabled": false
     }
   },
   {
@@ -3250,7 +3369,8 @@
       "file": "",
       "value_type": "option",
       "unit": "",
-      "external_id": ""
+      "external_id": "",
+      "disabled": false
     }
   },
   {
@@ -3271,7 +3391,8 @@
       "file": "",
       "value_type": "option",
       "unit": "",
-      "external_id": ""
+      "external_id": "",
+      "disabled": false
     }
   },
   {
@@ -3292,7 +3413,8 @@
       "file": "",
       "value_type": "option",
       "unit": "",
-      "external_id": ""
+      "external_id": "",
+      "disabled": false
     }
   },
   {
@@ -3313,7 +3435,8 @@
       "file": "",
       "value_type": "option",
       "unit": "",
-      "external_id": ""
+      "external_id": "",
+      "disabled": false
     }
   },
   {
@@ -3334,7 +3457,8 @@
       "file": "",
       "value_type": "option",
       "unit": "",
-      "external_id": ""
+      "external_id": "",
+      "disabled": false
     }
   },
   {
@@ -3355,7 +3479,8 @@
       "file": "",
       "value_type": "float",
       "unit": "",
-      "external_id": ""
+      "external_id": "",
+      "disabled": false
     }
   },
   {
@@ -3376,7 +3501,8 @@
       "file": "",
       "value_type": "float",
       "unit": "",
-      "external_id": ""
+      "external_id": "",
+      "disabled": false
     }
   },
   {
@@ -3397,7 +3523,8 @@
       "file": "",
       "value_type": "float",
       "unit": "",
-      "external_id": ""
+      "external_id": "",
+      "disabled": false
     }
   },
   {
@@ -3418,7 +3545,8 @@
       "file": "",
       "value_type": "option",
       "unit": "",
-      "external_id": ""
+      "external_id": "",
+      "disabled": false
     }
   },
   {
@@ -3439,7 +3567,8 @@
       "file": "",
       "value_type": "option",
       "unit": "",
-      "external_id": ""
+      "external_id": "",
+      "disabled": false
     }
   },
   {
@@ -3460,7 +3589,8 @@
       "file": "",
       "value_type": "option",
       "unit": "",
-      "external_id": ""
+      "external_id": "",
+      "disabled": false
     }
   },
   {
@@ -3481,7 +3611,8 @@
       "file": "",
       "value_type": "text",
       "unit": "",
-      "external_id": ""
+      "external_id": "",
+      "disabled": false
     }
   },
   {
@@ -3502,7 +3633,8 @@
       "file": "",
       "value_type": "text",
       "unit": "",
-      "external_id": ""
+      "external_id": "",
+      "disabled": false
     }
   },
   {
@@ -3523,7 +3655,8 @@
       "file": "",
       "value_type": "text",
       "unit": "",
-      "external_id": ""
+      "external_id": "",
+      "disabled": false
     }
   },
   {
@@ -3544,7 +3677,8 @@
       "file": "",
       "value_type": "text",
       "unit": "",
-      "external_id": ""
+      "external_id": "",
+      "disabled": false
     }
   },
   {
@@ -3565,7 +3699,8 @@
       "file": "",
       "value_type": "text",
       "unit": "",
-      "external_id": ""
+      "external_id": "",
+      "disabled": false
     }
   },
   {
@@ -3586,7 +3721,8 @@
       "file": "",
       "value_type": "text",
       "unit": "",
-      "external_id": ""
+      "external_id": "",
+      "disabled": false
     }
   },
   {
@@ -3607,7 +3743,8 @@
       "file": "",
       "value_type": "boolean",
       "unit": "",
-      "external_id": ""
+      "external_id": "",
+      "disabled": false
     }
   },
   {
@@ -3628,7 +3765,8 @@
       "file": "",
       "value_type": "boolean",
       "unit": "",
-      "external_id": ""
+      "external_id": "",
+      "disabled": false
     }
   },
   {
@@ -3649,7 +3787,8 @@
       "file": "",
       "value_type": "datetime",
       "unit": "",
-      "external_id": ""
+      "external_id": "",
+      "disabled": false
     }
   },
   {
@@ -3670,7 +3809,8 @@
       "file": "",
       "value_type": "datetime",
       "unit": "",
-      "external_id": ""
+      "external_id": "",
+      "disabled": false
     }
   },
   {
@@ -3691,7 +3831,8 @@
       "file": "",
       "value_type": "option",
       "unit": "",
-      "external_id": ""
+      "external_id": "",
+      "disabled": false
     }
   },
   {
@@ -3712,7 +3853,8 @@
       "file": "",
       "value_type": "option",
       "unit": "",
-      "external_id": ""
+      "external_id": "",
+      "disabled": false
     }
   },
   {
@@ -3733,7 +3875,8 @@
       "file": "",
       "value_type": "float",
       "unit": "",
-      "external_id": ""
+      "external_id": "",
+      "disabled": false
     }
   },
   {
@@ -3754,7 +3897,8 @@
       "file": "",
       "value_type": "float",
       "unit": "",
-      "external_id": ""
+      "external_id": "",
+      "disabled": false
     }
   },
   {
@@ -3775,7 +3919,8 @@
       "file": "",
       "value_type": "option",
       "unit": "",
-      "external_id": ""
+      "external_id": "",
+      "disabled": false
     }
   },
   {
@@ -3796,7 +3941,8 @@
       "file": "",
       "value_type": "option",
       "unit": "",
-      "external_id": ""
+      "external_id": "",
+      "disabled": false
     }
   },
   {
@@ -3817,7 +3963,8 @@
       "file": "",
       "value_type": "text",
       "unit": "",
-      "external_id": ""
+      "external_id": "",
+      "disabled": false
     }
   },
   {
@@ -3838,7 +3985,8 @@
       "file": "",
       "value_type": "text",
       "unit": "",
-      "external_id": ""
+      "external_id": "",
+      "disabled": false
     }
   },
   {
@@ -3859,7 +4007,8 @@
       "file": "",
       "value_type": "text",
       "unit": "",
-      "external_id": ""
+      "external_id": "",
+      "disabled": false
     }
   },
   {
@@ -3880,7 +4029,8 @@
       "file": "",
       "value_type": "text",
       "unit": "",
-      "external_id": ""
+      "external_id": "",
+      "disabled": false
     }
   },
   {
@@ -3901,7 +4051,8 @@
       "file": "projects/1/values/238/rdmo-logo.svg",
       "value_type": "file",
       "unit": "",
-      "external_id": ""
+      "external_id": "",
+      "disabled": false
     }
   },
   {
@@ -3922,7 +4073,8 @@
       "file": "projects/1/values/240/test.txt",
       "value_type": "file",
       "unit": "",
-      "external_id": ""
+      "external_id": "",
+      "disabled": false
     }
   },
   {
@@ -3943,7 +4095,8 @@
       "file": "projects/1/values/241/favicon.png",
       "value_type": "file",
       "unit": "",
-      "external_id": ""
+      "external_id": "",
+      "disabled": false
     }
   },
   {
@@ -3964,7 +4117,8 @@
       "file": "",
       "value_type": "text",
       "unit": "",
-      "external_id": ""
+      "external_id": "",
+      "disabled": false
     }
   },
   {
@@ -3985,7 +4139,8 @@
       "file": "",
       "value_type": "text",
       "unit": "",
-      "external_id": ""
+      "external_id": "",
+      "disabled": false
     }
   },
   {
@@ -4006,7 +4161,8 @@
       "file": "",
       "value_type": "text",
       "unit": "",
-      "external_id": ""
+      "external_id": "",
+      "disabled": false
     }
   },
   {
@@ -4027,7 +4183,8 @@
       "file": "",
       "value_type": "text",
       "unit": "",
-      "external_id": ""
+      "external_id": "",
+      "disabled": false
     }
   },
   {
@@ -4048,7 +4205,8 @@
       "file": "",
       "value_type": "text",
       "unit": "",
-      "external_id": ""
+      "external_id": "",
+      "disabled": false
     }
   },
   {
@@ -4069,7 +4227,8 @@
       "file": "",
       "value_type": "text",
       "unit": "",
-      "external_id": ""
+      "external_id": "",
+      "disabled": false
     }
   },
   {
@@ -4090,7 +4249,8 @@
       "file": "",
       "value_type": "text",
       "unit": "",
-      "external_id": ""
+      "external_id": "",
+      "disabled": false
     }
   },
   {
@@ -4111,7 +4271,8 @@
       "file": "",
       "value_type": "text",
       "unit": "",
-      "external_id": ""
+      "external_id": "",
+      "disabled": false
     }
   },
   {
@@ -4132,7 +4293,8 @@
       "file": "",
       "value_type": "option",
       "unit": "",
-      "external_id": ""
+      "external_id": "",
+      "disabled": false
     }
   },
   {
@@ -4153,7 +4315,8 @@
       "file": "",
       "value_type": "text",
       "unit": "",
-      "external_id": ""
+      "external_id": "",
+      "disabled": false
     }
   },
   {
@@ -4174,7 +4337,8 @@
       "file": "",
       "value_type": "boolean",
       "unit": "",
-      "external_id": ""
+      "external_id": "",
+      "disabled": false
     }
   },
   {
@@ -4195,7 +4359,8 @@
       "file": "",
       "value_type": "boolean",
       "unit": "",
-      "external_id": ""
+      "external_id": "",
+      "disabled": false
     }
   },
   {
@@ -4216,7 +4381,8 @@
       "file": "",
       "value_type": "boolean",
       "unit": "",
-      "external_id": ""
+      "external_id": "",
+      "disabled": false
     }
   },
   {
@@ -4237,7 +4403,8 @@
       "file": "",
       "value_type": "option",
       "unit": "",
-      "external_id": ""
+      "external_id": "",
+      "disabled": false
     }
   },
   {
@@ -4258,7 +4425,8 @@
       "file": "",
       "value_type": "option",
       "unit": "",
-      "external_id": ""
+      "external_id": "",
+      "disabled": false
     }
   },
   {
@@ -4279,7 +4447,8 @@
       "file": "",
       "value_type": "datetime",
       "unit": "",
-      "external_id": ""
+      "external_id": "",
+      "disabled": false
     }
   },
   {
@@ -4300,7 +4469,8 @@
       "file": "",
       "value_type": "datetime",
       "unit": "",
-      "external_id": ""
+      "external_id": "",
+      "disabled": false
     }
   },
   {
@@ -4321,7 +4491,8 @@
       "file": "",
       "value_type": "datetime",
       "unit": "",
-      "external_id": ""
+      "external_id": "",
+      "disabled": false
     }
   },
   {
@@ -4342,7 +4513,8 @@
       "file": "projects/1/snapshots/7/values/338/test.txt",
       "value_type": "file",
       "unit": "",
-      "external_id": ""
+      "external_id": "",
+      "disabled": false
     }
   },
   {
@@ -4363,7 +4535,8 @@
       "file": "projects/1/snapshots/7/values/339/favicon.png",
       "value_type": "file",
       "unit": "",
-      "external_id": ""
+      "external_id": "",
+      "disabled": false
     }
   },
   {
@@ -4384,7 +4557,8 @@
       "file": "",
       "value_type": "option",
       "unit": "",
-      "external_id": ""
+      "external_id": "",
+      "disabled": false
     }
   },
   {
@@ -4405,7 +4579,8 @@
       "file": "",
       "value_type": "option",
       "unit": "",
-      "external_id": ""
+      "external_id": "",
+      "disabled": false
     }
   },
   {
@@ -4426,7 +4601,8 @@
       "file": "",
       "value_type": "option",
       "unit": "",
-      "external_id": ""
+      "external_id": "",
+      "disabled": false
     }
   },
   {
@@ -4447,7 +4623,8 @@
       "file": "",
       "value_type": "float",
       "unit": "",
-      "external_id": ""
+      "external_id": "",
+      "disabled": false
     }
   },
   {
@@ -4468,7 +4645,8 @@
       "file": "",
       "value_type": "float",
       "unit": "",
-      "external_id": ""
+      "external_id": "",
+      "disabled": false
     }
   },
   {
@@ -4489,7 +4667,8 @@
       "file": "",
       "value_type": "float",
       "unit": "",
-      "external_id": ""
+      "external_id": "",
+      "disabled": false
     }
   },
   {
@@ -4510,7 +4689,8 @@
       "file": "",
       "value_type": "option",
       "unit": "",
-      "external_id": ""
+      "external_id": "",
+      "disabled": false
     }
   },
   {
@@ -4531,7 +4711,8 @@
       "file": "",
       "value_type": "option",
       "unit": "",
-      "external_id": ""
+      "external_id": "",
+      "disabled": false
     }
   },
   {
@@ -4552,7 +4733,8 @@
       "file": "",
       "value_type": "option",
       "unit": "",
-      "external_id": ""
+      "external_id": "",
+      "disabled": false
     }
   },
   {
@@ -4573,7 +4755,8 @@
       "file": "",
       "value_type": "text",
       "unit": "",
-      "external_id": ""
+      "external_id": "",
+      "disabled": false
     }
   },
   {
@@ -4594,7 +4777,8 @@
       "file": "",
       "value_type": "text",
       "unit": "",
-      "external_id": ""
+      "external_id": "",
+      "disabled": false
     }
   },
   {
@@ -4615,7 +4799,8 @@
       "file": "",
       "value_type": "text",
       "unit": "",
-      "external_id": ""
+      "external_id": "",
+      "disabled": false
     }
   },
   {
@@ -4636,7 +4821,8 @@
       "file": "",
       "value_type": "text",
       "unit": "",
-      "external_id": ""
+      "external_id": "",
+      "disabled": false
     }
   },
   {
@@ -4657,7 +4843,8 @@
       "file": "",
       "value_type": "boolean",
       "unit": "",
-      "external_id": ""
+      "external_id": "",
+      "disabled": false
     }
   },
   {
@@ -4678,7 +4865,8 @@
       "file": "",
       "value_type": "datetime",
       "unit": "",
-      "external_id": ""
+      "external_id": "",
+      "disabled": false
     }
   },
   {
@@ -4699,7 +4887,8 @@
       "file": "projects/1/snapshots/7/values/355/rdmo-logo.svg",
       "value_type": "file",
       "unit": "",
-      "external_id": ""
+      "external_id": "",
+      "disabled": false
     }
   },
   {
@@ -4720,7 +4909,8 @@
       "file": "",
       "value_type": "option",
       "unit": "",
-      "external_id": ""
+      "external_id": "",
+      "disabled": false
     }
   },
   {
@@ -4741,7 +4931,8 @@
       "file": "",
       "value_type": "float",
       "unit": "",
-      "external_id": ""
+      "external_id": "",
+      "disabled": false
     }
   },
   {
@@ -4762,7 +4953,8 @@
       "file": "",
       "value_type": "option",
       "unit": "",
-      "external_id": ""
+      "external_id": "",
+      "disabled": false
     }
   },
   {
@@ -4783,7 +4975,8 @@
       "file": "",
       "value_type": "text",
       "unit": "",
-      "external_id": ""
+      "external_id": "",
+      "disabled": false
     }
   },
   {
@@ -4804,7 +4997,8 @@
       "file": "",
       "value_type": "text",
       "unit": "",
-      "external_id": ""
+      "external_id": "",
+      "disabled": false
     }
   },
   {
@@ -4825,7 +5019,8 @@
       "file": "",
       "value_type": "boolean",
       "unit": "",
-      "external_id": ""
+      "external_id": "",
+      "disabled": false
     }
   },
   {
@@ -4846,7 +5041,8 @@
       "file": "",
       "value_type": "boolean",
       "unit": "",
-      "external_id": ""
+      "external_id": "",
+      "disabled": false
     }
   },
   {
@@ -4867,7 +5063,8 @@
       "file": "",
       "value_type": "boolean",
       "unit": "",
-      "external_id": ""
+      "external_id": "",
+      "disabled": false
     }
   },
   {
@@ -4888,7 +5085,8 @@
       "file": "",
       "value_type": "boolean",
       "unit": "",
-      "external_id": ""
+      "external_id": "",
+      "disabled": false
     }
   },
   {
@@ -4909,7 +5107,8 @@
       "file": "",
       "value_type": "boolean",
       "unit": "",
-      "external_id": ""
+      "external_id": "",
+      "disabled": false
     }
   },
   {
@@ -4930,7 +5129,8 @@
       "file": "",
       "value_type": "boolean",
       "unit": "",
-      "external_id": ""
+      "external_id": "",
+      "disabled": false
     }
   },
   {
@@ -4951,7 +5151,8 @@
       "file": "",
       "value_type": "option",
       "unit": "",
-      "external_id": ""
+      "external_id": "",
+      "disabled": false
     }
   },
   {
@@ -4972,7 +5173,8 @@
       "file": "",
       "value_type": "option",
       "unit": "",
-      "external_id": ""
+      "external_id": "",
+      "disabled": false
     }
   },
   {
@@ -4993,7 +5195,8 @@
       "file": "",
       "value_type": "option",
       "unit": "",
-      "external_id": ""
+      "external_id": "",
+      "disabled": false
     }
   },
   {
@@ -5014,7 +5217,8 @@
       "file": "",
       "value_type": "datetime",
       "unit": "",
-      "external_id": ""
+      "external_id": "",
+      "disabled": false
     }
   },
   {
@@ -5035,7 +5239,8 @@
       "file": "",
       "value_type": "datetime",
       "unit": "",
-      "external_id": ""
+      "external_id": "",
+      "disabled": false
     }
   },
   {
@@ -5056,7 +5261,8 @@
       "file": "",
       "value_type": "datetime",
       "unit": "",
-      "external_id": ""
+      "external_id": "",
+      "disabled": false
     }
   },
   {
@@ -5077,7 +5283,8 @@
       "file": "",
       "value_type": "datetime",
       "unit": "",
-      "external_id": ""
+      "external_id": "",
+      "disabled": false
     }
   },
   {
@@ -5098,7 +5305,8 @@
       "file": "",
       "value_type": "option",
       "unit": "",
-      "external_id": ""
+      "external_id": "",
+      "disabled": false
     }
   },
   {
@@ -5119,7 +5327,8 @@
       "file": "",
       "value_type": "option",
       "unit": "",
-      "external_id": ""
+      "external_id": "",
+      "disabled": false
     }
   },
   {
@@ -5140,7 +5349,8 @@
       "file": "",
       "value_type": "option",
       "unit": "",
-      "external_id": ""
+      "external_id": "",
+      "disabled": false
     }
   },
   {
@@ -5161,7 +5371,8 @@
       "file": "",
       "value_type": "option",
       "unit": "",
-      "external_id": ""
+      "external_id": "",
+      "disabled": false
     }
   },
   {
@@ -5182,7 +5393,8 @@
       "file": "",
       "value_type": "option",
       "unit": "",
-      "external_id": ""
+      "external_id": "",
+      "disabled": false
     }
   },
   {
@@ -5203,7 +5415,8 @@
       "file": "",
       "value_type": "option",
       "unit": "",
-      "external_id": ""
+      "external_id": "",
+      "disabled": false
     }
   },
   {
@@ -5224,7 +5437,8 @@
       "file": "",
       "value_type": "float",
       "unit": "",
-      "external_id": ""
+      "external_id": "",
+      "disabled": false
     }
   },
   {
@@ -5245,7 +5459,8 @@
       "file": "",
       "value_type": "float",
       "unit": "",
-      "external_id": ""
+      "external_id": "",
+      "disabled": false
     }
   },
   {
@@ -5266,7 +5481,8 @@
       "file": "",
       "value_type": "float",
       "unit": "",
-      "external_id": ""
+      "external_id": "",
+      "disabled": false
     }
   },
   {
@@ -5287,7 +5503,8 @@
       "file": "",
       "value_type": "option",
       "unit": "",
-      "external_id": ""
+      "external_id": "",
+      "disabled": false
     }
   },
   {
@@ -5308,7 +5525,8 @@
       "file": "",
       "value_type": "option",
       "unit": "",
-      "external_id": ""
+      "external_id": "",
+      "disabled": false
     }
   },
   {
@@ -5329,7 +5547,8 @@
       "file": "",
       "value_type": "option",
       "unit": "",
-      "external_id": ""
+      "external_id": "",
+      "disabled": false
     }
   },
   {
@@ -5350,7 +5569,8 @@
       "file": "",
       "value_type": "text",
       "unit": "",
-      "external_id": ""
+      "external_id": "",
+      "disabled": false
     }
   },
   {
@@ -5371,7 +5591,8 @@
       "file": "",
       "value_type": "text",
       "unit": "",
-      "external_id": ""
+      "external_id": "",
+      "disabled": false
     }
   },
   {
@@ -5392,7 +5613,8 @@
       "file": "",
       "value_type": "text",
       "unit": "",
-      "external_id": ""
+      "external_id": "",
+      "disabled": false
     }
   },
   {
@@ -5413,7 +5635,8 @@
       "file": "",
       "value_type": "text",
       "unit": "",
-      "external_id": ""
+      "external_id": "",
+      "disabled": false
     }
   },
   {
@@ -5434,7 +5657,8 @@
       "file": "",
       "value_type": "text",
       "unit": "",
-      "external_id": ""
+      "external_id": "",
+      "disabled": false
     }
   },
   {
@@ -5455,7 +5679,8 @@
       "file": "",
       "value_type": "text",
       "unit": "",
-      "external_id": ""
+      "external_id": "",
+      "disabled": false
     }
   },
   {
@@ -5476,7 +5701,8 @@
       "file": "",
       "value_type": "boolean",
       "unit": "",
-      "external_id": ""
+      "external_id": "",
+      "disabled": false
     }
   },
   {
@@ -5497,7 +5723,8 @@
       "file": "",
       "value_type": "boolean",
       "unit": "",
-      "external_id": ""
+      "external_id": "",
+      "disabled": false
     }
   },
   {
@@ -5518,7 +5745,8 @@
       "file": "",
       "value_type": "datetime",
       "unit": "",
-      "external_id": ""
+      "external_id": "",
+      "disabled": false
     }
   },
   {
@@ -5539,7 +5767,8 @@
       "file": "",
       "value_type": "datetime",
       "unit": "",
-      "external_id": ""
+      "external_id": "",
+      "disabled": false
     }
   },
   {
@@ -5560,7 +5789,8 @@
       "file": "",
       "value_type": "option",
       "unit": "",
-      "external_id": ""
+      "external_id": "",
+      "disabled": false
     }
   },
   {
@@ -5581,7 +5811,8 @@
       "file": "",
       "value_type": "option",
       "unit": "",
-      "external_id": ""
+      "external_id": "",
+      "disabled": false
     }
   },
   {
@@ -5602,7 +5833,8 @@
       "file": "",
       "value_type": "float",
       "unit": "",
-      "external_id": ""
+      "external_id": "",
+      "disabled": false
     }
   },
   {
@@ -5623,7 +5855,8 @@
       "file": "",
       "value_type": "float",
       "unit": "",
-      "external_id": ""
+      "external_id": "",
+      "disabled": false
     }
   },
   {
@@ -5644,7 +5877,8 @@
       "file": "",
       "value_type": "option",
       "unit": "",
-      "external_id": ""
+      "external_id": "",
+      "disabled": false
     }
   },
   {
@@ -5665,7 +5899,8 @@
       "file": "",
       "value_type": "option",
       "unit": "",
-      "external_id": ""
+      "external_id": "",
+      "disabled": false
     }
   },
   {
@@ -5686,7 +5921,8 @@
       "file": "",
       "value_type": "text",
       "unit": "",
-      "external_id": ""
+      "external_id": "",
+      "disabled": false
     }
   },
   {
@@ -5707,7 +5943,8 @@
       "file": "",
       "value_type": "text",
       "unit": "",
-      "external_id": ""
+      "external_id": "",
+      "disabled": false
     }
   },
   {
@@ -5728,7 +5965,8 @@
       "file": "",
       "value_type": "text",
       "unit": "",
-      "external_id": ""
+      "external_id": "",
+      "disabled": false
     }
   },
   {
@@ -5749,7 +5987,8 @@
       "file": "",
       "value_type": "text",
       "unit": "",
-      "external_id": ""
+      "external_id": "",
+      "disabled": false
     }
   },
   {
@@ -5770,7 +6009,8 @@
       "file": "",
       "value_type": "text",
       "unit": "",
-      "external_id": ""
+      "external_id": "",
+      "disabled": false
     }
   },
   {
@@ -5791,7 +6031,8 @@
       "file": "",
       "value_type": "text",
       "unit": "",
-      "external_id": ""
+      "external_id": "",
+      "disabled": false
     }
   },
   {
@@ -5812,7 +6053,8 @@
       "file": "",
       "value_type": "text",
       "unit": "",
-      "external_id": ""
+      "external_id": "",
+      "disabled": false
     }
   },
   {
@@ -5833,7 +6075,8 @@
       "file": "",
       "value_type": "text",
       "unit": "",
-      "external_id": ""
+      "external_id": "",
+      "disabled": false
     }
   },
   {
@@ -5854,7 +6097,8 @@
       "file": "",
       "value_type": "text",
       "unit": "",
-      "external_id": ""
+      "external_id": "",
+      "disabled": false
     }
   },
   {
@@ -5875,7 +6119,8 @@
       "file": "",
       "value_type": "text",
       "unit": "",
-      "external_id": ""
+      "external_id": "",
+      "disabled": false
     }
   },
   {
@@ -5896,7 +6141,8 @@
       "file": "",
       "value_type": "text",
       "unit": "",
-      "external_id": ""
+      "external_id": "",
+      "disabled": false
     }
   },
   {
@@ -5917,7 +6163,8 @@
       "file": "",
       "value_type": "text",
       "unit": "",
-      "external_id": ""
+      "external_id": "",
+      "disabled": false
     }
   },
   {
@@ -5938,7 +6185,8 @@
       "file": "",
       "value_type": "text",
       "unit": "",
-      "external_id": ""
+      "external_id": "",
+      "disabled": false
     }
   },
   {
@@ -5959,7 +6207,8 @@
       "file": "",
       "value_type": "text",
       "unit": "",
-      "external_id": ""
+      "external_id": "",
+      "disabled": false
     }
   },
   {
@@ -5980,7 +6229,8 @@
       "file": "",
       "value_type": "text",
       "unit": "",
-      "external_id": ""
+      "external_id": "",
+      "disabled": false
     }
   },
   {
@@ -6001,7 +6251,8 @@
       "file": "",
       "value_type": "text",
       "unit": "",
-      "external_id": ""
+      "external_id": "",
+      "disabled": false
     }
   },
   {
@@ -6022,7 +6273,8 @@
       "file": "",
       "value_type": "text",
       "unit": "",
-      "external_id": ""
+      "external_id": "",
+      "disabled": false
     }
   },
   {
@@ -6043,7 +6295,8 @@
       "file": "",
       "value_type": "text",
       "unit": "",
-      "external_id": ""
+      "external_id": "",
+      "disabled": false
     }
   },
   {
@@ -6064,7 +6317,8 @@
       "file": "",
       "value_type": "text",
       "unit": "",
-      "external_id": ""
+      "external_id": "",
+      "disabled": false
     }
   },
   {
@@ -6085,7 +6339,8 @@
       "file": "",
       "value_type": "text",
       "unit": "",
-      "external_id": ""
+      "external_id": "",
+      "disabled": false
     }
   },
   {
@@ -6106,7 +6361,8 @@
       "file": "",
       "value_type": "text",
       "unit": "",
-      "external_id": ""
+      "external_id": "",
+      "disabled": false
     }
   },
   {
@@ -6127,7 +6383,8 @@
       "file": "",
       "value_type": "text",
       "unit": "",
-      "external_id": ""
+      "external_id": "",
+      "disabled": false
     }
   },
   {
@@ -6148,7 +6405,8 @@
       "file": "",
       "value_type": "text",
       "unit": "",
-      "external_id": ""
+      "external_id": "",
+      "disabled": false
     }
   },
   {
@@ -6169,7 +6427,8 @@
       "file": "",
       "value_type": "text",
       "unit": "",
-      "external_id": ""
+      "external_id": "",
+      "disabled": false
     }
   },
   {
@@ -6190,7 +6449,8 @@
       "file": "",
       "value_type": "text",
       "unit": "",
-      "external_id": ""
+      "external_id": "",
+      "disabled": false
     }
   },
   {
@@ -6211,7 +6471,8 @@
       "file": "",
       "value_type": "text",
       "unit": "",
-      "external_id": ""
+      "external_id": "",
+      "disabled": false
     }
   },
   {
@@ -6232,7 +6493,8 @@
       "file": "",
       "value_type": "text",
       "unit": "",
-      "external_id": ""
+      "external_id": "",
+      "disabled": false
     }
   },
   {
@@ -6253,7 +6515,8 @@
       "file": "",
       "value_type": "text",
       "unit": "",
-      "external_id": ""
+      "external_id": "",
+      "disabled": false
     }
   },
   {
@@ -6274,7 +6537,8 @@
       "file": "",
       "value_type": "text",
       "unit": "",
-      "external_id": ""
+      "external_id": "",
+      "disabled": false
     }
   },
   {
@@ -6295,7 +6559,8 @@
       "file": "",
       "value_type": "text",
       "unit": "",
-      "external_id": ""
+      "external_id": "",
+      "disabled": false
     }
   },
   {
@@ -6309,14 +6574,15 @@
       "title": "Test",
       "description": "This is a test!",
       "catalog": 1,
-      "progress_total": 97,
-      "progress_count": 58,
+      "progress_total": 136,
+      "progress_count": 84,
       "lft": 1,
       "rght": 2,
-      "tree_id": 8,
+      "tree_id": 4,
       "level": 0,
       "views": [
-        1
+        1,
+        2
       ]
     }
   },
@@ -6331,14 +6597,15 @@
       "title": "Parent",
       "description": "Lorem ipsum dolor sit amet, consetetur sadipscing elitr, sed diam nonumy eirmod tempor invidunt ut labore et dolore magna aliquyam erat, sed diam voluptua. At vero eos et accusam et justo duo dolores et ea rebum. Stet clita kasd gubergren, no sea takimata sanctus est.",
       "catalog": 1,
-      "progress_total": null,
-      "progress_count": null,
+      "progress_total": 62,
+      "progress_count": 2,
       "lft": 1,
       "rght": 8,
       "tree_id": 3,
       "level": 0,
       "views": [
-        1
+        1,
+        2
       ]
     }
   },
@@ -6353,14 +6620,15 @@
       "title": "Child1",
       "description": "Lorem ipsum dolor sit amet, consetetur sadipscing elitr, sed diam nonumy eirmod tempor invidunt ut labore et dolore magna aliquyam erat, sed diam voluptua.",
       "catalog": 1,
-      "progress_total": null,
-      "progress_count": null,
+      "progress_total": 62,
+      "progress_count": 2,
       "lft": 2,
       "rght": 5,
       "tree_id": 3,
       "level": 1,
       "views": [
-        1
+        1,
+        2
       ]
     }
   },
@@ -6375,14 +6643,15 @@
       "title": "Child2",
       "description": "At vero eos et accusam et justo duo dolores et ea rebum. Stet clita kasd gubergren, no sea takimata sanctus est.",
       "catalog": 1,
-      "progress_total": null,
-      "progress_count": null,
+      "progress_total": 62,
+      "progress_count": 2,
       "lft": 6,
       "rght": 7,
       "tree_id": 3,
       "level": 1,
       "views": [
-        1
+        1,
+        2
       ]
     }
   },
@@ -6397,14 +6666,15 @@
       "title": "Child11",
       "description": "",
       "catalog": 1,
-      "progress_total": null,
-      "progress_count": null,
+      "progress_total": 62,
+      "progress_count": 2,
       "lft": 3,
       "rght": 4,
       "tree_id": 3,
       "level": 2,
       "views": [
-        1
+        1,
+        2
       ]
     }
   },
@@ -6419,16 +6689,15 @@
       "title": "View Test",
       "description": "",
       "catalog": 1,
-      "progress_total": null,
-      "progress_count": null,
+      "progress_total": 62,
+      "progress_count": 0,
       "lft": 1,
       "rght": 2,
-      "tree_id": 9,
+      "tree_id": 5,
       "level": 0,
       "views": [
         1,
-        2,
-        3
+        2
       ]
     }
   },
@@ -6443,8 +6712,8 @@
       "title": "Other",
       "description": "",
       "catalog": 1,
-      "progress_total": null,
-      "progress_count": null,
+      "progress_total": 62,
+      "progress_count": 0,
       "lft": 1,
       "rght": 2,
       "tree_id": 2,
@@ -6467,16 +6736,15 @@
       "title": "Internal",
       "description": "",
       "catalog": 1,
-      "progress_total": 29,
-      "progress_count": 1,
+      "progress_total": 62,
+      "progress_count": 2,
       "lft": 1,
       "rght": 2,
       "tree_id": 1,
       "level": 0,
       "views": [
         1,
-        2,
-        3
+        2
       ]
     }
   },
