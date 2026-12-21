@@ -2,7 +2,6 @@ import React from 'react'
 import PropTypes from 'prop-types'
 import { useDispatch, useSelector } from 'react-redux'
 
-import Html from 'rdmo/core/assets/js/components/Html'
 import Modal from 'rdmo/core/assets/js/components/Modal'
 
 import { deleteProjectInvite, deleteProjectMember, leaveProject } from '../../../actions/memberActions'
@@ -46,23 +45,20 @@ const MemberDeleteModal = ({
       submitLabel={text}
       submitProps={{ className: 'btn btn-danger' }}
     >
-      <Html
-        html={
-          isCurrentUser ? interpolate(
-            gettext('You are about to leave the project <b>%s</b>.' +
-                    ' To access this project again, you will need to be invited.'),
-            [project?.title ?? '']
+      {
+        isCurrentUser ? (
+          <>
+            <p>{gettext('You are about to leave the project:')} <strong>{project?.title}</strong></p>
+            <p>{gettext('To access this project again, you will need to be invited.')}</p>
+          </>
+        ) : (
+          (type == 'members') ? (
+            <p>{gettext('You are about to remove the following user from the project:')} <strong>{name}</strong></p>
           ) : (
-            (type == 'members') ? interpolate(
-              gettext('You are about to remove the user <b>%s</b> from the project <b>%s</b>.'),
-              [name, project?.title ?? '']
-            ) : interpolate(
-              gettext('You are about to remove the invite of <b>%s</b> from the project <b>%s</b>.'),
-              [name, project?.title ?? '']
-            )
+            <p>{gettext('You are about to remove the invite for:')} <strong>{name}</strong></p>
           )
-        }
-      />
+        )
+      }
       {
         errors.non_field_errors?.map((err, i) => (
           <div key={i} className="text-danger mt-1">{err}</div>

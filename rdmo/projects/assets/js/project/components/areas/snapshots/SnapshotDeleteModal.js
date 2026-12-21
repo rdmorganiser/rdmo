@@ -2,7 +2,6 @@ import React from 'react'
 import PropTypes from 'prop-types'
 import { useDispatch } from 'react-redux'
 
-import Html from 'rdmo/core/assets/js/components/Html'
 import Modal from 'rdmo/core/assets/js/components/Modal'
 
 import { deleteSnapshot } from '../../../actions/snapshotActions'
@@ -29,15 +28,7 @@ const SnapshotDeleteModal = ({ show, onClose, snapshot }) => {
       submitLabel={gettext('Delete')}
       submitProps={{ className: 'btn btn-danger' }}
     >
-      <Html
-        html={
-          `<p>${interpolate(
-            gettext('You are about to permanently delete the snapshot <b>%s</b>.'),
-            [snapshot?.title]
-          )
-          }</p>`
-        }
-      />
+      <p>{gettext('You are about to permanently delete the snapshot:')} <strong>{snapshot?.title}</strong></p>
       {
         errors.non_field_errors?.map((err, i) => (
           <div key={i} className="text-danger mt-1">{err}</div>

@@ -2,7 +2,7 @@ from django import forms
 from django.contrib import admin
 from django.db.models import Prefetch
 from django.urls import reverse
-from django.utils.safestring import mark_safe
+from django.utils.html import format_html
 from django.utils.translation import gettext_lazy as _
 
 from .models import (
@@ -135,8 +135,7 @@ class SnapshotAdmin(admin.ModelAdmin):
 
     def project_title(self, obj):
         url = reverse('admin:projects_project_change', args=[obj.project.id])
-        link = f'<a href="{url}">{obj.project.title}</a>'
-        return mark_safe(link)
+        return format_html('<a href="{}">{}</a>', url, obj.project.title)
 
     def project_owners(self, obj):
         return [membership.user.get_full_name() for membership in obj.project.owner_memberships]
@@ -175,8 +174,7 @@ class ValueAdmin(admin.ModelAdmin):
 
     def project_title(self, obj):
         url = reverse('admin:projects_project_change', args=[obj.project.id])
-        link = f'<a href="{url}">{obj.project.title}</a>'
-        return mark_safe(link)
+        return format_html('<a href="{}">{}</a>', url, obj.project.title)
 
     def project_owners(self, obj):
         return [membership.user.get_full_name() for membership in obj.project.owner_memberships]

@@ -74,7 +74,7 @@ const IssueModal = ({
         {
           issue.resources?.length > 0 && (
             <div>
-              <div className="fw-bold mb-1">
+              <div className="mb-1">
                 <strong>{gettext('External resources for this task')}</strong>
               </div>
               <ul className="mb-0">

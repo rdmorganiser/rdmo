@@ -1,7 +1,6 @@
 import React from 'react'
 import PropTypes from 'prop-types'
 
-import Html from 'rdmo/core/assets/js/components/Html'
 import Modal from 'rdmo/core/assets/js/components/Modal'
 
 const PageHeadDeleteModal = ({ name, show, onClose, onSubmit }) => {
@@ -16,9 +15,7 @@ const PageHeadDeleteModal = ({ name, show, onClose, onSubmit }) => {
     >
       {
         name ? (
-          <Html html={
-            interpolate(gettext('You are about to permanently delete the tab <strong>%s</strong>.'), [name])
-          } />
+          <p>{gettext('You are about to permanently delete the tab:')} <strong>{name}</strong></p>
         ) : (
           <p>{gettext('You are about to permanently delete this tab.')}</p>
         )
