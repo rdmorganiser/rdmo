@@ -34,7 +34,7 @@ class Plugin:
 
 
 class PluginSession:
-    '''
+    """
     Stores data for a plugin in the session of the current request, the keys are prefixed with
     the type and the key of the plugin (or the given prefix), e.g. project_exports.xml, so that
     different plugins do not interfere:
@@ -52,7 +52,7 @@ class PluginSession:
             @property
             def session(self):
                 return PluginSession(self, scope=self.current_project.id)
-    '''
+    """
 
     def __init__(self, plugin, prefix=None, scope=None):
         self.plugin = plugin
@@ -90,14 +90,14 @@ class PluginSession:
 
 
 class PluginResponse:
-    '''
+    """
     Creates the responses of a plugin, which are understood by the frontend:
 
         class ExamplePlugin(Plugin):
             @property
             def response(self):
                 return PluginResponse(self)
-    '''
+    """
 
     def __init__(self, plugin):
         self.plugin = plugin
@@ -106,9 +106,11 @@ class PluginResponse:
         return Response(data)
 
     def html(self, template_name, context=None):
-        return Response({
-            'html': render_to_string(template_name, context, request=self.plugin.request)
-        })
+        return Response(
+            {
+                'html': render_to_string(template_name, context, request=self.plugin.request),
+            }
+        )
 
     def success(self):
         return Response({'success': True})
@@ -131,10 +133,7 @@ class PluginResponse:
 
 
 def get_plugins(plugin_type, **kwargs):
-    return {
-        key: get_plugin(plugin_type, key, **kwargs)
-        for key in getattr(settings, plugin_type)
-    }
+    return {key: get_plugin(plugin_type, key, **kwargs) for key in getattr(settings, plugin_type)}
 
 
 def get_plugin(plugin_type, plugin_key, **kwargs):

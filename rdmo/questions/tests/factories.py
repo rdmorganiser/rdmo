@@ -34,14 +34,23 @@ def create_elements(model, count, uri_path, **kwargs):
         timestamp = now()
         kwargs.setdefault('created', timestamp)
         kwargs.setdefault('updated', timestamp)
-    model.objects.bulk_create([
-        model(uri=model.build_uri(URI_PREFIX, path), uri_prefix=URI_PREFIX, uri_path=path,
-              **{**_primary_label(model, path), **kwargs})
-        for path in paths
-    ])
+    model.objects.bulk_create(
+        [
+            model(
+                uri=model.build_uri(URI_PREFIX, path),
+                uri_prefix=URI_PREFIX,
+                uri_path=path,
+                **{**_primary_label(model, path), **kwargs},
+            )
+            for path in paths
+        ]
+    )
     # Re-fetch primary keys because bulk_create does not populate them on every database backend.
-    elements = list(model.objects.filter(
-        uri_prefix=URI_PREFIX, uri_path__startswith=f'{uri_path}-'
-    ).order_by('uri_path'))
+    elements = list(
+        model.objects.filter(
+            uri_prefix=URI_PREFIX,
+            uri_path__startswith=f'{uri_path}-',
+        ).order_by('uri_path')
+    )
     assert len(elements) == count
     return elements

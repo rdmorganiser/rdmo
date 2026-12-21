@@ -31,13 +31,21 @@ def sync_task_or_view_to_projects(instance):
         return
 
     if to_remove:
-        logger.debug('Removing %s(id=%s) from Projects: %s', type(instance).__name__, instance.id,
-                     to_remove.values_list('id', flat=True))
+        logger.debug(
+            'Removing %s(id=%s) from Projects: %s',
+            type(instance).__name__,
+            instance.id,
+            to_remove.values_list('id', flat=True),
+        )
         instance.projects.remove(*to_remove)
 
     if to_add:
-        logger.debug('Adding %s(id=%s) to Projects: %s', type(instance).__name__, instance.id,
-                     to_add.values_list('id', flat=True))
+        logger.debug(
+            'Adding %s(id=%s) to Projects: %s',
+            type(instance).__name__,
+            instance.id,
+            to_add.values_list('id', flat=True),
+        )
         instance.projects.add(*to_add)
 
 
@@ -58,42 +66,57 @@ def sync_tasks_or_views_for_project(model, project):
 
     if not to_remove and not to_add:
         logger.debug(
-            'No %s to change for Project(id=%s)', model, project.id
+            'No %s to change for Project(id=%s)',
+            model,
+            project.id,
         )
         return
 
     if to_remove:
         logger.debug(
-            'Removing %s %s from Project(id=%s)', model, to_remove.values_list('id', flat=True), project.id
+            'Removing %s %s from Project(id=%s)',
+            model,
+            to_remove.values_list('id', flat=True),
+            project.id,
         )
         getattr(project, field).remove(*to_remove)
 
     if to_add:
         logger.debug(
-            'Adding %s %s to Project(id=%s)', model, to_add.values_list('id', flat=True), project.id
+            'Adding %s %s to Project(id=%s)',
+            model,
+            to_add.values_list('id', flat=True),
+            project.id,
         )
         getattr(project, field).add(*to_add)
 
 
 def filter_tasks_or_views_for_project(model, project):
     # get all tasks/views which have no catalog/group or the catalog/group of the project
-    queryset = (
-        model.objects.filter(Q(catalogs=None) | Q(catalogs=project.catalog))
-                     .filter(Q(groups=None) | Q(groups__in=project.groups))
+    queryset = model.objects.filter(Q(catalogs=None) | Q(catalogs=project.catalog)).filter(
+        Q(groups=None) | Q(groups__in=project.groups)
     )
 
     # check if there is a member of the without tasks.view_task/views.view_view
-    members_without_permission = Membership.objects.filter(
-        project=project
-    ).exclude(
-        Q(user__is_superuser=True) |
-        Q(user__user_permissions__content_type__app_label=model._meta.app_label,
-          user__user_permissions__codename=f'view_{model._meta.model_name}') |
-        Q(user__groups__permissions__content_type__app_label=model._meta.app_label,
-          user__groups__permissions__codename=f'view_{model._meta.model_name}') |
-        Q(user__role__editor=project.site_id) |
-        Q(user__role__reviewer=project.site_id)
-    ).distinct()
+    members_without_permission = (
+        Membership.objects.filter(
+            project=project,
+        )
+        .exclude(
+            Q(user__is_superuser=True)
+            | Q(
+                user__user_permissions__content_type__app_label=model._meta.app_label,
+                user__user_permissions__codename=f'view_{model._meta.model_name}',
+            )
+            | Q(
+                user__groups__permissions__content_type__app_label=model._meta.app_label,
+                user__groups__permissions__codename=f'view_{model._meta.model_name}',
+            )
+            | Q(user__role__editor=project.site_id)
+            | Q(user__role__reviewer=project.site_id),
+        )
+        .distinct()
+    )
 
     if members_without_permission.exists():
         queryset = queryset.filter(available=True)
@@ -110,22 +133,24 @@ def filter_projects_for_task_or_view(instance):
     if not instance.available:
         # perform a subquery to check if the project has any users which do not have
         # the view permission for the instance
-        users_without_permissions_subquery = (
-            Membership.objects.filter(project_id=OuterRef('pk')).exclude(
-                Q(user__is_superuser=True) |
-                Q(user__user_permissions__content_type__app_label=instance._meta.app_label,
-                  user__user_permissions__codename=f'view_{instance._meta.model_name}') |
-                Q(user__groups__permissions__content_type__app_label=instance._meta.app_label,
-                  user__groups__permissions__codename=f'view_{instance._meta.model_name}') |
-                Q(user__role__editor=OuterRef('site_id')) |
-                Q(user__role__reviewer=OuterRef('site_id'))
+        users_without_permissions_subquery = Membership.objects.filter(project_id=OuterRef('pk')).exclude(
+            Q(user__is_superuser=True)
+            | Q(
+                user__user_permissions__content_type__app_label=instance._meta.app_label,
+                user__user_permissions__codename=f'view_{instance._meta.model_name}',
             )
+            | Q(
+                user__groups__permissions__content_type__app_label=instance._meta.app_label,
+                user__groups__permissions__codename=f'view_{instance._meta.model_name}',
+            )
+            | Q(user__role__editor=OuterRef('site_id'))
+            | Q(user__role__reviewer=OuterRef('site_id')),
         )
 
         queryset = (
             queryset.exclude(memberships=None)
-                    .annotate(has_users_without_permissions=Exists(users_without_permissions_subquery))
-                    .exclude(has_users_without_permissions=True)
+            .annotate(has_users_without_permissions=Exists(users_without_permissions_subquery))
+            .exclude(has_users_without_permissions=True)
         )
 
     # when View/Task has any catalogs it can be filtered for those

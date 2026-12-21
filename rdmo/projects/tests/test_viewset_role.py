@@ -16,7 +16,7 @@ users = (
 )
 
 urlnames = {
-    'list': 'v1-projects:role-list'
+    'list': 'v1-projects:role-list',
 }
 
 

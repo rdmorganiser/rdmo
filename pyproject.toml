@@ -131,6 +131,9 @@ version_scheme = "release-branch-semver"
 [tool.ruff]
 line-length = 120
 
+[tool.ruff.format]
+quote-style = "single"
+
 [tool.ruff.lint]
 select = [
   "B",    # flake8-bugbear

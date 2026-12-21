@@ -5,7 +5,6 @@ from .utils import check_conditions, compute_value_maps
 
 
 class AnswerTree:
-
     def __init__(self, catalog, verbose=None):
         self.catalog = catalog
         self.verbose = tuple(verbose or ())
@@ -97,10 +96,7 @@ class AnswerTree:
 
         if element_type in ('catalog', 'section'):
             # for catalogs and sections we recurse to the next level of elements (sections, pages)
-            element_node['elements'] = [
-                self.compute_element_node(child_element)
-                for child_element in element.elements
-            ]
+            element_node['elements'] = [self.compute_element_node(child_element) for child_element in element.elements]
 
             # find the first element
             if element_type in self.verbose:
@@ -116,10 +112,7 @@ class AnswerTree:
             element_sets = self.compute_element_sets(element, parent_set)
 
             # ... and then create a set node for each set (the recursion continues in compute_set_node)
-            element_node['sets'] = [
-                self.compute_set_node(element, element_set)
-                for element_set in element_sets
-            ]
+            element_node['sets'] = [self.compute_set_node(element, element_set) for element_set in element_sets]
 
             # aggregate count and total from the set nodes
             element_node['count'] = sum(set_node['count'] for set_node in element_node['sets'])
@@ -150,7 +143,7 @@ class AnswerTree:
 
         set_node = {
             'set_prefix': set_prefix,
-            'set_index': set_index
+            'set_index': set_index,
         }
 
         # Include name for collection items (if present)
@@ -158,15 +151,16 @@ class AnswerTree:
             key = (element.attribute_id, set_prefix, set_index)
             if key in self.attribute_set_values_map:
                 if value := self.attribute_set_values_map[key]:
-                    set_node.update({
-                        'set_label': value[0].value,
-                        'set_name': element.verbose_name
-                    })
+                    set_node.update(
+                        {
+                            'set_label': value[0].value,
+                            'set_name': element.verbose_name,
+                        }
+                    )
 
         # compute the next level of nodes
         set_node['elements'] = [
-            self.compute_element_node(child_element, element_set)
-            for child_element in element.elements
+            self.compute_element_node(child_element, element_set) for child_element in element.elements
         ]
 
         # aggregate count and total from the element nodes
@@ -223,14 +217,11 @@ class AnswerTree:
 
         if element_values:
             # if there are values, return them
-            return [
-                self.compute_value_node(value)
-                for value in element_values
-            ]
+            return [self.compute_value_node(value) for value in element_values]
         else:
             # if no value is present, create one empty value
             return [
-                self.compute_value_node(Value())
+                self.compute_value_node(Value()),
             ]
 
     def compute_value_node(self, value):
@@ -239,14 +230,18 @@ class AnswerTree:
         else:
             return {
                 'collection_index': value.collection_index,
-                'is_empty': value.is_empty
+                'is_empty': value.is_empty,
             }
 
     def resolve_conditions(self, element, parent_set):
         conditions = element.conditions.all()
         set_prefix, set_index = parent_set if parent_set else (None, None)
         return check_conditions(
-            conditions, self.attribute_values_map, set_prefix, set_index, self.resolved_conditions
+            conditions,
+            self.attribute_values_map,
+            set_prefix,
+            set_index,
+            self.resolved_conditions,
         )
 
     def filter_descendant_sets(self, descendant, parent_set):

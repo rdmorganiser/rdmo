@@ -32,22 +32,20 @@ def get_serializer_context(elements, export_flags):
 
             if export_flags.get('conditions') and isinstance(descendant, (Page, QuestionSet, Question)):
                 attribute_ids.update(
-                    condition.source_id
-                    for condition in descendant.conditions.all()
-                    if condition.source_id
+                    condition.source_id for condition in descendant.conditions.all() if condition.source_id
                 )
 
     if export_flags.get('optionsets') and question_ids:
         attribute_ids.update(
             Condition.objects.filter(
-                optionsets__questions__id__in=question_ids
-            ).values_list('source_id', flat=True)
+                optionsets__questions__id__in=question_ids,
+            ).values_list('source_id', flat=True),
         )
 
     if attribute_ids:
         return {
             **export_flags,
-            'attribute_map': get_attribute_map(attribute_ids)
+            'attribute_map': get_attribute_map(attribute_ids),
         }
 
     return export_flags

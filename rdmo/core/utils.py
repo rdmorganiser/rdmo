@@ -28,7 +28,7 @@ log = logging.getLogger(__name__)
 
 
 def get_script_alias(request):
-    return request.path[:-len(request.path_info)]
+    return request.path[: -len(request.path_info)]
 
 
 def get_referer(request, default=None):
@@ -41,7 +41,7 @@ def get_referer_path_info(request, default=''):
         return default
 
     script_alias = get_script_alias(request)
-    return urlparse(referer).path[len(script_alias):]
+    return urlparse(referer).path[len(script_alias) :]
 
 
 def get_next(request):
@@ -101,12 +101,12 @@ def get_model_field_meta(model):
     if model.__name__ == 'Page':
         meta['elements'] = {
             'verbose_name': _('Elements'),
-            'help_text': _('The questions and question sets for this page.')
+            'help_text': _('The questions and question sets for this page.'),
         }
     elif model.__name__ == 'QuestionSet':
         meta['elements'] = {
             'verbose_name': _('Elements'),
-            'help_text': _('The questions and question sets for this question set.')
+            'help_text': _('The questions and question sets for this question set.'),
         }
 
     return meta
@@ -116,7 +116,7 @@ def get_languages() -> list[tuple]:
     languages = []
     for i in range(5):
         try:
-            language = (settings.LANGUAGES[i][0], settings.LANGUAGES[i][1], f"lang{i + 1}")
+            language = (settings.LANGUAGES[i][0], settings.LANGUAGES[i][1], f'lang{i + 1}')
             languages.append(language)
         except IndexError:
             pass
@@ -124,10 +124,7 @@ def get_languages() -> list[tuple]:
 
 
 def get_language_fields(field_name):
-    return [
-        field_name + '_' + lang_field for lang_code,
-        lang_string, lang_field in get_languages()
-        ]
+    return [field_name + '_' + lang_field for lang_code, lang_string, lang_field in get_languages()]
 
 
 def get_language_warning(obj, field):
@@ -166,7 +163,7 @@ def render_to_csv(title, rows, delimiter=','):
     writer = csv.writer(response, delimiter=delimiter)
     for row in rows:
         writer.writerow(
-            ['' if x is None else str(x) for x in row]
+            ['' if x is None else str(x) for x in row],
         )
 
     response['Content-Disposition'] = get_content_disposition(f'{title}.csv', 'csv')
@@ -238,7 +235,7 @@ def human2bytes(string):
     number, unit = float(m.group(1)), m.group(2).strip().lower()
 
     conversion = HUMAN2BYTES_MAPPER[unit]
-    number = number*conversion['base']**(conversion['power'])
+    number = number * conversion['base'] ** (conversion['power'])
     return number
 
 
@@ -250,13 +247,13 @@ def markdown2html(markdown_string):
     html = markdown(force_str(markdown_string)).strip()
 
     # strip the outer paragraph
-    html = re.sub(r'^<p>(.*?)</p>$',r'\1', html)
+    html = re.sub(r'^<p>(.*?)</p>$', r'\1', html)
 
     # convert `[<string>]{<title>}` to <span title="<title>"><string></span> to allow for underlined tooltips
     html = re.sub(
         r'\[(.*?)\]\{(.*?)\}',
         r'<span data-toggle="tooltip" data-placement="bottom" data-html="true" title="\2">\1</span>',
-        html
+        html,
     )
 
     # convert everything after `{more}` to <span class="more"><string></span> to be shown/hidden on user input
@@ -267,7 +264,7 @@ def markdown2html(markdown_string):
         f'<span class="show-more" onclick="showMore(this)">... ({show_string})</span>'
         r'<span class="more">\2</span>'
         f'<span class="show-less" onclick="showLess(this)"> ({hide_string})</span>',
-        html
+        html,
     )
 
     # textblocks (e.g. for help texts) can be injected into free text fields as small templates via Markdown
@@ -292,7 +289,8 @@ def inject_textblocks(html):
 def parse_metadata(html):
     metadata = None
     pattern = re.compile(
-        '(<metadata>)(.*)(</metadata>)', re.MULTILINE | re.DOTALL
+        '(<metadata>)(.*)(</metadata>)',
+        re.MULTILINE | re.DOTALL,
     )
     m = re.search(pattern, html)
     if bool(m) is True:
@@ -315,7 +313,7 @@ def remove_html_special_characters(string):
 
 def parse_date_from_string(date: str) -> datetime.date:
     if not isinstance(date, str):
-        raise TypeError("date must be provided as string")
+        raise TypeError('date must be provided as string')
 
     try:
         # First, try standard ISO format (YYYY-MM-DD)
@@ -335,6 +333,6 @@ def parse_date_from_string(date: str) -> datetime.date:
     # If still not parsed, raise an error
     if not parsed_date:
         raise ValueError(
-            f"Invalid date format for: {date}. Valid formats {get_format('DATE_INPUT_FORMATS')}"
+            f'Invalid date format for: {date}. Valid formats {get_format("DATE_INPUT_FORMATS")}',
         )
     return parsed_date

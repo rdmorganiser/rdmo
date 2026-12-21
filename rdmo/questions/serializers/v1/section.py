@@ -15,20 +15,23 @@ from .page import PageNestedSerializer
 
 
 class SectionPageSerializer(serializers.ModelSerializer):
-
     class Meta:
         model = SectionPage
         fields = (
             'page',
-            'order'
+            'order',
         )
 
 
-class SectionSerializer(ThroughModelSerializerMixin, TranslationSerializerMixin,
-                        ElementModelSerializerMixin, ElementWarningSerializerMixin,
-                        ReadOnlyObjectPermissionSerializerMixin, MarkdownSerializerMixin,
-                        serializers.ModelSerializer):
-
+class SectionSerializer(
+    ThroughModelSerializerMixin,
+    TranslationSerializerMixin,
+    ElementModelSerializerMixin,
+    ElementWarningSerializerMixin,
+    ReadOnlyObjectPermissionSerializerMixin,
+    MarkdownSerializerMixin,
+    serializers.ModelSerializer,
+):
     markdown_fields = ('title', 'help')
 
     model = serializers.SerializerMethodField()
@@ -55,28 +58,22 @@ class SectionSerializer(ThroughModelSerializerMixin, TranslationSerializerMixin,
             'pages',
             'editors',
             'warning',
-            'read_only'
+            'read_only',
         )
         trans_fields = (
             'title',
-            'short_title'
+            'short_title',
         )
-        parent_fields = (
-            ('catalogs', 'catalog', 'section', 'catalog_sections'),
-        )
-        through_fields = (
-            ('pages', 'section', 'page', 'section_pages'),
-        )
+        parent_fields = (('catalogs', 'catalog', 'section', 'catalog_sections'),)
+        through_fields = (('pages', 'section', 'page', 'section_pages'),)
         extra_kwargs = {
-            'uri_path': {'required': True}
+            'uri_path': {'required': True},
         }
         validators = (
             SectionUniqueURIValidator(),
-            SectionLockedValidator()
+            SectionLockedValidator(),
         )
-        warning_fields = (
-            'title',
-        )
+        warning_fields = ('title',)
 
 
 class SectionNestedSerializer(
@@ -84,7 +81,7 @@ class SectionNestedSerializer(
     ElementWarningSerializerMixin,
     ReadOnlyObjectPermissionSerializerMixin,
     MarkdownSerializerMixin,
-    serializers.ModelSerializer
+    serializers.ModelSerializer,
 ):
     markdown_fields = ('title',)
 
@@ -110,9 +107,7 @@ class SectionNestedSerializer(
             'read_only',
             'elements',
         )
-        warning_fields = (
-            'title',
-        )
+        warning_fields = ('title',)
 
     def get_elements(self, obj):
         for element in obj.elements:
@@ -120,7 +115,6 @@ class SectionNestedSerializer(
 
 
 class SectionIndexSerializer(ElementModelSerializerMixin, serializers.ModelSerializer):
-
     model = serializers.SerializerMethodField()
 
     class Meta:
@@ -128,5 +122,5 @@ class SectionIndexSerializer(ElementModelSerializerMixin, serializers.ModelSeria
         fields = (
             'id',
             'model',
-            'uri'
+            'uri',
         )

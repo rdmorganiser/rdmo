@@ -24,14 +24,13 @@ view_questionset_permission_map = {
     'guest': [1, 3, 5, 12],
     'user': [12],
     'api': [1, 2, 3, 4, 5, 12],
-    'site': [1, 2, 3, 4, 5, 12]
+    'site': [1, 2, 3, 4, 5, 12],
 }
 
 urlnames = {
     'list': 'v1-projects:project-page-list',
     'detail': 'v1-projects:project-page-detail',
     'continue': 'v1-projects:project-page-get-continue',
-
 }
 
 projects = [1, 2, 3, 4, 5, 12]
@@ -72,7 +71,7 @@ def test_detail_order_in_page(db, client):
     username = 'owner'
     ordered_page = 16
     ordered_page_question_ids = {
-        16: [18, 19, 32, 33, 34, 89, 35, 36, 82]
+        16: [18, 19, 32, 33, 34, 89, 35, 36, 82],
     }
 
     client.login(username=username, password=username)
@@ -81,7 +80,7 @@ def test_detail_order_in_page(db, client):
     response = client.get(url)
 
     data = response.json()
-    questions = [i for i in data['elements'] if i['model'] == "questions.question"]
+    questions = [i for i in data['elements'] if i['model'] == 'questions.question']
     question_ids = [i['id'] for i in questions]
 
     assert response.status_code == 200
@@ -103,7 +102,7 @@ def test_detail_page_with_nested_questionsets(db, client):
 
     assert response.status_code == 200
     data = response.json()
-    questionsets = [i for i in data['elements'] if i['model'] == "questions.questionset"]
+    questionsets = [i for i in data['elements'] if i['model'] == 'questions.questionset']
     questionsets_ids = [i['id'] for i in questionsets]
     assert questionsets_ids == nested_questionsets_id
     element_ids = [i['id'] for qs in questionsets for i in qs['elements']]
@@ -194,6 +193,7 @@ def test_continue_unavailable_catalog(db, client, unavailable_on_site, settings)
 
 def test_continue_catalog_without_pages(db, client):
     from rdmo.questions.models.page import Page
+
     project_id = 1
     username = 'owner'
     Page.objects.all().delete()

@@ -18,7 +18,7 @@ def check_project_import_plugins(app_configs, **kwargs):
             Error(
                 f'PROJECT_IMPORTS could not be loaded: {exc}',
                 id='projects.E001',
-            )
+            ),
         )
         return errors
 
@@ -39,7 +39,7 @@ def check_project_import_plugins(app_configs, **kwargs):
                     f'"create" nor "update" set to True, it cannot be used at all.',
                     hint='Set either "create = True" or "update = True" (or both) on the plugin.',
                     id='projects.E002',
-                )
+                ),
             )
 
         if not plugin.implements('upload') and not plugin.implements('render'):
@@ -49,7 +49,7 @@ def check_project_import_plugins(app_configs, **kwargs):
                     f'"upload" nor a "render" method, it cannot be used at all.',
                     hint='Add an "upload" method, or "render" and "submit" methods, to the plugin.',
                     id='projects.E003',
-                )
+                ),
             )
 
         if plugin.implements('render') != plugin.implements('submit'):
@@ -59,9 +59,9 @@ def check_project_import_plugins(app_configs, **kwargs):
                     f'the "render" and "submit" methods, which are needed together for the '
                     f'form or preview of the import.',
                     hint='Add the missing method, or remove the other one, if the plugin '
-                         'imports uploaded files directly in its "upload" method.',
+                    'imports uploaded files directly in its "upload" method.',
                     id='projects.E004',
-                )
+                ),
             )
 
         if plugin.implements('upload') and not plugin.implements('check'):
@@ -72,7 +72,7 @@ def check_project_import_plugins(app_configs, **kwargs):
                     f'validate uploaded files.',
                     hint='Either remove the "upload" method or add a "check" method to the plugin.',
                     id='projects.E005',
-                )
+                ),
             )
 
         if plugin.implements('upload') and not is_accept_dict:
@@ -82,9 +82,9 @@ def check_project_import_plugins(app_configs, **kwargs):
                     f'method but "accept" is not a non-empty dict, the plugin would '
                     f'not accept any uploaded files.',
                     hint='Set "accept" to a dict of accepted mime types, e.g. '
-                         '{"application/xml": [".xml"]}, or remove the "upload" method.',
+                    '{"application/xml": [".xml"]}, or remove the "upload" method.',
                     id='projects.E006',
-                )
+                ),
             )
 
         if not plugin.implements('upload') and accept:
@@ -95,7 +95,7 @@ def check_project_import_plugins(app_configs, **kwargs):
                     f'for uploaded files.',
                     hint='Either add an "upload" method or remove the "accept" attribute.',
                     id='projects.W007',
-                )
+                ),
             )
 
     return errors
@@ -112,7 +112,7 @@ def check_project_issue_providers(app_configs, **kwargs):
             Error(
                 f'PROJECT_ISSUE_PROVIDERS could not be loaded: {exc}',
                 id='projects.E201',
-            )
+            ),
         )
         return errors
 
@@ -128,7 +128,7 @@ def check_project_issue_providers(app_configs, **kwargs):
                     f'an "add_label" attribute, which is needed for the UI.',
                     hint='Set "add_label" to a translated string on the provider.',
                     id='projects.W202',
-                )
+                ),
             )
 
         if not send_label:
@@ -138,7 +138,7 @@ def check_project_issue_providers(app_configs, **kwargs):
                     f'a "send_label" attribute, which is needed for the UI.',
                     hint='Set "send_label" to a translated string on the provider.',
                     id='projects.W203',
-                )
+                ),
             )
 
         if not isinstance(fields, (list, tuple)):
@@ -148,7 +148,7 @@ def check_project_issue_providers(app_configs, **kwargs):
                     f'attribute or it is not a list or tuple, which is needed for the UI.',
                     hint='Set "fields" to a list or tuple of field definitions on the provider.',
                     id='projects.E204',
-                )
+                ),
             )
 
         if not plugin.implements('send_issue'):
@@ -158,7 +158,7 @@ def check_project_issue_providers(app_configs, **kwargs):
                     f'"send_issue" method, which is needed to send the issue.',
                     hint='Override the "send_issue" method on the provider.',
                     id='projects.E205',
-                )
+                ),
             )
 
         if not plugin.implements('webhook'):
@@ -168,7 +168,7 @@ def check_project_issue_providers(app_configs, **kwargs):
                     f'"webhook" method, so incoming webhooks are not handled.',
                     hint='Override the "webhook" method on the provider, if the service sends webhooks.',
                     id='projects.W206',
-                )
+                ),
             )
 
     return errors
@@ -185,7 +185,7 @@ def check_project_export_plugins(app_configs, **kwargs):
             Error(
                 f'PROJECT_EXPORTS could not be loaded: {exc}',
                 id='projects.E101',
-            )
+            ),
         )
         return errors
 
@@ -197,7 +197,7 @@ def check_project_export_plugins(app_configs, **kwargs):
                     f'"download" nor a "render" method, it cannot be used at all.',
                     hint='Add a "download" method, or "render" and "submit" methods, to the plugin.',
                     id='projects.E102',
-                )
+                ),
             )
 
         if plugin.implements('render') and not plugin.implements('submit'):
@@ -208,7 +208,7 @@ def check_project_export_plugins(app_configs, **kwargs):
                     f'handle the form of the export.',
                     hint='Either remove the "render" method or add a "submit" method to the plugin.',
                     id='projects.E103',
-                )
+                ),
             )
 
     return errors
@@ -225,7 +225,7 @@ def check_project_fields(app_configs, **kwargs):
                 'PROJECT_FIELDS is not a dict.',
                 hint='Set PROJECT_FIELDS to a dict which maps field keys to question URIs.',
                 id='projects.E301',
-            )
+            ),
         )
         return errors
 
@@ -237,7 +237,7 @@ def check_project_fields(app_configs, **kwargs):
                     f'PROJECT_FIELDS key "{key}" is not a valid field name.',
                     hint='Use a valid Python identifier without "__", e.g. "identifier".',
                     id='projects.E302',
-                )
+                ),
             )
 
         if not isinstance(uri, str) or not uri:
@@ -246,7 +246,7 @@ def check_project_fields(app_configs, **kwargs):
                     f'PROJECT_FIELDS key "{key}" does not map to a question URI.',
                     hint='Set the value to the URI of a question, which has an attribute.',
                     id='projects.E303',
-                )
+                ),
             )
         else:
             keys_by_uri.setdefault(uri, []).append(key)
@@ -259,7 +259,7 @@ def check_project_fields(app_configs, **kwargs):
                     f'PROJECT_FIELDS keys {keys_str} map to the same question URI "{uri}".',
                     hint='Use a different question for each key, otherwise the fields store the same value.',
                     id='projects.W306',
-                )
+                ),
             )
 
     return errors
@@ -291,16 +291,15 @@ def check_project_fields_questions(app_configs, **kwargs):
                     f'the field is not displayed.',
                     hint='Check the URI or import the question.',
                     id='projects.W304',
-                )
+                ),
             )
         elif attribute_ids[uri] is None:
             errors.append(
                 Warning(
-                    f'PROJECT_FIELDS key "{key}": the question "{uri}" has no attribute, '
-                    f'the field is not displayed.',
+                    f'PROJECT_FIELDS key "{key}": the question "{uri}" has no attribute, the field is not displayed.',
                     hint='Add an attribute to the question.',
                     id='projects.W305',
-                )
+                ),
             )
 
     return errors

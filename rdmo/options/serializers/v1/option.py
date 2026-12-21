@@ -13,11 +13,15 @@ from ...models import Option, OptionSet
 from ...validators import OptionLockedValidator, OptionUniqueURIValidator
 
 
-class OptionSerializer(ThroughModelSerializerMixin, TranslationSerializerMixin,
-                       ElementModelSerializerMixin, ElementWarningSerializerMixin,
-                       ReadOnlyObjectPermissionSerializerMixin, MarkdownSerializerMixin,
-                       serializers.ModelSerializer):
-
+class OptionSerializer(
+    ThroughModelSerializerMixin,
+    TranslationSerializerMixin,
+    ElementModelSerializerMixin,
+    ElementWarningSerializerMixin,
+    ReadOnlyObjectPermissionSerializerMixin,
+    MarkdownSerializerMixin,
+    serializers.ModelSerializer,
+):
     markdown_fields = ('text', 'help')
 
     model = serializers.SerializerMethodField()
@@ -59,21 +63,17 @@ class OptionSerializer(ThroughModelSerializerMixin, TranslationSerializerMixin,
             'text',
             'help',
             'default_text',
-            'view_text'
+            'view_text',
         )
-        parent_fields = (
-            ('optionsets', 'optionset', 'option', 'optionset_options'),
-        )
+        parent_fields = (('optionsets', 'optionset', 'option', 'optionset_options'),)
         extra_kwargs = {
-            'uri_path': {'required': True}
+            'uri_path': {'required': True},
         }
         validators = (
             OptionUniqueURIValidator(),
-            OptionLockedValidator()
+            OptionLockedValidator(),
         )
-        warning_fields = (
-            'text',
-        )
+        warning_fields = ('text',)
 
 
 class OptionNestedSerializer(
@@ -81,7 +81,7 @@ class OptionNestedSerializer(
     ElementWarningSerializerMixin,
     ReadOnlyObjectPermissionSerializerMixin,
     MarkdownSerializerMixin,
-    serializers.ModelSerializer
+    serializers.ModelSerializer,
 ):
     markdown_fields = ('text',)
 
@@ -101,13 +101,10 @@ class OptionNestedSerializer(
             'warning',
             'read_only',
         )
-        warning_fields = (
-            'text',
-        )
+        warning_fields = ('text',)
 
 
 class OptionIndexSerializer(ElementModelSerializerMixin, serializers.ModelSerializer):
-
     model = serializers.SerializerMethodField()
 
     class Meta:
@@ -115,5 +112,5 @@ class OptionIndexSerializer(ElementModelSerializerMixin, serializers.ModelSerial
         fields = (
             'id',
             'model',
-            'uri'
+            'uri',
         )

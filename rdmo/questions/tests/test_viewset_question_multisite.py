@@ -14,86 +14,181 @@ from .test_viewset_question import export_formats, urlnames
 STATUS_CODES = {
     'detail': {
         'https://foo.example.com/terms/questions/foo-question': {
-            'user': 404, 'reviewer': 200, 'editor': 200,
-            'example-reviewer': 200, 'example-editor': 200, 'foo-user': 404,
-            'foo-reviewer': 200, 'foo-editor': 200, 'bar-user': 404,
-            'bar-reviewer': 404, 'bar-editor': 404, 'anonymous': 401,
+            'user': 404,
+            'reviewer': 200,
+            'editor': 200,
+            'example-reviewer': 200,
+            'example-editor': 200,
+            'foo-user': 404,
+            'foo-reviewer': 200,
+            'foo-editor': 200,
+            'bar-user': 404,
+            'bar-reviewer': 404,
+            'bar-editor': 404,
+            'anonymous': 401,
         },
         'https://bar.example.com/terms/questions/bar-question': {
-            'user': 404, 'reviewer': 200, 'editor': 200,
-            'example-reviewer': 200, 'example-editor': 200, 'foo-user': 404,
-            'foo-reviewer': 404, 'foo-editor': 404, 'bar-user': 404,
-            'bar-reviewer': 200, 'bar-editor': 200, 'anonymous': 401,
+            'user': 404,
+            'reviewer': 200,
+            'editor': 200,
+            'example-reviewer': 200,
+            'example-editor': 200,
+            'foo-user': 404,
+            'foo-reviewer': 404,
+            'foo-editor': 404,
+            'bar-user': 404,
+            'bar-reviewer': 200,
+            'bar-editor': 200,
+            'anonymous': 401,
         },
     },
     'create-with-parent': {
         'https://foo.example.com/terms/questions/foo-page': {
-            'user': 403, 'reviewer': 403, 'editor': 201,
-            'example-reviewer': 403, 'example-editor': 403, 'foo-user': 403,
-            'foo-reviewer': 403, 'foo-editor': 403, 'bar-user': 403,
-            'bar-reviewer': 403, 'bar-editor': 403, 'anonymous': 401,
+            'user': 403,
+            'reviewer': 403,
+            'editor': 201,
+            'example-reviewer': 403,
+            'example-editor': 403,
+            'foo-user': 403,
+            'foo-reviewer': 403,
+            'foo-editor': 403,
+            'bar-user': 403,
+            'bar-reviewer': 403,
+            'bar-editor': 403,
+            'anonymous': 401,
         },
         'https://bar.example.com/terms/questions/bar-page': {
-            'user': 403, 'reviewer': 403, 'editor': 201,
-            'example-reviewer': 403, 'example-editor': 403, 'foo-user': 403,
-            'foo-reviewer': 403, 'foo-editor': 403, 'bar-user': 403,
-            'bar-reviewer': 403, 'bar-editor': 403, 'anonymous': 401,
+            'user': 403,
+            'reviewer': 403,
+            'editor': 201,
+            'example-reviewer': 403,
+            'example-editor': 403,
+            'foo-user': 403,
+            'foo-reviewer': 403,
+            'foo-editor': 403,
+            'bar-user': 403,
+            'bar-reviewer': 403,
+            'bar-editor': 403,
+            'anonymous': 401,
         },
         'https://foo.example.com/terms/questions/foo-questionset': {
-            'user': 403, 'reviewer': 403, 'editor': 201,
-            'example-reviewer': 403, 'example-editor': 403, 'foo-user': 403,
-            'foo-reviewer': 403, 'foo-editor': 403, 'bar-user': 403,
-            'bar-reviewer': 403, 'bar-editor': 403, 'anonymous': 401,
+            'user': 403,
+            'reviewer': 403,
+            'editor': 201,
+            'example-reviewer': 403,
+            'example-editor': 403,
+            'foo-user': 403,
+            'foo-reviewer': 403,
+            'foo-editor': 403,
+            'bar-user': 403,
+            'bar-reviewer': 403,
+            'bar-editor': 403,
+            'anonymous': 401,
         },
         'https://bar.example.com/terms/questions/bar-questionset': {
-            'user': 403, 'reviewer': 403, 'editor': 201,
-            'example-reviewer': 403, 'example-editor': 403, 'foo-user': 403,
-            'foo-reviewer': 403, 'foo-editor': 403, 'bar-user': 403,
-            'bar-reviewer': 403, 'bar-editor': 403, 'anonymous': 401,
+            'user': 403,
+            'reviewer': 403,
+            'editor': 201,
+            'example-reviewer': 403,
+            'example-editor': 403,
+            'foo-user': 403,
+            'foo-reviewer': 403,
+            'foo-editor': 403,
+            'bar-user': 403,
+            'bar-reviewer': 403,
+            'bar-editor': 403,
+            'anonymous': 401,
         },
         'https://foo.example.com/terms/questions/foo-questionset-parent': {
-            'user': 403, 'reviewer': 403, 'editor': 201,
-            'example-reviewer': 403, 'example-editor': 403, 'foo-user': 403,
-            'foo-reviewer': 403, 'foo-editor': 403, 'bar-user': 403,
-            'bar-reviewer': 403, 'bar-editor': 403, 'anonymous': 401,
+            'user': 403,
+            'reviewer': 403,
+            'editor': 201,
+            'example-reviewer': 403,
+            'example-editor': 403,
+            'foo-user': 403,
+            'foo-reviewer': 403,
+            'foo-editor': 403,
+            'bar-user': 403,
+            'bar-reviewer': 403,
+            'bar-editor': 403,
+            'anonymous': 401,
         },
         'https://bar.example.com/terms/questions/bar-questionset-parent': {
-            'user': 403, 'reviewer': 403, 'editor': 201,
-            'example-reviewer': 403, 'example-editor': 403, 'foo-user': 403,
-            'foo-reviewer': 403, 'foo-editor': 403, 'bar-user': 403,
-            'bar-reviewer': 403, 'bar-editor': 403, 'anonymous': 401,
+            'user': 403,
+            'reviewer': 403,
+            'editor': 201,
+            'example-reviewer': 403,
+            'example-editor': 403,
+            'foo-user': 403,
+            'foo-reviewer': 403,
+            'foo-editor': 403,
+            'bar-user': 403,
+            'bar-reviewer': 403,
+            'bar-editor': 403,
+            'anonymous': 401,
         },
     },
     'update': {
         'https://foo.example.com/terms/questions/foo-question': {
-            'user': 404, 'reviewer': 403, 'editor': 200,
-            'example-reviewer': 404, 'example-editor': 404, 'foo-user': 404,
-            'foo-reviewer': 403, 'foo-editor': 200, 'bar-user': 404,
-            'bar-reviewer': 404, 'bar-editor': 404, 'anonymous': 401,
+            'user': 404,
+            'reviewer': 403,
+            'editor': 200,
+            'example-reviewer': 404,
+            'example-editor': 404,
+            'foo-user': 404,
+            'foo-reviewer': 403,
+            'foo-editor': 200,
+            'bar-user': 404,
+            'bar-reviewer': 404,
+            'bar-editor': 404,
+            'anonymous': 401,
         },
         'https://bar.example.com/terms/questions/bar-question': {
-            'user': 404, 'reviewer': 403, 'editor': 200,
-            'example-reviewer': 404, 'example-editor': 404, 'foo-user': 404,
-            'foo-reviewer': 404, 'foo-editor': 404, 'bar-user': 404,
-            'bar-reviewer': 403, 'bar-editor': 200, 'anonymous': 401,
+            'user': 404,
+            'reviewer': 403,
+            'editor': 200,
+            'example-reviewer': 404,
+            'example-editor': 404,
+            'foo-user': 404,
+            'foo-reviewer': 404,
+            'foo-editor': 404,
+            'bar-user': 404,
+            'bar-reviewer': 403,
+            'bar-editor': 200,
+            'anonymous': 401,
         },
     },
     'delete': {
         'https://foo.example.com/terms/questions/foo-question': {
-            'user': 404, 'reviewer': 403, 'editor': 204,
-            'example-reviewer': 404, 'example-editor': 404, 'foo-user': 404,
-            'foo-reviewer': 403, 'foo-editor': 204, 'bar-user': 404,
-            'bar-reviewer': 404, 'bar-editor': 404, 'anonymous': 401,
+            'user': 404,
+            'reviewer': 403,
+            'editor': 204,
+            'example-reviewer': 404,
+            'example-editor': 404,
+            'foo-user': 404,
+            'foo-reviewer': 403,
+            'foo-editor': 204,
+            'bar-user': 404,
+            'bar-reviewer': 404,
+            'bar-editor': 404,
+            'anonymous': 401,
         },
         'https://bar.example.com/terms/questions/bar-question': {
-            'user': 404, 'reviewer': 403, 'editor': 204,
-            'example-reviewer': 404, 'example-editor': 404, 'foo-user': 404,
-            'foo-reviewer': 404, 'foo-editor': 404, 'bar-user': 404,
-            'bar-reviewer': 403, 'bar-editor': 204, 'anonymous': 401,
+            'user': 404,
+            'reviewer': 403,
+            'editor': 204,
+            'example-reviewer': 404,
+            'example-editor': 404,
+            'foo-user': 404,
+            'foo-reviewer': 404,
+            'foo-editor': 404,
+            'bar-user': 404,
+            'bar-reviewer': 403,
+            'bar-editor': 204,
+            'anonymous': 401,
         },
     },
 }
-
 
 
 @pytest.mark.parametrize('username,password', users)
@@ -138,9 +233,9 @@ def test_detail(db, client, username, password):
     for instance in instances:
         url = reverse(urlnames['detail'], args=[instance.pk])
         response = client.get(url)
-        assert response.status_code == (
-            STATUS_CODES['detail'].get(instance.uri, status_map['detail'])[username]
-        ), response.json()
+        assert response.status_code == (STATUS_CODES['detail'].get(instance.uri, status_map['detail'])[username]), (
+            response.json()
+        )
 
 
 @pytest.mark.parametrize('username,password', users)
@@ -167,7 +262,7 @@ def test_create(db, client, username, password):
             'minimum': instance.minimum or '',
             'maximum': instance.maximum or '',
             'step': instance.step or '',
-            'unit': instance.unit or ''
+            'unit': instance.unit or '',
         }
         response = client.post(url, data, content_type='application/json')
         assert response.status_code == status_map['create'][username], response.json()
@@ -203,20 +298,25 @@ def test_create_page(db, client, username, password):
                 'maximum': instance.maximum or '',
                 'step': instance.step or '',
                 'unit': instance.unit or '',
-                'pages': [page.id]
+                'pages': [page.id],
             }
             response = client.post(url, data, content_type='application/json')
-            assert response.status_code == (
-                STATUS_CODES['create-with-parent'].get(
-                    page.uri, status_map['create-with-parent']
-                )[username]
+            assert (
+                response.status_code
+                == (
+                    STATUS_CODES['create-with-parent'].get(
+                        page.uri,
+                        status_map['create-with-parent'],
+                    )[username]
+                )
             ), response.json()
 
             if response.status_code == 201:
                 new_instance = Question.objects.get(id=response.json().get('id'))
                 page.refresh_from_db()
-                assert [*page_questions, (new_instance.id, order)] == \
-                    list(page.page_questions.values_list('question', 'order'))
+                assert [*page_questions, (new_instance.id, order)] == list(
+                    page.page_questions.values_list('question', 'order')
+                )
 
 
 def test_create_page_rejects_foreign_site_parent(db, client, sites):
@@ -235,15 +335,19 @@ def test_create_page_rejects_foreign_site_parent(db, client, sites):
         'text_en': 'Bar question with foo page denied',
         'widget_type': 'text',
         'value_type': 'text',
-        'pages': [page.id]
+        'pages': [page.id],
     }
 
     response = client.post(url, data, content_type='application/json')
 
-    assert response.status_code == (
-        STATUS_CODES['create-with-parent'].get(
-            page.uri, status_map['create-with-parent']
-        )['bar-editor']
+    assert (
+        response.status_code
+        == (
+            STATUS_CODES['create-with-parent'].get(
+                page.uri,
+                status_map['create-with-parent'],
+            )['bar-editor']
+        )
     ), response.json()
 
     page.refresh_from_db()
@@ -280,20 +384,25 @@ def test_create_questionset(db, client, username, password):
                 'maximum': instance.maximum or '',
                 'step': instance.step or '',
                 'unit': instance.unit or '',
-                'questionsets': [questionset.id]
+                'questionsets': [questionset.id],
             }
             response = client.post(url, data, content_type='application/json')
-            assert response.status_code == (
-                STATUS_CODES['create-with-parent'].get(
-                    questionset.uri, status_map['create-with-parent']
-                )[username]
+            assert (
+                response.status_code
+                == (
+                    STATUS_CODES['create-with-parent'].get(
+                        questionset.uri,
+                        status_map['create-with-parent'],
+                    )[username]
+                )
             ), response.json()
 
             if response.status_code == 201:
                 new_instance = Question.objects.get(id=response.json().get('id'))
                 questionset.refresh_from_db()
-                assert [*questionset_questions, (new_instance.id, order)] == \
-                    list(questionset.questionset_questions.values_list('question', 'order'))
+                assert [*questionset_questions, (new_instance.id, order)] == list(
+                    questionset.questionset_questions.values_list('question', 'order')
+                )
 
 
 def test_create_questionset_rejects_foreign_site_parent(db, client, sites):
@@ -312,20 +421,24 @@ def test_create_questionset_rejects_foreign_site_parent(db, client, sites):
         'text_en': 'Bar question with foo questionset denied',
         'widget_type': 'text',
         'value_type': 'text',
-        'questionsets': [questionset.id]
+        'questionsets': [questionset.id],
     }
 
     response = client.post(url, data, content_type='application/json')
 
-    assert response.status_code == (
-        STATUS_CODES['create-with-parent'].get(
-            questionset.uri, status_map['create-with-parent']
-        )['bar-editor']
+    assert (
+        response.status_code
+        == (
+            STATUS_CODES['create-with-parent'].get(
+                questionset.uri,
+                status_map['create-with-parent'],
+            )['bar-editor']
+        )
     ), response.json()
 
     questionset.refresh_from_db()
     assert questionset_questions == list(
-        questionset.questionset_questions.values_list('question', 'order')
+        questionset.questionset_questions.values_list('question', 'order'),
     )
 
 
@@ -358,7 +471,7 @@ def test_create_m2m(db, client, username, password):
             'step': instance.step or '',
             'unit': instance.unit or '',
             'optionsets': optionsets,
-            'conditions': conditions
+            'conditions': conditions,
         }
         response = client.post(url, data, content_type='application/json')
         assert response.status_code == status_map['create'][username], response.json()
@@ -403,9 +516,9 @@ def test_update(db, client, username, password):
             'conditions': [condition.pk for condition in instance.conditions.all()],
         }
         response = client.put(url, data, content_type='application/json')
-        assert response.status_code == (
-            STATUS_CODES['update'].get(instance.uri, status_map['update'])[username]
-        ), response.json()
+        assert response.status_code == (STATUS_CODES['update'].get(instance.uri, status_map['update'])[username]), (
+            response.json()
+        )
 
         instance.refresh_from_db()
         assert pages == [page.id for page in instance.pages.all()]
@@ -443,12 +556,12 @@ def test_update_m2m(db, client, username, password):
             'step': instance.step,
             'unit': instance.unit,
             'optionsets': optionsets,
-            'conditions': conditions
+            'conditions': conditions,
         }
         response = client.put(url, data, content_type='application/json')
-        assert response.status_code == (
-            STATUS_CODES['update'].get(instance.uri, status_map['update'])[username]
-        ), response.json()
+        assert response.status_code == (STATUS_CODES['update'].get(instance.uri, status_map['update'])[username]), (
+            response.json()
+        )
 
         if response.status_code == 200:
             instance.refresh_from_db()
@@ -464,9 +577,9 @@ def test_delete(db, client, username, password):
     for instance in instances:
         url = reverse(urlnames['detail'], args=[instance.pk])
         response = client.delete(url)
-        assert response.status_code == (
-            STATUS_CODES['delete'].get(instance.uri, status_map['delete'])[username]
-        ), response.json()
+        assert response.status_code == (STATUS_CODES['delete'].get(instance.uri, status_map['delete'])[username]), (
+            response.json()
+        )
 
 
 @pytest.mark.parametrize('username,password', users)

@@ -18,22 +18,22 @@ class OauthIssueProvider(IssueProvider):
     send_label = _('Send to service')
     description = _('This integration creates issues in an external service using OAuth.')
     webhook_description = _(
-        'Use the Payload URL and the configured secret to receive updates from the external service.'
+        'Use the Payload URL and the configured secret to receive updates from the external service.',
     )
 
     fields = [
         {
             'key': 'project_url',
             'placeholder': 'https://example.com/projects/<name>',
-            'help': _('The URL of the project to send tasks to.')
+            'help': _('The URL of the project to send tasks to.'),
         },
         {
             'key': 'secret',
             'placeholder': 'Secret (random) string',
             'help': _('The secret for a webhook to close a task (optional).'),
             'required': False,
-            'secret': True
-        }
+            'secret': True,
+        },
     ]
 
     @property
@@ -46,15 +46,18 @@ class OauthIssueProvider(IssueProvider):
 
     def send_issue(self, issue, subject, message, attachments):
         # store the request in the session, so that it can be sent after the authorization
-        self.session.set('issue', {
-            'issue_id': issue.id,
-            'integration_id': self.integration.id,
-            'url': self.integration.get_option_value('project_url'),
-            'data': {
-                'title': subject,
-                'body': message
-            }
-        })
+        self.session.set(
+            'issue',
+            {
+                'issue_id': issue.id,
+                'integration_id': self.integration.id,
+                'url': self.integration.get_option_value('project_url'),
+                'data': {
+                    'title': subject,
+                    'body': message,
+                },
+            },
+        )
 
         return self.send()
 

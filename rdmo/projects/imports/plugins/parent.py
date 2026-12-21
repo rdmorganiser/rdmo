@@ -17,16 +17,13 @@ class ParentImportForm(forms.Form):
     ancestor = forms.TypedChoiceField(
         label=_('Import answers from'),
         coerce=int,
-        widget=forms.RadioSelect
+        widget=forms.RadioSelect,
     )
 
     def __init__(self, *args, ancestors=None, **kwargs):
         super().__init__(*args, **kwargs)
 
-        self.fields['ancestor'].choices = [
-            (ancestor.id, ancestor.title)
-            for ancestor in ancestors or []
-        ]
+        self.fields['ancestor'].choices = [(ancestor.id, ancestor.title) for ancestor in ancestors or []]
 
 
 class ParentImport(Import):
@@ -56,7 +53,8 @@ class ParentImport(Import):
             return []
 
         return [
-            ancestor for ancestor in self.current_project.get_ancestors(ascending=True)
+            ancestor
+            for ancestor in self.current_project.get_ancestors(ascending=True)
             if (
                 self.request.user.has_perm('projects.view_project')
                 or self.request.user.has_perm('projects.view_project_object', ancestor)
@@ -119,16 +117,21 @@ class ParentImport(Import):
         return self.render_preview(ancestor)
 
     def render_form(self, form):
-        return self.response.html(self.template_name, {
-            'form': form,
-            'submit_label': _('Show preview'),
-        })
+        return self.response.html(
+            self.template_name,
+            {
+                'form': form,
+                'submit_label': _('Show preview'),
+            },
+        )
 
     def render_preview(self, ancestor):
-        return self.response.json({
-            'file_name': ancestor.title,
-            **ProjectSerializer(self.project).data
-        })
+        return self.response.json(
+            {
+                'file_name': ancestor.title,
+                **ProjectSerializer(self.project).data,
+            }
+        )
 
     def get_ancestor(self):
         # the selected project is looked up in the ancestors again, since the session might be outdated
@@ -155,7 +158,7 @@ class ParentImport(Import):
             project._warnings = {
                 'non_field_warnings': [
                     _('The selected project uses a different catalog, some answers might not be shown.'),
-                ]
+                ],
             }
 
         return project

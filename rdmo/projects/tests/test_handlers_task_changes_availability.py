@@ -25,7 +25,7 @@ def test_project_tasks_sync_when_updating_available_on_a_task(settings):
 
     # === Act: V1 is unavailable and is added to catalogs → it should not appear in any projects ===
     T[1].catalogs.set([C[1], C[2]])  # V1 → [C1, C2]
-    assert set(P[1].tasks.all()) == set() # should stay empty
+    assert set(P[1].tasks.all()) == set()  # should stay empty
     assert set(P[2].tasks.all()) == {T[2]}
     assert set(P[3].tasks.all()) == {T[3]}
 

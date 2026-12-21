@@ -243,10 +243,14 @@ def test_import_get_preview_catalog_warning(db, client, login, tmp_path):
 
     # replace the catalog in the xml file with a catalog, which does not exist
     tmp_file_name = tmp_path / 'project.xml'
-    tmp_file_name.write_text(Path(xml_file).read_text().replace(
-        'http://example.com/terms/questions/catalog"',
-        'http://example.com/terms/questions/missing"'
-    ))
+    tmp_file_name.write_text(
+        Path(xml_file)
+        .read_text()
+        .replace(
+            'http://example.com/terms/questions/catalog"',
+            'http://example.com/terms/questions/missing"',
+        )
+    )
 
     session = client.session
     session['project_imports.xml.file_name'] = 'project.xml'

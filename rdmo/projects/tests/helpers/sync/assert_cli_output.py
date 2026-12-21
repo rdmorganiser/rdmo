@@ -11,8 +11,7 @@ def assert_sync_projects_show_has_output(out_lines: list[str]):
     out_lines_projects = {i for i in out_lines if i.startswith('Project')}
 
     expected_project_headers = [
-        PROJECT_SHOW_TEMPLATE.format(project.title, project.id)
-        for project in Project.objects.all()
+        PROJECT_SHOW_TEMPLATE.format(project.title, project.id) for project in Project.objects.all()
     ]
 
     assert all(header in out_lines_projects for header in expected_project_headers)

@@ -6,7 +6,6 @@ from ..models import View
 
 
 class ViewExportSerializer(TranslationSerializerMixin, serializers.ModelSerializer):
-
     catalogs = serializers.SerializerMethodField()
 
     class Meta:
@@ -18,11 +17,11 @@ class ViewExportSerializer(TranslationSerializerMixin, serializers.ModelSerializ
             'comment',
             'order',
             'catalogs',
-            'template'
+            'template',
         )
         trans_fields = (
             'title',
-            'help'
+            'help',
         )
 
     def get_catalogs(self, obj):

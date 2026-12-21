@@ -14,7 +14,7 @@ def copy_project(instance, site, owners):
         title=instance.title,
         description=instance.description,
         catalog=instance.catalog,
-        created=now()
+        created=now(),
     )
 
     # fetch the values of the project and of all snapshots with one query, and group them by
@@ -29,7 +29,7 @@ def copy_project(instance, site, owners):
         snapshot_copy = Snapshot(
             title=snapshot.title,
             description=snapshot.description,
-            created=snapshot.created
+            created=snapshot.created,
         )
         snapshot_copy._index = index
         snapshot_copy._values = values[snapshot.id]
@@ -53,7 +53,7 @@ def get_value_copy(value):
         value_type=value.value_type,
         unit=value.unit,
         disabled=value.disabled,
-        created=value.created
+        created=value.created,
     )
     value_copy._file_name, value_copy._file = value.file_name, value.file
     return value_copy

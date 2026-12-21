@@ -7,15 +7,14 @@ from rest_framework import serializers
 
 
 class InstanceValidator:
-
-    '''
+    """
     BaseValidator which should work with model instances, used by
 
     1) the DRF serializer (providing serializer to __call__)
     2) the form clean method through the admin interface (providing instance to __init__)
 
     It is used as InstanceValidator() for (1) and InstanceValidator(instance)(self.cleaned_data) for (2)
-    '''
+    """
 
     requires_context = True
 
@@ -43,7 +42,6 @@ class InstanceValidator:
 
 
 class UniqueURIValidator(InstanceValidator):
-
     model = None
     models = []
 
@@ -68,33 +66,41 @@ class UniqueURIValidator(InstanceValidator):
 
             message = _('%(model)s with the uri "%(uri)s" already exists.') % {
                 'model': model._meta.verbose_name.title(),
-                'uri': uri
+                'uri': uri,
             }
 
-            self.raise_validation_error({
-                'uri_path': message,
-                'key': message
-            }, serializer)
+            self.raise_validation_error(
+                {
+                    'uri_path': message,
+                    'key': message,
+                },
+                serializer,
+            )
 
     def get_uri(self, data, instance, serializer):
         uri_prefix = self.get_value(data, instance, 'uri_prefix')
         uri_path = self.get_value(data, instance, 'uri_path')
 
         if not uri_path:
-            self.raise_validation_error({
-                'uri_path': _('This field is required.')
-            }, serializer)
+            self.raise_validation_error(
+                {
+                    'uri_path': _('This field is required.'),
+                },
+                serializer,
+            )
         elif not self.path_pattern.match(uri_path):
-            self.raise_validation_error({
-                'uri_path': _('This value may contain only letters, numbers, slashes, hyphens and underscores.')
-            }, serializer)
+            self.raise_validation_error(
+                {
+                    'uri_path': _('This value may contain only letters, numbers, slashes, hyphens and underscores.'),
+                },
+                serializer,
+            )
         else:
             uri = self.model.build_uri(uri_prefix, uri_path)
             return uri
 
 
 class LockedValidator(InstanceValidator):
-
     parent_fields = ()
 
     def __call__(self, data, serializer=None):
@@ -129,13 +135,19 @@ class LockedValidator(InstanceValidator):
 
         # lock if a superior element is locked
         if is_locked:
-            self.raise_validation_error({
-                'locked': _('A superior element is locked.')
-            }, serializer)
+            self.raise_validation_error(
+                {
+                    'locked': _('A superior element is locked.'),
+                },
+                serializer,
+            )
 
         # lock if the instance is now locked and was locked before
         locked = self.get_value(data, instance, 'locked')
         if locked and instance is not None and instance.locked:
-            self.raise_validation_error({
-                'locked': _('The element is locked.')
-            }, serializer)
+            self.raise_validation_error(
+                {
+                    'locked': _('The element is locked.'),
+                },
+                serializer,
+            )

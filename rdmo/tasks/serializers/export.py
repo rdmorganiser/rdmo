@@ -8,7 +8,6 @@ from ..models import Task
 
 
 class TaskExportSerializer(TranslationSerializerMixin, serializers.ModelSerializer):
-
     start_attribute = serializers.SerializerMethodField()
     end_attribute = serializers.SerializerMethodField()
     conditions = ConditionExportSerializer(many=True)
@@ -29,11 +28,11 @@ class TaskExportSerializer(TranslationSerializerMixin, serializers.ModelSerializ
             'days_before',
             'days_after',
             'conditions',
-            'catalogs'
+            'catalogs',
         )
         trans_fields = (
             'title',
-            'text'
+            'text',
         )
 
     def get_start_attribute(self, obj):

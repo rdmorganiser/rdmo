@@ -26,7 +26,7 @@ view_project_permission_map = {
     'admin': [1, 2, 3, 4, 5, 10, 11, 12],
     'api': [1, 2, 3, 4, 5, 10, 11, 12],
     'site': [1, 2, 3, 4, 5, 10, 11, 12],
-    'user': [12]
+    'user': [12],
 }
 
 projects = [1, 2, 3, 4, 5, 12]
@@ -41,6 +41,7 @@ urlnames = {
     'answers-export': 'v1-projects:project-answers-export',
     'answers-export-snapshot': 'v1-projects:project-answers-export-snapshot',
 }
+
 
 @pytest.mark.parametrize('username,password', users)
 @pytest.mark.parametrize('project_id', projects)
@@ -143,7 +144,7 @@ def test_view_without_catalog_attachments(db, client, snapshot_id):
     data = response.json()
     assert 'This project has no catalog.' in data['html']
     assert {attachment['id'] for attachment in data['attachments']} == set(
-        project.values.filter(snapshot_id=snapshot_id, value_type=VALUE_TYPE_FILE).values_list('id', flat=True)
+        project.values.filter(snapshot_id=snapshot_id, value_type=VALUE_TYPE_FILE).values_list('id', flat=True),
     )
 
 
@@ -300,7 +301,7 @@ def test_view_includes_help_text(db, client, include_help):
     url = reverse(urlnames['answers'], args=[project_id])
 
     response = client.get(url, {'include_help': 'true'} if include_help else {})
-    content = response.data["html"]
+    content = response.data['html']
 
     assert include_help == ('class="help-text' in content)
 
@@ -333,7 +334,7 @@ def test_view_snapshot_includes_help_text(db, client, snapshot_id, include_help)
     url = reverse(urlnames['answers-snapshot'], args=[project_id, snapshot_id])
 
     response = client.get(url, {'include_help': 'true'} if include_help else {})
-    content = response.data["html"]
+    content = response.data['html']
 
     assert include_help == ('class="help-text' in content)
 

@@ -15,21 +15,11 @@ users = (
 )
 
 status_map = {
-    'list': {
-        'editor': 200, 'reviewer': 200, 'api': 200, 'user': 403, 'anonymous': 401
-    },
-    'detail': {
-        'editor': 200, 'reviewer': 200, 'api': 200, 'user': 404, 'anonymous': 401
-    },
-    'create': {
-        'editor': 201, 'reviewer': 403, 'api': 201, 'user': 403, 'anonymous': 401
-    },
-    'update': {
-        'editor': 200, 'reviewer': 403, 'api': 200, 'user': 404, 'anonymous': 401
-    },
-    'delete': {
-        'editor': 204, 'reviewer': 403, 'api': 204, 'user': 404, 'anonymous': 401
-    }
+    'list': {'editor': 200, 'reviewer': 200, 'api': 200, 'user': 403, 'anonymous': 401},
+    'detail': {'editor': 200, 'reviewer': 200, 'api': 200, 'user': 404, 'anonymous': 401},
+    'create': {'editor': 201, 'reviewer': 403, 'api': 201, 'user': 403, 'anonymous': 401},
+    'update': {'editor': 200, 'reviewer': 403, 'api': 200, 'user': 404, 'anonymous': 401},
+    'delete': {'editor': 204, 'reviewer': 403, 'api': 204, 'user': 404, 'anonymous': 401},
 }
 urlnames = {
     'list': 'v1-domain:attribute-list',
@@ -38,7 +28,7 @@ urlnames = {
     'export': 'v1-domain:attribute-export',
     'detail': 'v1-domain:attribute-detail',
     'detail_export': 'v1-domain:attribute-detail-export',
-    'copy': 'v1-domain:attribute-copy'
+    'copy': 'v1-domain:attribute-copy',
 }
 
 export_formats = ('xml', 'html')
@@ -119,7 +109,7 @@ def test_create(db, client, username, password):
             'uri_prefix': instance.uri_prefix,
             'key': f'{instance.key}_new_{username}',
             'comment': '',
-            'parent': instance.parent.pk if instance.parent else ''
+            'parent': instance.parent.pk if instance.parent else '',
         }
         response = client.post(url, data)
         assert response.status_code == status_map['create'][username], response.json()
@@ -139,7 +129,7 @@ def test_create_condition(db, client, username, password):
                 'key': f'{instance.key}_new_{username}',
                 'comment': '',
                 'parent': instance.parent.pk if instance.parent else '',
-                'conditions': [condition.id]
+                'conditions': [condition.id],
             }
             response = client.post(url, data)
             assert response.status_code == status_map['create'][username], response.json()
@@ -163,7 +153,7 @@ def test_create_page(db, client, username, password):
                 'key': f'{instance.key}_new_{username}',
                 'comment': '',
                 'parent': instance.parent.pk if instance.parent else '',
-                'pages': [page.id]
+                'pages': [page.id],
             }
             response = client.post(url, data)
             assert response.status_code == status_map['create'][username], response.json()
@@ -187,7 +177,7 @@ def test_create_questionset(db, client, username, password):
                 'key': f'{instance.key}_new_{username}',
                 'comment': '',
                 'parent': instance.parent.pk if instance.parent else '',
-                'questionsets': [questionset.id]
+                'questionsets': [questionset.id],
             }
             response = client.post(url, data)
             assert response.status_code == status_map['create'][username], response.json()
@@ -211,7 +201,7 @@ def test_create_question(db, client, username, password):
                 'key': f'{instance.key}_new_{username}',
                 'comment': '',
                 'parent': instance.parent.pk if instance.parent else '',
-                'questions': [question.id]
+                'questions': [question.id],
             }
             response = client.post(url, data)
             assert response.status_code == status_map['create'][username], response.json()
@@ -232,7 +222,7 @@ def test_update(db, client, username, password):
             'uri_prefix': instance.uri_prefix,
             'key': instance.key,
             'comment': '',
-            'parent': instance.parent.pk if instance.parent else ''
+            'parent': instance.parent.pk if instance.parent else '',
         }
         response = client.put(url, data, content_type='application/json')
         assert response.status_code == status_map['update'][username], response.json()

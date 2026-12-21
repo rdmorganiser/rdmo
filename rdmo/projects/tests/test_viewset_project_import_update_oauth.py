@@ -15,7 +15,7 @@ oauth_session_prefix = 'project_imports.oauth'
 
 remote_project = {
     'title': 'Imported project',
-    'description': 'This project was imported from the external service.'
+    'description': 'This project was imported from the external service.',
 }
 
 

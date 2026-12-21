@@ -11,33 +11,39 @@ from ..utils import compute_value_maps
 
 
 class Issue(models.Model):
-
     ISSUE_STATUS_OPEN = 'open'
     ISSUE_STATUS_IN_PROGRESS = 'in_progress'
     ISSUE_STATUS_CLOSED = 'closed'
     ISSUE_STATUS_CHOICES = (
         (ISSUE_STATUS_OPEN, _('open')),
         (ISSUE_STATUS_IN_PROGRESS, _('in progress')),
-        (ISSUE_STATUS_CLOSED, _('closed'))
+        (ISSUE_STATUS_CLOSED, _('closed')),
     )
 
     project = models.ForeignKey(
-        'Project', on_delete=models.CASCADE, related_name='issues',
+        'Project',
+        on_delete=models.CASCADE,
+        related_name='issues',
         verbose_name=_('Project'),
-        help_text=_('The project for this issue.')
+        help_text=_('The project for this issue.'),
     )
     task = models.ForeignKey(
-        Task, on_delete=models.CASCADE, related_name='issues',
+        Task,
+        on_delete=models.CASCADE,
+        related_name='issues',
         verbose_name=_('Task'),
-        help_text=_('The task for this issue.')
+        help_text=_('The task for this issue.'),
     )
     status = models.CharField(
-        max_length=12, choices=ISSUE_STATUS_CHOICES, default=ISSUE_STATUS_OPEN,
+        max_length=12,
+        choices=ISSUE_STATUS_CHOICES,
+        default=ISSUE_STATUS_OPEN,
         verbose_name=_('Status'),
-        help_text=_('The status for this issue.')
+        help_text=_('The status for this issue.'),
     )
 
     objects = IssueManager()
+
     class Meta:
         ordering = ('project__title', 'task__uri')
         verbose_name = _('Issue')
@@ -81,9 +87,7 @@ class Issue(models.Model):
             return []
 
         source_ids = {
-            condition.source_id
-            for condition in self.task.conditions.all()
-            if condition.source_id is not None
+            condition.source_id for condition in self.task.conditions.all() if condition.source_id is not None
         }
         if not source_ids:
             return []
@@ -98,20 +102,23 @@ class Issue(models.Model):
 
 
 class IssueResource(models.Model):
-
     issue = models.ForeignKey(
-        'Issue', on_delete=models.CASCADE, related_name='resources',
+        'Issue',
+        on_delete=models.CASCADE,
+        related_name='resources',
         verbose_name=_('Issue'),
-        help_text=_('The issue for this issue resource.')
+        help_text=_('The issue for this issue resource.'),
     )
     integration = models.ForeignKey(
-        'Integration', on_delete=models.CASCADE, related_name='resources',
+        'Integration',
+        on_delete=models.CASCADE,
+        related_name='resources',
         verbose_name=_('Integration'),
-        help_text=_('The integration for this issue resource.')
+        help_text=_('The integration for this issue resource.'),
     )
     url = models.URLField(
         verbose_name=_('URL'),
-        help_text=_('The URL of this issue resource.')
+        help_text=_('The URL of this issue resource.'),
     )
 
     class Meta:

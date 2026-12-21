@@ -24,7 +24,7 @@ view_project_permission_map = {
     'admin': [1, 2, 3, 4, 5, 10, 11, 12],
     'api': [1, 2, 3, 4, 5, 10, 11, 12],
     'site': [1, 2, 3, 4, 5, 10, 11, 12],
-    'user': [12]
+    'user': [12],
 }
 
 projects = [1, 2, 3, 4, 5, 12]
@@ -35,6 +35,7 @@ urlnames = {
     'questions': 'v1-projects:project-questions',
     'questions-export': 'v1-projects:project-questions-export',
 }
+
 
 @pytest.mark.parametrize('username,password', users)
 @pytest.mark.parametrize('project_id', projects)
@@ -205,7 +206,7 @@ def test_view_includes_help_text(db, client, include_help):
     url = reverse(urlnames['questions'], args=[project_id])
 
     response = client.get(url, {'include_help': 'true'} if include_help else {})
-    content = response.data["html"]
+    content = response.data['html']
 
     assert include_help == ('class="help-text' in content)
 

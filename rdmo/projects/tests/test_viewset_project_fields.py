@@ -23,7 +23,7 @@ attribute_uri = 'http://example.com/terms/domain/identifier'
 question_uri = 'http://example.com/terms/questions/identifier'
 
 project_fields = {
-    'identifier': question_uri
+    'identifier': question_uri,
 }
 
 project_id = 1
@@ -40,7 +40,7 @@ view_project_permission_map = {
     'admin': [1, 2, 3, 4, 5, 10, 11, 12],
     'api': [1, 2, 3, 4, 5, 10, 11, 12],
     'site': [1, 2, 3, 4, 5, 10, 11, 12],
-    'user': [12]
+    'user': [12],
 }
 
 change_project_permission_map = {
@@ -48,7 +48,7 @@ change_project_permission_map = {
     'manager': [1, 3, 5],
     'admin': [1, 2, 3, 4, 5, 10, 12],
     'api': [1, 2, 3, 4, 5, 10, 12],
-    'site': [1, 2, 3, 4, 5, 10, 12]
+    'site': [1, 2, 3, 4, 5, 10, 12],
 }
 
 projects = [1, 2, 3, 4, 5, 12]
@@ -78,7 +78,7 @@ def test_list(db, client, login, project_fields_settings):
     results = response.json()['results']
     assert results
     for project in results:
-        assert project['fields']['identifier']['text'] == f"identifier-{project['id']}"
+        assert project['fields']['identifier']['text'] == f'identifier-{project["id"]}'
 
 
 def test_user(db, client, login, project_fields_settings):
@@ -90,7 +90,7 @@ def test_user(db, client, login, project_fields_settings):
     results = response.json()['results']
     assert results
     for project in results:
-        assert project['fields']['identifier']['text'] == f"identifier-{project['id']}"
+        assert project['fields']['identifier']['text'] == f'identifier-{project["id"]}'
 
 
 def test_detail(db, client, login, project_fields_settings):
@@ -112,7 +112,7 @@ def test_detail_no_project_fields(db, client, login, identifier_values):
 def test_detail_missing_question(db, client, login, settings, identifier_values):
     settings.PROJECT_FIELDS = {
         **project_fields,
-        'missing': 'http://example.com/terms/questions/missing'
+        'missing': 'http://example.com/terms/questions/missing',
     }
     login('owner')
 
@@ -145,7 +145,7 @@ def test_detail_no_value(db, client, login, project_fields_settings):
 def test_detail_snapshot_value(db, client, login, project_fields_settings):
     project = Project.objects.get(id=project_id)
     Value.objects.filter(project=project, attribute__uri=attribute_uri).update(
-        snapshot=project.snapshots.first()
+        snapshot=project.snapshots.first(),
     )
     login('owner')
 
@@ -154,11 +154,14 @@ def test_detail_snapshot_value(db, client, login, project_fields_settings):
     assert response.json()['fields']['identifier'] is None
 
 
-@pytest.mark.parametrize('lookup', [
-    {'set_prefix': '0'},
-    {'set_index': 1},
-    {'collection_index': 1},
-])
+@pytest.mark.parametrize(
+    'lookup',
+    [
+        {'set_prefix': '0'},
+        {'set_index': 1},
+        {'collection_index': 1},
+    ],
+)
 def test_detail_value_not_first(db, client, login, project_fields_settings, lookup):
     Value.objects.filter(project_id=project_id, attribute__uri=attribute_uri).update(**lookup)
     login('owner')
@@ -184,14 +187,14 @@ def test_detail_value(db, client, login, project_fields_settings):
         'option': None,
         'external_id': '',
         'unit': '',
-        'value_type': 'text'
+        'value_type': 'text',
     }
 
 
 def test_fields(db, client, login, settings):
     settings.PROJECT_FIELDS = {
         **project_fields,
-        'missing': 'http://example.com/terms/questions/missing'
+        'missing': 'http://example.com/terms/questions/missing',
     }
     login('owner')
 
@@ -231,9 +234,9 @@ def test_create(db, client, login, settings, username):
         'catalog': catalog_id,
         'fields': {
             'identifier': {
-                'text': 'new identifier'
-            }
-        }
+                'text': 'new identifier',
+            },
+        },
     }
     response = client.post(reverse(urlnames['list']), data, content_type='application/json')
 
@@ -258,7 +261,7 @@ def test_create_without_field(db, client, login, settings):
 
     data = {
         'title': 'Lorem ipsum dolor sit amet',
-        'catalog': catalog_id
+        'catalog': catalog_id,
     }
     response = client.post(reverse(urlnames['list']), data, content_type='application/json')
     assert response.status_code == 201
@@ -283,9 +286,9 @@ def test_create_value_type_invalid(db, client, login, settings):
         'fields': {
             'identifier': {
                 'text': 'not an integer',
-                'value_type': 'text'  # will be ignored, the value_type of the question is used
-            }
-        }
+                'value_type': 'text',  # will be ignored, the value_type of the question is used
+            },
+        },
     }
     response = client.post(reverse(urlnames['list']), data, content_type='application/json')
     assert response.status_code == 400
@@ -307,15 +310,17 @@ def test_update(db, client, login, project_fields_settings, username, project_id
         'fields': {
             'identifier': {
                 'text': 'updated identifier',
-                'updated': value.updated.isoformat()
-            }
-        }
+                'updated': value.updated.isoformat(),
+            },
+        },
     }
     if method == 'put':
-        data.update({
-            'title': project.title,
-            'catalog': project.catalog.id
-        })
+        data.update(
+            {
+                'title': project.title,
+                'catalog': project.catalog.id,
+            }
+        )
 
     url = reverse(urlnames['detail'], args=[project_id])
     response = getattr(client, method)(url, data, content_type='application/json')
@@ -349,9 +354,9 @@ def test_update_create_value(db, client, login, project_fields_settings):
     data = {
         'fields': {
             'identifier': {
-                'text': 'new identifier'
-            }
-        }
+                'text': 'new identifier',
+            },
+        },
     }
     response = client.patch(reverse(urlnames['detail'], args=[project_id]), data, content_type='application/json')
     assert response.status_code == 200
@@ -377,9 +382,9 @@ def test_update_conflict_created(db, client, login, project_fields_settings, upd
         'fields': {
             'identifier': {
                 'text': 'new identifier',
-                **updated
-            }
-        }
+                **updated,
+            },
+        },
     }
     response = client.patch(reverse(urlnames['detail'], args=[project_id]), data, content_type='application/json')
     assert response.status_code == 400
@@ -401,9 +406,9 @@ def test_update_updated(db, client, login, project_fields_settings):
         'fields': {
             'identifier': {
                 **identifier,
-                'text': 'updated identifier'
-            }
-        }
+                'text': 'updated identifier',
+            },
+        },
     }
     response = client.patch(url, data, content_type='application/json')
     assert response.status_code == 200
@@ -428,9 +433,9 @@ def test_update_conflict(db, client, login, project_fields_settings):
         'fields': {
             'identifier': {
                 **identifier,
-                'text': 'updated identifier'
-            }
-        }
+                'text': 'updated identifier',
+            },
+        },
     }
     response = client.patch(url, data, content_type='application/json')
     assert response.status_code == 400
@@ -454,9 +459,9 @@ def test_update_conflict_deleted(db, client, login, project_fields_settings):
         'fields': {
             'identifier': {
                 **identifier,
-                'text': 'updated identifier'
-            }
-        }
+                'text': 'updated identifier',
+            },
+        },
     }
     response = client.patch(url, data, content_type='application/json')
     assert response.status_code == 400
@@ -473,8 +478,8 @@ def test_update_null(db, client, login, project_fields_settings, username, proje
 
     data = {
         'fields': {
-            'identifier': None
-        }
+            'identifier': None,
+        },
     }
     response = client.patch(reverse(urlnames['detail'], args=[project_id]), data, content_type='application/json')
 
@@ -499,7 +504,7 @@ def test_update_without_field(db, client, login, project_fields_settings):
     login('owner')
 
     data = {
-        'title': 'New title'
+        'title': 'New title',
     }
     response = client.patch(reverse(urlnames['detail'], args=[project_id]), data, content_type='application/json')
     assert response.status_code == 200
@@ -517,9 +522,9 @@ def test_update_option(db, client, login, project_fields_settings):
         'fields': {
             'identifier': {
                 'option': option.id,
-                'updated': value.updated.isoformat()
-            }
-        }
+                'updated': value.updated.isoformat(),
+            },
+        },
     }
     response = client.patch(reverse(urlnames['detail'], args=[project_id]), data, content_type='application/json')
     assert response.status_code == 200
@@ -538,9 +543,9 @@ def test_update_option_invalid(db, client, login, project_fields_settings):
     data = {
         'fields': {
             'identifier': {
-                'option': option.id
-            }
-        }
+                'option': option.id,
+            },
+        },
     }
     response = client.patch(reverse(urlnames['detail'], args=[project_id]), data, content_type='application/json')
     assert response.status_code == 400
@@ -556,9 +561,9 @@ def test_update_option_missing(db, client, login, project_fields_settings):
     data = {
         'fields': {
             'identifier': {
-                'option': 999999
-            }
-        }
+                'option': 999999,
+            },
+        },
     }
     response = client.patch(reverse(urlnames['detail'], args=[project_id]), data, content_type='application/json')
     assert response.status_code == 400
@@ -574,9 +579,9 @@ def test_update_value_type_invalid(db, client, login, project_fields_settings):
     data = {
         'fields': {
             'identifier': {
-                'text': 'not an integer'
-            }
-        }
+                'text': 'not an integer',
+            },
+        },
     }
     response = client.patch(reverse(urlnames['detail'], args=[project_id]), data, content_type='application/json')
     assert response.status_code == 400
@@ -589,16 +594,16 @@ def test_update_value_type_invalid(db, client, login, project_fields_settings):
 def test_update_missing_question(db, client, login, settings, identifier_values):
     settings.PROJECT_FIELDS = {
         **project_fields,
-        'missing': 'http://example.com/terms/questions/missing'
+        'missing': 'http://example.com/terms/questions/missing',
     }
     login('owner')
 
     data = {
         'fields': {
             'missing': {
-                'text': 'ignored'
-            }
-        }
+                'text': 'ignored',
+            },
+        },
     }
     response = client.patch(reverse(urlnames['detail'], args=[project_id]), data, content_type='application/json')
     assert response.status_code == 200
@@ -618,9 +623,9 @@ def test_copy(db, files, client, login, project_fields_settings, username, proje
         'catalog': project.catalog.id,
         'fields': {
             'identifier': {
-                'text': 'copied identifier'
-            }
-        }
+                'text': 'copied identifier',
+            },
+        },
     }
     response = client.post(reverse(urlnames['copy'], args=[project_id]), data, content_type='application/json')
 
@@ -662,9 +667,9 @@ def test_copy_conflict(db, files, client, login, project_fields_settings):
         'fields': {
             'identifier': {
                 **identifier,
-                'text': 'copied identifier'
-            }
-        }
+                'text': 'copied identifier',
+            },
+        },
     }
     response = client.post(reverse(urlnames['copy'], args=[project_id]), data, content_type='application/json')
 

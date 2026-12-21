@@ -11,10 +11,7 @@ def compute_resolve(task_type, conditions, attribute_values_map):
         return True
 
     # An ordinary task needs at least one matching condition to resolve.
-    return any(
-        condition.resolve(attribute_values_map.get(condition.source_id, ()))
-        for condition in conditions
-    )
+    return any(condition.resolve(attribute_values_map.get(condition.source_id, ())) for condition in conditions)
 
 
 def compute_dates(start_dates, end_dates, *, days_before, days_after):
@@ -27,18 +24,24 @@ def compute_dates(start_dates, end_dates, *, days_before, days_after):
         has_end_date = isinstance(end_date, date)
 
         if has_start_date and has_end_date:
-            dates.append({
-                'start_date': start_date - before,
-                'end_date': end_date + after,
-            })
+            dates.append(
+                {
+                    'start_date': start_date - before,
+                    'end_date': end_date + after,
+                }
+            )
         elif has_start_date:
-            dates.append({
-                'start_date': start_date - before + after,
-            })
+            dates.append(
+                {
+                    'start_date': start_date - before + after,
+                }
+            )
         elif has_end_date:
-            dates.append({
-                'end_date': end_date - before + after,
-            })
+            dates.append(
+                {
+                    'end_date': end_date - before + after,
+                }
+            )
 
     return dates
 
@@ -47,11 +50,7 @@ def compute_issues_list(project, issues):
     if not issues:
         return issues
 
-    source_ids = {
-        condition.source_id
-        for issue in issues
-        for condition in issue.task.conditions.all()
-    }
+    source_ids = {condition.source_id for issue in issues for condition in issue.task.conditions.all()}
     date_attribute_ids = {
         attribute_id
         for issue in issues

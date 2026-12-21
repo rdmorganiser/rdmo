@@ -16,24 +16,12 @@ users = (
 )
 
 status_map = {
-    'list': {
-        'editor': 200, 'reviewer': 200, 'api': 200, 'user': 403, 'anonymous': 401
-    },
-    'detail': {
-        'editor': 200, 'reviewer': 200, 'api': 200, 'user': 404, 'anonymous': 401
-    },
-    'nested': {
-        'editor': 200, 'reviewer': 200, 'api': 200, 'user': 404, 'anonymous': 401
-    },
-    'create': {
-        'editor': 201, 'reviewer': 403, 'api': 201, 'user': 403, 'anonymous': 401
-    },
-    'update': {
-        'editor': 200, 'reviewer': 403, 'api': 200, 'user': 404, 'anonymous': 401
-    },
-    'delete': {
-        'editor': 204, 'reviewer': 403, 'api': 204, 'user': 404, 'anonymous': 401
-    }
+    'list': {'editor': 200, 'reviewer': 200, 'api': 200, 'user': 403, 'anonymous': 401},
+    'detail': {'editor': 200, 'reviewer': 200, 'api': 200, 'user': 404, 'anonymous': 401},
+    'nested': {'editor': 200, 'reviewer': 200, 'api': 200, 'user': 404, 'anonymous': 401},
+    'create': {'editor': 201, 'reviewer': 403, 'api': 201, 'user': 403, 'anonymous': 401},
+    'update': {'editor': 200, 'reviewer': 403, 'api': 200, 'user': 404, 'anonymous': 401},
+    'delete': {'editor': 204, 'reviewer': 403, 'api': 204, 'user': 404, 'anonymous': 401},
 }
 
 
@@ -43,7 +31,7 @@ urlnames = {
     'export': 'v1-questions:question-export',
     'detail': 'v1-questions:question-detail',
     'detail_export': 'v1-questions:question-detail-export',
-    'copy': 'v1-questions:question-copy'
+    'copy': 'v1-questions:question-copy',
 }
 
 export_formats = ('xml', 'html')
@@ -126,7 +114,7 @@ def test_create(db, client, username, password):
             'minimum': instance.minimum or '',
             'maximum': instance.maximum or '',
             'step': instance.step or '',
-            'unit': instance.unit or ''
+            'unit': instance.unit or '',
         }
         response = client.post(url, data, content_type='application/json')
         assert response.status_code == status_map['create'][username], response.json()
@@ -162,7 +150,7 @@ def test_create_page(db, client, username, password):
                 'maximum': instance.maximum or '',
                 'step': instance.step or '',
                 'unit': instance.unit or '',
-                'pages': [page.id]
+                'pages': [page.id],
             }
             response = client.post(url, data, content_type='application/json')
             assert response.status_code == status_map['create'][username], response.json()
@@ -170,8 +158,9 @@ def test_create_page(db, client, username, password):
             if response.status_code == 201:
                 new_instance = Question.objects.get(id=response.json().get('id'))
                 page.refresh_from_db()
-                assert [*page_questions, (new_instance.id, order)] == \
-                    list(page.page_questions.values_list('question', 'order'))
+                assert [*page_questions, (new_instance.id, order)] == list(
+                    page.page_questions.values_list('question', 'order')
+                )
 
 
 @pytest.mark.parametrize('username,password', users)
@@ -204,7 +193,7 @@ def test_create_questionset(db, client, username, password):
                 'maximum': instance.maximum or '',
                 'step': instance.step or '',
                 'unit': instance.unit or '',
-                'questionsets': [questionset.id]
+                'questionsets': [questionset.id],
             }
             response = client.post(url, data, content_type='application/json')
             assert response.status_code == status_map['create'][username], response.json()
@@ -212,8 +201,9 @@ def test_create_questionset(db, client, username, password):
             if response.status_code == 201:
                 new_instance = Question.objects.get(id=response.json().get('id'))
                 questionset.refresh_from_db()
-                assert [*questionset_questions, (new_instance.id, order)] == \
-                    list(questionset.questionset_questions.values_list('question', 'order'))
+                assert [*questionset_questions, (new_instance.id, order)] == list(
+                    questionset.questionset_questions.values_list('question', 'order')
+                )
 
 
 @pytest.mark.parametrize('username,password', users)
@@ -245,7 +235,7 @@ def test_create_m2m(db, client, username, password):
             'step': instance.step or '',
             'unit': instance.unit or '',
             'optionsets': optionsets,
-            'conditions': conditions
+            'conditions': conditions,
         }
         response = client.post(url, data, content_type='application/json')
         assert response.status_code == status_map['create'][username], response.json()
@@ -328,7 +318,7 @@ def test_update_m2m(db, client, username, password):
             'step': instance.step,
             'unit': instance.unit,
             'optionsets': optionsets,
-            'conditions': conditions
+            'conditions': conditions,
         }
         response = client.put(url, data, content_type='application/json')
         assert response.status_code == status_map['update'][username], response.json()

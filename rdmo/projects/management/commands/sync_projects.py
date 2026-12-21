@@ -56,21 +56,21 @@ class Command(BaseCommand):
         self.stdout.write(self.style.SUCCESS('Displaying tasks and views for each project...'))
 
         for project in Project.objects.all():
-            task_uris = sorted(project.tasks.values_list("uri", flat=True))
-            view_uris = sorted(project.views.values_list("uri", flat=True))
+            task_uris = sorted(project.tasks.values_list('uri', flat=True))
+            view_uris = sorted(project.views.values_list('uri', flat=True))
 
             self.stdout.write(f'Project "{project.title}" [id={project.id}]:')
             self.stdout.write(f'- Catalog: {project.catalog_uri}')
 
             if task_uris:
-                self.stdout.write("- Tasks:")
+                self.stdout.write('- Tasks:')
                 for task_uri in task_uris:
-                    self.stdout.write(f"  - {task_uri}")
+                    self.stdout.write(f'  - {task_uri}')
 
             if view_uris:
-                self.stdout.write("- Views:")
+                self.stdout.write('- Views:')
                 for view_uri in view_uris:
-                    self.stdout.write(f"  - {view_uri}")
+                    self.stdout.write(f'  - {view_uri}')
 
             self.stdout.write()  # add an empty line for spacing between projects
 

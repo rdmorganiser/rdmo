@@ -6,8 +6,8 @@ from rdmo.core.managers import AvailabilityQuerySetMixin
 class TaskQuerySet(AvailabilityQuerySetMixin, QuerySet):
     pass
 
-class TaskManager(Manager):
 
+class TaskManager(Manager):
     def get_queryset(self) -> TaskQuerySet:
         return TaskQuerySet(self.model, using=self._db)
 

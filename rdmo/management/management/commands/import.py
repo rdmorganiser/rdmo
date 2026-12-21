@@ -9,7 +9,6 @@ logger = logging.getLogger(__name__)
 
 
 class Command(BaseCommand):
-
     def add_arguments(self, parser):
         parser.add_argument('xmlfile', action='store', default=False, help='RDMO XML export file')
 
@@ -24,6 +23,6 @@ class Command(BaseCommand):
         # raise exception when xml parsing returned any errors
         if errors:
             logger.info('Import failed with XML validation errors.')
-            raise CommandError(" ".join(map(str, errors)))
+            raise CommandError(' '.join(map(str, errors)))
 
         import_elements(xml_parsed_elements)

@@ -9,32 +9,38 @@ from rdmo.projects.models import Membership
 class Command(BaseCommand):
     def add_arguments(self, parser):
         parser.add_argument(
-            '-t', '--timespan',
-            default=2, type=int,
+            '-t',
+            '--timespan',
+            default=2,
+            type=int,
             help=(
                 'timespan in seconds between two joining users, '
                 'less than the given value is considered to be suspicious, '
                 'default is 2'
-            )
+            ),
         )
         parser.add_argument(
-            '-n', '--occurrence',
-            default=3, type=int,
+            '-n',
+            '--occurrence',
+            default=3,
+            type=int,
             help=(
                 'number of sequentially occurring timespan '
                 'violations at which users are put into the '
                 'potential spam users list, default is 3'
-            )
+            ),
         )
         parser.add_argument(
-            '-p', '--print',
+            '-p',
+            '--print',
             action='store_true',
-            help='print found users, don\'t save them to csv'
+            help="print found users, don't save them to csv",
         )
         parser.add_argument(
-            '-o', '--output_file',
+            '-o',
+            '--output_file',
             default='potential_spam_users.csv',
-            help='output file, default is "potential_spam_users.csv"'
+            help='output file, default is "potential_spam_users.csv"',
         )
 
     def save_csv(self, data, filename):
@@ -69,7 +75,7 @@ class Command(BaseCommand):
                 'date_joined': user['date_joined'].strftime(date_string),
                 'last_login': last_login,
                 'has_project': has_project,
-            }
+            },
         )
         return group_list
 
@@ -111,13 +117,14 @@ class Command(BaseCommand):
         print(f'Total no of users: {no_total_users}')
 
         potential_spam_users, no_users_having_projects = self.find_potential_spam_users(
-            options['timespan'], options['occurrence']
+            options['timespan'],
+            options['occurrence'],
         )
 
         percentage = (100 / no_total_users) * len(potential_spam_users) if no_total_users else 0
         print(
             f'Potential spam users: {len(potential_spam_users)}  {percentage:.2f}% / '
-            f'of which have at least one project {no_users_having_projects}'
+            f'of which have at least one project {no_users_having_projects}',
         )
 
         self.save_csv(potential_spam_users, options['output_file'])

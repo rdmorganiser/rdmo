@@ -22,7 +22,7 @@ logger = logging.getLogger(__name__)
 
 
 class OauthClient:
-    '''
+    """
     OAuth 2.0 client (authorization code flow) for a plugin, used similar to the PluginSession.
     The configuration is given when the client is created:
 
@@ -51,7 +51,7 @@ class OauthClient:
     The client stores its state (state, access and refresh token, next url) in the session of the plugin,
     so the plugin needs to have a request. After the authorization, the callback redirects to
     the next url given to authorize, where the plugin can repeat the request.
-    '''
+    """
 
     def __init__(self, plugin, authorize_url, token_url, client_id, client_secret, scope=None, timeout=30):
         self.plugin = plugin
@@ -202,7 +202,7 @@ class OauthClient:
                 data=data,
                 auth=self.get_token_auth(),
                 headers=self.get_token_headers(),
-                timeout=self.timeout
+                timeout=self.timeout,
             )
         except requests.RequestException as e:
             raise self.get_request_error(e) from e
@@ -280,10 +280,15 @@ class OauthClient:
         return self.render_error(_('OAuth authorization successful'), _('But no redirect could be found.'))
 
     def render_error(self, title, error):
-        return render(self.request, 'core/error.html', {
-            'title': title,
-            'errors': [error]
-        }, status=200)
+        return render(
+            self.request,
+            'core/error.html',
+            {
+                'title': title,
+                'errors': [error],
+            },
+            status=200,
+        )
 
     def get_authorization_headers(self):
         return {'Authorization': f'Bearer {self.access_token}'}
@@ -293,7 +298,7 @@ class OauthClient:
             'response_type': 'code',
             'client_id': self.client_id,
             'redirect_uri': self.redirect_uri,
-            'state': state
+            'state': state,
         }
         if self.scope:
             params['scope'] = self.scope
@@ -305,7 +310,7 @@ class OauthClient:
             'code': code,
             'redirect_uri': self.redirect_uri,
             'client_id': self.client_id,
-            'client_secret': self.client_secret
+            'client_secret': self.client_secret,
         }
 
     def get_refresh_data(self, refresh_token):
@@ -313,7 +318,7 @@ class OauthClient:
             'grant_type': 'refresh_token',
             'refresh_token': refresh_token,
             'client_id': self.client_id,
-            'client_secret': self.client_secret
+            'client_secret': self.client_secret,
         }
 
     def get_token_auth(self):

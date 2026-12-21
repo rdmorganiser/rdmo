@@ -12,7 +12,6 @@ from .models import ConsentFieldValue
 
 
 class AccountAdapter(DefaultAccountAdapter):
-
     def is_open_for_signup(self, request):
         return settings.ACCOUNT_SIGNUP
 
@@ -30,7 +29,6 @@ class AccountAdapter(DefaultAccountAdapter):
 
 
 class LoginForm(AllauthLoginForm):
-
     def __init__(self, *args, **kwargs):
         super().__init__(*args, **kwargs)
 
@@ -41,7 +39,6 @@ class LoginForm(AllauthLoginForm):
 
 
 class SignupForm(AllauthSignupForm, ProfileForm):
-
     use_required_attribute = False
 
     def __init__(self, *args, **kwargs):

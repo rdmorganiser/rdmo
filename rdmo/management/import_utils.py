@@ -23,12 +23,12 @@ from rdmo.core.imports import (
 logger = logging.getLogger(__name__)
 
 IMPORT_ELEMENT_INIT_DICT = {
-        ImportElementFields.WARNINGS: lambda: defaultdict(list),
-        ImportElementFields.ERRORS: list,
-        ImportElementFields.CREATED: bool,
-        ImportElementFields.UPDATED: bool,
-        ImportElementFields.DIFF: dict,
-    }
+    ImportElementFields.WARNINGS: lambda: defaultdict(list),
+    ImportElementFields.ERRORS: list,
+    ImportElementFields.CREATED: bool,
+    ImportElementFields.UPDATED: bool,
+    ImportElementFields.DIFF: dict,
+}
 
 
 def is_valid_import_element(element: dict) -> bool:
@@ -50,9 +50,10 @@ def get_redundant_keys_from_element(element_keys: set, model: Model) -> set:
     redundant_keys = redundant_keys - element_lang_keys
     return redundant_keys
 
+
 def initialize_import_element_dict(element: dict) -> None:
     # initialize element dict with default values
-    for _k,_val in IMPORT_ELEMENT_INIT_DICT.items():
+    for _k, _val in IMPORT_ELEMENT_INIT_DICT.items():
         element[_k] = _val()
     return element
 
@@ -88,8 +89,7 @@ def apply_field_values(instance, element, import_helper, original) -> None:
         set_foreign_field(instance, field, element, original=original)
     # set extra fields, track changes is done after instance.full_clean
     for extra_field in import_helper.extra_fields:
-        set_extra_field(instance, extra_field.field_name, element,
-                        extra_field_helper=extra_field)
+        set_extra_field(instance, extra_field.field_name, element, extra_field_helper=extra_field)
 
 
 def validate_with_serializer_field(instance, field_name, value):
@@ -121,8 +121,9 @@ def validate_with_serializer_field(instance, field_name, value):
     except ValidationError as e:
         # Log only if the value is truly invalid
         if value is not None:
-            logger.info("Cannot convert '%s' for field '%s' using '%s': %s",
-                         value, field_name, field_class.__name__, str(e))
+            logger.info(
+                "Cannot convert '%s' for field '%s' using '%s': %s", value, field_name, field_class.__name__, str(e)
+            )
     return None
 
 
@@ -140,19 +141,40 @@ def update_extra_fields_from_validated_instance(instance, element, import_helper
             element[field_name] = validated_value
 
         # track changes
-        track_changes_on_element(element, field_name, new_value=element[field_name], original=original)
+        track_changes_on_element(
+            element,
+            field_name,
+            new_value=element[field_name],
+            original=original,
+        )
 
 
 def update_related_fields(instance, element, import_helper, original, save) -> None:
     # this part updates the related fields of the instance
     for m2m_field in import_helper.m2m_instance_fields:
-        set_m2m_instances(instance, element, m2m_field, original=original, save=save)
+        set_m2m_instances(
+            instance,
+            element,
+            m2m_field,
+            original=original,
+            save=save,
+        )
     for m2m_through_fields in import_helper.m2m_through_instance_fields:
-        set_m2m_through_instances(instance, element, **asdict(m2m_through_fields),
-                                  original=original, save=save)
+        set_m2m_through_instances(
+            instance,
+            element,
+            **asdict(m2m_through_fields),
+            original=original,
+            save=save,
+        )
     for reverse_m2m_fields in import_helper.reverse_m2m_through_instance_fields:
-        set_reverse_m2m_through_instance(instance, element, **asdict(reverse_m2m_fields),
-                                         original=original, save=save)
+        set_reverse_m2m_through_instance(
+            instance,
+            element,
+            **asdict(reverse_m2m_fields),
+            original=original,
+            save=save,
+        )
 
 
 def add_current_site_to_sites_and_editor(instance, current_site, import_helper):

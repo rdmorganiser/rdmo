@@ -10,7 +10,6 @@ from rdmo.accounts.models import ConsentFieldValue
 
 
 class SocialAccountAdapter(DefaultSocialAccountAdapter):
-
     def is_open_for_signup(self, request, sociallogin):
         return settings.SOCIALACCOUNT_SIGNUP
 
@@ -26,7 +25,6 @@ class SocialAccountAdapter(DefaultSocialAccountAdapter):
 
 
 class SocialSignupForm(AllauthSocialSignupForm, ProfileForm):
-
     use_required_attribute = False
 
     def __init__(self, *args, **kwargs):

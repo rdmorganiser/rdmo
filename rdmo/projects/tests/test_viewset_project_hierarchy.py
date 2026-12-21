@@ -61,10 +61,7 @@ def test_hierarchy_permissions(db, client, settings, hierarchy_full):
     response = client.get(reverse(urlname, args=[5]))
 
     assert response.status_code == 200
-    permissions = {
-        node['id']: node['permissions']['can_view_project']
-        for node in get_nodes(response.json())
-    }
+    permissions = {node['id']: node['permissions']['can_view_project'] for node in get_nodes(response.json())}
     if hierarchy_full:
         assert permissions == {2: False, 3: True, 4: False, 5: True}
     else:

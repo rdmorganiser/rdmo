@@ -6,13 +6,13 @@ from rules.predicates import is_authenticated, is_superuser
 
 @rules.predicate
 def is_editor(user) -> bool:
-    ''' Checks if any editor role exists for the user on the current site '''
+    """Checks if any editor role exists for the user on the current site"""
     return user.role.is_editor
 
 
 @rules.predicate
 def is_element_editor(user, obj) -> bool:
-    ''' Checks if the user is an editor for the sites to which this element is editable '''
+    """Checks if the user is an editor for the sites to which this element is editable"""
     if obj is None:
         return False
 
@@ -30,13 +30,13 @@ def is_element_editor(user, obj) -> bool:
 
 @rules.predicate
 def is_reviewer(user) -> bool:
-    ''' Checks if any reviewer role exists for the user on the current site '''
+    """Checks if any reviewer role exists for the user on the current site"""
     return user.role.is_reviewer
 
 
 @rules.predicate
 def is_element_reviewer(user, obj) -> bool:
-    ''' Checks if the user is an reviewer for the sites to which this element is editable '''
+    """Checks if the user is an reviewer for the sites to which this element is editable"""
     if obj is None:
         return False
 
@@ -50,40 +50,40 @@ def is_element_reviewer(user, obj) -> bool:
 
 @rules.predicate
 def is_legacy_reviewer(user) -> bool:
-    ''' Checks if the user has all the view permissions an editor or reviewer needs '''
+    """Checks if the user has all the view permissions an editor or reviewer needs"""
     if settings.MULTISITE:
         return False
 
-    return user.has_perms((
-      'auth.view_group',
-      'conditions.view_condition',
-      'domain.view_attribute',
-      'options.view_option',
-      'options.view_optionset',
-      'questions.view_catalog',
-      'questions.view_page',
-      'questions.view_question',
-      'questions.view_questionset',
-      'questions.view_section',
-      'sites.view_site',
-      'tasks.view_task',
-      'views.view_view',
-    ))
+    return user.has_perms(
+        (
+            'auth.view_group',
+            'conditions.view_condition',
+            'domain.view_attribute',
+            'options.view_option',
+            'options.view_optionset',
+            'questions.view_catalog',
+            'questions.view_page',
+            'questions.view_question',
+            'questions.view_questionset',
+            'questions.view_section',
+            'sites.view_site',
+            'tasks.view_task',
+            'views.view_view',
+        )
+    )
 
 
 # Add rules
 # this rule will be removed in RDMO 3.0
-rules.add_rule('management.can_view_management',
-               is_authenticated & (is_superuser |
-                                   is_editor |
-                                   is_reviewer |
-                                   is_legacy_reviewer))
+rules.add_rule(
+    'management.can_view_management',
+    is_authenticated & (is_superuser | is_editor | is_reviewer | is_legacy_reviewer),
+)
 # this perm is checked in the ManagementView
-rules.add_perm('management.view_management',
-               is_authenticated & (is_superuser |
-                                   is_editor |
-                                   is_reviewer |
-                                   is_legacy_reviewer))
+rules.add_perm(
+    'management.view_management',
+    is_authenticated & (is_superuser | is_editor | is_reviewer | is_legacy_reviewer),
+)
 
 # Add permissions for the upload and import viewsets
 rules.add_perm('management.upload_files', is_authenticated & is_editor)

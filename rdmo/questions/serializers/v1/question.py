@@ -16,11 +16,15 @@ from ...models import Page, Question, QuestionSet
 from ...validators import QuestionLockedValidator, QuestionUniqueURIValidator
 
 
-class QuestionSerializer(ThroughModelSerializerMixin, TranslationSerializerMixin,
-                         ElementModelSerializerMixin, ElementWarningSerializerMixin,
-                         ReadOnlyObjectPermissionSerializerMixin, MarkdownSerializerMixin,
-                         serializers.ModelSerializer):
-
+class QuestionSerializer(
+    ThroughModelSerializerMixin,
+    TranslationSerializerMixin,
+    ElementModelSerializerMixin,
+    ElementWarningSerializerMixin,
+    ReadOnlyObjectPermissionSerializerMixin,
+    MarkdownSerializerMixin,
+    serializers.ModelSerializer,
+):
     markdown_fields = ('text', 'help')
 
     model = serializers.SerializerMethodField()
@@ -66,28 +70,26 @@ class QuestionSerializer(ThroughModelSerializerMixin, TranslationSerializerMixin
             'read_only',
             'attribute_uri',
             'condition_uris',
-            'optionset_uris'
+            'optionset_uris',
         )
         trans_fields = (
             'text',
             'help',
             'default_text',
-            'verbose_name'
+            'verbose_name',
         )
         parent_fields = (
             ('pages', 'page', 'question', 'page_questions'),
-            ('questionsets', 'questionset', 'question', 'questionset_questions')
+            ('questionsets', 'questionset', 'question', 'questionset_questions'),
         )
         extra_kwargs = {
-            'uri_path': {'required': True}
+            'uri_path': {'required': True},
         }
         validators = (
             QuestionUniqueURIValidator(),
-            QuestionLockedValidator()
+            QuestionLockedValidator(),
         )
-        warning_fields = (
-            'text',
-        )
+        warning_fields = ('text',)
 
     def to_internal_value(self, data):
         # handles an empty width, maximum, minimum, or step field
@@ -105,22 +107,28 @@ class QuestionSerializer(ThroughModelSerializerMixin, TranslationSerializerMixin
 
         if widget_type == 'checkbox' and not is_collection:
             message = _('If the "Checkboxes" widget is used, "is_collection" must be checked.')
-            raise serializers.ValidationError({
-                'widget_type': message,
-                'is_collection': message,
-            })
+            raise serializers.ValidationError(
+                {
+                    'widget_type': message,
+                    'is_collection': message,
+                }
+            )
         elif widget_type == 'date' and not value_type == VALUE_TYPE_DATETIME:
             message = _('If the "Date picker" widget is used, the value type must be "Datetime".')
-            raise serializers.ValidationError({
-                'widget_type': message,
-                'value_type': message,
-            })
+            raise serializers.ValidationError(
+                {
+                    'widget_type': message,
+                    'value_type': message,
+                }
+            )
         elif widget_type == 'yesno' and not value_type == VALUE_TYPE_BOOLEAN:
             message = _('If the "Yes/No" widget is used, the value type must be "Boolean".')
-            raise serializers.ValidationError({
-                'widget_type': message,
-                'value_type': message,
-            })
+            raise serializers.ValidationError(
+                {
+                    'widget_type': message,
+                    'value_type': message,
+                }
+            )
 
         return data
 
@@ -130,7 +138,7 @@ class QuestionNestedSerializer(
     ElementWarningSerializerMixin,
     ReadOnlyObjectPermissionSerializerMixin,
     MarkdownSerializerMixin,
-    serializers.ModelSerializer
+    serializers.ModelSerializer,
 ):
     markdown_fields = ('text',)
 
@@ -161,15 +169,12 @@ class QuestionNestedSerializer(
             'read_only',
             'attribute_uri',
             'condition_uris',
-            'optionset_uris'
+            'optionset_uris',
         )
-        warning_fields = (
-            'text',
-        )
+        warning_fields = ('text',)
 
 
 class QuestionIndexSerializer(ElementModelSerializerMixin, serializers.ModelSerializer):
-
     model = serializers.SerializerMethodField()
 
     class Meta:
@@ -177,5 +182,5 @@ class QuestionIndexSerializer(ElementModelSerializerMixin, serializers.ModelSeri
         fields = (
             'id',
             'model',
-            'uri'
+            'uri',
         )

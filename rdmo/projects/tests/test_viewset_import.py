@@ -22,7 +22,7 @@ view_project_permission_map = {
     'admin': [1, 2, 3, 4, 5, 10, 11, 12],
     'api': [1, 2, 3, 4, 5, 10, 11, 12],
     'site': [1, 2, 3, 4, 5, 10, 11, 12],
-    'user': [12]
+    'user': [12],
 }
 
 # the projects, which have a parent project, which can be viewed by the user
@@ -77,7 +77,7 @@ def test_create_list(db, client, login, username):
         assert response.json()['xml']['upload'] is True
         assert response.json()['xml']['accept'] == {
             'application/xml': ['.xml'],
-            'text/xml': ['.xml']
+            'text/xml': ['.xml'],
         }
 
 

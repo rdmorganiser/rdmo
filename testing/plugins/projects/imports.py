@@ -63,15 +63,21 @@ class SetImport(Import):
         return self.render_form(form)
 
     def render_form(self, form):
-        return self.response.html('projects/project_plugin_form.html', {
-            'form': form,
-            'submit_label': _('Import'),
-        })
+        return self.response.html(
+            'projects/project_plugin_form.html',
+            {
+                'form': form,
+                'submit_label': _('Import'),
+            },
+        )
 
     def render_success(self):
-        return self.response.html('projects/project_plugin_success.html', {
-            'message': _('Your export was successful.')
-        })
+        return self.response.html(
+            'projects/project_plugin_success.html',
+            {
+                'message': _('Your export was successful.'),
+            },
+        )
 
 
 class URLImport(Import):
@@ -105,9 +111,9 @@ class URLImport(Import):
                     Project(
                         title=self.mock_title,
                         description=self.mock_description.format(**form.cleaned_data),
-                        catalog=self.find_available_catalog(self.mock_catalog_uri)
+                        catalog=self.find_available_catalog(self.mock_catalog_uri),
                     ),
-                    owners=[self.request.user]
+                    owners=[self.request.user],
                 )
                 return self.response.redirect(reverse('project', args=[created_project.id]))
             return self.response.success()
@@ -115,10 +121,13 @@ class URLImport(Import):
         return self.render_form(form)
 
     def render_form(self, form):
-        return self.response.html('projects/project_plugin_form.html', {
-            'form': form,
-            'submit_label': _('Import'),
-        })
+        return self.response.html(
+            'projects/project_plugin_form.html',
+            {
+                'form': form,
+                'submit_label': _('Import'),
+            },
+        )
 
 
 class OAuthImport(Import):
@@ -145,16 +154,21 @@ class OAuthImport(Import):
         except OauthRequestError as e:
             raise ValidationError({'external_service': [e]}) from e
         except ValueError as e:
-            raise ValidationError({
-                'external_service': [_('The external service returned an invalid response.')]
-            }) from e
+            raise ValidationError(
+                {
+                    'external_service': [_('The external service returned an invalid response.')],
+                }
+            ) from e
 
         self.session.set('project', project)
 
-        return self.response.html('projects/project_plugin_form.html', {
-            'project': project,
-            'submit_label': _('Import'),
-        })
+        return self.response.html(
+            'projects/project_plugin_form.html',
+            {
+                'project': project,
+                'submit_label': _('Import'),
+            },
+        )
 
     def submit(self):
         if 'cancel' in self.request.POST:
@@ -163,19 +177,22 @@ class OAuthImport(Import):
 
         project = self.session.pop('project')
         if project is None:
-            return self.response.html('projects/project_plugin_form.html', {
-                'errors': [_('Please fetch the data from the service first.')],
-                'submit_label': _('Import'),
-            })
+            return self.response.html(
+                'projects/project_plugin_form.html',
+                {
+                    'errors': [_('Please fetch the data from the service first.')],
+                    'submit_label': _('Import'),
+                },
+            )
 
         if self.current_project is None:
             new_project = save_project(
                 Project(
                     title=project.get('title') or _('Imported project'),
                     description=project.get('description') or '',
-                    catalog=self.find_available_catalog(project.get('catalog'))
+                    catalog=self.find_available_catalog(project.get('catalog')),
                 ),
-                owners=[self.request.user]
+                owners=[self.request.user],
             )
             return self.response.redirect(reverse('project', args=[new_project.id]))
 

@@ -43,7 +43,7 @@ class ProjectJoinView(LoginRequiredMixin, RedirectViewMixin, TemplateView):
                 Membership.objects.create(
                     project=invite.project,
                     user=request.user,
-                    role=invite.role
+                    role=invite.role,
                 )
                 invite.delete()
                 return redirect(invite.project.get_absolute_url())
@@ -51,10 +51,12 @@ class ProjectJoinView(LoginRequiredMixin, RedirectViewMixin, TemplateView):
         except Invite.DoesNotExist:
             error = _('Sorry, the invitation link is not valid.')
 
-        return self.render_to_response({
-            'title': _('Error'),
-            'errors': [error]
-        })
+        return self.render_to_response(
+            {
+                'title': _('Error'),
+                'errors': [error],
+            }
+        )
 
 
 @method_decorator(csrf_exempt, name='dispatch')

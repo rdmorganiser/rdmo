@@ -15,5 +15,5 @@ ROLE_RANKS = {
     ROLE_OWNER: 3,
     ROLE_MANAGER: 2,
     ROLE_AUTHOR: 1,
-    ROLE_GUEST: 0
+    ROLE_GUEST: 0,
 }

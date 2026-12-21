@@ -13,18 +13,20 @@ from .option import OptionNestedSerializer
 
 
 class OptionSetOptionSerializer(serializers.ModelSerializer):
-
     class Meta:
         model = OptionSetOption
         fields = (
             'option',
-            'order'
+            'order',
         )
 
 
-class OptionSetSerializer(ThroughModelSerializerMixin, ElementModelSerializerMixin,
-                          ReadOnlyObjectPermissionSerializerMixin, serializers.ModelSerializer):
-
+class OptionSetSerializer(
+    ThroughModelSerializerMixin,
+    ElementModelSerializerMixin,
+    ReadOnlyObjectPermissionSerializerMixin,
+    serializers.ModelSerializer,
+):
     model = serializers.SerializerMethodField()
 
     options = OptionSetOptionSerializer(source='optionset_options', read_only=False, required=False, many=True)
@@ -51,15 +53,13 @@ class OptionSetSerializer(ThroughModelSerializerMixin, ElementModelSerializerMix
             'read_only',
             'condition_uris',
         )
-        through_fields = (
-            ('options', 'optionset', 'option', 'optionset_options'),
-        )
+        through_fields = (('options', 'optionset', 'option', 'optionset_options'),)
         extra_kwargs = {
-            'uri_path': {'required': True}
+            'uri_path': {'required': True},
         }
         validators = (
             OptionSetUniqueURIValidator(),
-            OptionSetLockedValidator()
+            OptionSetLockedValidator(),
         )
 
 
@@ -95,7 +95,6 @@ class OptionSetNestedSerializer(
 
 
 class OptionSetIndexSerializer(ElementModelSerializerMixin, serializers.ModelSerializer):
-
     model = serializers.SerializerMethodField()
 
     class Meta:
@@ -103,5 +102,5 @@ class OptionSetIndexSerializer(ElementModelSerializerMixin, serializers.ModelSer
         fields = (
             'id',
             'model',
-            'uri'
+            'uri',
         )

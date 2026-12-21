@@ -7,13 +7,13 @@ valid_value_types = [value_type for value_type, _label in VALUE_TYPE_CHOICES]
 
 missing_value_types = [
     None,  # missing, e.g. in files from older RDMO versions
-    '',    # empty
+    '',  # empty
 ]
 
 invalid_value_types = [
     'unknown',  # unknown
-    'Text',     # wrong case
-    ' text ',   # whitespace
+    'Text',  # wrong case
+    ' text ',  # whitespace
 ]
 
 

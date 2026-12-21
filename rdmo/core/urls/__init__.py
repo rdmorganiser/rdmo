@@ -8,7 +8,6 @@ urlpatterns = [
     path('management/', include('rdmo.management.urls')),
     path('projects/', include('rdmo.projects.urls')),
     path('services/', include('rdmo.services.urls')),
-
     path('jsi18n/', JavaScriptCatalog.as_view(), name='javascript-catalog'),
     re_path(r'^i18n/([a-z]{2})/$', i18n_switcher, name='i18n_switcher'),
 ]

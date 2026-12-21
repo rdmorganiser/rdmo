@@ -12,8 +12,11 @@ def test_filter_set_excludes_sibling_prefix(db, set_value_id, set_prefix):
     set_value = Value.objects.get(id=set_value_id)
     attribute = Attribute.objects.get(uri='http://example.com/terms/domain/blocks/a')
     sibling_value = Value.objects.create(
-        project=set_value.project, snapshot=set_value.snapshot, attribute=attribute,
-        set_prefix=set_prefix, text='Sibling answer',
+        project=set_value.project,
+        snapshot=set_value.snapshot,
+        attribute=attribute,
+        set_prefix=set_prefix,
+        text='Sibling answer',
     )
 
     # Act: collect the selected tab's answers.

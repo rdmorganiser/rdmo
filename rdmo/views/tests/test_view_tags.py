@@ -10,22 +10,28 @@ project_pk = 1
 
 empty_sets = ['', {}, []]
 
+
 def assertListEqual(value_list, queryset):
     assert [value['id'] for value in value_list] == list(queryset.values_list('id', flat=True))
 
 
 @pytest.fixture
 def context(db):
-    return Context({
-        'project': ProjectWrapper(Project.objects.get(pk=project_pk))
-    })
+    return Context(
+        {
+            'project': ProjectWrapper(Project.objects.get(pk=project_pk)),
+        }
+    )
 
 
 @pytest.fixture
 def values(db):
-    return Project.objects.get(pk=project_pk).values.filter(snapshot=None) \
-                                                    .order_by('set_index') \
-                                                    .order_by('collection_index')
+    return (
+        Project.objects.get(pk=project_pk)
+        .values.filter(snapshot=None)
+        .order_by('set_index')
+        .order_by('collection_index')
+    )
 
 
 def test_get_value_project_title(context):
@@ -65,9 +71,13 @@ def test_get_values_without_catalog(db):
     context = Context({'project': project_wrapper})
     value = project.values.filter(snapshot=None, attribute__isnull=False).first()
     assert value is not None
-    assertListEqual(get_values(context, value.attribute.uri), project.values.filter(
-        snapshot=None, attribute=value.attribute,
-    ))
+    assertListEqual(
+        get_values(context, value.attribute.uri),
+        project.values.filter(
+            snapshot=None,
+            attribute=value.attribute,
+        ),
+    )
 
 
 def test_get_values(context, values):
@@ -101,15 +111,19 @@ def test_get_value(context, values):
 def test_get_set_values(context, values):
     path = 'set/single/text'
     for value_set in get_sets(context, 'set'):
-        assertListEqual(get_set_values(context, value_set, path),
-                        values.filter(attribute__path=path, set_index=value_set['set_index']))
+        assertListEqual(
+            get_set_values(context, value_set, path),
+            values.filter(attribute__path=path, set_index=value_set['set_index']),
+        )
 
 
 def test_get_set_value(context, values):
     path = 'set/single/text'
     for value_set in get_sets(context, 'set'):
-        assert get_set_value(context, value_set, path)['id'] == \
-               values.filter(attribute__path=path, set_index=value_set['set_index']).first().id
+        assert (
+            get_set_value(context, value_set, path)['id']
+            == values.filter(attribute__path=path, set_index=value_set['set_index']).first().id
+        )
 
 
 @pytest.mark.parametrize('empty_set', empty_sets)

@@ -35,6 +35,7 @@ max_queries = [
 
 use_post = {'progress'}
 
+
 @pytest.mark.performance
 @pytest.mark.parametrize('action,max_queries,url_kwargs', max_queries)
 def test_queries(db, client, django_assert_max_num_queries, action, max_queries, url_kwargs):
@@ -50,11 +51,14 @@ def test_queries(db, client, django_assert_max_num_queries, action, max_queries,
 
 
 @pytest.mark.performance
-@pytest.mark.parametrize('params,result,max_queries', [
-    ({}, False, 15),
-    ({'page': -1}, False, 16),
-    ({'page': 1}, True, 17),
-])
+@pytest.mark.parametrize(
+    'params,result,max_queries',
+    [
+        ({}, False, 15),
+        ({'page': -1}, False, 16),
+        ({'page': 1}, True, 17),
+    ],
+)
 def test_resolve_get_without_values_queries(db, client, django_assert_max_num_queries, params, result, max_queries):
     client.login(username='owner', password='owner')
 
@@ -71,7 +75,7 @@ def test_resolve_queries(db, client, django_assert_max_num_queries):
     client.login(username='owner', password='owner')
     url = reverse(urlnames['resolve'], kwargs={'pk': 1})
     questionset = QuestionSet.objects.get(
-        uri='http://example.com/terms/questions/catalog/conditions/set_set/set'
+        uri='http://example.com/terms/questions/catalog/conditions/set_set/set',
     )
     question = Question.objects.get(uri='http://example.com/terms/questions/catalog/conditions/set/text')
     optionset = OptionSet.objects.get(uri='http://example.com/terms/options/condition')
@@ -124,7 +128,9 @@ def test_resolve_visible_project_queries(db, client, django_assert_max_num_queri
 
     with django_assert_max_num_queries(14) as queries:
         response = client.post(
-            reverse(urlnames['resolve'], kwargs={'pk': 12}), [], content_type='application/json'
+            reverse(urlnames['resolve'], kwargs={'pk': 12}),
+            [],
+            content_type='application/json',
         )
 
     assert response.status_code == 200
@@ -136,17 +142,25 @@ def test_resolve_visible_project_queries(db, client, django_assert_max_num_queri
 def test_resolve_without_sources_queries(db, client, django_assert_max_num_queries):
     client.login(username='owner', password='owner')
     condition = Condition.objects.create(
-        uri_prefix='http://example.com/terms', uri_path='resolve-without-source',
-        source=None, relation=RelationTypes.RELATION_EMPTY,
+        uri_prefix='http://example.com/terms',
+        uri_path='resolve-without-source',
+        source=None,
+        relation=RelationTypes.RELATION_EMPTY,
     )
-    params = [{
-        'set_prefix': '', 'set_index': 0,
-        'element_type': 'conditions', 'element_id': condition.id,
-    }]
+    params = [
+        {
+            'set_prefix': '',
+            'set_index': 0,
+            'element_type': 'conditions',
+            'element_id': condition.id,
+        }
+    ]
 
     with django_assert_max_num_queries(15) as queries:
         response = client.post(
-            reverse(urlnames['resolve'], kwargs={'pk': 1}), params, content_type='application/json'
+            reverse(urlnames['resolve'], kwargs={'pk': 1}),
+            params,
+            content_type='application/json',
         )
 
     assert response.status_code == 200
@@ -158,16 +172,20 @@ def test_resolve_without_sources_queries(db, client, django_assert_max_num_queri
 @pytest.mark.parametrize('element_type', ['pages', 'questionsets', 'questions', 'optionsets', 'conditions'])
 def test_resolve_missing_element_queries(db, client, django_assert_max_num_queries, element_type):
     client.login(username='owner', password='owner')
-    params = [{
-        'set_prefix': '',
-        'set_index': 0,
-        'element_type': element_type,
-        'element_id': -1,
-    }]
+    params = [
+        {
+            'set_prefix': '',
+            'set_index': 0,
+            'element_type': element_type,
+            'element_id': -1,
+        }
+    ]
 
     with django_assert_max_num_queries(15) as queries:
         response = client.post(
-            reverse(urlnames['resolve'], kwargs={'pk': 1}), params, content_type='application/json'
+            reverse(urlnames['resolve'], kwargs={'pk': 1}),
+            params,
+            content_type='application/json',
         )
 
     assert response.status_code == 200

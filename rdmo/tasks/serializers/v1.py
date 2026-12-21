@@ -12,10 +12,14 @@ from ..models import Task
 from ..validators import TaskLockedValidator, TaskUniqueURIValidator
 
 
-class TaskSerializer(TranslationSerializerMixin, ElementModelSerializerMixin,
-                     ElementWarningSerializerMixin, ReadOnlyObjectPermissionSerializerMixin,
-                     MarkdownSerializerMixin, serializers.ModelSerializer):
-
+class TaskSerializer(
+    TranslationSerializerMixin,
+    ElementModelSerializerMixin,
+    ElementWarningSerializerMixin,
+    ReadOnlyObjectPermissionSerializerMixin,
+    MarkdownSerializerMixin,
+    serializers.ModelSerializer,
+):
     markdown_fields = ('title', 'text')
 
     model = serializers.SerializerMethodField()
@@ -61,29 +65,26 @@ class TaskSerializer(TranslationSerializerMixin, ElementModelSerializerMixin,
             'read_only',
             'condition_uris',
             'projects_count',
-            'is_sendable'
+            'is_sendable',
         )
         trans_fields = (
             'title',
-            'text'
+            'text',
         )
         extra_kwargs = {
-            'uri_path': {'required': True}
+            'uri_path': {'required': True},
         }
         validators = (
             TaskUniqueURIValidator(),
-            TaskLockedValidator()
+            TaskLockedValidator(),
         )
-        warning_fields = (
-            'title',
-        )
+        warning_fields = ('title',)
 
     def get_condition_uris(self, obj) -> list[str]:
         return [condition.uri for condition in obj.conditions.all()]
 
 
 class TaskIndexSerializer(ElementModelSerializerMixin, serializers.ModelSerializer):
-
     model = serializers.SerializerMethodField()
 
     class Meta:
@@ -91,5 +92,5 @@ class TaskIndexSerializer(ElementModelSerializerMixin, serializers.ModelSerializ
         fields = (
             'id',
             'model',
-            'uri'
+            'uri',
         )

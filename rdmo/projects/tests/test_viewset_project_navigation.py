@@ -21,7 +21,7 @@ view_progress_permission_map = {
     'author': [1, 3, 5],
     'guest': [1, 3, 5],
     'api': [1, 2, 3, 4, 5, 10, 11],
-    'site': [1, 2, 3, 4, 5, 10, 11]
+    'site': [1, 2, 3, 4, 5, 10, 11],
 }
 
 change_progress_permission_map = {
@@ -29,11 +29,11 @@ change_progress_permission_map = {
     'manager': [1, 3, 5],
     'author': [1, 3, 5],
     'api': [1, 2, 3, 4, 5, 10, 11],
-    'site': [1, 2, 3, 4, 5, 10, 11]
+    'site': [1, 2, 3, 4, 5, 10, 11],
 }
 
 urlnames = {
-    'navigation': 'v1-projects:project-navigation'
+    'navigation': 'v1-projects:project-navigation',
 }
 
 projects = [1, 2, 3, 4, 5]
@@ -46,7 +46,7 @@ def test_navigation_get(db, client, username, password, project_id):
     client.login(username=username, password=password)
 
     project = Project.objects.get(id=project_id)
-    sections = project.catalog.sections.order_by("section_catalogs").all()
+    sections = project.catalog.sections.order_by('section_catalogs').all()
 
     if project_id in view_progress_permission_map.get(username, []):
         catalog_elements = project.catalog.elements

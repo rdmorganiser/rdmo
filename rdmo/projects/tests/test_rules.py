@@ -70,6 +70,7 @@ permissions = (
     'projects.view_page_object',
 )
 
+
 @pytest.mark.parametrize('permission', permissions)
 @pytest.mark.parametrize('username', users)
 def test_project(db, permission, username):
@@ -85,7 +86,7 @@ def test_project(db, permission, username):
         'projects.add_visibility_object',
         'projects.add_membership_object',
         'projects.change_visibility_object',
-        'projects.delete_visibility_object'
+        'projects.delete_visibility_object',
     ):
         # all users who act as site managers
         allowed = ('admin', 'api', 'site', 'example-manager')
@@ -125,7 +126,7 @@ def test_project(db, permission, username):
         'projects.add_value_object',
         'projects.change_value_object',
         'projects.delete_value_object',
-        'projects.change_issue_object'
+        'projects.change_issue_object',
     ):
         # all users who act as authors of the project
         allowed = ('owner', 'manager', 'author', 'admin', 'api', 'site', 'example-manager')
@@ -163,7 +164,7 @@ def test_visible_project(db, sites, permission, username):
         'projects.add_visibility_object',
         'projects.add_membership_object',
         'projects.change_visibility_object',
-        'projects.delete_visibility_object'
+        'projects.delete_visibility_object',
     ):
         # all users who act as site managers
         allowed = ('admin', 'api', 'site', 'example-manager')
@@ -203,7 +204,7 @@ def test_visible_project(db, sites, permission, username):
         'projects.add_value_object',
         'projects.change_value_object',
         'projects.delete_value_object',
-        'projects.change_issue_object'
+        'projects.change_issue_object',
     ):
         # all users who act as authors of the project
         allowed = ('owner', 'admin', 'api', 'site', 'example-manager')
@@ -214,7 +215,7 @@ def test_visible_project(db, sites, permission, username):
 
     elif permission == 'projects.leave_project_object':
         # any project member, but the last owner
-        allowed = ('admin', )  # TODO: check if admin can be removed
+        allowed = ('admin',)  # TODO: check if admin can be removed
 
     else:
         allowed = []

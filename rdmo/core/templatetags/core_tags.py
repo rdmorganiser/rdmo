@@ -23,9 +23,9 @@ def i18n_switcher():
     for language, language_string in settings.LANGUAGES:
         url = reverse('i18n_switcher', args=[language])
         if language == translation.get_language():
-            string += f"<li><a class=\"dropdown-item\" href=\"{url}\"><u>{language_string}</u></a></li>"
+            string += f'<li><a class="dropdown-item" href="{url}"><u>{language_string}</u></a></li>'
         else:
-            string += f"<li><a class=\"dropdown-item\" href=\"{url}\">{language_string}</a></li>"
+            string += f'<li><a class="dropdown-item" href="{url}">{language_string}</a></li>'
     return mark_safe(string)
 
 
@@ -36,7 +36,7 @@ def render_lang_template(template_name, escape_html=False):
         template_name + '_' + loc + '.html',
         template_name + '_' + settings.LANGUAGES[0][0] + '.html',
         template_name + '_en.html',
-        template_name + '.html'
+        template_name + '.html',
     ]
     for el in lst:
         try:
@@ -63,7 +63,7 @@ def model_field_help(model_label, field_name):
 @register.simple_tag()
 def bootstrap_form_field(field, **kwargs):
     context = {
-        'field': field
+        'field': field,
     }
 
     if field.widget_type in ['text', 'email', 'password', 'url']:

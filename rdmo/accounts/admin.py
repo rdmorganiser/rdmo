@@ -10,7 +10,7 @@ class ConsentFieldValueAdmin(admin.ModelAdmin):
     readonly_fields = ('user', 'consent', 'updated', 'created')
 
     search_fields = ('user__username', 'user__email')
-    list_display = ('user',  'consent', 'updated')
+    list_display = ('user', 'consent', 'updated')
     list_filter = ('consent',)
 
     def has_add_permission(self, request, obj=None):
@@ -24,17 +24,16 @@ class RoleAdmin(admin.ModelAdmin):
 
     list_display = ('user', 'email', 'members', 'managers', 'editors', 'reviewers')
 
-    readonly_fields = ('user', )
+    readonly_fields = ('user',)
 
     def get_queryset(self, request):
-        return Role.objects.prefetch_related(
-                'member', 'manager', 'editor', 'reviewer').annotate(
-                    Count('member', distinct=True),
-                    Count('manager', distinct=True),
-                    Count('editor', distinct=True),
-                    Count('reviewer', distinct=True),
-                    sites_count=Value(Site.objects.count())
-                )
+        return Role.objects.prefetch_related('member', 'manager', 'editor', 'reviewer').annotate(
+            Count('member', distinct=True),
+            Count('manager', distinct=True),
+            Count('editor', distinct=True),
+            Count('reviewer', distinct=True),
+            sites_count=Value(Site.objects.count()),
+        )
 
     def get_form(self, request, obj=None, **kwargs):
         form = super().get_form(request, obj, **kwargs)

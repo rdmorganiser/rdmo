@@ -2,7 +2,6 @@ from rdmo.core.utils import get_languages
 
 
 class ViewsRendererMixin:
-
     def render_view(self, xml, view):
         if view['uri'] not in self.uris:
             self.uris.add(view['uri'])

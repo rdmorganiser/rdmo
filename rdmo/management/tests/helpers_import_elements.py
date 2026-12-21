@@ -7,13 +7,13 @@ from rdmo.management.import_utils import initialize_import_element_dict
 from rdmo.management.imports import import_elements
 from rdmo.management.tests.helpers_xml import read_xml_and_parse_to_root_and_elements
 
-IMPORT_ELEMENT_PANELS_LOCATOR = ".list-group > .list-group-item > .checkbox"
-IMPORT_ELEMENT_PANELS_LOCATOR_SHOWN = ".list-group > .list-group-item > .row"
+IMPORT_ELEMENT_PANELS_LOCATOR = '.list-group > .list-group-item > .checkbox'
+IMPORT_ELEMENT_PANELS_LOCATOR_SHOWN = '.list-group > .list-group-item > .row'
 
 UPDATE_FIELD_FUNCS = {
-    'comment': lambda text: f"this is a test comment {text}",
-    'target_text': lambda text: f"test target_text {text}",
-    'relation': lambda text: "notempty".format(),
+    'comment': lambda text: f'this is a test comment {text}',
+    'target_text': lambda text: f'test target_text {text}',
+    'relation': lambda text: 'notempty'.format(),
 }
 
 
@@ -31,10 +31,10 @@ def filter_changed_fields(element, updated_fields=None) -> bool:
             return True
     return _changed
 
-def get_changed_elements(elements: list[dict]) -> dict[str, dict[str,bool | str]]:
+
+def get_changed_elements(elements: list[dict]) -> dict[str, dict[str, bool | str]]:
     changed_elements = {}
     for element in elements:
-
         changed_fields = []
         for field, diff_field in element[ImportElementFields.DIFF].items():
             if not (diff_field[ImportElementFields.NEW] == diff_field[ImportElementFields.CURRENT]):
@@ -52,13 +52,11 @@ def _test_helper_filter_updated_and_changed(elements: list[dict], updated_fields
     return list(changed_elements)
 
 
-def _test_helper_change_fields_elements(elements,
-                                        fields_to_update: tuple | None = None,
-                                        n=3) -> OrderedDict:
-    """ elements test preparation function """
+def _test_helper_change_fields_elements(elements, fields_to_update: tuple | None = None, n=3) -> OrderedDict:
+    """elements test preparation function"""
 
     if len(elements) < n:
-        raise ValueError("Length of elements should not be smaller than n.")
+        raise ValueError('Length of elements should not be smaller than n.')
     _new_elements = OrderedDict()
     for _n, (_uri, _element) in enumerate(elements.items()):
         if _n <= n - 1:

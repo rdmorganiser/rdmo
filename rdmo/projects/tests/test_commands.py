@@ -21,7 +21,7 @@ prune_assignments = [
     ('guest', ['owner', 'guest', 'author', 'manager']),
     ('author', ['owner', 'author', 'manager']),
     ('manager', ['owner', 'manager']),
-    ('owner', ['owner'])
+    ('owner', ['owner']),
 ]
 
 catalog_id = 1
@@ -48,11 +48,11 @@ def prune_projects(db):
 
 
 def get_prune_output(projects, remove=False):
-    project_output = ""
+    project_output = ''
     for proj in projects:
         project_output += f'{proj.title} (id={proj.id})\n'
         if remove:
-            project_output += "...removing...OK\n"
+            project_output += '...removing...OK\n'
     return project_output
 
 
@@ -75,8 +75,7 @@ def test_prune_projects_output(prune_projects, min_role, role_list):
     instances = list(Project.objects.filter(id__in=prune_project_ids))
     call_command('prune_projects', '--min_role', min_role, stdout=stdout, stderr=stderr)
 
-    assert stdout.getvalue() == \
-        f"Found projects without {role_list}:\n{get_prune_output(instances)}"
+    assert stdout.getvalue() == f'Found projects without {role_list}:\n{get_prune_output(instances)}'
     assert not stderr.getvalue()
 
     assert set(Project.objects.values_list('id', flat=True)) == existing_project_ids
@@ -91,8 +90,7 @@ def test_prune_projects_default_role(prune_projects):
     instances = list(Project.objects.filter(id__in=prune_project_ids))
     call_command('prune_projects', stdout=stdout, stderr=stderr)
 
-    assert stdout.getvalue() == \
-        f"Found projects without ['owner']:\n{get_prune_output(instances)}"
+    assert stdout.getvalue() == f"Found projects without ['owner']:\n{get_prune_output(instances)}"
     assert not stderr.getvalue()
 
     assert set(Project.objects.values_list('id', flat=True)) == existing_project_ids
@@ -126,9 +124,7 @@ def test_prune_projects_remove(prune_projects):
 def test_export_projects_without_catalog_preserves_values(db, files, tmp_path):
     project = Project.objects.get(pk=1)
 
-    live_values = Counter(
-        text or '' for text in project.values.filter(snapshot=None).values_list('text', flat=True)
-    )
+    live_values = Counter(text or '' for text in project.values.filter(snapshot=None).values_list('text', flat=True))
     snapshot_value_rows = project.values.filter(snapshot__isnull=False).values_list('snapshot__title', 'text')
     snapshot_values = Counter((title, text or '') for title, text in snapshot_value_rows)
     assert live_values
@@ -144,7 +140,11 @@ def test_export_projects_without_catalog_preserves_values(db, files, tmp_path):
     assert Counter(value.findtext('text') for value in root.findall('./values/value')) == live_values
     snapshots = root.findall('./snapshots/snapshot')
     assert len(snapshots) == snapshot_count
-    assert Counter(
-        (snapshot.findtext('title'), value.findtext('text'))
-        for snapshot in snapshots for value in snapshot.findall('./values/value')
-    ) == snapshot_values
+    assert (
+        Counter(
+            (snapshot.findtext('title'), value.findtext('text'))
+            for snapshot in snapshots
+            for value in snapshot.findall('./values/value')
+        )
+        == snapshot_values
+    )

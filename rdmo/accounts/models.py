@@ -9,21 +9,21 @@ from django.utils.translation import gettext_lazy as _
 from rdmo.core.models import Model as RDMOTimeStampedModel
 from rdmo.core.utils import parse_date_from_string
 
-CONSENT_SESSION_KEY = "user_has_consented"
-CONSENT_SESSION_DATE_KEY = "user_has_consented_for_date"
+CONSENT_SESSION_KEY = 'user_has_consented'
+CONSENT_SESSION_DATE_KEY = 'user_has_consented_for_date'
 
 
 class ConsentFieldValue(RDMOTimeStampedModel):
-
     user = models.OneToOneField(settings.AUTH_USER_MODEL, on_delete=models.CASCADE)
+
     consent = models.BooleanField(
         default=False,
         help_text='Designates whether the user has agreed to the terms of use.',
-        verbose_name='Consent'
+        verbose_name='Consent',
     )
 
     class Meta:
-        ordering = ('user', )
+        ordering = ('user',)
         verbose_name = _('Consent field value')
         verbose_name_plural = _('Consent field values')
 
@@ -32,7 +32,7 @@ class ConsentFieldValue(RDMOTimeStampedModel):
 
     @classmethod
     def create_consent(cls, user, session=None) -> bool:
-        obj, _created = cls.objects.update_or_create(user=user, defaults={"consent": True})
+        obj, _created = cls.objects.update_or_create(user=user, defaults={'consent': True})
 
         # Validate consent before storing in session
         has_valid_consent = (
@@ -64,11 +64,9 @@ class ConsentFieldValue(RDMOTimeStampedModel):
         ):
             return session[CONSENT_SESSION_KEY]
 
-        consent = cls.objects.filter(user=user).only("updated").first()
+        consent = cls.objects.filter(user=user).only('updated').first()
         has_valid_consent = (
-            consent.is_consent_valid()
-            if consent and settings.ACCOUNT_TERMS_OF_USE_DATE is not None
-            else bool(consent)
+            consent.is_consent_valid() if consent and settings.ACCOUNT_TERMS_OF_USE_DATE is not None else bool(consent)
         )
 
         session[CONSENT_SESSION_KEY] = has_valid_consent  # Cache result
@@ -83,32 +81,39 @@ class ConsentFieldValue(RDMOTimeStampedModel):
 
 
 class Role(models.Model):
-
     user = models.OneToOneField(settings.AUTH_USER_MODEL, on_delete=models.CASCADE)
 
     member = models.ManyToManyField(
-        Site, related_name='members', blank=True,
+        Site,
+        related_name='members',
+        blank=True,
         verbose_name=_('Member'),
-        help_text=_('The sites for which this user is a member.')
+        help_text=_('The sites for which this user is a member.'),
     )
     manager = models.ManyToManyField(
-        Site, related_name='managers', blank=True,
+        Site,
+        related_name='managers',
+        blank=True,
         verbose_name=_('Manager'),
-        help_text=_('The sites for which this user is manager.')
+        help_text=_('The sites for which this user is manager.'),
     )
     editor = models.ManyToManyField(
-        Site, related_name='editors', blank=True,
+        Site,
+        related_name='editors',
+        blank=True,
         verbose_name=_('Editor'),
-        help_text=_('The sites for which this user is an editor.')
+        help_text=_('The sites for which this user is an editor.'),
     )
     reviewer = models.ManyToManyField(
-        Site, related_name='reviewers', blank=True,
+        Site,
+        related_name='reviewers',
+        blank=True,
         verbose_name=_('Reviewer'),
-        help_text=_('The sites for which this user is a reviewer.')
+        help_text=_('The sites for which this user is a reviewer.'),
     )
 
     class Meta:
-        ordering = ('user', )
+        ordering = ('user',)
         verbose_name = _('Role')
         verbose_name_plural = _('Roles')
 

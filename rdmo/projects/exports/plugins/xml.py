@@ -22,8 +22,10 @@ class XMLExportMixin:
 
 class XMLExport(XMLExportMixin, Export):
     label = _('RDMO XML')
-    description = _('Export the project including its snapshots as an RDMO XML file, '
-                    'which can be imported into this or another RDMO instance.')
+    description = _(
+        'Export the project including its snapshots as an RDMO XML file, '
+        'which can be imported into this or another RDMO instance.'
+    )
     snapshots = True
     export_format = 'xml'
 
@@ -37,5 +39,5 @@ class XMLExport(XMLExportMixin, Export):
         return self.response.http(
             prettify_xml(xml),
             content_type='application/xml',
-            filename=self.get_file_name()
+            filename=self.get_file_name(),
         )

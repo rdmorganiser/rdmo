@@ -11,16 +11,16 @@ class ConditionAdminForm(forms.ModelForm):
     class Meta:
         model = Condition
         fields = [
-            "uri",
-            "uri_prefix",
-            "uri_path",
-            "comment",
-            "locked",
-            "editors",
-            "source",
-            "relation",
-            "target_text",
-            "target_option",
+            'uri',
+            'uri_prefix',
+            'uri_path',
+            'comment',
+            'locked',
+            'editors',
+            'source',
+            'relation',
+            'target_text',
+            'target_option',
         ]
 
     def clean(self):
@@ -34,6 +34,6 @@ class ConditionAdmin(admin.ModelAdmin):
 
     search_fields = ('uri', 'source__uri')
     list_display = ('uri', 'source', 'relation', 'target_text', 'target_option')
-    readonly_fields = ('uri', )
-    list_filter = ('relation', )
-    filter_horizontal = ('editors', )
+    readonly_fields = ('uri',)
+    list_filter = ('relation',)
+    filter_horizontal = ('editors',)

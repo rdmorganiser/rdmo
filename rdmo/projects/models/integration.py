@@ -8,26 +8,27 @@ from ..managers import IntegrationManager
 
 
 class Integration(models.Model):
-
     project = models.ForeignKey(
-        'Project', on_delete=models.CASCADE, related_name='integrations',
+        'Project',
+        on_delete=models.CASCADE,
+        related_name='integrations',
         verbose_name=_('Project'),
-        help_text=_('The project for this integration.')
+        help_text=_('The project for this integration.'),
     )
     title = models.CharField(
         max_length=256,
         verbose_name=_('Title'),
-        help_text=_('The title for this integration.')
+        help_text=_('The title for this integration.'),
     )
     provider_key = models.TextField(
         verbose_name=_('Provider key'),
-        help_text=_('The key of the provider for this integration.')
+        help_text=_('The key of the provider for this integration.'),
     )
 
     objects = IntegrationManager()
 
     class Meta:
-        ordering = ('project__title', )
+        ordering = ('project__title',)
         verbose_name = _('Integration')
         verbose_name_plural = _('Integrations')
 
@@ -63,29 +64,30 @@ class Integration(models.Model):
 
 
 class IntegrationOption(models.Model):
-
     integration = models.ForeignKey(
-        'Integration', on_delete=models.CASCADE, related_name='options',
+        'Integration',
+        on_delete=models.CASCADE,
+        related_name='options',
         verbose_name=_('Integration'),
-        help_text=_('The integration for this integration option.')
+        help_text=_('The integration for this integration option.'),
     )
     key = models.SlugField(
         max_length=128,
         verbose_name=_('Key'),
-        help_text=_('The key for this integration option.')
+        help_text=_('The key for this integration option.'),
     )
     value = models.TextField(
         verbose_name=_('Value'),
-        help_text=_('The value for this integration option.')
+        help_text=_('The value for this integration option.'),
     )
     secret = models.BooleanField(
         default=False,
         verbose_name=_('Secret'),
-        help_text=_('Designates whether this integration option is hidden from regular users.')
+        help_text=_('Designates whether this integration option is hidden from regular users.'),
     )
 
     class Meta:
-        ordering = ('integration__project__title', )
+        ordering = ('integration__project__title',)
         verbose_name = _('Integration option')
         verbose_name_plural = _('Integration options')
 

@@ -13,7 +13,6 @@ from .validators import (
 
 
 class OptionSetAdminForm(ElementAdminForm):
-
     class Meta:
         model = OptionSet
         fields = '__all__'
@@ -24,7 +23,6 @@ class OptionSetAdminForm(ElementAdminForm):
 
 
 class OptionAdminForm(ElementAdminForm):
-
     class Meta:
         model = Option
         fields = '__all__'
@@ -42,11 +40,11 @@ class OptionSetOptionInline(admin.TabularInline):
 @admin.register(OptionSet)
 class OptionSetAdmin(admin.ModelAdmin):
     form = OptionSetAdminForm
-    inlines = (OptionSetOptionInline, )
+    inlines = (OptionSetOptionInline,)
 
-    search_fields = ('uri', )
-    list_display = ('uri', )
-    readonly_fields = ('uri', )
+    search_fields = ('uri',)
+    list_display = ('uri',)
+    readonly_fields = ('uri',)
     filter_horizontal = ('editors', 'conditions')
 
 
@@ -56,6 +54,6 @@ class OptionAdmin(admin.ModelAdmin):
 
     search_fields = ['uri', *get_language_fields('text')]
     list_display = ('uri', 'text', 'additional_input')
-    readonly_fields = ('uri', )
+    readonly_fields = ('uri',)
     list_filter = ('editors', 'optionsets', 'additional_input')
-    filter_horizontal = ('editors', )
+    filter_horizontal = ('editors',)

@@ -1,4 +1,3 @@
-
 import pytest
 
 from django.urls import reverse
@@ -14,7 +13,7 @@ users = (
     ('reviewer', 'reviewer'),
     ('api', 'api'),
     ('site', 'site'),
-    ('anonymous', None)
+    ('anonymous', None),
 )
 
 view_project_permission_map = {
@@ -26,14 +25,14 @@ view_project_permission_map = {
     'editor': [12],
     'reviewer': [12],
     'api': [1, 2, 3, 4, 5, 10, 11, 12],
-    'site': [1, 2, 3, 4, 5, 10, 11, 12]
+    'site': [1, 2, 3, 4, 5, 10, 11, 12],
 }
 
 change_project_permission_map = {
     'owner': [1, 2, 3, 4, 5, 10, 12],
     'manager': [1, 3, 5],
     'api': [1, 2, 3, 4, 5, 10, 11, 12],
-    'site': [1, 2, 3, 4, 5, 10, 11, 12]
+    'site': [1, 2, 3, 4, 5, 10, 11, 12],
 }
 
 delete_project_permission_map = {
@@ -51,7 +50,7 @@ export_project_permission_map = {
 
 projects = [1, 2, 3, 4, 5, 10, 11, 12]
 
-export_formats = ('html', )
+export_formats = ('html',)
 
 site_id = 1
 project_id = 1
@@ -60,6 +59,7 @@ parent_ancestors = [2, 3]
 catalog_id = 1
 view_id = 1
 task_id = 1
+
 
 @pytest.mark.parametrize('username,password', users)
 def test_list(db, client, username, password):

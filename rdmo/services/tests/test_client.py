@@ -46,7 +46,7 @@ def oauth_client(plugin):
         token_url=token_url,
         client_id='client_id',
         client_secret='client_secret',
-        scope='write'
+        scope='write',
     )
 
 
@@ -103,11 +103,14 @@ def test_send_expired(plugin, oauth_client, scoped_session, mocker):
     scoped_session.set('oauth_expires_at', 0)
 
     mocked_post = mocker.patch('rdmo.services.client.requests.post')
-    mocked_post.return_value = mock_token_response(mocker, json={
-        'access_token': 'new_access_token',
-        'refresh_token': 'new_refresh_token',
-        'expires_in': 3600
-    })
+    mocked_post.return_value = mock_token_response(
+        mocker,
+        json={
+            'access_token': 'new_access_token',
+            'refresh_token': 'new_refresh_token',
+            'expires_in': 3600,
+        },
+    )
 
     mocked_request = mocker.patch('rdmo.services.client.requests.request')
     mocked_request.return_value.status_code = 200
@@ -116,12 +119,12 @@ def test_send_expired(plugin, oauth_client, scoped_session, mocker):
 
     # the expired access token is renewed before the request
     args, kwargs = mocked_post.call_args
-    assert args == (token_url, )
+    assert args == (token_url,)
     assert kwargs['data'] == {
         'grant_type': 'refresh_token',
         'refresh_token': 'refresh_token',
         'client_id': 'client_id',
-        'client_secret': 'client_secret'
+        'client_secret': 'client_secret',
     }
 
     assert mocked_request.call_args.kwargs['headers']['Authorization'] == 'Bearer new_access_token'
@@ -199,7 +202,7 @@ def test_send_unauthorized_refresh(plugin, oauth_client, scoped_session, mocker)
     mocked_request = mocker.patch('rdmo.services.client.requests.request')
     mocked_request.side_effect = [
         mocker.Mock(status_code=401, content=b''),
-        mocker.Mock(status_code=200)
+        mocker.Mock(status_code=200),
     ]
 
     response = oauth_client.get(api_url)
@@ -253,8 +256,6 @@ def test_send_refresh_error(plugin, oauth_client, scoped_session, mocker):
     assert scoped_session.get('oauth_expires_at') is None
 
 
-
-
 def test_send_insufficient_scope(plugin, oauth_client, scoped_session, mocker):
     scoped_session.set('oauth_access_token', 'access_token')
     scoped_session.set('oauth_refresh_token', 'refresh_token')
@@ -262,9 +263,13 @@ def test_send_insufficient_scope(plugin, oauth_client, scoped_session, mocker):
     mocked_post = mocker.patch('rdmo.services.client.requests.post')
 
     mocked_request = mocker.patch('rdmo.services.client.requests.request')
-    mocked_request.return_value = mocker.Mock(status_code=403, content=b'', headers={
-        'WWW-Authenticate': 'Bearer error="insufficient_scope", scope="write"'
-    })
+    mocked_request.return_value = mocker.Mock(
+        status_code=403,
+        content=b'',
+        headers={
+            'WWW-Authenticate': 'Bearer error="insufficient_scope", scope="write"',
+        },
+    )
 
     # the tokens are removed and the authorization starts again, without a refresh
     with pytest.raises(OauthAuthorizationRequired):
@@ -337,6 +342,7 @@ def test_upload_unauthorized_refresh(plugin, oauth_client, scoped_session, mocke
     assert b'file content' in bodies[0]
     assert b'file content' in bodies[1]
 
+
 def test_authorize(plugin, oauth_client, scoped_session):
     url = oauth_client.authorize('/next/')
 
@@ -346,7 +352,7 @@ def test_authorize(plugin, oauth_client, scoped_session):
         'client_id': ['client_id'],
         'redirect_uri': [get_redirect_uri()],
         'state': [scoped_session.get('oauth_state')],
-        'scope': ['write']
+        'scope': ['write'],
     }
 
     assert scoped_session.get('oauth_next_url') == '/next/'
@@ -379,11 +385,14 @@ def test_callback(rf, plugin, oauth_client, scoped_session, mocker):
     plugin.request = get_request(rf, plugin.request.session, {'state': 'state', 'code': 'code'})
 
     mocked_post = mocker.patch('rdmo.services.client.requests.post')
-    mocked_post.return_value = mock_token_response(mocker, json={
-        'access_token': 'access_token',
-        'refresh_token': 'refresh_token',
-        'expires_in': 3600
-    })
+    mocked_post.return_value = mock_token_response(
+        mocker,
+        json={
+            'access_token': 'access_token',
+            'refresh_token': 'refresh_token',
+            'expires_in': 3600,
+        },
+    )
 
     response = oauth_client.callback()
 
@@ -391,13 +400,13 @@ def test_callback(rf, plugin, oauth_client, scoped_session, mocker):
     assert response.url == '/next/'
 
     args, kwargs = mocked_post.call_args
-    assert args == (token_url, )
+    assert args == (token_url,)
     assert kwargs['data'] == {
         'grant_type': 'authorization_code',
         'code': 'code',
         'redirect_uri': get_redirect_uri(),
         'client_id': 'client_id',
-        'client_secret': 'client_secret'
+        'client_secret': 'client_secret',
     }
 
     assert scoped_session.get('oauth_access_token') == 'access_token'
@@ -408,17 +417,20 @@ def test_callback(rf, plugin, oauth_client, scoped_session, mocker):
     assert not oauth_client.is_pending()
 
 
-
 def test_callback_next_method(rf, plugin, oauth_client, scoped_session, mocker):
     # the plugin registered a method, when the authorization was started
     oauth_client.authorize(next_method='send')
     assert scoped_session.get('oauth_next_method') == 'send'
 
     plugin.send = mocker.Mock(return_value=HttpResponse('send'))
-    plugin.request = get_request(rf, plugin.request.session, {
-        'state': scoped_session.get('oauth_state'),
-        'code': 'code'
-    })
+    plugin.request = get_request(
+        rf,
+        plugin.request.session,
+        {
+            'state': scoped_session.get('oauth_state'),
+            'code': 'code',
+        },
+    )
 
     mocked_post = mocker.patch('rdmo.services.client.requests.post')
     mocked_post.return_value = mock_token_response(mocker, json={'access_token': 'access_token'})

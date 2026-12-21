@@ -46,7 +46,7 @@ def test_get_instance_none():
 def test_get_value_data():
     validator = InstanceValidator()
     data = {
-        'foo': 'bar'
+        'foo': 'bar',
     }
     assert validator.get_value(data, None, 'foo') == 'bar'
 
@@ -62,7 +62,7 @@ def test_get_value_instance():
 def test_get_value_data_instance():
     validator = InstanceValidator()
     data = {
-        'foo': 'bar'
+        'foo': 'bar',
     }
     instance = Mock()
     instance.foo = 'baz'
@@ -73,6 +73,8 @@ def test_raise_validation_error():
     validator = InstanceValidator()
 
     with pytest.raises(ValidationError):
-        validator.raise_validation_error({
-            'foo': 'bar'
-        })
+        validator.raise_validation_error(
+            {
+                'foo': 'bar',
+            }
+        )

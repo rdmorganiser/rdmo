@@ -33,7 +33,7 @@ view_project_permission_map = {
     'admin': [1, 2, 3, 4, 5, 10, 11, 12],
     'api': [1, 2, 3, 4, 5, 10, 11, 12],
     'site': [1, 2, 3, 4, 5, 10, 11, 12],
-    'user': [12]
+    'user': [12],
 }
 
 import_project_permission_map = {
@@ -216,8 +216,7 @@ def test_import_get_preview(db, client, files, login, tmp_path):
 
     # the attributes of the pages, which are collections, contain the ids of the sets
     set_id_attributes = {
-        page.attribute.uri for page in catalog.pages
-        if page.is_collection and page.attribute is not None
+        page.attribute.uri for page in catalog.pages if page.is_collection and page.attribute is not None
     }
 
     values = data['values'] + [value for snapshot in data['snapshots'] for value in snapshot['values']]
@@ -246,8 +245,10 @@ def test_import_get_preview(db, client, files, login, tmp_path):
         if value['current'] is not None:
             current_value = Value.objects.get(id=value['current']['id'])
             if current_value.file and current_value.option is None:
-                assert value['current']['value_display'] == \
-                    f'{current_value.file_name} ({filesizeformat(current_value.file.size)})'
+                assert (
+                    value['current']['value_display']
+                    == f'{current_value.file_name} ({filesizeformat(current_value.file.size)})'
+                )
             else:
                 assert value['current']['value_display'] == str(current_value.value_and_unit)
 
@@ -367,10 +368,13 @@ def test_import_post_submit_outdated_token(db, client, files, login, tmp_path):
     values = set(project.values.values_list('id', 'text'))
 
     url = reverse(urlnames['import'], args=[project.id, 'xml'])
-    response = client.post(url, {
-        'fields': ['title', 'values.0', 'values.1'],
-        'token': get_import_token(previous_tmp_file_name)
-    })
+    response = client.post(
+        url,
+        {
+            'fields': ['title', 'values.0', 'values.1'],
+            'token': get_import_token(previous_tmp_file_name),
+        },
+    )
 
     # the newer upload is not imported, and the project is not changed
     assert response.status_code == 400

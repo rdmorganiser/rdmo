@@ -44,30 +44,36 @@ set_question = SimpleNamespace(id=2)
 ids_by_set = {(1, 0): 'Dataset A', (1, 1): 'Dataset B'}
 
 
-@pytest.mark.parametrize('text,set_prefix', [
-    (None, ''),  # e.g. a missing node in the xml
-    ('', ''),
-    ('0', '0'),
-    ('0|1', '0|1'),
-    ('10|20|30', '10|20|30'),
-    ('0|0|0|0|0|0|0|0', '0|0|0|0|0|0|0|0'),  # 15 characters, within the max_length of 16
-])
+@pytest.mark.parametrize(
+    'text,set_prefix',
+    [
+        (None, ''),  # e.g. a missing node in the xml
+        ('', ''),
+        ('0', '0'),
+        ('0|1', '0|1'),
+        ('10|20|30', '10|20|30'),
+        ('0|0|0|0|0|0|0|0', '0|0|0|0|0|0|0|0'),  # 15 characters, within the max_length of 16
+    ],
+)
 def test_get_set_prefix(text, set_prefix):
     assert get_set_prefix(text) == set_prefix
 
 
-@pytest.mark.parametrize('text', [
-    'a',
-    'a|1',
-    '0|',
-    '|0',
-    '0||1',
-    ' 1',
-    '1 ',
-    '-1',
-    '1.0',
-    '１',  # a fullwidth digit, which int() would accept  # noqa: RUF001
-])
+@pytest.mark.parametrize(
+    'text',
+    [
+        'a',
+        'a|1',
+        '0|',
+        '|0',
+        '0||1',
+        ' 1',
+        '1 ',
+        '-1',
+        '1.0',
+        '１',  # a fullwidth digit, which int() would accept  # noqa: RUF001
+    ],
+)
 def test_get_set_prefix_invalid(text):
     with pytest.raises(ValueError, match='is not a valid set prefix'):
         get_set_prefix(text)
@@ -79,13 +85,16 @@ def test_get_set_prefix_too_long():
         get_set_prefix('0|0|0|0|0|0|0|0|0')
 
 
-@pytest.mark.parametrize('set_prefix,set_index,set_id', [
-    ('', 0, 'Dataset A'),     # value directly in the page
-    ('', 1, 'Dataset B'),
-    ('1', 0, 'Dataset B'),    # value in a questionset of the page
-    ('1|2', 3, 'Dataset B'),  # value in a nested questionset of the page
-    ('', 2, '#3'),            # no id for this set
-])
+@pytest.mark.parametrize(
+    'set_prefix,set_index,set_id',
+    [
+        ('', 0, 'Dataset A'),  # value directly in the page
+        ('', 1, 'Dataset B'),
+        ('1', 0, 'Dataset B'),  # value in a questionset of the page
+        ('1|2', 3, 'Dataset B'),  # value in a nested questionset of the page
+        ('', 2, '#3'),  # no id for this set
+    ],
+)
 def test_get_set_id(set_prefix, set_index, set_id):
     value = SimpleNamespace(set_prefix=set_prefix, set_index=set_index)
     assert get_set_id(value, set_question, {set_question.id: set_page}, ids_by_set) == set_id
@@ -106,20 +115,26 @@ def test_get_set_id_no_question():
     assert get_set_id(value, None, {set_question.id: set_page}, ids_by_set) is None
 
 
-@pytest.mark.parametrize('verbose_name,set_name', [
-    ('dataset', 'dataset'),
-    ('', None),
-])
+@pytest.mark.parametrize(
+    'verbose_name,set_name',
+    [
+        ('dataset', 'dataset'),
+        ('', None),
+    ],
+)
 def test_get_set_name(verbose_name, set_name):
     value = SimpleNamespace(attribute_id=3, set_prefix='')
     page = SimpleNamespace(attribute_id=1, verbose_name=verbose_name)
     assert get_set_name(value, set_question, {set_question.id: page}, {}) == set_name
 
 
-@pytest.mark.parametrize('verbose_name,set_name', [
-    ('dataset', 'dataset'),
-    ('', None),
-])
+@pytest.mark.parametrize(
+    'verbose_name,set_name',
+    [
+        ('dataset', 'dataset'),
+        ('', None),
+    ],
+)
 def test_get_set_name_set_id(verbose_name, set_name):
     value = SimpleNamespace(attribute_id=1, set_prefix='')
     page = SimpleNamespace(attribute_id=1, verbose_name=verbose_name)
@@ -132,13 +147,16 @@ def test_get_set_name_no_set():
     assert get_set_name(value, None, {}, {}) is None
 
 
-@pytest.mark.parametrize('question,attribute_id,set_prefix,result', [
-    (None, 1, '', True),           # value for the attribute of the page
-    (set_question, 1, '', False),  # there is a question for the attribute
-    (None, 1, '0', False),         # value in a questionset of the page
-    (None, 3, '', False),          # other attribute, e.g. an attribute with the key "id" of another page
-    (None, None, '', False),       # the attribute is not available in this instance
-])
+@pytest.mark.parametrize(
+    'question,attribute_id,set_prefix,result',
+    [
+        (None, 1, '', True),  # value for the attribute of the page
+        (set_question, 1, '', False),  # there is a question for the attribute
+        (None, 1, '0', False),  # value in a questionset of the page
+        (None, 3, '', False),  # other attribute, e.g. an attribute with the key "id" of another page
+        (None, None, '', False),  # the attribute is not available in this instance
+    ],
+)
 def test_is_set_id(question, attribute_id, set_prefix, result):
     value = SimpleNamespace(attribute_id=attribute_id, set_prefix=set_prefix)
     assert is_set_id(value, question, {1: set_page}) == result
@@ -150,19 +168,42 @@ def test_is_set_id_no_pages():
     assert is_set_id(value, None, {}) is False
 
 
-@pytest.mark.parametrize('is_collection,verbose_name,set_page,set_index,label', [
-    (False, '', None, 0, 'Question?'),  # not part of a set
-    (False, '', SimpleNamespace(attribute_id=1, verbose_name='dataset'), 0,
-     'Question?<span class="text-secondary">(Dataset: Dataset A)</span>'),
-    (False, '', SimpleNamespace(attribute_id=1, verbose_name=''), 1,
-     'Question?<span class="text-secondary">(Set: Dataset B)</span>'),
-    (False, '', SimpleNamespace(attribute_id=1, verbose_name='dataset'), 2,  # no id for this set
-     'Question?<span class="text-secondary">(Dataset: #3)</span>'),
-    (True, 'keyword', None, 0, 'Question?<span class="text-secondary">(Keyword: 2)</span>'),
-    (True, '', None, 0, 'Question?<span class="text-secondary">(Item: 2)</span>'),
-    (True, 'keyword', SimpleNamespace(attribute_id=1, verbose_name='dataset'), 0,
-     'Question?<span class="text-secondary">(Dataset: Dataset A, Keyword: 2)</span>'),
-])
+@pytest.mark.parametrize(
+    'is_collection,verbose_name,set_page,set_index,label',
+    [
+        (False, '', None, 0, 'Question?'),  # not part of a set
+        (
+            False,
+            '',
+            SimpleNamespace(attribute_id=1, verbose_name='dataset'),
+            0,
+            'Question?<span class="text-secondary">(Dataset: Dataset A)</span>',
+        ),
+        (
+            False,
+            '',
+            SimpleNamespace(attribute_id=1, verbose_name=''),
+            1,
+            'Question?<span class="text-secondary">(Set: Dataset B)</span>',
+        ),
+        (
+            False,
+            '',
+            SimpleNamespace(attribute_id=1, verbose_name='dataset'),
+            2,  # no id for this set
+            'Question?<span class="text-secondary">(Dataset: #3)</span>',
+        ),
+        (True, 'keyword', None, 0, 'Question?<span class="text-secondary">(Keyword: 2)</span>'),
+        (True, '', None, 0, 'Question?<span class="text-secondary">(Item: 2)</span>'),
+        (
+            True,
+            'keyword',
+            SimpleNamespace(attribute_id=1, verbose_name='dataset'),
+            0,
+            'Question?<span class="text-secondary">(Dataset: Dataset A, Keyword: 2)</span>',
+        ),
+    ],
+)
 def test_get_label_question(is_collection, verbose_name, set_page, set_index, label):
     question = SimpleNamespace(id=2, text='Question?', is_collection=is_collection, verbose_name=verbose_name)
     value = SimpleNamespace(attribute_id=3, set_prefix='', set_index=set_index, collection_index=1)
@@ -191,13 +232,16 @@ def test_get_label_unnamed_question():
     assert label == '<i>Unnamed question from General</i><span class="text-secondary">(Keyword: 2)</span>'
 
 
-@pytest.mark.parametrize('text,parent,label', [
-    ('Question?', None, 'Question?'),
-    ('Question?', SimpleNamespace(title='General'), 'Question?'),  # the parent is only used without a text
-    ('', SimpleNamespace(title='General'), '<i>Unnamed question from General</i>'),
-    ('', SimpleNamespace(title=''), '<i>Unnamed question</i>'),  # the parent has no title
-    ('', None, '<i>Unnamed question</i>'),  # no parent was found
-])
+@pytest.mark.parametrize(
+    'text,parent,label',
+    [
+        ('Question?', None, 'Question?'),
+        ('Question?', SimpleNamespace(title='General'), 'Question?'),  # the parent is only used without a text
+        ('', SimpleNamespace(title='General'), '<i>Unnamed question from General</i>'),
+        ('', SimpleNamespace(title=''), '<i>Unnamed question</i>'),  # the parent has no title
+        ('', None, '<i>Unnamed question</i>'),  # no parent was found
+    ],
+)
 def test_get_question_label(text, parent, label):
     question = SimpleNamespace(id=2, text=text)
     parents_by_question = {question.id: parent} if parent else {}
@@ -216,10 +260,13 @@ def test_get_question_label_escape():
     assert label == '<i>Unnamed question from &lt;script&gt;alert(1)&lt;/script&gt;</i>'
 
 
-@pytest.mark.parametrize('verbose_name,label', [
-    ('dataset', '<i>Dataset title</i>'),
-    ('', '<i>Set title</i>'),
-])
+@pytest.mark.parametrize(
+    'verbose_name,label',
+    [
+        ('dataset', '<i>Dataset title</i>'),
+        ('', '<i>Set title</i>'),
+    ],
+)
 def test_get_label_set_id(verbose_name, label):
     page = SimpleNamespace(attribute_id=1, verbose_name=verbose_name)
     value = SimpleNamespace(attribute_id=1, set_prefix='', set_index=0)
@@ -368,37 +415,46 @@ def get_import_value_display(value):
     return get_value_display(value, value._file_name or '', value._file)
 
 
-@pytest.mark.parametrize('text,unit,external_id,display', [
-    ('', '', '', ''),
-    ('Lorem ipsum', '', '', 'Lorem ipsum'),
-    ('42', 'm', '', '42 m'),
-    ('Lorem ipsum', '', 'ext-1', 'Lorem ipsum [ext-1]'),
-    ('42', 'm', 'ext-1', '42 m [ext-1]'),
-    ('', '', 'ext-1', '[ext-1]'),  # only the external_id
-    ('ext-1', '', 'ext-1', 'ext-1'),  # the external_id is already part of the text
-    ('Lorem ipsum (ext-1)', 'm', 'ext-1', 'Lorem ipsum (ext-1) m'),
-])
+@pytest.mark.parametrize(
+    'text,unit,external_id,display',
+    [
+        ('', '', '', ''),
+        ('Lorem ipsum', '', '', 'Lorem ipsum'),
+        ('42', 'm', '', '42 m'),
+        ('Lorem ipsum', '', 'ext-1', 'Lorem ipsum [ext-1]'),
+        ('42', 'm', 'ext-1', '42 m [ext-1]'),
+        ('', '', 'ext-1', '[ext-1]'),  # only the external_id
+        ('ext-1', '', 'ext-1', 'ext-1'),  # the external_id is already part of the text
+        ('Lorem ipsum (ext-1)', 'm', 'ext-1', 'Lorem ipsum (ext-1) m'),
+    ],
+)
 def test_get_value_display_text(text, unit, external_id, display):
     value = get_import_value(text=text, unit=unit, external_id=external_id, value_type='text')
     assert get_import_value_display(value) == display
 
 
-@pytest.mark.parametrize('external_id,suffix', [
-    ('', ''),
-    ('ext-1', ' [ext-1]'),
-])
+@pytest.mark.parametrize(
+    'external_id,suffix',
+    [
+        ('', ''),
+        ('ext-1', ' [ext-1]'),
+    ],
+)
 def test_get_value_display_option(db, external_id, suffix):
     option = Option.objects.first()
     value = get_import_value(option=option, external_id=external_id, value_type='option')
     assert get_import_value_display(value) == (option.view_text or option.text) + suffix
 
 
-@pytest.mark.parametrize('unit,external_id,suffix', [
-    ('', '', ''),
-    ('m', '', ' m'),
-    ('', 'ext-1', ' [ext-1]'),
-    ('m', 'ext-1', ' m [ext-1]'),
-])
+@pytest.mark.parametrize(
+    'unit,external_id,suffix',
+    [
+        ('', '', ''),
+        ('m', '', ' m'),
+        ('', 'ext-1', ' [ext-1]'),
+        ('m', 'ext-1', ' m [ext-1]'),
+    ],
+)
 def test_get_value_display_file(unit, external_id, suffix):
     # files are shown with their name and size
     value = get_import_value('test.txt', b'content', unit=unit, external_id=external_id)
@@ -418,15 +474,18 @@ def test_get_value_display_missing_current_file(db, settings, tmp_path):
     assert get_value_display(current_value, current_value.file_name, current_value.file) == 'test.txt'
 
 
-@pytest.mark.parametrize('import_field,current_field,changed', [
-    ('Test', 'Other', True),
-    ('Test', None, True),
-    ('Test', 'Test', False),
-    ('', None, False),  # a missing field is treated like an empty one
-    (None, None, False),
-    (1, 2, True),  # e.g. the catalog_id
-    (1, 1, False),
-])
+@pytest.mark.parametrize(
+    'import_field,current_field,changed',
+    [
+        ('Test', 'Other', True),
+        ('Test', None, True),
+        ('Test', 'Test', False),
+        ('', None, False),  # a missing field is treated like an empty one
+        (None, None, False),
+        (1, 2, True),  # e.g. the catalog_id
+        (1, 1, False),
+    ],
+)
 def test_field_has_changed(import_field, current_field, changed):
     assert field_has_changed(import_field, current_field) == changed
 
@@ -436,13 +495,13 @@ def test_get_project_changes_same(db):
     import_project = Project(
         title=current_project.title,
         description=current_project.description,
-        catalog=current_project.catalog
+        catalog=current_project.catalog,
     )
 
     assert get_project_changes(import_project, current_project) == {
         'title': False,
         'description': False,
-        'catalog': False
+        'catalog': False,
     }
 
 
@@ -451,13 +510,13 @@ def test_get_project_changes(db):
     import_project = Project(
         title='Other',
         description=current_project.description,
-        catalog=Catalog.objects.exclude(id=current_project.catalog_id).first()
+        catalog=Catalog.objects.exclude(id=current_project.catalog_id).first(),
     )
 
     assert get_project_changes(import_project, current_project) == {
         'title': True,
         'description': False,
-        'catalog': True
+        'catalog': True,
     }
 
 
@@ -467,7 +526,7 @@ def test_get_project_changes_no_current_project(db):
     assert get_project_changes(import_project) == {
         'title': True,
         'description': False,
-        'catalog': True
+        'catalog': True,
     }
 
 
@@ -477,7 +536,7 @@ def test_get_snapshot_changes_same(db):
 
     assert get_snapshot_changes(import_snapshot, current_snapshot) == {
         'title': False,
-        'description': False
+        'description': False,
     }
 
 
@@ -487,7 +546,7 @@ def test_get_snapshot_changes(db):
 
     assert get_snapshot_changes(import_snapshot, current_snapshot) == {
         'title': True,
-        'description': False
+        'description': False,
     }
 
 
@@ -496,7 +555,7 @@ def test_get_snapshot_changes_no_current_snapshot(db):
 
     assert get_snapshot_changes(import_snapshot) == {
         'title': True,
-        'description': False
+        'description': False,
     }
 
 
@@ -520,16 +579,21 @@ def test_fetch_current_snapshots_by_index(db, files):
     fetch_current_project(import_project, current_project)
 
     assert [snapshot._current.id for snapshot in import_project._snapshots] == [
-        first_snapshot.id, second_snapshot.id
+        first_snapshot.id,
+        second_snapshot.id,
     ]
     assert import_project._snapshots[0]._changed['title'] is False
     assert import_project._snapshots[1]._changed['title'] is False
 
     # no snapshot is created, the new snapshot of the current project is not changed
-    project = save_project(import_project, current_project, include=[
-        'snapshots.0.title',
-        'snapshots.1.title',
-    ])
+    project = save_project(
+        import_project,
+        current_project,
+        include=[
+            'snapshots.0.title',
+            'snapshots.1.title',
+        ],
+    )
     assert project.snapshots.count() == 3
     assert Snapshot.objects.get(id=new_snapshot.id).title == 'New'
 
@@ -553,15 +617,21 @@ def test_fetch_current_snapshots_by_index_new_snapshot(db):
     fetch_current_project(import_project, current_project)
 
     assert [getattr(snapshot._current, 'id', None) for snapshot in import_project._snapshots] == [
-        first_snapshot.id, second_snapshot.id, None
+        first_snapshot.id,
+        second_snapshot.id,
+        None,
     ]
     assert import_project._snapshots[2]._changed['title'] is True
 
-    project = save_project(import_project, current_project, include=[
-        'snapshots.0.title',
-        'snapshots.1.title',
-        'snapshots.2.title',
-    ])
+    project = save_project(
+        import_project,
+        current_project,
+        include=[
+            'snapshots.0.title',
+            'snapshots.1.title',
+            'snapshots.2.title',
+        ],
+    )
     assert project.snapshots.count() == 3
     assert project.snapshots.filter(title='Newer').exists()
 
@@ -573,7 +643,7 @@ def test_import_values_without_file_attributes(db):
 
     import_project = Project(title=current_project.title, catalog=current_project.catalog)
     import_project._values = [
-        Value(attribute=attribute, set_prefix='', set_index=0, collection_index=0, text='Imported', value_type='text')
+        Value(attribute=attribute, set_prefix='', set_index=0, collection_index=0, text='Imported', value_type='text'),
     ]
     import_project._snapshots = []
 

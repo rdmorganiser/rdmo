@@ -39,18 +39,18 @@ GET_queries = [
     'page=2&title=project',
     'page=2',
     'title=project',
-    ''
+    '',
 ]
 
 SET_VALUES = [
-    ({'set_prefix': ''   , 'set_index': 1}, {'set_prefix': '0'},     '1'),
-    ({'set_prefix': ''   , 'set_index': 1}, {'set_prefix': '0|0'},   '1|0'),
-    ({'set_prefix': ''   , 'set_index': 1}, {'set_prefix': '0|0|0'}, '1|0|0'),
-    ({'set_prefix': ''   , 'set_index': 2}, {'set_prefix': '0'},     '2'),
-    ({'set_prefix': ''   , 'set_index': 2}, {'set_prefix': '0|0'},   '2|0'),
-    ({'set_prefix': ''   , 'set_index': 2}, {'set_prefix': '0|0|0'}, '2|0|0'),
-    ({'set_prefix': '0'  , 'set_index': 1}, {'set_prefix': '0|0'},   '0|1'),
-    ({'set_prefix': '0'  , 'set_index': 1}, {'set_prefix': '0|0|0'}, '0|1|0'),
+    ({'set_prefix': '', 'set_index': 1}, {'set_prefix': '0'}, '1'),
+    ({'set_prefix': '', 'set_index': 1}, {'set_prefix': '0|0'}, '1|0'),
+    ({'set_prefix': '', 'set_index': 1}, {'set_prefix': '0|0|0'}, '1|0|0'),
+    ({'set_prefix': '', 'set_index': 2}, {'set_prefix': '0'}, '2'),
+    ({'set_prefix': '', 'set_index': 2}, {'set_prefix': '0|0'}, '2|0'),
+    ({'set_prefix': '', 'set_index': 2}, {'set_prefix': '0|0|0'}, '2|0|0'),
+    ({'set_prefix': '0', 'set_index': 1}, {'set_prefix': '0|0'}, '0|1'),
+    ({'set_prefix': '0', 'set_index': 1}, {'set_prefix': '0|0|0'}, '0|1|0'),
     ({'set_prefix': '0|0', 'set_index': 1}, {'set_prefix': '0|0|0'}, '0|0|1'),
 ]
 
@@ -59,6 +59,7 @@ SET_VALUES = [
 def test_compute_set_prefix_from_set_value(set_value, value, result):
     assert compute_set_prefix_from_set_value(Value(**set_value), Value(**value)) == result
 
+
 INVITE_EMAIL_PROJECT_PATHS = [
     (
         {
@@ -66,7 +67,7 @@ INVITE_EMAIL_PROJECT_PATHS = [
             'PROJECT_INVITE_USE_PROJECT_SITE': False,
             'user': 'current',
         },
-        'http://testserver/projects/join/test-token/'
+        'http://testserver/projects/join/test-token/',
     ),
     (
         {
@@ -74,7 +75,7 @@ INVITE_EMAIL_PROJECT_PATHS = [
             'PROJECT_INVITE_USE_PROJECT_SITE': False,
             'user': None,
         },
-        'http://testserver/projects/join/test-token/'
+        'http://testserver/projects/join/test-token/',
     ),
     (
         {
@@ -82,7 +83,7 @@ INVITE_EMAIL_PROJECT_PATHS = [
             'PROJECT_INVITE_USE_PROJECT_SITE': True,
             'user': 'current',
         },
-        'http://example.com/projects/join/test-token/'
+        'http://example.com/projects/join/test-token/',
     ),
     (
         {
@@ -90,7 +91,7 @@ INVITE_EMAIL_PROJECT_PATHS = [
             'PROJECT_INVITE_USE_PROJECT_SITE': True,
             'user': None,
         },
-        'http://example.com/projects/join/test-token/'
+        'http://example.com/projects/join/test-token/',
     ),
     (
         {
@@ -98,15 +99,15 @@ INVITE_EMAIL_PROJECT_PATHS = [
             'PROJECT_INVITE_USE_PROJECT_SITE': False,
             'user': 'current',
         },
-        'http://testserver/projects/join/test-token/'
+        'http://testserver/projects/join/test-token/',
     ),
     (
         {
             'MULTISITE': True,
             'PROJECT_INVITE_USE_PROJECT_SITE': False,
-            'user': 'other'
+            'user': 'other',
         },
-        'http://foo.example.com/projects/join/test-token/'
+        'http://foo.example.com/projects/join/test-token/',
     ),
     (
         {
@@ -114,23 +115,23 @@ INVITE_EMAIL_PROJECT_PATHS = [
             'PROJECT_INVITE_USE_PROJECT_SITE': False,
             'user': None,
         },
-        'http://testserver/projects/join/test-token/'
+        'http://testserver/projects/join/test-token/',
     ),
     (
         {
             'MULTISITE': True,
             'PROJECT_INVITE_USE_PROJECT_SITE': True,
-            'user': 'current'
+            'user': 'current',
         },
-        'http://example.com/projects/join/test-token/'
+        'http://example.com/projects/join/test-token/',
     ),
     (
         {
             'MULTISITE': True,
             'PROJECT_INVITE_USE_PROJECT_SITE': True,
-            'user': 'other'
+            'user': 'other',
         },
-        'http://example.com/projects/join/test-token/'
+        'http://example.com/projects/join/test-token/',
     ),
     (
         {
@@ -138,9 +139,10 @@ INVITE_EMAIL_PROJECT_PATHS = [
             'PROJECT_INVITE_USE_PROJECT_SITE': True,
             'user': None,
         },
-        'http://example.com/projects/join/test-token/'
+        'http://example.com/projects/join/test-token/',
     ),
 ]
+
 
 @pytest.mark.parametrize('config, expected', INVITE_EMAIL_PROJECT_PATHS)
 def test_get_invite_email_project_path(rf, db, settings, config, expected):
@@ -155,7 +157,7 @@ def test_get_invite_email_project_path(rf, db, settings, config, expected):
 
     invite_kwargs = {
         'project': project,
-        'role': 'author'
+        'role': 'author',
     }
 
     if config['user'] is not None:
@@ -180,13 +182,17 @@ def test_render_attachments_without_catalog(db, rf):
     project.catalog.delete()
     project.refresh_from_db()
 
-    attachments = render_attachments(rf.get('/'), project, {
-        'attachments_snapshot': None,
-        'attachments_format': 'html',
-        'attachments_answers': True,
-        'attachments_views': [],
-        'attachments_files': [],
-    })
+    attachments = render_attachments(
+        rf.get('/'),
+        project,
+        {
+            'attachments_snapshot': None,
+            'attachments_format': 'html',
+            'attachments_answers': True,
+            'attachments_views': [],
+            'attachments_files': [],
+        },
+    )
     assert len(attachments) == 1
     assert b'This project has no catalog.' in attachments[0][1]
     assert attachments[0][2] == 'text/html'

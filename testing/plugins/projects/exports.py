@@ -41,7 +41,7 @@ class SetExport(Export):
 
     def render(self):
         datasets = self.values.get_set('set/id')
-        dataset_choices = [(dataset.set_index, dataset.value)for dataset in datasets]
+        dataset_choices = [(dataset.set_index, dataset.value) for dataset in datasets]
 
         self.session.set('dataset_choices', dataset_choices)
 
@@ -62,10 +62,13 @@ class SetExport(Export):
         return self.render_form(form)
 
     def render_form(self, form):
-        return self.response.html('projects/project_plugin_form.html', {
-            'form': form,
-            'submit_label': _('Export'),
-        })
+        return self.response.html(
+            'projects/project_plugin_form.html',
+            {
+                'form': form,
+                'submit_label': _('Export'),
+            },
+        )
 
 
 class ScriptExport(Export):
@@ -79,10 +82,13 @@ class ScriptExport(Export):
         return PluginResponse(self)
 
     def render(self):
-        return self.response.html('plugins/script_export.html', {
-            'project_id': self.project.id,
-            'submit_label': _('Export'),
-        })
+        return self.response.html(
+            'plugins/script_export.html',
+            {
+                'project_id': self.project.id,
+                'submit_label': _('Export'),
+            },
+        )
 
     def submit(self):
         if 'cancel' in self.request.POST:
@@ -111,20 +117,26 @@ class OAuthExport(Export):
         except OauthRequestError as e:
             raise ValidationError({'external_service': [e]}) from e
 
-        return self.response.html('projects/project_plugin_form.html', {
-            'project': self.project,
-            'submit_label': _('Export'),
-        })
+        return self.response.html(
+            'projects/project_plugin_form.html',
+            {
+                'project': self.project,
+                'submit_label': _('Export'),
+            },
+        )
 
     def submit(self):
         if 'cancel' in self.request.POST:
             return self.response.cancel()
 
         try:
-            self.client.post(settings.OAUTH_PROVIDER_URL, json={
-                'title': self.project.title,
-                'description': self.project.description
-            })
+            self.client.post(
+                settings.OAUTH_PROVIDER_URL,
+                json={
+                    'title': self.project.title,
+                    'description': self.project.description,
+                },
+            )
         except OauthAuthorizationRequired:
             return self.client.redirect(self.next_url)
         except OauthRequestError as e:

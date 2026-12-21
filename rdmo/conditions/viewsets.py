@@ -20,11 +20,11 @@ from .serializers.v1 import ConditionIndexSerializer, ConditionSerializer
 
 
 class ConditionViewSet(ModelViewSet):
-    permission_classes = (HasModelPermission | HasObjectPermission, )
+    permission_classes = (HasModelPermission | HasObjectPermission,)
     serializer_class = ConditionSerializer
 
     filter_backends = (SearchFilter, DjangoFilterBackend)
-    search_fields = ('uri', )
+    search_fields = ('uri',)
     filterset_fields = (
         'uri',
         'uri_prefix',
@@ -32,7 +32,7 @@ class ConditionViewSet(ModelViewSet):
         'source',
         'relation',
         'target_text',
-        'target_option'
+        'target_option',
     )
 
     def get_queryset(self):
@@ -42,19 +42,19 @@ class ConditionViewSet(ModelViewSet):
         elif self.action in ['export', 'detail_export']:
             return queryset.select_related(
                 'source',
-                'target_option'
+                'target_option',
             )
         else:
             return queryset.select_related(
                 'source',
-                'target_option'
+                'target_option',
             ).prefetch_related(
                 'optionsets',
                 'pages',
                 'questionsets',
                 'questions',
                 'tasks',
-                'editors'
+                'editors',
             )
 
     @action(detail=False)
@@ -75,9 +75,15 @@ class ConditionViewSet(ModelViewSet):
             xml = ConditionRenderer().render(serializer.data, context=self.get_export_flags())
             return XMLResponse(xml, name='conditions')
         else:
-            return render_to_format(self.request, export_format, 'conditions', 'conditions/export/conditions.html', {
-                'conditions': queryset
-            })
+            return render_to_format(
+                self.request,
+                export_format,
+                'conditions',
+                'conditions/export/conditions.html',
+                {
+                    'conditions': queryset,
+                },
+            )
 
     @action(detail=True, url_path='export(?:/(?P<export_format>[a-z]+))?')
     def detail_export(self, request, pk=None, export_format='xml'):
@@ -91,9 +97,13 @@ class ConditionViewSet(ModelViewSet):
             return XMLResponse(xml, name=instance.uri_path)
         else:
             return render_to_format(
-                self.request, export_format, instance.uri_path, 'conditions/export/conditions.html', {
-                    'conditions': [instance]
-                }
+                self.request,
+                export_format,
+                instance.uri_path,
+                'conditions/export/conditions.html',
+                {
+                    'conditions': [instance],
+                },
             )
 
     def get_export_flags(self):
@@ -105,10 +115,10 @@ class ConditionViewSet(ModelViewSet):
 
     def get_export_serializer_context(self, conditions):
         return {
-            'attribute_map': get_attribute_map(condition.source_id for condition in conditions)
+            'attribute_map': get_attribute_map(condition.source_id for condition in conditions),
         }
 
 
 class RelationViewSet(ChoicesViewSet):
-    permission_classes = (IsAuthenticated, )
+    permission_classes = (IsAuthenticated,)
     queryset = RelationTypes.choices

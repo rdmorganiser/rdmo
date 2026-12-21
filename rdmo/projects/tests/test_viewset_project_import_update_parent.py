@@ -54,9 +54,8 @@ def test_parent_get(db, client, login, username, project_id):
 
     if username == 'anonymous':
         assert response.status_code == 401
-    elif (
-        project_id in import_project_permission_map.get(username, [])
-        and ancestors_map.get(username, {}).get(project_id)
+    elif project_id in import_project_permission_map.get(username, []) and ancestors_map.get(username, {}).get(
+        project_id
     ):
         assert response.status_code == 200
 
@@ -124,10 +123,9 @@ def test_parent_get_ancestor_permissions(db, client, login, username, project_id
     if username == 'anonymous':
         assert response.status_code == 401
         assert session_key not in client.session
-    elif (
-        project_id in import_project_permission_map.get(username, [])
-        and ancestor_id in ancestors_map.get(username, {}).get(project_id, [])
-    ):
+    elif project_id in import_project_permission_map.get(username, []) and ancestor_id in ancestors_map.get(
+        username, {}
+    ).get(project_id, []):
         # the preview is shown directly
         assert response.status_code == 200
         assert response.json()['file_name'] == Project.objects.get(id=ancestor_id).title

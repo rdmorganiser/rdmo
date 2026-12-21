@@ -49,19 +49,19 @@ class XMLImportMixin:
             project._errors = {
                 'catalog': [
                     _('No catalog is available for this project.'),
-                ]
+                ],
             }
         elif catalog_uri is None:
             project._warnings = {
                 'catalog': [
                     _('The file does not contain a catalog, the first available catalog is used instead.'),
-                ]
+                ],
             }
         elif project.catalog.uri != catalog_uri:
             project._warnings = {
                 'catalog': [
                     _('The catalog %s is not available, the first available catalog is used instead.') % catalog_uri,
-                ]
+                ],
             }
 
         return project
@@ -84,10 +84,7 @@ class XMLImportMixin:
     def get_values(self):
         values_node = self.root.find('values')
         if values_node is not None:
-            return [
-                self.get_value(value_node)
-                for value_node in values_node.findall('value')
-            ]
+            return [self.get_value(value_node) for value_node in values_node.findall('value')]
         else:
             return []
 
@@ -131,10 +128,7 @@ class XMLImportMixin:
     def get_snapshot_values(self, snapshot_node):
         snapshot_values_node = snapshot_node.find('values')
         if snapshot_values_node is not None:
-            return [
-                self.get_value(value_node)
-                for value_node in snapshot_values_node.findall('value')
-            ]
+            return [self.get_value(value_node) for value_node in snapshot_values_node.findall('value')]
         else:
             return []
 
@@ -255,11 +249,13 @@ class XMLImport(XMLImportMixin, Import):
         fetch_labels(self.project)
 
         serializer = ProjectSerializer(self.project)
-        return self.response.json({
-            'file_name': self.session.get('file_name'),
-            'token': get_import_token(self.tmp_file_name),
-            **serializer.data
-        })
+        return self.response.json(
+            {
+                'file_name': self.session.get('file_name'),
+                'token': get_import_token(self.tmp_file_name),
+                **serializer.data,
+            }
+        )
 
     def submit(self):
         self.tmp_file_name = self.session.get('tmp_file_name')
@@ -289,17 +285,19 @@ class XMLImport(XMLImportMixin, Import):
             fetch_labels(self.project)
 
             serializer = ProjectSerializer(self.project)
-            return self.response.json({
-                'file_name': self.session.get('file_name'),
-                'token': get_import_token(self.tmp_file_name),
-                **serializer.data
-            })
+            return self.response.json(
+                {
+                    'file_name': self.session.get('file_name'),
+                    'token': get_import_token(self.tmp_file_name),
+                    **serializer.data,
+                }
+            )
 
         project = save_project(
             self.project,
             self.current_project,
             owners=[self.request.user],
-            include=fields
+            include=fields,
         )
 
         self.cleanup()

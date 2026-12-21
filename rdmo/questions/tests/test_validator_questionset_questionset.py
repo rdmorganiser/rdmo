@@ -1,4 +1,3 @@
-
 import pytest
 
 from django.core.exceptions import ValidationError
@@ -28,8 +27,8 @@ def test_update(db, field, questionset_uri, success):
 
     data = {
         'questionsets': [
-            QuestionSet.objects.get(uri=questionset_uri)
-        ]
+            QuestionSet.objects.get(uri=questionset_uri),
+        ],
     }
 
     if success:
@@ -49,8 +48,8 @@ def test_serializer_update(db, field, questionset_uri, success):
 
     data = {
         'questionsets': [
-            QuestionSet.objects.get(uri=questionset_uri)
-        ]
+            QuestionSet.objects.get(uri=questionset_uri),
+        ],
     }
 
     if success:

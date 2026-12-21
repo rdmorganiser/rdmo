@@ -25,11 +25,14 @@ def test_oauth_callback(db, client, mocker):
     mocked_callback.assert_called_once()
 
 
-@pytest.mark.parametrize('plugin_type', [
-    'PROJECT_ISSUE_PROVIDERS',
-    'PROJECT_EXPORTS',
-    'PROJECT_IMPORTS'
-])
+@pytest.mark.parametrize(
+    'plugin_type',
+    [
+        'PROJECT_ISSUE_PROVIDERS',
+        'PROJECT_EXPORTS',
+        'PROJECT_IMPORTS',
+    ],
+)
 def test_oauth_callback_same_key(db, client, mocker, plugin_type):
     # the oauth issue provider, export, and import from testing/config/settings/base.py all use the key oauth,
     # only the plugin with the pending authorization handles the callback
@@ -49,11 +52,14 @@ def test_oauth_callback_same_key(db, client, mocker, plugin_type):
     assert oauth_client.plugin.plugin_type == plugin_type
 
 
-@pytest.mark.parametrize('plugin_type', [
-    'PROJECT_ISSUE_PROVIDERS',
-    'PROJECT_EXPORTS',
-    'PROJECT_IMPORTS'
-])
+@pytest.mark.parametrize(
+    'plugin_type',
+    [
+        'PROJECT_ISSUE_PROVIDERS',
+        'PROJECT_EXPORTS',
+        'PROJECT_IMPORTS',
+    ],
+)
 def test_oauth_callback_same_key_several_pending(db, client, mocker, plugin_type):
     # authorizations are pending for all plugins with the key oauth (e.g. an abandoned one),
     # the callback is handled by the plugin whose state matches

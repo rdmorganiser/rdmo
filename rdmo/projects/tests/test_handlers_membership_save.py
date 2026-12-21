@@ -20,7 +20,7 @@ def test_project_membership_change_for_tasks(db, settings):
     project = Project.objects.create(
         title='TEST',
         catalog=Catalog.objects.get(id=catalog_id),
-        site=Site.objects.get(id=site_id)
+        site=Site.objects.get(id=site_id),
     )
     project.tasks.set(Task.objects.filter(sites=site_id))
     project_tasks = {t.id for t in project.tasks.all()}
@@ -52,7 +52,7 @@ def test_project_membership_change_for_views(db, settings):
     project = Project.objects.create(
         title='TEST',
         catalog=Catalog.objects.get(id=catalog_id),
-        site=Site.objects.get(id=site_id)
+        site=Site.objects.get(id=site_id),
     )
     project.views.set(View.objects.filter(sites=site_id))
     project_views = {t.id for t in project.views.all()}

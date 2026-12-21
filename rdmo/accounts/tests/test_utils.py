@@ -4,13 +4,9 @@ from django.contrib.auth import get_user_model
 
 from rdmo.accounts.utils import delete_user, get_full_name, get_user_from_db_or_none
 
-normal_users = (
-    ('user', 'user', 'user@example.com'),
-)
+normal_users = (('user', 'user', 'user@example.com'),)
 
-site_managers = (
-    ('site', 'site', 'site@example.com'),
-)
+site_managers = (('site', 'site', 'site@example.com'),)
 
 users = (*normal_users, *site_managers)
 
@@ -58,7 +54,10 @@ def test_delete_user_when_user_with_usable_password_gives_none_for_password(db, 
 @pytest.mark.parametrize('username,password,email', users)
 def test_delete_user_when_delete_user_raises_an_exception(db, username, password, email):
     user = get_user_model().objects.get(username=username, email=email)
-    def _delete(): raise ValueError
+
+    def _delete():
+        raise ValueError
+
     user.delete = _delete
     assert delete_user(user=user, email=email, password=password) is False
 
@@ -67,7 +66,10 @@ def test_delete_user_when_delete_user_raises_an_exception(db, username, password
 def test_delete_user_without_usable_password_and_raises_an_exception(db, username, password, email):
     user = get_user_model().objects.get(username=username, email=email)
     user.set_unusable_password()
-    def _delete(): raise ValueError
+
+    def _delete():
+        raise ValueError
+
     user.delete = _delete
     assert delete_user(user=user, email=email) is False
 

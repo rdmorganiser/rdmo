@@ -22,14 +22,14 @@ logger = logging.getLogger(__name__)
 
 
 class ImportElementFields(str, Enum):
-    DIFF = "updated_and_changed"
-    NEW = "new_data"
-    CURRENT = "current_data"
-    WARNINGS = "warnings"
-    ERRORS = "errors"
-    UPDATED = "updated"
-    CREATED = "created"
-    CHANGED_FIELDS = "changedFields"  # for ignored_keys when ordering at save
+    DIFF = 'updated_and_changed'
+    NEW = 'new_data'
+    CURRENT = 'current_data'
+    WARNINGS = 'warnings'
+    ERRORS = 'errors'
+    UPDATED = 'updated'
+    CREATED = 'created'
+    CHANGED_FIELDS = 'changedFields'  # for ignored_keys when ordering at save
 
 
 def handle_uploaded_file(filedata):
@@ -76,24 +76,23 @@ def get_rdmo_model_path(target_name: str, field_name: str):
 
 def make_import_info_msg(verbose_name: str, created: bool, uri: str | None = None):
     if uri is None:
-        return f"{verbose_name}, no uri"
+        return f'{verbose_name}, no uri'
     if created:
-        return f"{verbose_name} created with {uri}"
-    return f"{verbose_name} {uri} updated"
+        return f'{verbose_name} created with {uri}'
+    return f'{verbose_name} {uri} updated'
 
 
 def _initialize_tracking_field(element: dict, element_field: str):
     if element[ImportElementFields.DIFF].get(element_field) is None:
         element[ImportElementFields.DIFF][element_field] = {
             ImportElementFields.ERRORS: [],
-            ImportElementFields.WARNINGS: defaultdict(list)
+            ImportElementFields.WARNINGS: defaultdict(list),
         }
         return
     if ImportElementFields.ERRORS not in element[ImportElementFields.DIFF][element_field]:
         element[ImportElementFields.DIFF][element_field][ImportElementFields.ERRORS] = []
     if ImportElementFields.WARNINGS not in element[ImportElementFields.DIFF][element_field]:
         element[ImportElementFields.DIFF][element_field][ImportElementFields.WARNINGS] = defaultdict(list)
-
 
 
 def _append_warning(element: dict, element_field: str, warning: str):
@@ -104,10 +103,12 @@ def _append_error(element: dict, element_field: str, error: str):
     element[ImportElementFields.DIFF][element_field][ImportElementFields.ERRORS].append(error)
 
 
-def track_messages_on_element(element: dict,
-                              element_field: str,
-                              warning: str | None = None,
-                              error: str | None = None):
+def track_messages_on_element(
+    element: dict,
+    element_field: str,
+    warning: str | None = None,
+    error: str | None = None,
+):
     if warning is not None:
         _initialize_tracking_field(element, element_field)
         _append_warning(element, element_field, warning)
@@ -124,12 +125,14 @@ def _initialize_track_changes_element_field(element: dict, element_field: str) -
         element[ImportElementFields.DIFF][element_field] = {}
 
 
-def track_changes_on_element(element: dict,
-                             element_field: str,
-                             new_value: str | list[str] | None = None,
-                             instance_field: str | None = None,
-                             original=None,
-                             original_value: str | list[str] | None = None):
+def track_changes_on_element(
+    element: dict,
+    element_field: str,
+    new_value: str | list[str] | None = None,
+    instance_field: str | None = None,
+    original=None,
+    original_value: str | list[str] | None = None,
+):
     if (original is None and original_value is None) or new_value is None:
         return
 
@@ -143,11 +146,13 @@ def track_changes_on_element(element: dict,
     element[ImportElementFields.DIFF][element_field][ImportElementFields.NEW] = new_value
 
 
-def get_lang_field_values(field_name: str,
-                          element: dict | None = None,
-                          instance: models.Model | None = None):
+def get_lang_field_values(
+    field_name: str,
+    element: dict | None = None,
+    instance: models.Model | None = None,
+):
     if element is not None and instance is not None:
-        raise ValueError("Please choose one of each")
+        raise ValueError('Please choose one of each')
 
     ret = []
     for lang_code, _lang_verbose_name, lang_field in get_languages():
@@ -175,7 +180,12 @@ def set_common_fields(instance, field_name, element, original=None):
 
     setattr(instance, field_name, element_value)
     # track changes for common fields
-    track_changes_on_element(element, field_name, new_value=element_value, original=original)
+    track_changes_on_element(
+        element,
+        field_name,
+        new_value=element_value,
+        original=original,
+    )
 
 
 def set_lang_field(instance, field_name, element, original=None):
@@ -185,10 +195,13 @@ def set_lang_field(instance, field_name, element, original=None):
         field_value = lang_fields_value['value']
         element_field = lang_fields_value['element_key']
 
-        track_changes_on_element(element, element_field,
-                                 new_value=field_value,
-                                 instance_field=field_lang_name,
-                                 original=original)
+        track_changes_on_element(
+            element,
+            element_field,
+            new_value=field_value,
+            instance_field=field_lang_name,
+            original=original,
+        )
         setattr(instance, field_lang_name, field_value)
 
 
@@ -200,7 +213,12 @@ def track_changes_on_uri_of_foreign_field(element, field_name, foreign_uri, orig
     original_foreign_uri = ''
     if original_foreign_instance:
         original_foreign_uri = getattr(original_foreign_instance, 'uri', '')
-    track_changes_on_element(element, field_name, new_value=foreign_uri, original_value=original_foreign_uri)
+    track_changes_on_element(
+        element,
+        field_name,
+        new_value=foreign_uri,
+        original_value=original_foreign_uri,
+    )
 
 
 def set_foreign_field(instance, field_name, element, original=None) -> None:
@@ -217,7 +235,7 @@ def set_foreign_field(instance, field_name, element, original=None) -> None:
         message = 'Foreign model can not be assigned on {instance_model}.{field_name} {instance_uri} due to missing uri.'.format(  # noqa: E501
             instance_model=instance._meta.object_name,
             instance_uri=element.get('uri'),
-            field_name=field_name
+            field_name=field_name,
         )
         logger.info(message)
         element[ImportElementFields.ERRORS].append(message)  # errors is a list
@@ -235,7 +253,7 @@ def set_foreign_field(instance, field_name, element, original=None) -> None:
             foreign_model=foreign_model._meta.object_name,
             foreign_uri=foreign_uri,
             instance_model=instance._meta.object_name,
-            instance_uri=element.get('uri')
+            instance_uri=element.get('uri'),
         )
         logger.info(message)
         element[ImportElementFields.WARNINGS][foreign_uri].append(message)
@@ -245,21 +263,22 @@ def set_foreign_field(instance, field_name, element, original=None) -> None:
             foreign_model=foreign_model._meta.object_name,
             foreign_uri=foreign_uri,
             instance_model=instance._meta.object_name,
-            instance_uri=element.get('uri')
+            instance_uri=element.get('uri'),
         )
         logger.info(message)
         element[ImportElementFields.WARNINGS][foreign_uri].append(message)
         track_messages_on_element(element, field_name, warning=message)
 
-
     try:
         if foreign_instance is not None:
             setattr(instance, field_name, foreign_instance)
-        _foreign_uri = foreign_uri if foreign_instance is not None else ""
-        track_changes_on_uri_of_foreign_field(element,
-                                              field_name,
-                                              _foreign_uri,
-                                              original=original)
+        _foreign_uri = foreign_uri if foreign_instance is not None else ''
+        track_changes_on_uri_of_foreign_field(
+            element,
+            field_name,
+            _foreign_uri,
+            original=original,
+        )
     except ValueError:
         message = '{foreign_model} {foreign_uri} can not be assigned on {instance_model}.{field_name} {instance_uri} .'.format(  # noqa: E501
             foreign_model=foreign_model._meta.object_name,
@@ -273,9 +292,12 @@ def set_foreign_field(instance, field_name, element, original=None) -> None:
         track_messages_on_element(element, field_name, error=message)
 
 
-def set_extra_field(instance, field_name, element,
-                    extra_field_helper: ExtraFieldHelper | None = None,
-                    ) -> None:
+def set_extra_field(
+    instance,
+    field_name,
+    element,
+    extra_field_helper: ExtraFieldHelper | None = None,
+) -> None:
 
     extra_field_value = None
     if field_name in element:
@@ -288,8 +310,7 @@ def set_extra_field(instance, field_name, element,
 
     if extra_field_helper is not None:
         # default_value
-        extra_value_from_helper = extra_field_helper.get_value(instance=instance,
-                                                   key=field_name)
+        extra_value_from_helper = extra_field_helper.get_value(instance=instance, key=field_name)
         # overwrite None or '' values by the get_value from the helper
         if extra_field_value is None or extra_field_value == '':
             extra_field_value = extra_value_from_helper
@@ -300,8 +321,8 @@ def set_extra_field(instance, field_name, element,
     if extra_field_value is not None:
         setattr(instance, field_name, extra_field_value)
 
-def track_changes_m2m_instances(element, field_name,
-                                foreign_instances, original=None):
+
+def track_changes_m2m_instances(element, field_name, foreign_instances, original=None):
     if original is None:
         return
     original_m2m_instance = getattr(original, field_name)
@@ -312,13 +333,24 @@ def track_changes_m2m_instances(element, field_name,
     common_uris = list(original_uris & foreign_uris)
     original_uris_list = common_uris + list(original_uris - foreign_uris)
     foreign_uris_list = common_uris + list(foreign_uris - original_uris)
-    track_changes_on_element(element, field_name, new_value=foreign_uris_list,
-                             original_value=original_uris_list)
+    track_changes_on_element(
+        element,
+        field_name,
+        new_value=foreign_uris_list,
+        original_value=original_uris_list,
+    )
 
 
-def set_m2m_through_instances(instance, element, field_name=None, source_name=None,
-                              target_name=None, through_name=None,
-                              original=None, save=None) -> None:
+def set_m2m_through_instances(
+    instance,
+    element,
+    field_name=None,
+    source_name=None,
+    target_name=None,
+    through_name=None,
+    original=None,
+    save=None,
+) -> None:
     if field_name not in element:
         return
     if not all([source_name, target_name, through_name]):
@@ -340,18 +372,20 @@ def set_m2m_through_instances(instance, element, field_name=None, source_name=No
     if original is not None:
         try:
             for orig_field_instance in getattr(original, through_name).order_by():
-                current_data.append({
-                    'uri': getattr(orig_field_instance, target_name).uri,
-                    'order': orig_field_instance.order,
-                    'model': get_rdmo_model_path(target_name, field_name)
-                })
+                current_data.append(
+                    {
+                        'uri': getattr(orig_field_instance, target_name).uri,
+                        'order': orig_field_instance.order,
+                        'model': get_rdmo_model_path(target_name, field_name),
+                    }
+                )
             current_data = sorted(current_data, key=lambda k: k['order'])
         except AttributeError:
             pass  # legacy elements miss the field_name
 
     for target_element in target_elements:
         target_uri = target_element.get('uri')
-        target_element['order'] = int(target_element['order']) # cast to int for ordering
+        target_element['order'] = int(target_element['order'])  # cast to int for ordering
         order = target_element.get('order')
         new_data.append(target_element)
 
@@ -360,8 +394,9 @@ def set_m2m_through_instances(instance, element, field_name=None, source_name=No
 
             try:
                 # look for the item in items
-                through_instance = next(filter(lambda item: getattr(item, target_name).uri == target_instance.uri,
-                                               through_instances))
+                through_instance = next(
+                    filter(lambda item: getattr(item, target_name).uri == target_instance.uri, through_instances)
+                )
 
                 # update order of the item when it was changed
                 if through_instance.order != order and save:
@@ -373,18 +408,20 @@ def set_m2m_through_instances(instance, element, field_name=None, source_name=No
             except StopIteration:
                 # create a new item
                 if save:
-                    through_model(**{
-                        source_name: instance,
-                        target_name: target_instance,
-                        'order': order
-                    }).save()
+                    through_model(
+                        **{
+                            source_name: instance,
+                            target_name: target_instance,
+                            'order': order,
+                        }
+                    ).save()
 
         except target_model.DoesNotExist:
             message = '{target_model} {target_uri} for imported {instance_model} {instance_uri} does not exist.'.format(
                 target_model=target_model._meta.object_name,
                 target_uri=target_uri,
                 instance_model=instance._meta.object_name,
-                instance_uri=element.get('uri')
+                instance_uri=element.get('uri'),
             )
             logger.info(message)
             element[ImportElementFields.WARNINGS][target_uri].append(message)
@@ -395,7 +432,7 @@ def set_m2m_through_instances(instance, element, field_name=None, source_name=No
                 target_model=target_model._meta.object_name,
                 target_uri=target_uri,
                 instance_model=instance._meta.object_name,
-                instance_uri=element.get('uri')
+                instance_uri=element.get('uri'),
             )
             logger.info(message)
             element[ImportElementFields.WARNINGS][target_uri].append(message)
@@ -447,7 +484,7 @@ def set_m2m_instances(instance, element, field_name, original=None, save=None):
                 foreign_model=foreign_model._meta.object_name,
                 foreign_uri=foreign_uri,
                 instance_model=instance._meta.object_name,
-                instance_uri=element.get('uri')
+                instance_uri=element.get('uri'),
             )
             logger.info(message)
             element[ImportElementFields.WARNINGS][foreign_uri].append(message)
@@ -455,13 +492,19 @@ def set_m2m_instances(instance, element, field_name, original=None, save=None):
             track_messages_on_element(element, field_name, warning=message)
     if save:
         getattr(instance, field_name).set(foreign_instances)
-    track_changes_m2m_instances(element, field_name,
-                                foreign_instances, original=original)
+    track_changes_m2m_instances(element, field_name, foreign_instances, original=original)
 
 
-def set_reverse_m2m_through_instance(instance, element, field_name=None, source_name=None,
-                                     target_name=None, through_name=None,
-                                     original=None, save=None) -> None:
+def set_reverse_m2m_through_instance(
+    instance,
+    element,
+    field_name=None,
+    source_name=None,
+    target_name=None,
+    through_name=None,
+    original=None,
+    save=None,
+) -> None:
     if field_name not in element:
         return
     if not all([source_name, target_name, through_name]):
@@ -484,11 +527,13 @@ def set_reverse_m2m_through_instance(instance, element, field_name=None, source_
         try:
             current_data = []
             for _through_instance in getattr(original, through_name).order_by():
-                current_data.append({
-                    'uri': getattr(_through_instance, source_name).uri,
-                    'order': _through_instance.order,
-                    'model': get_rdmo_model_path(target_name, field_name),
-                })
+                current_data.append(
+                    {
+                        'uri': getattr(_through_instance, source_name).uri,
+                        'order': _through_instance.order,
+                        'model': get_rdmo_model_path(target_name, field_name),
+                    }
+                )
             current_data = sorted(current_data, key=lambda k: k['order'])
         except AttributeError:
             pass  # legacy elements miss the field_name
@@ -506,17 +551,19 @@ def set_reverse_m2m_through_instance(instance, element, field_name=None, source_
                     target_model=target_model._meta.object_name,
                     target_uri=target_uri,
                     instance_model=instance._meta.object_name,
-                    instance_uri=element.get('uri')
+                    instance_uri=element.get('uri'),
                 )
                 logger.info(message)
                 element[ImportElementFields.ERRORS].append(message)
                 track_messages_on_element(element, field_name, error=message)
                 continue
             if save:
-                through_instance, _created = through_model.objects.get_or_create(**{
-                    source_name: instance,
-                    target_name: target_instance
-                })
+                through_instance, _created = through_model.objects.get_or_create(
+                    **{
+                        source_name: instance,
+                        target_name: target_instance,
+                    }
+                )
                 through_instance.order = order
                 through_instance.save()
 
@@ -525,7 +572,7 @@ def set_reverse_m2m_through_instance(instance, element, field_name=None, source_
                 target_model=target_model._meta.object_name,
                 target_uri=target_uri,
                 instance_model=instance._meta.object_name,
-                instance_uri=element.get('uri')
+                instance_uri=element.get('uri'),
             )
             logger.info(message)
             element[ImportElementFields.WARNINGS][target_uri].append(message)
@@ -551,10 +598,10 @@ def validate_instance(instance, element, *validators):
         message = '{instance_model} {instance_uri} cannot be imported ({exception}).'.format(
             instance_model=instance._meta.object_name,
             instance_uri=element.get('uri'),
-            exception=exception_message
+            exception=exception_message,
         )
         logger.info(message)
-        _key = "FullClean"
+        _key = 'FullClean'
         element[ImportElementFields.ERRORS].append(message)
         track_messages_on_element(element, _key, error=message)
         return
@@ -576,7 +623,7 @@ def validate_instance(instance, element, *validators):
                 message = '{instance_model} {instance_uri} cannot be imported ({exception}).'.format(
                     instance_model=instance._meta.object_name,
                     instance_uri=element.get('uri'),
-                    exception=exception_message
+                    exception=exception_message,
                 )
                 logger.info(message)
                 _key = validator.__qualname__

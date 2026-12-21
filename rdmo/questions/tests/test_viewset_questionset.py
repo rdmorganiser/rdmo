@@ -16,24 +16,12 @@ users = (
 )
 
 status_map = {
-    'list': {
-        'editor': 200, 'reviewer': 200, 'api': 200, 'user': 403, 'anonymous': 401
-    },
-    'detail': {
-        'editor': 200, 'reviewer': 200, 'api': 200, 'user': 404, 'anonymous': 401
-    },
-    'nested': {
-        'editor': 200, 'reviewer': 200, 'api': 200, 'user': 404, 'anonymous': 401
-    },
-    'create': {
-        'editor': 201, 'reviewer': 403, 'api': 201, 'user': 403, 'anonymous': 401
-    },
-    'update': {
-        'editor': 200, 'reviewer': 403, 'api': 200, 'user': 404, 'anonymous': 401
-    },
-    'delete': {
-        'editor': 204, 'reviewer': 403, 'api': 204, 'user': 404, 'anonymous': 401
-    }
+    'list': {'editor': 200, 'reviewer': 200, 'api': 200, 'user': 403, 'anonymous': 401},
+    'detail': {'editor': 200, 'reviewer': 200, 'api': 200, 'user': 404, 'anonymous': 401},
+    'nested': {'editor': 200, 'reviewer': 200, 'api': 200, 'user': 404, 'anonymous': 401},
+    'create': {'editor': 201, 'reviewer': 403, 'api': 201, 'user': 403, 'anonymous': 401},
+    'update': {'editor': 200, 'reviewer': 403, 'api': 200, 'user': 404, 'anonymous': 401},
+    'delete': {'editor': 204, 'reviewer': 403, 'api': 204, 'user': 404, 'anonymous': 401},
 }
 
 urlnames = {
@@ -43,7 +31,7 @@ urlnames = {
     'export': 'v1-questions:questionset-export',
     'detail': 'v1-questions:questionset-detail',
     'detail_export': 'v1-questions:questionset-detail-export',
-    'copy': 'v1-questions:questionset-copy'
+    'copy': 'v1-questions:questionset-copy',
 }
 
 export_formats = ('xml', 'html')
@@ -131,7 +119,7 @@ def test_create(db, client, username, password):
             'help_en': instance.help_lang1,
             'help_de': instance.help_lang2,
             'verbose_name_en': instance.verbose_name_lang1,
-            'verbose_name_de': instance.verbose_name_lang2
+            'verbose_name_de': instance.verbose_name_lang2,
         }
         response = client.post(url, data, content_type='application/json')
         assert response.status_code == status_map['create'][username], response.json()
@@ -161,7 +149,7 @@ def test_create_page(db, client, username, password):
                 'help_de': instance.help_lang2,
                 'verbose_name_en': instance.verbose_name_lang1,
                 'verbose_name_de': instance.verbose_name_lang2,
-                'pages': [page.id]
+                'pages': [page.id],
             }
             response = client.post(url, data, content_type='application/json')
             assert response.status_code == status_map['create'][username], response.json()
@@ -169,8 +157,9 @@ def test_create_page(db, client, username, password):
             if response.status_code == 201:
                 new_instance = QuestionSet.objects.get(id=response.json().get('id'))
                 page.refresh_from_db()
-                assert [*page_questionsets, (new_instance.id, order)] == \
-                    list(page.page_questionsets.values_list('questionset', 'order'))
+                assert [*page_questionsets, (new_instance.id, order)] == list(
+                    page.page_questionsets.values_list('questionset', 'order')
+                )
 
 
 @pytest.mark.parametrize('username,password', users)
@@ -197,7 +186,7 @@ def test_create_parent(db, client, username, password):
                 'help_de': instance.help_lang2,
                 'verbose_name_en': instance.verbose_name_lang1,
                 'verbose_name_de': instance.verbose_name_lang2,
-                'parents': [parent.id]
+                'parents': [parent.id],
             }
             response = client.post(url, data, content_type='application/json')
             assert response.status_code == status_map['create'][username], response.json()
@@ -205,8 +194,9 @@ def test_create_parent(db, client, username, password):
             if response.status_code == 201:
                 new_instance = QuestionSet.objects.get(id=response.json().get('id'))
                 parent.refresh_from_db()
-                assert [*parent_questionsets, (new_instance.id, order)] == \
-                    list(parent.questionset_questionsets.values_list('questionset', 'order'))
+                assert [*parent_questionsets, (new_instance.id, order)] == list(
+                    parent.questionset_questionsets.values_list('questionset', 'order')
+                )
 
 
 @pytest.mark.parametrize('username,password', users)
@@ -215,14 +205,20 @@ def test_create_m2m(db, client, username, password):
     instances = QuestionSet.objects.all()
 
     for instance in instances:
-        questionsets = [{
-            'questionset': questionset_questionset.questionset.id,
-            'order': questionset_questionset.order
-        } for questionset_questionset in instance.questionset_questionsets.all()[:1]]
-        questions = [{
-            'question': questionset_question.question.id,
-            'order': questionset_question.order
-        } for questionset_question in instance.questionset_questions.all()[:1]]
+        questionsets = [
+            {
+                'questionset': questionset_questionset.questionset.id,
+                'order': questionset_questionset.order,
+            }
+            for questionset_questionset in instance.questionset_questionsets.all()[:1]
+        ]
+        questions = [
+            {
+                'question': questionset_question.question.id,
+                'order': questionset_question.order,
+            }
+            for questionset_question in instance.questionset_questions.all()[:1]
+        ]
         conditions = [condition.pk for condition in instance.conditions.all()[:1]]
 
         url = reverse(urlnames['list'])
@@ -240,21 +236,27 @@ def test_create_m2m(db, client, username, password):
             'verbose_name_de': instance.verbose_name_lang2,
             'questionsets': questionsets,
             'questions': questions,
-            'conditions': conditions
+            'conditions': conditions,
         }
         response = client.post(url, data, content_type='application/json')
         assert response.status_code == status_map['create'][username], response.json()
 
         if response.status_code == 201:
             new_instance = QuestionSet.objects.get(id=response.json().get('id'))
-            assert questionsets == [{
-                'questionset': questionset_questionset.questionset.id,
-                'order': questionset_questionset.order
-            } for questionset_questionset in new_instance.questionset_questionsets.all()]
-            assert questions == [{
-                'question': questionset_question.question.id,
-                'order': questionset_question.order
-            } for questionset_question in new_instance.questionset_questions.all()]
+            assert questionsets == [
+                {
+                    'questionset': questionset_questionset.questionset.id,
+                    'order': questionset_questionset.order,
+                }
+                for questionset_questionset in new_instance.questionset_questionsets.all()
+            ]
+            assert questions == [
+                {
+                    'question': questionset_question.question.id,
+                    'order': questionset_question.order,
+                }
+                for questionset_question in new_instance.questionset_questions.all()
+            ]
             assert conditions == [condition.pk for condition in new_instance.conditions.all()]
 
 
@@ -282,7 +284,7 @@ def test_update(db, client, username, password):
             'help_en': instance.help_lang1,
             'help_de': instance.help_lang2,
             'verbose_name_en': instance.verbose_name_lang1,
-            'verbose_name_de': instance.verbose_name_lang2
+            'verbose_name_de': instance.verbose_name_lang2,
         }
         response = client.put(url, data, content_type='application/json')
         assert response.status_code == status_map['update'][username], response.json()
@@ -301,14 +303,20 @@ def test_update_m2m(db, client, username, password):
     instances = QuestionSet.objects.all()
 
     for instance in instances:
-        questionsets = [{
-            'questionset': questionset_questionset.questionset.id,
-            'order': questionset_questionset.order
-        } for questionset_questionset in instance.questionset_questionsets.all()[:1]]
-        questions = [{
-            'question': questionset_question.question.id,
-            'order': questionset_question.order
-        } for questionset_question in instance.questionset_questions.all()[:1]]
+        questionsets = [
+            {
+                'questionset': questionset_questionset.questionset.id,
+                'order': questionset_questionset.order,
+            }
+            for questionset_questionset in instance.questionset_questionsets.all()[:1]
+        ]
+        questions = [
+            {
+                'question': questionset_question.question.id,
+                'order': questionset_question.order,
+            }
+            for questionset_question in instance.questionset_questions.all()[:1]
+        ]
         conditions = [condition.pk for condition in instance.conditions.all()[:1]]
 
         url = reverse(urlnames['detail'], args=[instance.pk])
@@ -326,21 +334,27 @@ def test_update_m2m(db, client, username, password):
             'verbose_name_de': instance.verbose_name_lang2,
             'questionsets': questionsets,
             'questions': questions,
-            'conditions': conditions
+            'conditions': conditions,
         }
         response = client.put(url, data, content_type='application/json')
         assert response.status_code == status_map['update'][username], response.json()
 
         if response.status_code == 200:
             instance.refresh_from_db()
-            assert questionsets == [{
-                'questionset': questionset_questionset.questionset.id,
-                'order': questionset_questionset.order
-            } for questionset_questionset in instance.questionset_questionsets.all()]
-            assert questions == [{
-                'question': questionset_question.question.id,
-                'order': questionset_question.order
-            } for questionset_question in instance.questionset_questions.all()]
+            assert questionsets == [
+                {
+                    'questionset': questionset_questionset.questionset.id,
+                    'order': questionset_questionset.order,
+                }
+                for questionset_questionset in instance.questionset_questionsets.all()
+            ]
+            assert questions == [
+                {
+                    'question': questionset_question.question.id,
+                    'order': questionset_question.order,
+                }
+                for questionset_question in instance.questionset_questions.all()
+            ]
             assert conditions == [condition.pk for condition in instance.conditions.all()]
 
 
@@ -388,26 +402,33 @@ def test_detail_export_full(db, client):
     assert 'http://example.com/terms/options/one_two_three/one' in uris
 
 
-
-@pytest.mark.parametrize('questionset_uri,status_code', [
-    ('http://example.com/terms/questions/catalog/blocks/single/block', 200),
-    ('http://example.com/terms/questions/catalog/blocks/set/block/block', 400),
-    ('http://example.com/terms/questions/catalog/blocks/set/block', 400),
-])
+@pytest.mark.parametrize(
+    'questionset_uri,status_code',
+    [
+        ('http://example.com/terms/questions/catalog/blocks/single/block', 200),
+        ('http://example.com/terms/questions/catalog/blocks/set/block/block', 400),
+        ('http://example.com/terms/questions/catalog/blocks/set/block', 400),
+    ],
+)
 def test_update_questionset(db, client, questionset_uri, status_code):
     client.login(username='editor', password='editor')
 
     instance = QuestionSet.objects.get(uri='http://example.com/terms/questions/catalog/blocks/set/block/block')
 
     questionset = QuestionSet.objects.get(uri=questionset_uri)
-    questionsets = [{
-        'questionset': questionset.id,
-        'order': 99
-    }]
-    questions = [{
-        'question': questionset_question.question.id,
-        'order': questionset_question.order
-    } for questionset_question in instance.questionset_questions.all()[:1]]
+    questionsets = [
+        {
+            'questionset': questionset.id,
+            'order': 99,
+        }
+    ]
+    questions = [
+        {
+            'question': questionset_question.question.id,
+            'order': questionset_question.order,
+        }
+        for questionset_question in instance.questionset_questions.all()[:1]
+    ]
     conditions = [condition.pk for condition in instance.conditions.all()[:1]]
 
     url = reverse(urlnames['detail'], args=[instance.pk])
@@ -425,7 +446,7 @@ def test_update_questionset(db, client, questionset_uri, status_code):
         'verbose_name_de': instance.verbose_name_lang2,
         'questionsets': questionsets,
         'questions': questions,
-        'conditions': conditions
+        'conditions': conditions,
     }
 
     response = client.put(url, data, content_type='application/json')
@@ -433,5 +454,5 @@ def test_update_questionset(db, client, questionset_uri, status_code):
 
     if response.status_code == 400:
         assert response.json().get('questionsets') == [
-            'A question set may not be a child of itself or one of its descendants.'
+            'A question set may not be a child of itself or one of its descendants.',
         ]

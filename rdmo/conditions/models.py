@@ -10,63 +10,79 @@ from .constants import RelationTypes
 
 
 class Condition(models.Model):
-
     uri = models.URLField(
-        max_length=800, blank=True,
+        max_length=800,
+        blank=True,
         verbose_name=_('URI'),
-        help_text=_('The Uniform Resource Identifier of this condition (auto-generated).')
+        help_text=_('The Uniform Resource Identifier of this condition (auto-generated).'),
     )
     uri_prefix = models.URLField(
         max_length=256,
         verbose_name=_('URI Prefix'),
-        help_text=_('The prefix for the URI of this condition.')
+        help_text=_('The prefix for the URI of this condition.'),
     )
     uri_path = models.CharField(
-        max_length=512, blank=True, default="",
+        max_length=512,
+        blank=True,
+        default='',
         verbose_name=_('URI Path'),
-        help_text=_('The path for the URI of this condition.')
+        help_text=_('The path for the URI of this condition.'),
     )
     comment = models.TextField(
         blank=True,
         verbose_name=_('Comment'),
-        help_text=_('Additional internal information about this condition.')
+        help_text=_('Additional internal information about this condition.'),
     )
     locked = models.BooleanField(
         default=False,
         verbose_name=_('Locked'),
-        help_text=_('Designates whether this condition can be changed.')
+        help_text=_('Designates whether this condition can be changed.'),
     )
     editors = models.ManyToManyField(
-        Site, related_name='conditions_as_editor', blank=True,
+        Site,
+        related_name='conditions_as_editor',
+        blank=True,
         verbose_name=_('Editors'),
-        help_text=_('The sites that can edit this condition (in a multi site setup).')
+        help_text=_('The sites that can edit this condition (in a multi site setup).'),
     )
     source = models.ForeignKey(
-        Attribute, blank=True, null=True, on_delete=models.SET_NULL, related_name='conditions',
+        Attribute,
+        blank=True,
+        null=True,
+        on_delete=models.SET_NULL,
+        related_name='conditions',
         db_constraint=False,
         verbose_name=_('Source'),
-        help_text=_('The attribute of the value for this condition.')
+        help_text=_('The attribute of the value for this condition.'),
     )
     relation = models.CharField(
-        max_length=8, choices=RelationTypes,
+        max_length=8,
+        choices=RelationTypes,
         verbose_name=_('Relation'),
-        help_text=_('The relation this condition is using.')
+        help_text=_('The relation this condition is using.'),
     )
     target_text = models.CharField(
-        max_length=256, blank=True,
+        max_length=256,
+        blank=True,
         verbose_name=_('Target (Text)'),
-        help_text=_('If using a regular value, the text value this condition is checking against '
-                    '(for boolean values use 1 and 0).')
+        help_text=_(
+            'If using a regular value, the text value this condition is checking against '
+            '(for boolean values use 1 and 0).'
+        ),
     )
     target_option = models.ForeignKey(
-        'options.Option', blank=True, null=True, on_delete=models.SET_NULL, related_name='conditions',
+        'options.Option',
+        blank=True,
+        null=True,
+        on_delete=models.SET_NULL,
+        related_name='conditions',
         db_constraint=False,
         verbose_name=_('Target (Option)'),
-        help_text=_('If using a value pointing to an option, the option this condition is checking against.')
+        help_text=_('If using a value pointing to an option, the option this condition is checking against.'),
     )
 
     class Meta:
-        ordering = ('uri', )
+        ordering = ('uri',)
         verbose_name = _('Condition')
         verbose_name_plural = _('Conditions')
 
@@ -106,9 +122,9 @@ class Condition(models.Model):
             source_values = filter(lambda value: value.set_prefix == set_prefix, source_values)
 
         if set_index is not None:
-            source_values = filter(lambda value: (
-                value.set_index == int(set_index) or value.set_collection is False
-            ), source_values)
+            source_values = filter(
+                lambda value: value.set_index == int(set_index) or value.set_collection is False, source_values
+            )
 
         source_values = list(source_values)
         if not source_values:

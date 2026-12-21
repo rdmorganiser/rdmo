@@ -19,7 +19,7 @@ max_queries = [
 
 
 @pytest.mark.performance
-@pytest.mark.parametrize("action,max_queries,url_kwargs,url_params", max_queries)
+@pytest.mark.parametrize('action,max_queries,url_kwargs,url_params', max_queries)
 def test_queries(db, admin_client, django_assert_max_num_queries, action, max_queries, url_kwargs, url_params):
     url = reverse(urlnames[action], kwargs=url_kwargs)
     if url_params:

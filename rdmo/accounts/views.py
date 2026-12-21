@@ -31,10 +31,14 @@ def profile_update(request):
             form.save()
             return HttpResponseRedirect(get_next(request))
 
-        return render(request, 'profile/profile_update_form.html', {
-            'form': form,
-            'next': get_referer_path_info(request, default='/')
-        })
+        return render(
+            request,
+            'profile/profile_update_form.html',
+            {
+                'form': form,
+                'next': get_referer_path_info(request, default='/'),
+            },
+        )
     else:
         return render(request, 'profile/profile_update_closed.html')
 
@@ -47,9 +51,9 @@ def remove_user(request):
         form = RemoveForm(request.POST or None, user=request.user)
 
         if request.method == 'POST' and form.is_valid():
-            user_is_deleted = delete_user(user=request.user,
-                                          email=request.POST['email'],
-                                          password=request.POST.get('password', None))
+            user_is_deleted = delete_user(
+                user=request.user, email=request.POST['email'], password=request.POST.get('password', None)
+            )
 
             if user_is_deleted:
                 logout(request)
@@ -58,10 +62,14 @@ def remove_user(request):
                 log.info('Remove user, deletion failed for %s', request.user.username)
                 return render(request, 'profile/profile_remove_failed.html')
 
-        return render(request, 'profile/profile_remove_form.html', {
-            'form': form,
-            'next': get_referer_path_info(request, default='/')
-        })
+        return render(
+            request,
+            'profile/profile_remove_form.html',
+            {
+                'form': form,
+                'next': get_referer_path_info(request, default='/'),
+            },
+        )
     else:
         return render(request, 'profile/profile_remove_closed.html')
 
@@ -79,9 +87,13 @@ def token(request):
             pass
 
     token, _ = Token.objects.get_or_create(user=request.user)
-    return render(request, 'account/account_token.html', {
-        'token': token
-    })
+    return render(
+        request,
+        'account/account_token.html',
+        {
+            'token': token,
+        },
+    )
 
 
 def shibboleth_login(request):
@@ -95,8 +107,9 @@ def shibboleth_login(request):
 @require_POST
 def shibboleth_logout(request):
     logout_url = reverse('account_logout')
-    if settings.SHIBBOLETH_USERNAME_PATTERN is None \
-            or re.search(settings.SHIBBOLETH_USERNAME_PATTERN, request.user.username):
+    if settings.SHIBBOLETH_USERNAME_PATTERN is None or re.search(
+        settings.SHIBBOLETH_USERNAME_PATTERN, request.user.username
+    ):
         logout_url += f'?next={settings.SHIBBOLETH_LOGOUT_URL}'
         return render(request, 'account/shibboleth_logout.html', {'logout_url': logout_url})
     return HttpResponseRedirect(logout_url, preserve_request=True)
@@ -104,29 +117,29 @@ def shibboleth_logout(request):
 
 def terms_of_use_accept(request):
     if not request.user.is_authenticated:
-        return redirect("account_login")
+        return redirect('account_login')
 
-    if request.method == "POST":
+    if request.method == 'POST':
         form = AcceptConsentForm(request.POST, user=request.user)
         if form.is_valid():
             consent_saved = form.save(request.session)  # saves the consent and sets the session key
             if consent_saved:
-                return redirect("home")
+                return redirect('home')
 
         # If consent was not saved, re-render the form with an error
         return render(
             request,
-            "account/terms_of_use_accept.html",
-            {"has_consented": False, "form": form},
+            'account/terms_of_use_accept.html',
+            {'has_consented': False, 'form': form},
         )
 
-    elif request.method == "GET":
+    elif request.method == 'GET':
         form = AcceptConsentForm(user=request.user)
         has_consented = ConsentFieldValue.has_accepted_terms(request.user, request.session)
         return render(
             request,
-            "account/terms_of_use_accept.html",
-            {"has_consented": has_consented, "form": form},
+            'account/terms_of_use_accept.html',
+            {'has_consented': has_consented, 'form': form},
         )
 
-    return HttpResponseNotAllowed(["GET", "POST"])
+    return HttpResponseNotAllowed(['GET', 'POST'])

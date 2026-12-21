@@ -166,7 +166,9 @@ def test_command_sync_projects_unrestricted_instance(settings, model, field):
     instance = model.objects.create(uri_prefix='http://example.com/test', uri_path='sync-unrestricted')
     instance.sites.add(site)
     other_project = Project.objects.create(
-        title='Sync other site', catalog=Catalog.objects.get(pk=1), site=Site.objects.get(pk=2)
+        title='Sync other site',
+        catalog=Catalog.objects.get(pk=1),
+        site=Site.objects.get(pk=2),
     )
     # Set a wrong-site relation and leave matching projects missing the instance.
     instance.projects.set([other_project])
@@ -198,7 +200,9 @@ def test_command_sync_projects_unavailable_instance(settings, capsys, model, fie
     Membership.objects.create(project=privileged_project, user=privileged_user, role='owner')
 
     instance = model.objects.create(
-        uri_prefix='http://example.com/test', uri_path='sync-unavailable', available=False
+        uri_prefix='http://example.com/test',
+        uri_path='sync-unavailable',
+        available=False,
     )
     instance.catalogs.add(catalog)
     instance.sites.add(site)
@@ -211,10 +215,7 @@ def test_command_sync_projects_unavailable_instance(settings, capsys, model, fie
     assert instance not in getattr(normal_project, field).all()
     assert instance not in getattr(empty_project, field).all()
     assert instance in getattr(privileged_project, field).all()
-    assert (
-        f'Starting sync for {model.objects.count()} {model._meta.verbose_name_plural}...'
-        in capsys.readouterr().out
-    )
+    assert f'Starting sync for {model.objects.count()} {model._meta.verbose_name_plural}...' in capsys.readouterr().out
 
     first_state = project_relation_ids(field)
     call_command('sync_projects', f'--{field}')

@@ -20,9 +20,8 @@ from .imports import import_elements
 logger = logging.getLogger(__name__)
 
 
-
 class MetaViewSet(viewsets.ViewSet):
-    permission_classes = (IsAuthenticated, )
+    permission_classes = (IsAuthenticated,)
 
     def list(self, request, *args, **kwargs):
         return Response({k: get_model_field_meta(val) for k, val in RDMO_MODEL_PATH_MAPPER.items()})
@@ -50,14 +49,14 @@ class UploadViewSet(viewsets.ViewSet):
 
         # step 7: check if valid
         if errors:
-            _str_errors = ", ".join(map(str, errors))
+            _str_errors = ', '.join(map(str, errors))
             logger.info('Import failed with XML validation errors. %s', _str_errors)
             raise ValidationError({'file': errors})
 
         # step 8: import the elements if save=True is set
-        imported_elements = import_elements(xml_parsed_elements,
-                                            save=is_truthy(request.POST.get('import')),
-                                            request=request)
+        imported_elements = import_elements(
+            xml_parsed_elements, save=is_truthy(request.POST.get('import')), request=request
+        )
 
         # step 9: return the list of, json-serializable, elements
         return Response(imported_elements)
@@ -85,8 +84,7 @@ class ImportViewSet(viewsets.ViewSet):
 
 
 class ElementToggleCurrentSiteViewSetMixin:
-
-    @action(detail=True, methods=['post'], url_path="toggle-site", permission_classes=[CanToggleElementCurrentSite])
+    @action(detail=True, methods=['post'], url_path='toggle-site', permission_classes=[CanToggleElementCurrentSite])
     def toggle_site(self, request, pk=None):
         obj = self.get_object()
         current_site = get_current_site(request)

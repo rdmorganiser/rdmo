@@ -27,7 +27,7 @@ def test_integration_webhook_post(db, client, project_id, integration_id):
     url = reverse('integration_webhook', args=[project_id, integration_id])
     data = {
         'action': 'closed',
-        'url': 'https://simple.example.com/issues/1'
+        'url': 'https://simple.example.com/issues/1',
     }
 
     response = client.post(url, data, **{'HTTP_X_SECRET': secret, 'content_type': 'application/json'})
@@ -49,7 +49,7 @@ def test_integration_webhook_post_wrong_url(db, client, project_id, integration_
     url = reverse('integration_webhook', args=[project_id, integration_id])
     data = {
         'action': 'closed',
-        'url': 'https://simple.example.com/issues/2'
+        'url': 'https://simple.example.com/issues/2',
     }
 
     response = client.post(url, data, **{'HTTP_X_SECRET': secret, 'content_type': 'application/json'})
