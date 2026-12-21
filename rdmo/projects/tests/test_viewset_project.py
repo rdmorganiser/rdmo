@@ -460,10 +460,7 @@ def test_create_tasks(db, client, settings, username, password, project_id, sync
 
 @pytest.mark.parametrize('username,password', users)
 @pytest.mark.parametrize('project_id', projects)
-@pytest.mark.parametrize('sync', [True, False])
-def test_create_views(db, client, settings, username, password, project_id, sync):
-    settings.PROJECT_VIEWS_SYNC = sync
-
+def test_create_views(db, client, username, password, project_id):
     client.login(username=username, password=password)
 
     view = View.objects.get(id=view_id)

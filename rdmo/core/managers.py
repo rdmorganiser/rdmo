@@ -26,6 +26,39 @@ class AvailabilityQuerySetMixin:
             return self.filter(available=True)
 
 
+class ProjectFilterQuerySetMixin:
+    def filter_project(self, project):
+        # get all instances which have no catalog/group or the catalog/group of the project
+        queryset = self.filter(models.Q(catalogs=None) | models.Q(catalogs=project.catalog)).filter(
+            models.Q(groups=None) | models.Q(groups__in=project.groups)
+        )
+
+        # unavailable instances are only included if all members of the project have
+        # the view permission for the model (e.g. tasks.view_task or views.view_view)
+        app_label, codename = self.model._meta.app_label, f'view_{self.model._meta.model_name}'
+        members_without_permission = project.memberships.exclude(
+            models.Q(user__is_superuser=True)
+            | models.Q(
+                user__user_permissions__content_type__app_label=app_label,
+                user__user_permissions__codename=codename,
+            )
+            | models.Q(
+                user__groups__permissions__content_type__app_label=app_label,
+                user__groups__permissions__codename=codename,
+            )
+            | models.Q(user__role__editor=project.site_id)
+            | models.Q(user__role__reviewer=project.site_id),
+        )
+        queryset = queryset.filter(models.Q(available=True) | ~models.Exists(members_without_permission))
+
+        if settings.MULTISITE:
+            queryset = queryset.filter(sites=project.site)
+        else:
+            queryset = queryset.filter(models.Q(sites=None) | models.Q(sites=project.site))
+
+        return queryset.distinct()
+
+
 class CurrentSiteManagerMixin:
     def filter_current_site(self):
         return self.get_queryset().filter_current_site()
@@ -39,3 +72,8 @@ class GroupsManagerMixin:
 class AvailabilityManagerMixin:
     def filter_availability(self, user):
         return self.get_queryset().filter_availability(user)
+
+
+class ProjectFilterManagerMixin:
+    def filter_project(self, project):
+        return self.get_queryset().filter_project(project)

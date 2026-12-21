@@ -2,7 +2,6 @@ import pytest
 
 from rdmo.projects.models import Membership, Project
 from rdmo.projects.tests.helpers.sync.arrange_project_tasks import arrange_projects_groups_and_tasks
-from rdmo.projects.tests.helpers.sync.arrange_project_views import arrange_projects_groups_and_views
 from rdmo.projects.tests.helpers.sync.assert_project_views_or_tasks import (
     assert_all_projects_are_synced_with_instance_m2m_field,
 )
@@ -62,17 +61,10 @@ def test_project_tasks_sync_when_updating_task_groups(settings):
 
 
 @pytest.mark.django_db
-@pytest.mark.parametrize(
-    'arrange,field',
-    [
-        (arrange_projects_groups_and_tasks, 'tasks'),
-        (arrange_projects_groups_and_views, 'views'),
-    ],
-)
-def test_project_sync_with_any_owner_group_overlap(settings, arrange, field):
-    setattr(settings, f'PROJECT_{field.upper()}_SYNC', True)
+def test_project_sync_with_any_owner_group_overlap(settings):
+    settings.PROJECT_TASKS_SYNC = True
     settings.MULTISITE = False
-    projects, instances, groups = arrange()
+    projects, instances, groups = arrange_projects_groups_and_tasks()
     owner = Membership.objects.get(project=projects[1], role='owner').user
     owner.groups.add(groups[2])
 

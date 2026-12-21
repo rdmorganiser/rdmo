@@ -1145,11 +1145,6 @@ class ProjectViewSet(ModelViewSet):
             for task in filter_tasks_or_views_for_project(Task, project):
                 project.tasks.add(task)
 
-        # add all views to project
-        if not settings.PROJECT_VIEWS_SYNC:
-            for view in filter_tasks_or_views_for_project(View, project):
-                project.views.add(view)
-
 
 class ProjectNestedViewSetMixin(NestedViewSetMixin):
     def initial(self, request, *args, **kwargs):

@@ -9,6 +9,7 @@ from rdmo.core.serializers import (
     ReadOnlyObjectPermissionSerializerMixin,
     TranslationSerializerMixin,
 )
+from rdmo.projects.models import Project
 
 from ..models import View
 from ..validators import ViewLockedValidator, ViewUniqueURIValidator
@@ -29,7 +30,11 @@ class ViewSerializer(
     warning = serializers.SerializerMethodField()
     read_only = serializers.SerializerMethodField()
 
-    projects_count = serializers.IntegerField(read_only=True)
+    projects_count = serializers.SerializerMethodField()
+
+    def get_projects_count(self, obj) -> int:
+        # the views of a project are not stored, but computed, so the projects need to be counted
+        return Project.objects.filter_projects_for_task_or_view(obj).count()
 
     def validate(self, data):
         # try to render the template to see that the syntax is ok

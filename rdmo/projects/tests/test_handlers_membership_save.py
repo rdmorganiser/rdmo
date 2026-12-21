@@ -45,33 +45,27 @@ def test_project_membership_change_for_tasks(db, settings):
     assert project_tasks == {t.id for t in Task.objects.filter(sites=site_id)}
 
 
-def test_project_membership_change_for_views(db, settings):
-    settings.PROJECT_VIEWS_SYNC = True
-
-    # create a project with views
+def test_project_membership_change_for_views(db):
+    # create a project with a member without the view permission for views
     project = Project.objects.create(
         title='TEST',
         catalog=Catalog.objects.get(id=catalog_id),
         site=Site.objects.get(id=site_id),
     )
-    project.views.set(View.objects.filter(sites=site_id))
-    project_views = {t.id for t in project.views.all()}
-    assert project_views == {t.id for t in View.objects.filter(sites=site_id)}
+    Membership.objects.create(project=project, user=User.objects.get(username='user'), role='owner')
 
     # make one view unavailable
     view = View.objects.get(id=view_id)
     view.available = False
     view.save()
 
-    # assert that the view was removed
-    project.refresh_from_db()
-    project_views = {t.id for t in project.views.all()}
-    assert project_views == {t.id for t in View.objects.filter(sites=site_id).exclude(id=view_id)}
+    # assert that the view is not part of the project views
+    assert view not in project.views
 
-    # add an editor
-    Membership.objects.create(project=project, user=User.objects.get(username='editor'), role='guest')
+    # add a superuser, the user is still without permission
+    Membership.objects.create(project=project, user=User.objects.get(username='admin'), role='guest')
+    assert view not in project.views
 
-    # assert that the view is back
-    project.refresh_from_db()
-    project_views = {t.id for t in project.views.all()}
-    assert project_views == {t.id for t in View.objects.filter(sites=site_id)}
+    # remove the user, now all members have the permission and the view is back
+    project.memberships.filter(user__username='user').delete()
+    assert view in project.views

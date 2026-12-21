@@ -30,7 +30,6 @@ class ProjectAdminForm(forms.ModelForm):
             'title',
             'description',
             'catalog',
-            'views',
         ]
 
     def clean(self):

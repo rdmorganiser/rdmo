@@ -72,13 +72,6 @@ class Project(MPTTModel, Model):
         verbose_name=_('Tasks'),
         help_text=_('The tasks that will be used for this project.'),
     )
-    views = models.ManyToManyField(
-        View,
-        blank=True,
-        related_name='projects',
-        verbose_name=_('Views'),
-        help_text=_('The views that will be used for this project.'),
-    )
     progress_total = models.IntegerField(
         null=True,
         verbose_name=_('Progress total'),
@@ -157,6 +150,10 @@ class Project(MPTTModel, Model):
     @property
     def guests(self) -> list:
         return self.get_prefetched_members('guest')
+
+    @property
+    def views(self):
+        return View.objects.filter_project(self)
 
     @property
     def groups(self) -> list:

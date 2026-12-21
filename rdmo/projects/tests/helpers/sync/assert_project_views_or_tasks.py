@@ -21,17 +21,6 @@ def assert_other_tasks_remain_synced(project, task_ids):
     )
 
 
-def assert_other_views_remain_synced(project, view_ids):
-    """Check that other views remained unchanged (there were no unexpected effects by the sync) relative to filter."""
-    actual = set(project.views.exclude(pk__in=view_ids).values_list('pk', flat=True))
-    expected = set(
-        filter_tasks_or_views_for_project(View, project).exclude(pk__in=view_ids).values_list('pk', flat=True),
-    )
-    assert actual == expected, (
-        f'Project {project.pk} other views: missing {sorted(expected - actual)}, unexpected {sorted(actual - expected)}'
-    )
-
-
 def assert_all_projects_are_synced_with_instance_m2m_field(instance: Task | View, field: str) -> None:
     # View/Task .catalogs, .sites or .groups
     instance_field = getattr(instance, field)
