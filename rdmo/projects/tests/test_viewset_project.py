@@ -425,10 +425,7 @@ def test_create_parent(db, client, username, password, project_id):
 
 @pytest.mark.parametrize('username,password', users)
 @pytest.mark.parametrize('project_id', projects)
-@pytest.mark.parametrize('sync', [True, False])
-def test_create_tasks(db, client, settings, username, password, project_id, sync):
-    settings.PROJECT_TASKS_SYNC = sync
-
+def test_create_tasks(db, client, username, password, project_id):
     client.login(username=username, password=password)
 
     task = Task.objects.get(id=task_id)

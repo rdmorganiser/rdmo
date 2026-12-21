@@ -1,5 +1,3 @@
-from django.db import models
-
 from rest_framework.decorators import action
 from rest_framework.permissions import IsAuthenticated
 from rest_framework.response import Response
@@ -49,21 +47,15 @@ class TaskViewSet(ElementToggleCurrentSiteViewSetMixin, ModelViewSet):
                 condition_prefetch('conditions'),
             )
         else:
-            return (
-                queryset.select_related(
-                    'start_attribute',
-                    'end_attribute',
-                )
-                .prefetch_related(
-                    'catalogs',
-                    'sites',
-                    'editors',
-                    'groups',
-                    'conditions',
-                )
-                .annotate(
-                    projects_count=models.Count('projects'),
-                )
+            return queryset.select_related(
+                'start_attribute',
+                'end_attribute',
+            ).prefetch_related(
+                'catalogs',
+                'sites',
+                'editors',
+                'groups',
+                'conditions',
             )
 
     @action(detail=False)

@@ -41,6 +41,11 @@ class Issue(models.Model):
         verbose_name=_('Status'),
         help_text=_('The status for this issue.'),
     )
+    active = models.BooleanField(
+        default=True,
+        verbose_name=_('Active'),
+        help_text=_('Designates whether the task of this issue is (still) used for the project.'),
+    )
 
     objects = IssueManager()
 
@@ -57,6 +62,9 @@ class Issue(models.Model):
 
     @property
     def resolve(self):
+        if not self.active:
+            return False
+
         # skip fetching conditions for task types that always resolve.
         conditions = list(self.task.conditions.all()) if self.task.task_type == TaskTypes.TASK else ()
         attribute_values_map = {}

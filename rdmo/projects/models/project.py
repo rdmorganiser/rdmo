@@ -1,6 +1,6 @@
 from django.conf import settings
 from django.contrib.sites.models import Site
-from django.db import models
+from django.db import models, transaction
 from django.db.models.signals import pre_delete
 from django.dispatch import receiver
 from django.urls import reverse
@@ -64,14 +64,6 @@ class Project(MPTTModel, Model):
         verbose_name=_('Catalogue'),
         help_text=_('The catalogue which will be used for this project.'),
     )
-    tasks = models.ManyToManyField(
-        Task,
-        blank=True,
-        through='Issue',
-        related_name='projects',
-        verbose_name=_('Tasks'),
-        help_text=_('The tasks that will be used for this project.'),
-    )
     progress_total = models.IntegerField(
         null=True,
         verbose_name=_('Progress total'),
@@ -102,13 +94,13 @@ class Project(MPTTModel, Model):
         if self.id and self.parent in self.get_descendants(include_self=True):
             raise RuntimeError('A project may not be moved to be a child of itself or one of its descendants.')
 
-        self._catalog_changed = (
+        catalog_changed = (
             self.id is not None
             and (update_fields is None or not {'catalog', 'catalog_id'}.isdisjoint(update_fields))
             and Project.objects.filter(id=self.id).exclude(catalog_id=self.catalog_id).exists()
         )
 
-        if self._catalog_changed:
+        if catalog_changed:
             self.progress_count = None
             self.progress_total = None
             if update_fields is not None:
@@ -150,6 +142,10 @@ class Project(MPTTModel, Model):
     @property
     def guests(self) -> list:
         return self.get_prefetched_members('guest')
+
+    @property
+    def tasks(self):
+        return Task.objects.filter_project(self)
 
     @property
     def views(self):
@@ -198,6 +194,23 @@ class Project(MPTTModel, Model):
             self.catalog,
             verbose=verbose,
         ).compute(values)
+
+    @transaction.atomic
+    def sync_issues(self):
+        # lock the project row, so that concurrent requests do not create the same issues twice
+        Project.objects.select_for_update().only('pk').get(pk=self.pk)
+
+        task_ids = set(self.tasks.values_list('id', flat=True))
+        issue_task_ids = set(self.issues.values_list('task_id', flat=True))
+        missing_task_ids = task_ids - issue_task_ids
+
+        # create the issues for the missing tasks
+        Issue = self.issues.model
+        Issue.objects.bulk_create([Issue(project=self, task_id=task_id) for task_id in missing_task_ids])
+
+        # (de-)activate the existing issues, depending on whether their task is (still) used for this project
+        self.issues.filter(active=False, task_id__in=task_ids).update(active=True)
+        self.issues.filter(active=True).exclude(task_id__in=task_ids).update(active=False)
 
     def get_cached_ancestors(self):
         # this caches the ancestors, different to a @cached_property, this is also done

@@ -141,6 +141,16 @@ class HasProjectImportsObjectPermission(HasProjectPermission):
         return ('projects.view_project_object',)
 
 
+class HasProjectIssueSyncModelPermission(HasModelPermission):
+    def get_required_permissions(self, method, model_cls):
+        return ('projects.view_issue',)
+
+
+class HasProjectIssueSyncObjectPermission(HasProjectPermission):
+    def get_required_object_permissions(self, method, model_cls):
+        return ('projects.view_issue_object',)
+
+
 class HasProjectIssueSendModelPermission(HasModelPermission):
     def get_required_permissions(self, method, model_cls):
         if method == 'POST':

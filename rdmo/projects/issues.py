@@ -66,7 +66,9 @@ def compute_issues_list(project, issues):
 
     for issue in issues:
         conditions = list(issue.task.conditions.all())
-        issue.prepared_resolve = compute_resolve(issue.task.task_type, conditions, attribute_values_map)
+        issue.prepared_resolve = issue.active and compute_resolve(
+            issue.task.task_type, conditions, attribute_values_map
+        )
         issue.prepared_dates = compute_dates(
             [value.value for value in attribute_values_map.get(issue.task.start_attribute_id, ())],
             [value.value for value in attribute_values_map.get(issue.task.end_attribute_id, ())],

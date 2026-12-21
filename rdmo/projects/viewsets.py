@@ -38,7 +38,6 @@ from rdmo.core.views import ChoicesViewSet
 from rdmo.options.models import OptionSet
 from rdmo.questions.models import Catalog, Page, Question, QuestionSet
 from rdmo.questions.prefetch import get_page_prefetch_lookups
-from rdmo.tasks.models import Task
 from rdmo.views.models import View
 
 from .constants import ROLE_CHOICES, ROLE_RANKS
@@ -69,6 +68,8 @@ from .permissions import (
     HasProjectImportsObjectPermission,
     HasProjectIssueSendModelPermission,
     HasProjectIssueSendObjectPermission,
+    HasProjectIssueSyncModelPermission,
+    HasProjectIssueSyncObjectPermission,
     HasProjectLeavePermission,
     HasProjectPagePermission,
     HasProjectPermission,
@@ -123,7 +124,6 @@ from .serializers.v1 import (
 from .serializers.v1.overview import CatalogSerializer, ProjectOverviewSerializer
 from .serializers.v1.page import PageSerializer, QuestionSerializer
 from .signals import value_created, value_deleted, value_updated
-from .sync import filter_tasks_or_views_for_project
 from .utils import (
     check_conditions,
     check_options,
@@ -1140,11 +1140,6 @@ class ProjectViewSet(ModelViewSet):
         membership = Membership(project=project, user=self.request.user, role='owner')
         membership.save()
 
-        # add all tasks to project
-        if not settings.PROJECT_TASKS_SYNC:
-            for task in filter_tasks_or_views_for_project(Task, project):
-                project.tasks.add(task)
-
 
 class ProjectNestedViewSetMixin(NestedViewSetMixin):
     def initial(self, request, *args, **kwargs):
@@ -1320,16 +1315,22 @@ class ProjectIssueViewSet(
         'task__uri',
         'task__task_type',
         'status',
+        'active',
     )
+
+    def get_permissions(self):
+        if self.action == 'create':
+            return [(HasProjectIssueSyncModelPermission | HasProjectIssueSyncObjectPermission)()]
+        return super().get_permissions()
 
     def get_queryset(self):
         queryset = self.project.issues.select_related('task').prefetch_related('resources')
-        if self.action == 'list':
+        if self.action in ('list', 'create'):
             queryset = queryset.prefetch_related(condition_prefetch('task__conditions'))
         return queryset
 
     def get_serializer_class(self):
-        if self.action == 'list':
+        if self.action in ('list', 'create'):
             return ProjectIssueListSerializer
         return super().get_serializer_class()
 
@@ -1339,6 +1340,10 @@ class ProjectIssueViewSet(
 
         serializer = self.get_serializer(issues, many=True)
         return Response(serializer.data)
+
+    def create(self, request, *args, **kwargs):
+        self.project.sync_issues()
+        return self.list(request, *args, **kwargs)
 
     @action(
         detail=True,
@@ -1801,6 +1806,7 @@ class IssueViewSet(ReadOnlyModelViewSet):
         'task__uri',
         'task__task_type',
         'status',
+        'active',
     )
 
     def get_queryset(self):
