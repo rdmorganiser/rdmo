@@ -18,7 +18,7 @@ const ImportField = ({
   const importedString = String(importedValue ?? '')
 
   const renderValue = () => {
-    if (currentString === importedString) {
+    if (!changed) {
       return <DiffValue value={importedString} type="unchanged" />
     } else if (currentString === '') {
       return <DiffValue value={importedString} type="added" />
