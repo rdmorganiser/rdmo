@@ -1,6 +1,7 @@
 import React from 'react'
 import PropTypes from 'prop-types'
 
+import DiffValue from 'rdmo/core/assets/js/components/DiffValue'
 import DiffViewer from 'rdmo/core/assets/js/components/DiffViewer'
 
 import { showField } from '../utils/transfer'
@@ -13,6 +14,18 @@ const ImportField = ({ id, label, currentValue, importedValue, changed, warnings
 
   const currentString = String(currentValue ?? '')
   const importedString = String(importedValue ?? '')
+
+  const renderValue = () => {
+    if (currentString === importedString) {
+      return <DiffValue value={importedString} type="unchanged" />
+    } else if (currentString === '') {
+      return <DiffValue value={importedString} type="added" />
+    } else if (importedString === '') {
+      return <DiffValue value={currentString} type="removed" />
+    } else {
+      return <DiffViewer oldValue={currentString} newValue={importedString} />
+    }
+  }
 
   // the id of the field is sent to the server, if the checkbox is checked
   const inputId = `import-field-${id}`
@@ -29,7 +42,7 @@ const ImportField = ({ id, label, currentValue, importedValue, changed, warnings
       />
       <div className="flex-grow-1">
         <label className="form-check-label" htmlFor={inputId}>{label}</label>
-        <DiffViewer className="mt-1" oldValue={currentString} newValue={importedString} />
+        <div className="mt-1">{renderValue()}</div>
         {
           warnings.map((warning, index) => (
             <div key={index} className="form-text text-warning-emphasis">{warning}</div>
