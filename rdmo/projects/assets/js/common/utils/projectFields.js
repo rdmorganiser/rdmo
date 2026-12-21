@@ -1,5 +1,7 @@
 import { isEmpty, isNil, mapValues, pick } from 'lodash'
 
+import { getErrorMessage } from '../../project/utils/question'
+
 import ValueFactory from '../../project/factories/ValueFactory'
 
 // create an (unsaved) value for a project field, optionally with the defaults of the question
@@ -18,13 +20,10 @@ const isEmptyFieldValue = (value) => (
 )
 
 // the errors for a project field are nested, e.g. { text: ['...'], option: ['...'] },
-// for a conflict, the same message as in the questionnaire is shown
-const flattenFieldErrors = (errors) => Object.entries(errors ?? {}).flatMap(([key, messages]) => (
-  key === 'conflict' ? [
-    gettext('This field could not be saved, since somebody else did so while you were editing.' +
-            ' You will need to reload the page to make changes, but your input will be overwritten.')
-  ] : messages
-))
+// they are shown using the same message as in the questionnaire
+const flattenFieldErrors = (errors) => (
+  isEmpty(errors) ? [] : [getErrorMessage('ValidationError', errors)]
+)
 
 // take id, created and updated of the saved fields from the response (for the next conflict check),
 // but keep the input, which might have changed while the request was running
