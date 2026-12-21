@@ -38,9 +38,9 @@ const IssueModal = ({
         )
       }
     >
-      <div className="d-flex flex-column gap-3">
+      <div className="d-flex flex-column gap-4">
         <div className="row">
-          <div className="col-lg-8 mb-3 mb-lg-0">
+          <div className="col-lg-8 mb-4 mb-lg-0 text-muted">
             {issue.task.text}
           </div>
           <div className="col-lg-4">
@@ -74,7 +74,9 @@ const IssueModal = ({
         {
           issue.resources?.length > 0 && (
             <div>
-              <div className="fw-bold mb-1">{gettext('External resources for this task')}</div>
+              <div className="fw-bold mb-1">
+                <strong>{gettext('External resources for this task')}</strong>
+              </div>
               <ul className="mb-0">
                 {
                   issue.resources.map((resource) => (
@@ -90,11 +92,8 @@ const IssueModal = ({
         {
           issue.questions?.length > 0 && (
             <div>
-              <div className="fw-bold mb-0">
-                {gettext('Why is this task shown?')}
-              </div>
-              <div className="help-text mb-2">
-                {gettext('This task is shown based on your answers to the following questions.')}
+              <div className="mb-2">
+                <strong>{gettext('This task is shown based on your answers to the following questions:')}</strong>
               </div>
               <ul className="d-flex flex-column gap-2 mb-0">
                 {

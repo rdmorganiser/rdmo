@@ -43,7 +43,7 @@ const ProjectDeleteModal = ({
           )
         }
       />
-      <p>{gettext('This action cannot be undone.')}</p>
+      <p className="mb-0">{gettext('This action cannot be undone.')}</p>
     </Modal>
   )
 }

@@ -323,6 +323,7 @@ const ProjectForm = ({
         inputRef={titleInputRef}
         label={gettext('Title')}
         help={<Template template="project_information_title_help" />}
+        helpPosition="top"
         value={formData.title || ''}
         onChange={(value) => handleChange('title', value)}
         errors={errors.title}
@@ -333,27 +334,13 @@ const ProjectForm = ({
         className="mb-3"
         label={gettext('Description')}
         help={<Template template="project_information_description_help" />}
+        helpPosition="top"
         rows={4}
         value={formData.description || ''}
         onChange={(value) => handleChange('description', value)}
         errors={errors.description}
         isDisabled={disabled}
       />
-
-      {
-        projectFields.map(({ key, question }) => (
-          <ProjectField
-            key={key}
-            className="mb-3"
-            question={question}
-            value={formData.fields?.[key] ?? createFieldValue(question)}
-            disabled={!!disabled}
-            debounce={submitMode === 'auto'}
-            errors={flattenFieldErrors(errors.fields?.[0]?.[key])}
-            onChange={(value, attrs) => handleFieldChange(key, value, attrs)}
-          />
-        ))
-      }
 
       <div className="mb-3">
         <label>{gettext('Catalogue')}</label>
@@ -412,6 +399,21 @@ const ProjectForm = ({
           ))
         }
       </div>
+
+      {
+        projectFields.map(({ key, question }) => (
+          <ProjectField
+            key={key}
+            className="mb-3"
+            question={question}
+            value={formData.fields?.[key] ?? createFieldValue(question)}
+            disabled={!!disabled}
+            debounce={submitMode === 'auto'}
+            errors={flattenFieldErrors(errors.fields?.[0]?.[key])}
+            onChange={(value, attrs) => handleFieldChange(key, value, attrs)}
+          />
+        ))
+      }
 
       <div>
         {

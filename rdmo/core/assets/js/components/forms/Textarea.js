@@ -4,7 +4,19 @@ import classNames from 'classnames'
 import { useDebouncedCallback } from 'use-debounce'
 import { isEmpty, isNil, uniqueId } from 'lodash'
 
-const Textarea = ({ rows, className, debounce, label, placeholder, help, isDisabled, errors, value, onChange }) => {
+const Textarea = ({
+  rows,
+  className,
+  debounce,
+  label,
+  placeholder,
+  help,
+  helpPosition = 'bottom',
+  isDisabled,
+  errors,
+  value,
+  onChange
+}) => {
   const id = uniqueId('textarea-')
 
   // store the value in a local state (only when debouncing)
@@ -27,7 +39,16 @@ const Textarea = ({ rows, className, debounce, label, placeholder, help, isDisab
 
   return (
     <div className={classNames('form-group', className)}>
-      <label className="form-label" htmlFor={id}>{label}</label>
+      {
+        !isEmpty(label) && (
+          <label className={classNames('form-label', { 'mb-0': help && helpPosition === 'top' })} htmlFor={id}>
+            {label}
+          </label>
+        )
+      }
+      {
+        help && helpPosition === 'top' && <div className="form-text mb-2">{help}</div>
+      }
       <textarea
         rows={rows}
         id={id}
@@ -49,7 +70,7 @@ const Textarea = ({ rows, className, debounce, label, placeholder, help, isDisab
         )
       }
       {
-        help && <div className="form-text">{help}</div>
+        help && helpPosition === 'bottom' && <div className="form-text">{help}</div>
       }
     </div>
   )
@@ -62,6 +83,7 @@ Textarea.propTypes = {
   label: PropTypes.string,
   placeholder: PropTypes.string,
   help: PropTypes.oneOfType([PropTypes.node, PropTypes.string]),
+  helpPosition: PropTypes.oneOf(['top', 'bottom']),
   isDisabled: PropTypes.bool,
   errors: PropTypes.array,
   value: PropTypes.string.isRequired,

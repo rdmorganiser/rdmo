@@ -206,7 +206,7 @@ const SendIssueModal = ({
         }
         {
           isConfigured && (
-            <>
+            <div className="mb-3">
               <div className="d-md-flex justify-content-between align-items-baseline gap-3">
                 <Template template="project_dashboard_send_issue_help" />
                 <SendIssueDropdowns
@@ -220,7 +220,7 @@ const SendIssueModal = ({
               </div>
 
               {
-                contentError && <div className="text-danger mb-3">{contentError}</div>
+                contentError && <div className="text-danger">{contentError}</div>
               }
               <Input
                 className="mb-3"
@@ -241,7 +241,7 @@ const SendIssueModal = ({
                 onChange={(value) => setField('message', value)}
                 errors={messageErrors}
               />
-            </>
+            </div>
           )
         }
 

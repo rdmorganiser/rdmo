@@ -12,11 +12,11 @@ const SendIssueEmail = ({
   errors
 }) => {
   return (
-    <>
+    <div>
       <div className="fw-semibold mb-2">{gettext('Recipients')}</div>
       {
         recipientChoices.length > 0 && (
-          <div>
+          <div className="mb-2">
             {
               recipientChoices.map(([value, label], index) => (
                 <div className="form-check" key={value}>
@@ -41,7 +41,6 @@ const SendIssueEmail = ({
       {
         recipientInputEnabled && (
           <Textarea
-            className="mb-3"
             rows="3"
             placeholder={gettext('Enter one email address per line')}
             value={formData.recipients_input}
@@ -55,7 +54,7 @@ const SendIssueEmail = ({
           <div key={index} className="text-danger mt-1">{error}</div>
         ))
       }
-    </>
+    </div>
   )
 }
 

@@ -11,6 +11,7 @@ const Input = ({
   label,
   placeholder,
   help,
+  helpPosition = 'bottom',
   isDisabled,
   errors,
   value,
@@ -40,7 +41,12 @@ const Input = ({
 
   return (
     <div className={classNames('form-group', className)}>
-      <label className="form-label" htmlFor={id}>{label}</label>
+      <label className={classNames('form-label', { 'mb-0': help && helpPosition === 'top' })} htmlFor={id}>
+        {label}
+      </label>
+      {
+        help && helpPosition === 'top' && <div className="form-text mb-2">{help}</div>
+      }
       <input
         ref={inputRef}
         id={id}
@@ -70,7 +76,7 @@ const Input = ({
         )
       }
       {
-        help && <div className="form-text">{help}</div>
+        help && helpPosition === 'bottom' && <div className="form-text">{help}</div>
       }
     </div>
   )
@@ -83,6 +89,7 @@ Input.propTypes = {
   label: PropTypes.string,
   placeholder: PropTypes.string,
   help: PropTypes.oneOfType([PropTypes.node, PropTypes.string]),
+  helpPosition: PropTypes.oneOf(['top', 'bottom']),
   isDisabled: PropTypes.bool,
   errors: PropTypes.array,
   value: PropTypes.string.isRequired,
