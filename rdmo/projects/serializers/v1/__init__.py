@@ -221,6 +221,8 @@ class ProjectSerializer(MarkdownSerializerMixin, serializers.ModelSerializer):
     parent = ParentField(required=False, allow_null=True)
     parent_title = serializers.CharField(source='parent.title', read_only=True)
 
+    site = serializers.PrimaryKeyRelatedField(read_only=True)
+
     owners = ProjectUserSerializer(many=True, read_only=True)
     managers = ProjectUserSerializer(many=True, read_only=True)
     authors = ProjectUserSerializer(many=True, read_only=True)

@@ -681,6 +681,23 @@ def test_update(db, client, username, password, project_id):
         assert Project.objects.get(id=project_id).description == project.description
 
 
+def test_update_site_read_only(db, client):
+    client.login(username='owner', password='owner')
+    project = Project.objects.get(pk=project_id)
+
+    url = reverse(urlnames['detail'], args=[project_id])
+    data = {
+        'title': project.title,
+        'catalog': project.catalog.id,
+        'site': 2,
+    }
+    response = client.put(url, data, content_type='application/json')
+
+    assert response.status_code == 200
+    assert response.json()['site'] == site_id
+    assert Project.objects.get(pk=project_id).site_id == site_id
+
+
 @pytest.mark.parametrize('stale_progress', [False, True])
 def test_update_replacement_catalog(db, client, stale_progress):
     project = Project.objects.get(pk=1)
