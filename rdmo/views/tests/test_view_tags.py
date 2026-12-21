@@ -1,8 +1,9 @@
 import pytest
 
 from django.template import Context
+from django.template.loader import render_to_string
 
-from rdmo.projects.models import Project
+from rdmo.projects.models import Project, Value
 from rdmo.views.templatetags.view_tags import get_set_value, get_set_values, get_sets, get_value, get_values
 from rdmo.views.utils import ProjectWrapper
 
@@ -134,3 +135,35 @@ def test_get_set_values_empty(context, empty_set):
 @pytest.mark.parametrize('empty_set', empty_sets)
 def test_get_set_value_empty(context, empty_set):
     assert get_set_value(context, empty_set, 'set/single/text') is None
+
+
+value_file_formats = (
+    # on screen, the files are linked to the api
+    (
+        None,
+        '<img class="inline_image" src="/api/v1/projects/values/238/file/" alt="rdmo-logo.svg" />',
+        '<a href="/api/v1/projects/values/240/file/" target="blank">test.txt</a>',
+    ),
+    # in the html export, only the file name is used
+    ('html', '<img src="rdmo-logo.svg" alt="rdmo-logo.svg" />', '<a href="test.txt">test.txt</a>'),
+    # for pandoc, images use the path relative to the resource path of the project
+    ('docx', '<img src="238/rdmo-logo.svg" alt="rdmo-logo.svg" />', '[file: test.txt]'),
+    ('odt', '<img src="238/rdmo-logo.svg" alt="rdmo-logo.svg" />', '[file: test.txt]'),
+    ('rtf', '<img src="238/rdmo-logo.svg" alt="rdmo-logo.svg" />', '[file: test.txt]'),
+    ('pdf', '<img src="238/rdmo-logo.svg" alt="rdmo-logo.svg" />', '[file: test.txt]'),
+    # pandoc does not embed the images in tex, so only the file name is used
+    ('tex', '<img src="rdmo-logo.svg" alt="rdmo-logo.svg" />', '[file: test.txt]'),
+)
+
+
+@pytest.mark.parametrize('export_format,image,file', value_file_formats)
+def test_value_file(db, export_format, image, file):
+    image_value = Value.objects.get(pk=238)  # rdmo-logo.svg
+    file_value = Value.objects.get(pk=240)  # test.txt
+
+    assert (
+        render_to_string('views/tags/value_file.html', {'value': image_value, 'format': export_format}).strip() == image
+    )
+    assert (
+        render_to_string('views/tags/value_file.html', {'value': file_value, 'format': export_format}).strip() == file
+    )

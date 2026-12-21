@@ -32,6 +32,11 @@ class LoginForm(AllauthLoginForm):
     def __init__(self, *args, **kwargs):
         super().__init__(*args, **kwargs)
 
+        # focus the login (or username) field when the page loads
+        login_field = self.fields.get('login') or self.fields.get('username')
+        if login_field:
+            login_field.widget.attrs['autofocus'] = True
+
         # remove forget password link introduced with allauth 0.57.0
         password_field = self.fields.get('password')
         if password_field:

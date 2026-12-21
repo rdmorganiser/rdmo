@@ -231,3 +231,21 @@ def test_view_snapshot_export_view_not_found(db, client, username, password):
         assert response.status_code == 404
     else:
         assert response.status_code == 401
+
+
+@pytest.mark.parametrize('snapshot_id', [None, 7])
+def test_view_export_files(db, client, snapshot_id):
+    # file values are rendered with their file name, so that pandoc can find them using the resource path
+    client.login(username='owner', password='owner')
+
+    if snapshot_id is None:
+        url = reverse(urlnames['view-export'], args=[1, 1, 'html'])
+    else:
+        url = reverse(urlnames['view-export-snapshot'], args=[1, snapshot_id, 1, 'html'])
+    response = client.get(url)
+
+    assert response.status_code == 200
+    html = response.content.decode()
+    assert '<img src="rdmo-logo.svg" alt="rdmo-logo.svg" />' in html
+    assert '<a href="test.txt">test.txt</a>' in html
+    assert '/api/v1/projects/values/' not in html

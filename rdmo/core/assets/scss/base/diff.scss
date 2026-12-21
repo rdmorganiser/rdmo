@@ -4,6 +4,50 @@
     --rdmo-diff-bg: var(--bs-body-bg);
     --rdmo-diff-added-bg: var(--bs-success-bg-subtle);
     --rdmo-diff-removed-bg: var(--bs-danger-bg-subtle);
+    --rdmo-diff-unchanged-bg: var(--bs-tertiary-bg);
     --rdmo-diff-word-added-bg: var(--bs-success-border-subtle);
     --rdmo-diff-word-removed-bg: var(--bs-danger-border-subtle);
+}
+
+.diff-value {
+    // mimic the lines of the diff viewer (react-diff-viewer-continued), for values which are rendered as plain text
+    font-family: monospace;
+    font-size: 12px;
+    line-height: 1.6em;
+    white-space: pre-wrap;
+    overflow-wrap: anywhere;
+    word-break: break-word;
+    background-color: var(--rdmo-diff-bg);
+
+    .diff-value-line {
+        position: relative;
+        min-height: 1.6em;  // keep empty lines
+        padding-left: 28px;  // same as the marker column of the diff viewer
+
+        &::before {
+            position: absolute;
+            left: 10px;
+            user-select: none;
+        }
+    }
+
+    &.diff-value-unchanged .diff-value-line {
+        background-color: var(--rdmo-diff-unchanged-bg);
+    }
+
+    &.diff-value-added .diff-value-line {
+        background-color: var(--rdmo-diff-added-bg);
+
+        &::before {
+            content: '+';
+        }
+    }
+
+    &.diff-value-removed .diff-value-line {
+        background-color: var(--rdmo-diff-removed-bg);
+
+        &::before {
+            content: '-';
+        }
+    }
 }

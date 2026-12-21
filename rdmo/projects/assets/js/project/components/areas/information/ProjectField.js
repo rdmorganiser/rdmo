@@ -41,7 +41,13 @@ const ProjectField = ({ className, question, value, disabled = false, debounce =
   const currentSet = { set_prefix: '', set_index: 0, element: question }
 
   const renderInput = () => {
-    const props = { question, value, currentSet, disabled, onChange }
+    const props = {
+      question,
+      value,
+      currentSet,
+      disabled: disabled || !!value.disabled,
+      onChange
+    }
 
     switch (question.widget_type) {
       case 'date':
@@ -77,9 +83,16 @@ const ProjectField = ({ className, question, value, disabled = false, debounce =
       }
       {renderInput()}
       {
-        errors.map((error, index) => (
-          <div key={index} className="text-danger mt-1">{error}</div>
-        ))
+        // same markup as QuestionError in the interview
+        !isEmpty(errors) && (
+          <ul className="project-questionnaire-error list-unstyled mb-0">
+            {
+              errors.map((error, index) => (
+                <li key={index} className="text-danger">{error}</li>
+              ))
+            }
+          </ul>
+        )
       }
     </div>
   )

@@ -24,11 +24,13 @@ const QuestionnaireMain = () => {
           <Page />
         </div>
         <div className="col-md-3">
-          <Template template="project_questionnaire_sidebar" />
-          <Navigation />
-          <Progress />
-          <ManagementButton />
-          <BackLink />
+          <div className="project-questionnaire-sidebar">
+            <Template template="project_questionnaire_sidebar" />
+            <Navigation />
+            <Progress />
+            <ManagementButton />
+            <BackLink />
+          </div>
         </div>
       </div>
 

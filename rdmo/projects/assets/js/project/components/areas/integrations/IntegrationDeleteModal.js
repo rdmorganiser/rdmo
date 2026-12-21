@@ -4,8 +4,6 @@ import { useDispatch, useSelector } from 'react-redux'
 
 import { Modal } from 'rdmo/core/assets/js/components'
 
-import Html from 'rdmo/core/assets/js/components/Html'
-
 import { deleteProjectIntegration } from '../../../actions/integrationActions'
 import { clearProjectErrors } from '../../../actions/projectActions'
 import { useFieldErrors } from '../../../hooks'
@@ -39,14 +37,7 @@ const IntegrationDeleteModal = ({ show, onClose, integration }) => {
       submitLabel={gettext('Delete integration')}
       submitProps={{ className: 'btn btn-danger', disabled: isSubmitting }}
     >
-      <Html
-        html={
-          interpolate(
-            gettext('You are about to permanently delete the <b>%s</b> integration.'),
-            [integration.title]
-          )
-        }
-      />
+      <p>{gettext('You are about to permanently delete the integration:')} <strong>{integration.title}</strong></p>
       <p className="text-danger">{gettext('This action cannot be undone!')}</p>
 
       {

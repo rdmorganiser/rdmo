@@ -2,7 +2,6 @@ import React from 'react'
 import PropTypes from 'prop-types'
 import { useDispatch } from 'react-redux'
 
-import Html from 'rdmo/core/assets/js/components/Html'
 import Modal from 'rdmo/core/assets/js/components/Modal'
 
 import { deleteProject } from '../../../actions/projectActions'
@@ -35,15 +34,8 @@ const ProjectDeleteModal = ({
       submitLabel={gettext('Delete project')}
       submitProps={{ className: 'btn btn-danger' }}
     >
-      <Html
-        html={
-          interpolate(
-            gettext('Are you sure you want to delete the project <b>%s</b>?'),
-            [project?.title ?? '']
-          )
-        }
-      />
-      <p>{gettext('This action cannot be undone.')}</p>
+      <p>{gettext('You are about to delete the project:')} <strong>{project?.title}</strong></p>
+      <p className="mb-0">{gettext('This action cannot be undone.')}</p>
     </Modal>
   )
 }

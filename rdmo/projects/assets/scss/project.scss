@@ -74,6 +74,19 @@
     .answer {
         margin-bottom: 1.5rem;
     }
+
+    .card-body > span {
+        display: block; // TODO: let the Html component use div as container
+
+        > p:last-child {
+            margin-bottom: 0;
+        }
+
+        // hide paragraphs which only contain an empty value, i.e. <p><span></span></p>
+        p:has(> span:empty:only-child) {
+            display: none;
+        }
+    }
 }
 
 .project-questionnaire-overview {
@@ -100,12 +113,18 @@
     }
 }
 
+.project-questionnaire-sidebar {
+    font-size: var(--rdmo-font-size-sm);
+}
+
 .project-questionnaire-navigation {
     li.active {
-        padding-left: 0 !important;
+        position: relative;
     }
     li.active a:before {
-        float: left;
+        // place the arrow in the padding of the li, so that wrapped lines stay indented
+        position: absolute;
+        left: 0;
         width: 1.5rem;  // same as ps-4
         text-align: right;
         content: '\2192\0000a0'; /* right-arrow followed by a space */
@@ -327,6 +346,16 @@
         input[type='range'] {
             opacity: 0.5;
         }
+    }
+}
+
+.project-questionnaire-error {
+    font-size: var(--rdmo-font-size-sm);
+    margin-top: 0.25rem;
+
+    // in a range widget, the error follows the input without a margin
+    .range-input + & {
+        margin-top: 0;
     }
 }
 

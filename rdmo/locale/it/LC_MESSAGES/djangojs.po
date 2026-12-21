@@ -2,7 +2,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: \n"
 "Report-Msgid-Bugs-To: \n"
-"POT-Creation-Date: 2026-12-21 12:02+0100\n"
+"POT-Creation-Date: 2026-12-21 12:56+0100\n"
 "PO-Revision-Date: \n"
 "Last-Translator: Giacomo Lanza <giacomo.lanza@ptb.de>\n"
 "Language-Team: \n"
@@ -122,8 +122,8 @@ msgstr "Elemento"
 #: management/assets/js/actions/importActions.js:39
 #: management/assets/js/actions/importActions.js:70
 #: management/assets/js/components/Sidebar.js:142
-#: projects/assets/js/common/components/ImportPreview.js:51
-#: projects/assets/js/common/components/ImportPreview.js:72
+#: projects/assets/js/common/components/ImportPreview.js:55
+#: projects/assets/js/common/components/ImportPreview.js:84
 #: projects/assets/js/common/components/UploadModal.js:12
 #: projects/assets/js/project/actions/importActions.js:61
 #: projects/assets/js/project/actions/importActions.js:93
@@ -236,8 +236,8 @@ msgstr "Nuovo"
 #: management/assets/js/components/modals/DeleteSectionModal.js:12
 #: management/assets/js/components/modals/DeleteTaskModal.js:12
 #: management/assets/js/components/modals/DeleteViewModal.js:12
-#: projects/assets/js/project/components/areas/questionnaire/main/page/PageHeadDeleteModal.js:12
-#: projects/assets/js/project/components/areas/snapshots/SnapshotDeleteModal.js:29
+#: projects/assets/js/project/components/areas/questionnaire/main/page/PageHeadDeleteModal.js:11
+#: projects/assets/js/project/components/areas/snapshots/SnapshotDeleteModal.js:28
 msgid "Delete"
 msgstr "Elimina"
 
@@ -820,8 +820,8 @@ msgstr "Attributo di esportazione"
 
 #: management/assets/js/components/element/Catalog.js:52
 #: management/assets/js/constants/elements.js:44
-#: projects/assets/js/common/components/ImportPreview.js:120
-#: projects/assets/js/project/components/areas/information/ProjectForm.js:359
+#: projects/assets/js/common/components/ImportPreview.js:134
+#: projects/assets/js/project/components/areas/information/ProjectForm.js:346
 msgid "Catalogue"
 msgstr "Catalogo"
 
@@ -1361,7 +1361,7 @@ msgid "Select"
 msgstr "Seleziona"
 
 #: management/assets/js/components/import/common/ImportButtons.js:28
-#: projects/assets/js/common/components/ImportPreview.js:59
+#: projects/assets/js/common/components/ImportPreview.js:71
 msgid "Select all"
 msgstr "Seleziona tutti"
 
@@ -1370,7 +1370,7 @@ msgid "Select changed"
 msgstr "Seleziona modificato"
 
 #: management/assets/js/components/import/common/ImportButtons.js:30
-#: projects/assets/js/common/components/ImportPreview.js:66
+#: projects/assets/js/common/components/ImportPreview.js:78
 msgid "Deselect all"
 msgstr "Deselezionare tutti"
 
@@ -1665,10 +1665,10 @@ msgstr "Si sta per eliminare definitivamente l'attributo:"
 #: management/assets/js/components/modals/DeleteSectionModal.js:23
 #: management/assets/js/components/modals/DeleteTaskModal.js:23
 #: management/assets/js/components/modals/DeleteViewModal.js:23
-#: projects/assets/js/project/components/areas/integrations/IntegrationDeleteModal.js:50
-#: projects/assets/js/project/components/areas/questionnaire/main/page/PageHeadDeleteModal.js:27
+#: projects/assets/js/project/components/areas/integrations/IntegrationDeleteModal.js:41
+#: projects/assets/js/project/components/areas/questionnaire/main/page/PageHeadDeleteModal.js:24
 #: projects/assets/js/project/components/areas/questionnaire/main/questionset/QuestionSetRemoveSet.js:40
-#: projects/assets/js/project/components/areas/snapshots/SnapshotRollbackModal.js:40
+#: projects/assets/js/project/components/areas/snapshots/SnapshotRollbackModal.js:33
 msgid "This action cannot be undone!"
 msgstr "Questa azione non può essere annullata!"
 
@@ -1790,53 +1790,61 @@ msgstr "Ruoli"
 msgid "Copy project"
 msgstr "Copia progetto"
 
-#: projects/assets/js/common/components/ImportPreview.js:51
+#: projects/assets/js/common/components/ImportPreview.js:55
 #, javascript-format
 msgid "Import from %s"
 msgstr "Importa da %s"
 
-#: projects/assets/js/common/components/ImportPreview.js:69
+#: projects/assets/js/common/components/ImportPreview.js:64
+msgid "Hide unchanged"
+msgstr "Nascondi invariati"
+
+#: projects/assets/js/common/components/ImportPreview.js:64
+msgid "Show unchanged"
+msgstr "Mostra invariati"
+
+#: projects/assets/js/common/components/ImportPreview.js:81
 msgid "Cancel"
 msgstr "Annulla"
 
-#: projects/assets/js/common/components/ImportPreview.js:96
+#: projects/assets/js/common/components/ImportPreview.js:108
 #: projects/assets/js/project/components/areas/questionnaire/main/Search.js:98
 msgid "Project"
 msgstr "Progetto"
 
-#: projects/assets/js/common/components/ImportPreview.js:102
-#: projects/assets/js/common/components/ImportPreview.js:167
+#: projects/assets/js/common/components/ImportPreview.js:114
+#: projects/assets/js/common/components/ImportPreview.js:183
 #: projects/assets/js/project/components/areas/information/ProjectForm.js:324
 #: projects/assets/js/project/components/areas/integrations/IntegrationModal.js:115
 #: projects/assets/js/project/components/areas/snapshots/SnapshotModal.js:68
 msgid "Title"
 msgstr "Titolo"
 
-#: projects/assets/js/common/components/ImportPreview.js:111
-#: projects/assets/js/common/components/ImportPreview.js:176
-#: projects/assets/js/project/components/areas/information/ProjectForm.js:334
+#: projects/assets/js/common/components/ImportPreview.js:124
+#: projects/assets/js/common/components/ImportPreview.js:193
+#: projects/assets/js/project/components/areas/information/ProjectForm.js:335
 #: projects/assets/js/project/components/areas/integrations/IntegrationTable.js:21
 #: projects/assets/js/project/components/areas/snapshots/SnapshotModal.js:78
 #: projects/assets/js/project/components/areas/snapshots/SnapshotTable.js:50
 msgid "Description"
 msgstr "Descrizione"
 
-#: projects/assets/js/common/components/ImportPreview.js:129
+#: projects/assets/js/common/components/ImportPreview.js:144
 msgid "There is no project information to import."
 msgstr "Non ci sono informazioni sul progetto da importare."
 
-#: projects/assets/js/common/components/ImportPreview.js:137
-#: projects/assets/js/common/components/ImportPreview.js:183
+#: projects/assets/js/common/components/ImportPreview.js:152
+#: projects/assets/js/common/components/ImportPreview.js:201
 #: projects/assets/js/project/actions/questionnaireActions.js:161
 msgid "Values"
 msgstr "Valori"
 
-#: projects/assets/js/common/components/ImportPreview.js:140
-#: projects/assets/js/common/components/ImportPreview.js:186
+#: projects/assets/js/common/components/ImportPreview.js:155
+#: projects/assets/js/common/components/ImportPreview.js:204
 msgid "There are no values to import."
 msgstr "Non ci sono valori da importare."
 
-#: projects/assets/js/common/components/ImportPreview.js:164
+#: projects/assets/js/common/components/ImportPreview.js:180
 #, javascript-format
 msgid "Snapshot %s"
 msgstr "Istantanea %s"
@@ -1966,7 +1974,7 @@ msgstr "Documenti aggiuntivi"
 msgid "Project information"
 msgstr "Informazioni sul progetto"
 
-#: projects/assets/js/project/components/areas/Information.js:32
+#: projects/assets/js/project/components/areas/Information.js:34
 msgid "Project hierarchy"
 msgstr "Gerarchia del progetto"
 
@@ -2043,20 +2051,16 @@ msgstr "Stato"
 msgid "Dates"
 msgstr "Date"
 
-#: projects/assets/js/project/components/areas/dashboard/IssueModal.js:77
+#: projects/assets/js/project/components/areas/dashboard/IssueModal.js:78
 msgid "External resources for this task"
 msgstr "Risorse esterne per questa attività"
 
-#: projects/assets/js/project/components/areas/dashboard/IssueModal.js:94
-msgid "Why is this task shown?"
-msgstr "Perché viene mostrata questa attività?"
-
-#: projects/assets/js/project/components/areas/dashboard/IssueModal.js:97
-msgid "This task is shown based on your answers to the following questions."
+#: projects/assets/js/project/components/areas/dashboard/IssueModal.js:96
+msgid "This task is shown based on your answers to the following questions:"
 msgstr ""
-"Questa attività viene mostrata in base alle risposte alle seguenti domande."
+"Questa attività viene mostrata in base alle risposte alle seguenti domande:"
 
-#: projects/assets/js/project/components/areas/dashboard/IssueModal.js:106
+#: projects/assets/js/project/components/areas/dashboard/IssueModal.js:105
 #, javascript-format
 msgid "Go to question \"%s\" on page \"%s\" in the questionnaire"
 msgstr "Vai alla domanda \"%s\" nella pagina \"%s\" del questionario"
@@ -2101,7 +2105,7 @@ msgstr "Formato"
 msgid "Recipients"
 msgstr "Destinatari"
 
-#: projects/assets/js/project/components/areas/dashboard/SendIssueEmail.js:46
+#: projects/assets/js/project/components/areas/dashboard/SendIssueEmail.js:45
 msgid "Enter one email address per line"
 msgstr "Inserire un indirizzo di posta elettronica per riga"
 
@@ -2154,7 +2158,7 @@ msgstr "Invia per posta elettronica"
 msgid "Send by integration"
 msgstr "Invia tramite integrazione"
 
-#: projects/assets/js/project/components/areas/documents/DocumentTile.js:13
+#: projects/assets/js/project/components/areas/documents/DocumentTile.js:15
 msgid "Document image"
 msgstr "Immagine del documento"
 
@@ -2172,8 +2176,8 @@ msgstr "Dati attuali"
 
 #: projects/assets/js/project/components/areas/information/ProjectDeleteForm.js:16
 #: projects/assets/js/project/components/areas/information/ProjectDeleteForm.js:23
-#: projects/assets/js/project/components/areas/information/ProjectDeleteModal.js:31
-#: projects/assets/js/project/components/areas/information/ProjectDeleteModal.js:35
+#: projects/assets/js/project/components/areas/information/ProjectDeleteModal.js:30
+#: projects/assets/js/project/components/areas/information/ProjectDeleteModal.js:34
 #: projects/assets/js/projects/components/Main.js:149
 msgid "Delete project"
 msgstr "Cancellare il progetto"
@@ -2184,12 +2188,11 @@ msgstr ""
 "Questa azione non può essere annullata. Il progetto verrà eliminato "
 "definitivamente!"
 
-#: projects/assets/js/project/components/areas/information/ProjectDeleteModal.js:41
-#, javascript-format
-msgid "Are you sure you want to delete the project <b>%s</b>?"
-msgstr "Si è sicuri di voler eliminare il progetto <b>%s</b>?"
+#: projects/assets/js/project/components/areas/information/ProjectDeleteModal.js:37
+msgid "You are about to delete the project:"
+msgstr "Si sta per eliminare il progetto:"
 
-#: projects/assets/js/project/components/areas/information/ProjectDeleteModal.js:46
+#: projects/assets/js/project/components/areas/information/ProjectDeleteModal.js:38
 msgid "This action cannot be undone."
 msgstr "Questa azione non può essere annullata."
 
@@ -2204,33 +2207,33 @@ msgstr ""
 msgid "Catalogue help"
 msgstr "Aiuto sul catalogo"
 
-#: projects/assets/js/project/components/areas/information/ProjectForm.js:364
+#: projects/assets/js/project/components/areas/information/ProjectForm.js:351
 #: projects/assets/js/projects/components/helper/ProjectFilters.js:108
 msgid "Select catalogue"
 msgstr "Seleziona catalogo"
 
-#: projects/assets/js/project/components/areas/information/ProjectForm.js:429
-#: projects/assets/js/project/components/areas/information/ProjectForm.js:437
+#: projects/assets/js/project/components/areas/information/ProjectForm.js:431
+#: projects/assets/js/project/components/areas/information/ProjectForm.js:439
 msgid "Select parent project"
 msgstr "Seleziona progetto padre"
 
-#: projects/assets/js/project/components/areas/information/ProjectForm.js:448
+#: projects/assets/js/project/components/areas/information/ProjectForm.js:450
 msgid "Search projects ..."
 msgstr "Cerca progetti ..."
 
-#: projects/assets/js/project/components/areas/information/ProjectForm.js:449
+#: projects/assets/js/project/components/areas/information/ProjectForm.js:451
 #: projects/assets/js/project/components/areas/questionnaire/main/Search.js:135
 msgid "No projects match your search."
 msgstr "Nessun progetto corrisponde alla ricerca."
 
-#: projects/assets/js/project/components/areas/information/ProjectForm.js:450
+#: projects/assets/js/project/components/areas/information/ProjectForm.js:452
 #: projects/assets/js/project/components/areas/questionnaire/main/Search.js:86
 #: projects/assets/js/project/components/areas/questionnaire/main/Search.js:138
 #: projects/assets/js/project/components/areas/questionnaire/main/widget/SelectInput.js:123
 msgid "Loading ..."
 msgstr "Caricamento ..."
 
-#: projects/assets/js/project/components/areas/information/ProjectForm.js:491
+#: projects/assets/js/project/components/areas/information/ProjectForm.js:493
 msgid "Import answers from parent project"
 msgstr "Importa risposte dal progetto padre"
 
@@ -2276,17 +2279,16 @@ msgstr "Rimuovi %s"
 msgid "Make %s visible"
 msgstr "Rendi visibile %s"
 
-#: projects/assets/js/project/components/areas/integrations/IntegrationDeleteModal.js:35
-#: projects/assets/js/project/components/areas/integrations/IntegrationDeleteModal.js:39
+#: projects/assets/js/project/components/areas/integrations/IntegrationDeleteModal.js:33
+#: projects/assets/js/project/components/areas/integrations/IntegrationDeleteModal.js:37
 #: projects/assets/js/project/components/areas/integrations/IntegrationTable.js:93
 #: projects/assets/js/project/components/areas/integrations/IntegrationTable.js:94
 msgid "Delete integration"
 msgstr "Elimina integrazione"
 
-#: projects/assets/js/project/components/areas/integrations/IntegrationDeleteModal.js:45
-#, javascript-format
-msgid "You are about to permanently delete the <b>%s</b> integration."
-msgstr "Si sta per eliminare definitivamente l'integrazione <b>%s</b>."
+#: projects/assets/js/project/components/areas/integrations/IntegrationDeleteModal.js:40
+msgid "You are about to permanently delete the integration:"
+msgstr "Si sta per eliminare definitivamente l'integrazione:"
 
 #: projects/assets/js/project/components/areas/integrations/IntegrationDetailsModal.js:23
 msgid "Configured"
@@ -2383,37 +2385,34 @@ msgstr "Azioni"
 msgid "View integration"
 msgstr "Visualizza integrazione"
 
-#: projects/assets/js/project/components/areas/members/MemberDeleteModal.js:22
+#: projects/assets/js/project/components/areas/members/MemberDeleteModal.js:21
 msgid "Leave project"
 msgstr "Lascia il progetto"
 
-#: projects/assets/js/project/components/areas/members/MemberDeleteModal.js:22
+#: projects/assets/js/project/components/areas/members/MemberDeleteModal.js:21
 msgid "Remove member"
 msgstr "Rimuovi membro"
 
-#: projects/assets/js/project/components/areas/members/MemberDeleteModal.js:23
+#: projects/assets/js/project/components/areas/members/MemberDeleteModal.js:22
 msgid "Delete invite"
 msgstr "Cancellare l'invito"
 
+#: projects/assets/js/project/components/areas/members/MemberDeleteModal.js:51
+msgid "You are about to leave the project:"
+msgstr "Si sta per abbandonare il progetto:"
+
 #: projects/assets/js/project/components/areas/members/MemberDeleteModal.js:52
-#, javascript-format
-msgid ""
-"You are about to leave the project <b>%s</b>. To access this project again, "
-"you will need to be invited."
+msgid "To access this project again, you will need to be invited."
 msgstr ""
-"Si sta per lasciare il progetto <b>%s</b>. Per accedere nuovamente a questo "
-"progetto sarà necessario ricevere un nuovo invito."
+"Per accedere di nuovo a questo progetto, sarà necessario essere invitati."
 
-#: projects/assets/js/project/components/areas/members/MemberDeleteModal.js:57
-#, javascript-format
-msgid "You are about to remove the user <b>%s</b> from the project <b>%s</b>."
-msgstr "Si sta per rimuovere l'utente <b>%s</b> dal progetto <b>%s</b>."
+#: projects/assets/js/project/components/areas/members/MemberDeleteModal.js:56
+msgid "You are about to remove the following user from the project:"
+msgstr "Si sta per rimuovere il seguente utente dal progetto:"
 
-#: projects/assets/js/project/components/areas/members/MemberDeleteModal.js:60
-#, javascript-format
-msgid ""
-"You are about to remove the invite of <b>%s</b> from the project <b>%s</b>."
-msgstr "Si sta per rimuovere l'invito di <b>%s</b> dal progetto <b>%s</b>."
+#: projects/assets/js/project/components/areas/members/MemberDeleteModal.js:58
+msgid "You are about to remove the invite for:"
+msgstr "Si sta per rimuovere l'invito per:"
 
 #: projects/assets/js/project/components/areas/members/MemberInviteModal.js:52
 msgid "Invite member to project"
@@ -2565,20 +2564,19 @@ msgstr "Aggiornare scheda"
 msgid "Update"
 msgstr "Aggiornamento"
 
-#: projects/assets/js/project/components/areas/questionnaire/main/page/PageHeadDeleteModal.js:10
+#: projects/assets/js/project/components/areas/questionnaire/main/page/PageHeadDeleteModal.js:9
 msgid "Delete tab"
 msgstr "Elimina scheda"
 
-#: projects/assets/js/project/components/areas/questionnaire/main/page/PageHeadDeleteModal.js:20
-#, javascript-format
-msgid "You are about to permanently delete the tab <strong>%s</strong>."
-msgstr "Si sta per eliminare definitivamente la scheda <strong>%s</strong>."
+#: projects/assets/js/project/components/areas/questionnaire/main/page/PageHeadDeleteModal.js:18
+msgid "You are about to permanently delete the tab:"
+msgstr "Si sta per eliminare definitivamente la scheda:"
 
-#: projects/assets/js/project/components/areas/questionnaire/main/page/PageHeadDeleteModal.js:23
+#: projects/assets/js/project/components/areas/questionnaire/main/page/PageHeadDeleteModal.js:20
 msgid "You are about to permanently delete this tab."
 msgstr "Si sta per eliminare definitivamente questa scheda."
 
-#: projects/assets/js/project/components/areas/questionnaire/main/page/PageHeadDeleteModal.js:26
+#: projects/assets/js/project/components/areas/questionnaire/main/page/PageHeadDeleteModal.js:23
 msgid ""
 "This includes all given answers for this tab on all pages, not just this one."
 msgstr ""
@@ -2797,16 +2795,15 @@ msgstr "Completo"
 msgid "Progress"
 msgstr "Progressi"
 
-#: projects/assets/js/project/components/areas/snapshots/SnapshotDeleteModal.js:25
+#: projects/assets/js/project/components/areas/snapshots/SnapshotDeleteModal.js:24
 #: projects/assets/js/project/components/areas/snapshots/SnapshotTable.js:116
 #: projects/assets/js/project/components/areas/snapshots/SnapshotTable.js:117
 msgid "Delete snapshot"
 msgstr "Elimina istantanea"
 
-#: projects/assets/js/project/components/areas/snapshots/SnapshotDeleteModal.js:35
-#, javascript-format
-msgid "You are about to permanently delete the snapshot <b>%s</b>."
-msgstr "Si sta per eliminare definitivamente l'istantanea <b>%s</b>."
+#: projects/assets/js/project/components/areas/snapshots/SnapshotDeleteModal.js:31
+msgid "You are about to permanently delete the snapshot:"
+msgstr "Si sta per eliminare definitivamente l'istantanea:"
 
 #: projects/assets/js/project/components/areas/snapshots/SnapshotModal.js:59
 #: projects/assets/js/project/components/areas/snapshots/SnapshotModal.js:62
@@ -2820,22 +2817,21 @@ msgstr "Aggiorna istantanea"
 msgid "Create new snapshot"
 msgstr "Crea nuova istantanea"
 
-#: projects/assets/js/project/components/areas/snapshots/SnapshotRollbackModal.js:25
+#: projects/assets/js/project/components/areas/snapshots/SnapshotRollbackModal.js:24
 #: projects/assets/js/project/components/areas/snapshots/SnapshotTable.js:102
 #: projects/assets/js/project/components/areas/snapshots/SnapshotTable.js:103
 msgid "Roll back to snapshot"
 msgstr "Ripristina l'istantanea"
 
-#: projects/assets/js/project/components/areas/snapshots/SnapshotRollbackModal.js:29
+#: projects/assets/js/project/components/areas/snapshots/SnapshotRollbackModal.js:28
 msgid "Roll back"
 msgstr "Ripristina"
 
-#: projects/assets/js/project/components/areas/snapshots/SnapshotRollbackModal.js:35
-#, javascript-format
-msgid "You are about to roll back all values to the snapshot <b>%s</b>."
-msgstr "Si sta per ripristinare tutti i valori all'istantanea <b>%s</b>."
+#: projects/assets/js/project/components/areas/snapshots/SnapshotRollbackModal.js:31
+msgid "You are about to roll back all values to the snapshot:"
+msgstr "Si sta per ripristinare tutti i valori all'istantanea:"
 
-#: projects/assets/js/project/components/areas/snapshots/SnapshotRollbackModal.js:39
+#: projects/assets/js/project/components/areas/snapshots/SnapshotRollbackModal.js:32
 msgid "All newer changes will be permanently discarded."
 msgstr "Tutte le modifiche successive verranno eliminate definitivamente."
 

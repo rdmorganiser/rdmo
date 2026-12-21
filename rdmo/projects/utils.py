@@ -139,6 +139,8 @@ def render_attachments(request, project, data):
                 'snapshot': snapshot,
                 'answer_tree_nodes': nodes,
                 'include_answers': True,
+                'format': attachments_format,
+                'resource_path': get_value_path(project, snapshot),
             },
         )
         attachments.append(
@@ -158,7 +160,7 @@ def render_attachments(request, project, data):
             {
                 'project': project,
                 'snapshot': snapshot,
-                'html': view.render(project, snapshot),
+                'html': view.render(project, snapshot, export_format=attachments_format),
                 'resource_path': get_value_path(project, snapshot),
             },
         )

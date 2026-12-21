@@ -1150,7 +1150,7 @@ msgid "%(model)s with the URI \"%(uri)s\" already exists."
 msgstr "%(model)s con l'URI \"%(uri)s\" esiste già."
 
 #: core/validators.py:87 domain/validators.py:17
-#: projects/serializers/v1/__init__.py:1091 projects/viewsets.py:1524
+#: projects/serializers/v1/__init__.py:1093 projects/viewsets.py:1526
 #: services/validators.py:50
 msgid "This field is required."
 msgstr "Questo campo è richiesto."
@@ -2316,54 +2316,54 @@ msgstr[1] "Questo progetto è accessibile a tutti gli utenti dei gruppi %s."
 msgid "This project can be accessed by all users."
 msgstr "Questo progetto è accessibile a tutti gli utenti."
 
-#: projects/serializers/v1/__init__.py:299
+#: projects/serializers/v1/__init__.py:301
 msgid "Selecting views is disabled."
 msgstr "La selezione delle viste è disabilitata."
 
-#: projects/serializers/v1/__init__.py:454
-#: projects/serializers/v1/__init__.py:626
+#: projects/serializers/v1/__init__.py:456
+#: projects/serializers/v1/__init__.py:628
 msgid "The user is already a member of this project."
 msgstr "L'utente è già membro di questo progetto."
 
-#: projects/serializers/v1/__init__.py:461
+#: projects/serializers/v1/__init__.py:463
 msgid "Cannot combine `lookup` and `user`."
 msgstr "Non è possibile combinare `lookup` e `user`."
 
-#: projects/serializers/v1/__init__.py:468
+#: projects/serializers/v1/__init__.py:470
 msgid "User account must be provided via `user` or `lookup`."
 msgstr "L'account utente deve essere fornito tramite `user` o `lookup`."
 
-#: projects/serializers/v1/__init__.py:631
+#: projects/serializers/v1/__init__.py:633
 msgid "A user with that email address is already a member of this project."
 msgstr ""
 "Un utente con questo indirizzo di posta elettronica è già membro di questo "
 "progetto."
 
-#: projects/serializers/v1/__init__.py:642
+#: projects/serializers/v1/__init__.py:644
 msgid "`lookup` must not be combined with `user` or `email`."
 msgstr "`lookup` non deve essere combinato con `user` o `email`."
 
-#: projects/serializers/v1/__init__.py:656
+#: projects/serializers/v1/__init__.py:658
 msgid "Either a user account, an email address or a lookup must be provided."
 msgstr ""
 "È necessario fornire un account utente, un indirizzo di posta elettronica o "
 "un lookup."
 
-#: projects/serializers/v1/__init__.py:659
+#: projects/serializers/v1/__init__.py:661
 msgid "User account and email address are mutually exclusive."
 msgstr ""
 "Account utente e indirizzo di posta elettronica si escludono a vicenda."
 
-#: projects/serializers/v1/__init__.py:1088
-#: projects/serializers/v1/__init__.py:1136
+#: projects/serializers/v1/__init__.py:1090
+#: projects/serializers/v1/__init__.py:1138
 msgid "Select a valid choice."
 msgstr "Selezionare una scelta valida."
 
-#: projects/serializers/v1/__init__.py:1110
+#: projects/serializers/v1/__init__.py:1112
 msgid "This field is not available."
 msgstr "Questo campo non è disponibile."
 
-#: projects/serializers/v1/__init__.py:1119
+#: projects/serializers/v1/__init__.py:1121
 msgid "At least one recipient is required."
 msgstr "È richiesto almeno un destinatario."
 
@@ -2694,15 +2694,15 @@ msgstr ""
 msgid "A newer version of this value was found."
 msgstr "È stata trovata una versione più recente di questo valore."
 
-#: projects/validators.py:106 projects/viewsets.py:1653
+#: projects/validators.py:106 projects/viewsets.py:1655
 msgid "You have reached the file quota for this project."
 msgstr "È stata raggiunta la quota di file per questo progetto."
 
-#: projects/validators.py:205
+#: projects/validators.py:214
 msgid "Enter a valid date and time."
 msgstr "Inserire una data e un'ora valide."
 
-#: projects/validators.py:234
+#: projects/validators.py:243
 msgid "This option is not available for this question."
 msgstr "Questa opzione non è disponibile per questa domanda."
 
@@ -2723,29 +2723,29 @@ msgstr "Spiacente, il link di invito non è valido."
 msgid "Error"
 msgstr "Errore"
 
-#: projects/viewsets.py:634 projects/viewsets.py:1312 projects/viewsets.py:1411
+#: projects/viewsets.py:634 projects/viewsets.py:1314 projects/viewsets.py:1413
 #, python-format
 msgid "Could not send email: %(reason)s"
 msgstr "Impossibile inviare l'e-mail: %(reason)s"
 
-#: projects/viewsets.py:1392 projects/viewsets.py:1450
+#: projects/viewsets.py:1394 projects/viewsets.py:1452
 #, python-format
 msgid "Could not render attachment: %(reason)s"
 msgstr "Impossibile generare l'allegato: %(reason)s"
 
-#: projects/viewsets.py:1464
+#: projects/viewsets.py:1466
 msgid "The integration could not send this task."
 msgstr "L'integrazione non è riuscita a inviare questa attività."
 
-#: projects/viewsets.py:1530
+#: projects/viewsets.py:1532
 msgid "The original project has no catalogue."
 msgstr "Il progetto originale non ha un catalogo."
 
-#: projects/viewsets.py:1717
+#: projects/viewsets.py:1719
 msgid "No Page matches the given query."
 msgstr "Nessuna pagina corrisponde alla richiesta."
 
-#: projects/viewsets.py:1727
+#: projects/viewsets.py:1729
 msgid "This catalogue has no sections."
 msgstr "Questo catalogo non ha sezioni."
 

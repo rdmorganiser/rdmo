@@ -529,6 +529,35 @@ def test_send_email_attachments(db, client, settings, files):
     assert attachments[2][2] == 'text/plain'
 
 
+def test_send_email_attachments_files(db, client, settings, files):
+    # file values in the attached answers and views are rendered with their file name, so that pandoc can find them
+    client.login(username='owner', password='owner')
+    issue = Issue.objects.get(pk=1)
+
+    url = reverse(urlnames['send-email'], args=[issue.project_id, issue.id])
+    data = {
+        'subject': 'Subject',
+        'message': 'Message',
+        'recipients': [settings.EMAIL_RECIPIENTS_CHOICES[0][0]],
+        'attachments_answers': ['project_answers'],
+        'attachments_views': [1],
+        'attachments_snapshot': 'current',
+        'attachments_format': 'html',
+    }
+    response = client.post(url, data, content_type='application/json')
+
+    assert response.status_code == 204
+    assert len(mail.outbox) == 1
+
+    attachments = mail.outbox[0].attachments
+    assert len(attachments) == 2
+    for _, content, _ in attachments:
+        html = content.decode() if isinstance(content, bytes) else content
+        assert '<img src="rdmo-logo.svg" alt="rdmo-logo.svg" />' in html
+        assert '<a href="test.txt">test.txt</a>' in html
+        assert '/api/v1/projects/values/' not in html
+
+
 def test_send_email_snapshot_file(db, client, settings, files):
     client.login(username='owner', password='owner')
     issue = Issue.objects.get(pk=1)

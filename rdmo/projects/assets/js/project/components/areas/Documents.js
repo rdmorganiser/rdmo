@@ -39,7 +39,7 @@ const Documents = () => {
               <DocumentTile
                 title={view.title}
                 help={view.help}
-                onClick={() => dispatch(navigateDashboard({ area, snapshotId, viewId: view.id }))}
+                location={{ area, snapshotId, viewId: view.id }}
                 onExport={(format) => dispatch(downloadView(snapshotId, view.id, format))}
               />
             </div>
@@ -53,7 +53,7 @@ const Documents = () => {
           <DocumentTile
             title={documentLabels.questions.title}
             help={documentLabels.questions.help}
-            onClick={() => dispatch(navigateDashboard({ area, snapshotId, detail: 'questions' }))}
+            location={{ area, snapshotId, detail: 'questions' }}
             onExport={(format) => dispatch(downloadQuestions(format, {}))}
           />
         </div>
@@ -61,7 +61,7 @@ const Documents = () => {
           <DocumentTile
             title={documentLabels.answers.title}
             help={documentLabels.answers.help}
-            onClick={() => dispatch(navigateDashboard({ area, snapshotId, detail: 'answers' }))}
+            location={{ area, snapshotId, detail: 'answers' }}
             onExport={(format) => dispatch(downloadAnswers(snapshotId, format, {}))}
           />
         </div>

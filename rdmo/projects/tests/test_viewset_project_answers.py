@@ -354,3 +354,21 @@ def test_view_snapshot_export_includes_help_text(db, client, snapshot_id, export
     content = response.content.decode()
 
     assert include_help == ('class="help-text' in content)
+
+
+@pytest.mark.parametrize('snapshot_id', [None, 7])
+def test_answers_export_files(db, client, snapshot_id):
+    # file values are rendered with their file name, so that pandoc can find them using the resource path
+    client.login(username='owner', password='owner')
+
+    if snapshot_id is None:
+        url = reverse(urlnames['answers-export'], args=[1, 'html'])
+    else:
+        url = reverse(urlnames['answers-export-snapshot'], args=[1, snapshot_id, 'html'])
+    response = client.get(url)
+
+    assert response.status_code == 200
+    html = response.content.decode()
+    assert '<img src="rdmo-logo.svg" alt="rdmo-logo.svg" />' in html
+    assert '<a href="test.txt">test.txt</a>' in html
+    assert '/api/v1/projects/values/' not in html

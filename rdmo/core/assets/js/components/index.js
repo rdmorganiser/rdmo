@@ -1,3 +1,4 @@
+export { default as DiffValue } from './DiffValue'
 export { default as DiffViewer } from './DiffViewer'
 export { default as Dropzone } from './Dropzone'
 export { default as Errors } from './Errors'
