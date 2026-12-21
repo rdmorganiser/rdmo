@@ -1,3 +1,5 @@
+import copy
+import xml.etree.ElementTree as ET
 from pathlib import Path
 
 import pytest
@@ -59,6 +61,50 @@ def test_create_catalogs(db, settings, shuffle, delete_all_objects):
 
     sections_pages = Section.objects.filter(uri__in=catalog_sections_uris).values_list('pages')
     assert sections_pages.distinct().count() == 61
+    sections_pages_questionsets = Page.objects.filter(id__in=sections_pages).values_list('questionsets')
+    assert sections_pages_questionsets.distinct().count() == 9
+    sections_pages_questions = Page.objects.filter(id__in=sections_pages).values_list('questions')
+    assert sections_pages_questions.distinct().count() == 94
+
+
+@pytest.mark.parametrize('shuffle', [True, False])
+def test_create_catalogs_with_duplicate_elements(db, settings, tmp_path, shuffle, delete_all_objects):
+    delete_all_objects(Catalog, Section, Page, QuestionSet, Question)
+
+    xml_file = Path(settings.BASE_DIR) / 'xml' / 'elements' / 'catalogs.xml'
+
+    # create a copy of catalogs.xml, where every other element appears a second time
+    ET.register_namespace('dc', 'http://purl.org/dc/elements/1.1/')
+    tree = ET.parse(xml_file)
+    xml_root = tree.getroot()
+    duplicates = [copy.deepcopy(node) for node in list(xml_root)[::2]]
+    xml_root.extend(duplicates)
+    duplicate_xml_file = tmp_path / 'catalogs-duplicates.xml'
+    tree.write(duplicate_xml_file, encoding='UTF-8', xml_declaration=True)
+
+    _, root, imported_elements = parse_xml_and_import_elements(duplicate_xml_file, shuffle_elements=shuffle)
+
+    # the duplicates are in the xml file, but every element is imported only once
+    assert len(root) == 186 + len(duplicates)
+    assert len(imported_elements) == 186
+    assert len({element['uri'] for element in imported_elements}) == 186
+    assert Catalog.objects.count() == 2
+    assert Section.objects.count() == 7
+    assert Page.objects.count() == 61
+    assert QuestionSet.objects.count() == 10
+    assert Question.objects.count() == 106
+    assert all(element['created'] is True for element in imported_elements)
+    assert all(element['updated'] is False for element in imported_elements)
+
+    # check that all elements ended up in the catalog, without duplicate relations
+    catalog = Catalog.objects.prefetch_elements().get(uri='http://example.com/terms/questions/catalog')
+    catalog_sections = catalog.sections.all()
+    catalog_sections_uris = set(catalog_sections.values_list('uri', flat=True))
+    assert catalog_sections.count() == len(catalog_sections_uris)
+    assert catalog_sections_uris == TEST_CATALOG_SECTIONS_URIS
+
+    sections_pages = Section.objects.filter(uri__in=catalog_sections_uris).values_list('pages')
+    assert sections_pages.count() == sections_pages.distinct().count() == 61
     sections_pages_questionsets = Page.objects.filter(id__in=sections_pages).values_list('questionsets')
     assert sections_pages_questionsets.distinct().count() == 9
     sections_pages_questions = Page.objects.filter(id__in=sections_pages).values_list('questions')
