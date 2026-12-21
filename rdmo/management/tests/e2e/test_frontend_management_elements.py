@@ -134,7 +134,7 @@ def test_management_navigation_filters(page_multisite: Page) -> None:
     page.get_by_label('Filter by URI prefix').select_option('https://bar.example.com/terms')
 
     # filter sites and editors, requires MULTISITE to be enabled
-    page.get_by_label('Filter sites').select_option('3')
+    page.get_by_label('Filter by sites').select_option('3')
     page.get_by_label('Filter by editors').select_option('3')
 
     # assert bar-catalog
@@ -145,7 +145,7 @@ def test_management_navigation_filters(page_multisite: Page) -> None:
 
     # reset all filters
     page.get_by_label('Filter by URI prefix').select_option('')
-    page.get_by_label('Filter sites').select_option('')
+    page.get_by_label('Filter by sites').select_option('')
     page.get_by_label('Filter by editors').select_option('')
     page.get_by_role('button', name='Reset').click()
 

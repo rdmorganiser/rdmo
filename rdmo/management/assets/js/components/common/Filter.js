@@ -43,7 +43,9 @@ FilterUriPrefix.propTypes = {
   onChange: PropTypes.func
 }
 
-const FilterSite = ({ value, options, onChange, label = 'Filter sites', allLabel = 'All sites' }) => {
+const FilterSite = ({
+  value, options, onChange, label = gettext('Filter by sites'), allLabel = gettext('All sites')
+}) => {
   return (
     <div className="form-group mb-lg-0 mb-2">
       <select
