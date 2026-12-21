@@ -6,9 +6,11 @@ import DiffViewer from 'rdmo/core/assets/js/components/DiffViewer'
 
 import { showField } from '../utils/transfer'
 
-const ImportField = ({ id, label, currentValue, importedValue, changed, warnings = [], errors = [] }) => {
-  // if nothing changes, nothing is shown, unless there are warnings or errors for this field
-  if (!showField(changed, warnings, errors)) {
+const ImportField = ({
+  id, label, currentValue, importedValue, changed, warnings = [], errors = [], showUnchanged = true
+}) => {
+  // unchanged fields can be hidden, unless there are warnings or errors for them
+  if (!showField(showUnchanged, changed, warnings, errors)) {
     return null
   }
 
@@ -38,7 +40,8 @@ const ImportField = ({ id, label, currentValue, importedValue, changed, warnings
         name="fields"
         value={id}
         id={inputId}
-        defaultChecked
+        disabled={!changed}
+        defaultChecked={changed}
       />
       <div className="flex-grow-1">
         <label className="form-check-label" htmlFor={inputId}>{label}</label>
@@ -65,7 +68,8 @@ ImportField.propTypes = {
   importedValue: PropTypes.any,
   changed: PropTypes.bool.isRequired,
   warnings: PropTypes.array,
-  errors: PropTypes.array
+  errors: PropTypes.array,
+  showUnchanged: PropTypes.bool
 }
 
 export default ImportField

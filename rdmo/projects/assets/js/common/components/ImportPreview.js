@@ -4,6 +4,7 @@ import { useSelector } from 'react-redux'
 import { isEmpty } from 'lodash'
 
 import { Html } from 'rdmo/core/assets/js/components'
+import { useConfigToggle } from 'rdmo/core/assets/js/hooks'
 
 import { getMessages, isImportable, showProject, showValue } from '../utils/transfer'
 
@@ -11,6 +12,9 @@ import ImportField from './ImportField'
 
 const ImportPreview = ({ project, onSubmit }) => {
   const formRef = useRef(null)
+
+  // the unchanged fields can be hidden
+  const [showUnchanged, toggleShowUnchanged] = useConfigToggle('import.showUnchanged', true)
 
   // the form is disabled (locked) while the import is submitted, so that it is not changed or submitted twice
   const isSubmitting = useSelector((state) => state.pending.items.includes('submitImport'))
@@ -21,7 +25,7 @@ const ImportPreview = ({ project, onSubmit }) => {
 
   // the checkboxes are not controlled, so they are set directly in the form
   const setAllChecked = (checked) => {
-    formRef.current.querySelectorAll('input[name="fields"]').forEach((input) => {
+    formRef.current.querySelectorAll('input[name="fields"]:not(:disabled)').forEach((input) => {
       input.checked = checked
     })
   }
@@ -51,6 +55,14 @@ const ImportPreview = ({ project, onSubmit }) => {
             {project.file_name ? interpolate(gettext('Import from %s'), [project.file_name]) : gettext('Import')}
           </strong>
           <div className="d-flex align-items-center gap-2">
+            <button
+              type="button"
+              className="btn btn-sm btn-light"
+              aria-pressed={!showUnchanged}
+              onClick={toggleShowUnchanged}
+            >
+              {showUnchanged ? gettext('Hide unchanged') : gettext('Show unchanged')}
+            </button>
             <button
               type="button"
               className="btn btn-sm btn-light"
@@ -95,7 +107,7 @@ const ImportPreview = ({ project, onSubmit }) => {
           <div className="d-flex flex-column gap-3">
             <h2 className="mb-0">{gettext('Project')}</h2>
             {
-              showProject(project) ? (
+              showProject(showUnchanged, project) ? (
                 <>
                   <ImportField
                     id="title"
@@ -105,6 +117,7 @@ const ImportPreview = ({ project, onSubmit }) => {
                     changed={project.changed?.title}
                     warnings={project.warnings?.title}
                     errors={project.errors?.title}
+                    showUnchanged={showUnchanged}
                   />
                   <ImportField
                     id="description"
@@ -114,6 +127,7 @@ const ImportPreview = ({ project, onSubmit }) => {
                     changed={project.changed?.description}
                     warnings={project.warnings?.description}
                     errors={project.errors?.description}
+                    showUnchanged={showUnchanged}
                   />
                   <ImportField
                     id="catalog"
@@ -123,6 +137,7 @@ const ImportPreview = ({ project, onSubmit }) => {
                     changed={project.changed?.catalog}
                     warnings={project.warnings?.catalog}
                     errors={project.errors?.catalog}
+                    showUnchanged={showUnchanged}
                   />
                 </>
               ) : (
@@ -136,7 +151,7 @@ const ImportPreview = ({ project, onSubmit }) => {
           <div className="d-flex flex-column gap-3">
             <h2 className="mb-0">{gettext('Values')}</h2>
             {
-              isEmpty(project.values.filter(showValue)) ? (
+              isEmpty(project.values.filter((value) => showValue(showUnchanged, value))) ? (
                 <p className="help-text mb-0">{gettext('There are no values to import.')}</p>
               ) : (
                 // the index of the value in the full list is used for the id, to be found on the server
@@ -150,6 +165,7 @@ const ImportPreview = ({ project, onSubmit }) => {
                     changed={value.changed}
                     warnings={getMessages(value.warnings)}
                     errors={getMessages(value.errors)}
+                    showUnchanged={showUnchanged}
                   />
                 ))
               )
@@ -170,6 +186,7 @@ const ImportPreview = ({ project, onSubmit }) => {
                   changed={snapshot.changed?.title}
                   warnings={snapshot.warnings?.title}
                   errors={snapshot.errors?.title}
+                  showUnchanged={showUnchanged}
                 />
                 <ImportField
                   id={`snapshots.${snapshotIndex}.description`}
@@ -179,10 +196,11 @@ const ImportPreview = ({ project, onSubmit }) => {
                   changed={snapshot.changed?.description}
                   warnings={snapshot.warnings?.description}
                   errors={snapshot.errors?.description}
+                  showUnchanged={showUnchanged}
                 />
                 <h3 className="mb-0">{gettext('Values')}</h3>
                 {
-                  isEmpty(snapshot.values.filter(showValue)) ? (
+                  isEmpty(snapshot.values.filter((value) => showValue(showUnchanged, value))) ? (
                     <p className="help-text mb-0">{gettext('There are no values to import.')}</p>
                   ) : (
                     snapshot.values.map((value, index) => isImportable(value) && (
@@ -195,6 +213,7 @@ const ImportPreview = ({ project, onSubmit }) => {
                         changed={value.changed}
                         warnings={getMessages(value.warnings)}
                         errors={getMessages(value.errors)}
+                        showUnchanged={showUnchanged}
                       />
                     ))
                   )

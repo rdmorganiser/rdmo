@@ -17,31 +17,26 @@ export const isImportable = (value) => !isNil(value.attribute)
 // for a value, all messages are shown together, since there is only one field for each value
 export const getMessages = (messages) => Object.values(messages ?? {}).flat()
 
-// a field is only shown, if it changes the current value (or if there are warnings or errors for it)
-export const showField = (changed, warnings, errors) => changed || !isEmpty(warnings) || !isEmpty(errors)
+// unchanged fields can be hidden in the import preview, unless there are warnings or errors for them
+export const showField = (showUnchanged, changed, warnings, errors) => (
+  showUnchanged || changed || !isEmpty(warnings) || !isEmpty(errors)
+)
 
 // a value is only shown, if it can be imported and if it is shown as a field
-export const showValue = (value) => isImportable(value) && showField(
+export const showValue = (showUnchanged, value) => isImportable(value) && showField(
+  showUnchanged,
   value.changed,
   getMessages(value.warnings),
   getMessages(value.errors)
 )
 
 // the project section is only shown, if at least one of its fields is shown
-export const showProject = (project) => (
-  showField(
-    project.changed?.title,
-    project.warnings?.title, project.errors?.title
-  ) ||
-  showField(
-    project.changed?.description,
-    project.warnings?.description, project.errors?.description
-  ) ||
-  showField(
-    project.changed?.catalog,
-    project.warnings?.catalog, project.errors?.catalog
-  )
-)
+export const showProject = (showUnchanged, project) => ['title', 'description', 'catalog'].some((field) => showField(
+  showUnchanged,
+  project.changed?.[field],
+  project.warnings?.[field],
+  project.errors?.[field]
+))
 
 // the response to an export request is ignored, if the user navigated to another export (or snapshot) in the meantime
 export const isCurrentExport = (location, key, snapshotId) => (
