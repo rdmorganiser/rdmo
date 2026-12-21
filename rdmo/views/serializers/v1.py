@@ -32,10 +32,6 @@ class ViewSerializer(
 
     projects_count = serializers.SerializerMethodField()
 
-    def get_projects_count(self, obj) -> int:
-        # the views of a project are not stored, but computed, so the projects need to be counted
-        return Project.objects.filter_projects_for_task_or_view(obj).count()
-
     def validate(self, data):
         # try to render the template to see that the syntax is ok
         try:
@@ -82,6 +78,12 @@ class ViewSerializer(
             ViewLockedValidator(),
         )
         warning_fields = ('title',)
+
+    def get_projects_count(self, obj) -> int | None:
+        # the project counts are only needed for the detail view
+        if self.parent is not None:
+            return None
+        return Project.objects.filter_projects_for_task_or_view(obj).count()
 
 
 class ViewIndexSerializer(ElementModelSerializerMixin, serializers.ModelSerializer):

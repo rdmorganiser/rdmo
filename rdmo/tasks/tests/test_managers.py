@@ -60,3 +60,24 @@ def test_filter_project_availability(project, task):
     project.memberships.filter(user__username='user').delete()
     Membership.objects.create(project=project, user=User.objects.get(username='admin'), role='owner')
     assert task in project.tasks
+
+
+@pytest.mark.parametrize('multisite', [False, True])
+def test_filter_projects_for_task_or_view(db, settings, multisite):
+    settings.MULTISITE = multisite
+
+    # without unavailable tasks, the projects are the same as for Task.objects.filter_project
+    Task.objects.update(available=True)
+    for instance in Task.objects.all():
+        projects = {project for project in Project.objects.all() if instance in project.tasks}
+        assert set(Project.objects.filter_projects_for_task_or_view(instance)) == projects
+
+
+def test_filter_projects_for_task_or_view_unavailable(project, task):
+    assert project in Project.objects.filter_projects_for_task_or_view(task)
+
+    task.available = False
+    task.save()
+
+    # unavailable tasks are not counted for any project, regardless of the permissions of the members
+    assert not Project.objects.filter_projects_for_task_or_view(task).exists()

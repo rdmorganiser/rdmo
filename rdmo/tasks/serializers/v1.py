@@ -84,7 +84,10 @@ class TaskSerializer(
     def get_condition_uris(self, obj) -> list[str]:
         return [condition.uri for condition in obj.conditions.all()]
 
-    def get_projects_count(self, obj) -> int:
+    def get_projects_count(self, obj) -> int | None:
+        # the project counts are only needed for the detail view
+        if self.parent is not None:
+            return None
         return Project.objects.filter_projects_for_task_or_view(obj).count()
 
 
