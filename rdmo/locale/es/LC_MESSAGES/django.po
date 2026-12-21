@@ -7,7 +7,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: \n"
 "Report-Msgid-Bugs-To: \n"
-"POT-Creation-Date: 2026-12-20 19:21+0100\n"
+"POT-Creation-Date: 2026-12-21 17:41+0100\n"
 "PO-Revision-Date: 2025-12-10 14:21+0100\n"
 "Last-Translator: Giacomo Lanza <giacomo.lanza@ptb.de>\n"
 "Language-Team: \n"
@@ -982,7 +982,7 @@ msgstr "Introduzca un número entero válido."
 
 #: core/settings.py:432
 msgid "Enter a valid float."
-msgstr "Introduzca un flotador válido."
+msgstr "Introduzca un número de coma flotante válido."
 
 #: core/settings.py:451
 msgid "Enter a valid boolean (e.g. 0, 1)."
@@ -1622,7 +1622,7 @@ msgid "Help"
 msgstr "Ayuda"
 
 #: options/templates/options/export/option.html:14
-msgid "Display text"
+msgid "View text"
 msgstr "Texto de la vista"
 
 #: options/templates/options/export/option.html:20

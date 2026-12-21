@@ -2,7 +2,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: RDMO\n"
 "Report-Msgid-Bugs-To: \n"
-"POT-Creation-Date: 2026-12-20 19:21+0100\n"
+"POT-Creation-Date: 2026-12-21 17:41+0100\n"
 "PO-Revision-Date: 2025-12-09 12:30+0100\n"
 "Last-Translator: Giacomo Lanza <giacomo.lanza@ptb.de>\n"
 "Language-Team: RDMO <dmp@cc.in2p3.fr>\n"
@@ -985,7 +985,7 @@ msgstr "Entrez un nombre entier valide."
 
 #: core/settings.py:432
 msgid "Enter a valid float."
-msgstr "Saisissez un flotteur valide."
+msgstr "Saisissez un nombre à virgule flottante valide."
 
 #: core/settings.py:451
 msgid "Enter a valid boolean (e.g. 0, 1)."
@@ -1573,23 +1573,23 @@ msgstr ""
 
 #: options/models.py:294
 msgid "View text (primary language)"
-msgstr "Texte d'affichage (première langue)"
+msgstr "Texte de la vue (première langue)"
 
 #: options/models.py:295
 msgid "The view text for this option (in the primary language)."
-msgstr "Le texte d'affichage de cette option (dans la première langue)."
+msgstr "Le texte de la vue de cette option (dans la première langue)."
 
 #: options/models.py:300
 msgid "View text (secondary language)"
-msgstr "Texte d'affichage (deuxième langue)"
+msgstr "Texte de la vue (deuxième langue)"
 
 #: options/models.py:301
 msgid "The view text for this option (in the secondary language)."
-msgstr "Le texte d'affichage de cette option (dans la deuxième langue)."
+msgstr "Le texte de la vue de cette option (dans la deuxième langue)."
 
 #: options/models.py:306
 msgid "View text (tertiary language)"
-msgstr "Texte d'affichage (troisième langue)"
+msgstr "Texte de la vue (troisième langue)"
 
 #: options/models.py:307
 msgid "The view text for this option (in the tertiary language)."
@@ -1597,7 +1597,7 @@ msgstr "Le texte de la vue pour cette option (dans la troisième langue)."
 
 #: options/models.py:312
 msgid "View text (quaternary language)"
-msgstr "Texte d'affichage (quatrième langue)"
+msgstr "Texte de la vue (quatrième langue)"
 
 #: options/models.py:313
 msgid "The view text for this option (in the quaternary language)."
@@ -1605,11 +1605,11 @@ msgstr "Le texte de la vue pour cette option (dans la quatrième langue)."
 
 #: options/models.py:318
 msgid "View text (quinary language)"
-msgstr "Texte d'affichage (cinquième langue)"
+msgstr "Texte de la vue (cinquième langue)"
 
 #: options/models.py:319
 msgid "The view text for this option (in the quinary language)."
-msgstr "Le texte d'affichage de cette option (dans la cinquième langue)."
+msgstr "Le texte de la vue de cette option (dans la cinquième langue)."
 
 #: options/models.py:326 options/templates/options/export/option.html:17
 msgid "Additional input"
@@ -1627,8 +1627,8 @@ msgid "Help"
 msgstr "Aide"
 
 #: options/templates/options/export/option.html:14
-msgid "Display text"
-msgstr "Texte d'affichage"
+msgid "View text"
+msgstr "Texte de la vue"
 
 #: options/templates/options/export/option.html:20
 msgid "Default text"
