@@ -451,6 +451,9 @@ def test_create_tasks(db, client, username, password, project_id):
             available_tasks = Task.objects.filter(sites=site_id).exclude(id=task_id)
 
         assert {t.id for t in available_tasks} == {t.id for t in project.tasks.all()}
+
+        # the issues for the tasks are created with the project
+        assert {i.task_id for i in project.issues.all()} == {t.id for t in project.tasks.all()}
     else:
         assert response.status_code == 401
 
@@ -526,6 +529,10 @@ def test_copy(db, files, client, username, password, project_id):
         assert Project.objects.count() == project_count + 1
         assert Snapshot.objects.count() == snapshot_count + project_snapshots_count
         assert Value.objects.count() == value_count + project_values_count
+
+        # the issues for the tasks are created with the copy
+        project_copy = Project.objects.get(id=response.json()['id'])
+        assert {i.task_id for i in project_copy.issues.all()} == {t.id for t in project_copy.tasks.all()}
     else:
         if password:
             assert response.status_code == 404

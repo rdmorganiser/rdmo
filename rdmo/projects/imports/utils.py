@@ -561,6 +561,9 @@ def save_project(
         project.progress_count, project.progress_total = compute_progress(project)
         project.save()
 
+    # create the issues for the tasks of the project, the catalog and the members might have changed
+    project.sync_issues()
+
     return project
 
 

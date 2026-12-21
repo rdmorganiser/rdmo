@@ -1140,6 +1140,9 @@ class ProjectViewSet(ModelViewSet):
         membership = Membership(project=project, user=self.request.user, role='owner')
         membership.save()
 
+        # create the issues for the tasks of the new project
+        project.sync_issues()
+
 
 class ProjectNestedViewSetMixin(NestedViewSetMixin):
     def initial(self, request, *args, **kwargs):
