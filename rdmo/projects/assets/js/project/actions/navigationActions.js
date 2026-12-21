@@ -12,12 +12,12 @@ import { selectPermissions } from '../../common/selectors/permissions'
 import { clearCurrentView, fetchAnswers, fetchProjectViews, fetchQuestions, fetchView } from './documentActions'
 import { fetchExport, fetchExports } from './exportActions'
 import { clearUploadError, fetchImport, fetchImports } from './importActions'
-import { fetchContinue, fetchPage, storeDefaultValues } from './interviewActions'
 import { fetchProjectIssues } from './issueActions'
 import { setLocation, setPreviousLocation } from './locationActions'
-import { fetchProjectInvites, fetchProjectMemberships } from './membershipActions'
+import { fetchProjectInvites, fetchProjectMembers } from './memberActions'
 import { fetchNavigation, fetchProgress } from './progressActions'
 import { fetchCatalogs, fetchProject, fetchProjectHierarchy } from './projectActions'
+import { fetchContinue, fetchPage, storeDefaultValues } from './questionnaireActions'
 import { fetchProjectSnapshots } from './snapshotActions'
 
 export function navigateDashboard(location, back = null) {
@@ -25,9 +25,9 @@ export function navigateDashboard(location, back = null) {
     // the store still holds the location we are navigating away from
     const currentLocation = getState().location
 
-    // store unsaved defaults when leaving an interview page
+    // store unsaved defaults when leaving a questionnaire page
     const storeDefaults = () => (
-      (currentLocation.area == 'interview' && !isNil(currentLocation.pageId)) ? (
+      (currentLocation.area == 'questionnaire' && !isNil(currentLocation.pageId)) ? (
         dispatch(storeDefaultValues())
       ) : (
         Promise.resolve()
@@ -35,7 +35,7 @@ export function navigateDashboard(location, back = null) {
     )
 
     // re-fetch the project before showing the information, since the values of the project fields
-    // might have changed in the interview (the form copies the project into its state when it is shown)
+    // might have changed in the questionnaire (the form copies the project into its state when it is shown)
     const refetchProject = () => (
       (location.area == 'information') ? (
         dispatch(fetchProject()).catch(() => {})
@@ -45,8 +45,9 @@ export function navigateDashboard(location, back = null) {
     )
 
     return storeDefaults().then(refetchProject).then(() => {
-      // for the interview, the location and store are updated after the page is fetched, since pages might be skipped
-      if (location.area == 'interview') {
+      // for the questionnaire, the location and store are updated after the page is fetched,
+      // since pages might be skipped
+      if (location.area == 'questionnaire') {
         if (isNil(location.pageId)) {
           dispatch(fetchContinue())
           dispatch(fetchNavigation())
@@ -57,8 +58,8 @@ export function navigateDashboard(location, back = null) {
           return dispatch(fetchPage(location.pageId, back)).then((page) => {
             if (page) {
               dispatch(setLocation({...location, pageId: page.id}))
-            } else if (getState().interview.done) {
-              dispatch(navigateDashboard({area: 'interview'}))
+            } else if (getState().questionnaire.done) {
+              dispatch(navigateDashboard({area: 'questionnaire'}))
             } else {
               dispatch(setLocation(location))
             }
@@ -92,9 +93,9 @@ export function navigateDashboard(location, back = null) {
             }
           }
           break
-        case 'memberships':
+        case 'members':
           dispatch(rolesActions.fetchRoles())
-          dispatch(fetchProjectMemberships())
+          dispatch(fetchProjectMembers())
           if (permissions.can_view_invite) {
             dispatch(fetchProjectInvites())
           }

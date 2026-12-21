@@ -21,7 +21,7 @@ export const parseLocation = () => {
     /\/projects\/\d+\/(?<area>(snapshots))\/(?<snapshotId>\d+)\/exports\/(?<exportKey>[\w-]+)[/]*$/,
     /\/projects\/\d+\/(?<area>(snapshots))\/(?<snapshotId>\d+)\/(?<detail>[a-z-]+)[/]*$/,
     /\/projects\/\d+\/(?<area>(snapshots))\/(?<snapshotId>\d+)[/]*$/,
-    /\/projects\/\d+\/(?<area>(interview))\/(?<pageId>\d+)[/]*$/,
+    /\/projects\/\d+\/(?<area>(questionnaire))\/(?<pageId>\d+)[/]*$/,
     /\/projects\/\d+\/(?<area>(transfer))\/exports\/(?<exportKey>[\w-]+)[/]*$/,
     /\/projects\/\d+\/(?<area>(transfer))\/imports\/(?<importKey>[\w-]+)[/]*$/,
     /\/projects\/\d+\/(?<area>[a-z-]+)\/views\/(?<viewId>\d+)[/]*$/,

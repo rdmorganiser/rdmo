@@ -268,7 +268,7 @@ const ProjectForm = ({
 
     if (submitMode !== 'auto') return
 
-    // in the auto submit mode, the inputs from the interview are debounced, so the project is saved right away,
+    // in the auto submit mode, the inputs from the questionnaire are debounced, so the project is saved right away,
     // the payload contains the whole form, so debounced saves can be dropped
     debouncedStoreShort.cancel()
     debouncedStoreLong.cancel()

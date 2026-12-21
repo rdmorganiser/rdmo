@@ -271,7 +271,7 @@ def get_set_id(value, question, pages_by_question, ids_by_set):
     # questionsets of the page, or the set_index for values directly in the page
     set_index = int(value.set_prefix.split('|')[0]) if value.set_prefix else value.set_index
 
-    # the id of the set is the text of the value for the attribute of the page, like in the interview,
+    # the id of the set is the text of the value for the attribute of the page, like in the questionnaire,
     # without such a value (or without an attribute for the page), the sets are numbered
     return ids_by_set.get((page.attribute_id, set_index)) or f'#{set_index + 1}'
 

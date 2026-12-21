@@ -11,7 +11,7 @@ export function fetchContact({ questionset, question, values }) {
 
   return (dispatch, getState) => {
     const params = {
-      page: getState().interview.page.id,
+      page: getState().questionnaire.page.id,
       questionset: questionset && questionset.id,
       question: question && question.id,
       values: values.filter(value => value.id).map(value => value.id)

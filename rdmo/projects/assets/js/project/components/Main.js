@@ -13,8 +13,8 @@ import Documents from './areas/Documents'
 import Document from './areas/documents/Document'
 import Information from './areas/Information'
 import Integrations from './areas/Integrations'
-import Interview from './areas/Interview'
-import Memberships from './areas/Memberships'
+import Members from './areas/Members'
+import Questionnaire from './areas/Questionnaire'
 import Snapshots from './areas/Snapshots'
 import Transfer from './areas/Transfer'
 import Export from './areas/transfer/Export'
@@ -32,8 +32,8 @@ const Main = () => {
     switch (area) {
       case 'dashboard':
         return <Dashboard />
-      case 'interview':
-        return <Interview />
+      case 'questionnaire':
+        return <Questionnaire />
       case 'documents':
         return showDocument ? <Document /> : <Documents />
       case 'snapshots':
@@ -46,8 +46,8 @@ const Main = () => {
         }
       case 'information':
         return <Information />
-      case 'memberships':
-        return <Memberships />
+      case 'members':
+        return <Members />
       case 'transfer':
         return !isNil(exportKey) ? <Export /> : (!isNil(importKey) ? <Import /> : <Transfer />)
       case 'integrations':

@@ -76,7 +76,7 @@
     }
 }
 
-.project-interview-overview {
+.project-questionnaire-overview {
     .card-tile {
         &.card-tile-border:hover {
             border-color: var(--rdmo-link-color) !important;
@@ -100,7 +100,7 @@
     }
 }
 
-.project-interview-navigation {
+.project-questionnaire-navigation {
     li.active {
         padding-left: 0 !important;
     }
@@ -112,7 +112,7 @@
     }
 }
 
-.project-interview-page {
+.project-questionnaire-page {
     .nav-underline {
         --bs-nav-link-color: var(--bs-secondary-color);  // like .text-muted
         --bs-nav-link-hover-color: var(--rdmo-link-hover-color);
@@ -133,14 +133,14 @@
     }
 }
 
-.project-interview-page-elements {
+.project-questionnaire-page-elements {
     p {
         margin-bottom: 0.5rem;
     }
 }
 
-.project-interview-question,
-.project-interview-questionset {
+.project-questionnaire-question,
+.project-questionnaire-questionset {
     margin-bottom: 1rem;
 
     &:last-child {
@@ -148,13 +148,13 @@
     }
 }
 
-.project-interview-block {
+.project-questionnaire-block {
     padding: var(--bs-card-spacer-y) var(--bs-card-spacer-x);
     border: var(--bs-border-width) solid var(--bs-border-color);
     border-radius: var(--bs-border-radius);
 }
 
-.project-interview-widgets {
+.project-questionnaire-widgets {
     .buttons {
         display: flex;
         align-items: center;
@@ -181,7 +181,7 @@
     }
 }
 
-.project-interview-input {
+.project-questionnaire-input {
     display: flex;
     gap: 0.5rem;
 
@@ -330,7 +330,7 @@
     }
 }
 
-.project-interview-management {
+.project-questionnaire-management {
     code {
         font-size: var(--rdmo-font-size-xs);
     }

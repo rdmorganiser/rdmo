@@ -298,7 +298,7 @@ def get_contact_message(request, project):
             context.update(
                 {
                     'page': page,
-                    'page_url': request.build_absolute_uri(f'{project_url}interview/{page_id}/'),
+                    'page_url': request.build_absolute_uri(f'{project_url}questionnaire/{page_id}/'),
                 }
             )
 
