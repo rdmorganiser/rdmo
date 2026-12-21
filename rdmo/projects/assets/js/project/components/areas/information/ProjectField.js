@@ -77,9 +77,16 @@ const ProjectField = ({ className, question, value, disabled = false, debounce =
       }
       {renderInput()}
       {
-        errors.map((error, index) => (
-          <div key={index} className="text-danger mt-1">{error}</div>
-        ))
+        // same markup as QuestionError in the interview
+        !isEmpty(errors) && (
+          <ul className="project-questionnaire-error list-unstyled mb-0">
+            {
+              errors.map((error, index) => (
+                <li key={index} className="text-danger">{error}</li>
+              ))
+            }
+          </ul>
+        )
       }
     </div>
   )
