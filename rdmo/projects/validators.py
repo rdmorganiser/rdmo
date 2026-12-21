@@ -110,15 +110,8 @@ class ValueRangeValidator:
     requires_context = True
 
     def __call__(self, data, serializer):
-        text = data.get('text')
-        if not text:
-            return
-
-        try:
-            number = float(text)
-        except ValueError:
-            return
-        if not isfinite(number):
+        number = self.get_number(data.get('text'))
+        if number is None:
             return
 
         attribute = data.get('attribute') or getattr(serializer.instance, 'attribute', None)
@@ -137,22 +130,38 @@ class ValueRangeValidator:
 
         project.prefetch_catalog()
         questions = Question.objects.filter_by_catalog(project.catalog).filter(attribute=attribute)
-        bounds = set()
-        for question in questions:
-            minimum, maximum = question.minimum, question.maximum
-            if question.widget_type == WIDGET_TYPE_RANGE:
-                minimum = 0 if minimum is None else minimum
-                maximum = 100 if maximum is None else maximum
-            bounds.add((minimum, maximum))
+        bounds = {self.get_bounds(question) for question in questions}
 
         # A value identifies its attribute, which may be shared by questions with different settings.
         if len(bounds) != 1:
             return
 
-        minimum, maximum = bounds.pop()
-        if minimum is None and maximum is None:
-            return
+        self.validate_bounds(number, *bounds.pop())
 
+    @staticmethod
+    def get_number(text):
+        # return the text as a finite number, or None if the text is not a number
+        if not text:
+            return None
+
+        try:
+            number = float(text)
+        except ValueError:
+            return None
+
+        return number if isfinite(number) else None
+
+    @staticmethod
+    def get_bounds(question):
+        # return the minimum and maximum of a question, the range widget has a default range of 0 to 100
+        minimum, maximum = question.minimum, question.maximum
+        if question.widget_type == WIDGET_TYPE_RANGE:
+            minimum = 0 if minimum is None else minimum
+            maximum = 100 if maximum is None else maximum
+        return minimum, maximum
+
+    @staticmethod
+    def validate_bounds(number, minimum, maximum):
         if minimum is not None:
             MinValueValidator(minimum)(number)
         if maximum is not None:
@@ -235,10 +244,20 @@ class ProjectFieldsValidator:
                 continue
 
             # the text needs to match the value_type of the question
+            text = field_data.get('text')
             try:
-                ValueTypeValidator().validate(field_data.get('text'), question.value_type)
+                ValueTypeValidator().validate(text, question.value_type)
             except ValidationError as e:
                 errors[field] = {'text': e.messages}
+                continue
+
+            # a number needs to be within the minimum and maximum of the question
+            number = ValueRangeValidator.get_number(text)
+            if number is not None:
+                try:
+                    ValueRangeValidator.validate_bounds(number, *ValueRangeValidator.get_bounds(question))
+                except ValidationError as e:
+                    errors[field] = {'text': e.messages}
 
         if errors:
             raise serializers.ValidationError(errors)

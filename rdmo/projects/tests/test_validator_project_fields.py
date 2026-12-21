@@ -154,3 +154,55 @@ def test_validator_value_type_error(db, project_fields_settings):
         )
 
     assert 'text' in excinfo.value.detail['identifier']
+
+
+@pytest.mark.parametrize('text', ['0', '5', '10', 'not a number'])
+def test_validator_range(db, project_fields_settings, text):
+    Question.objects.filter(uri=question_uri).update(minimum=0, maximum=10)
+
+    validator = ProjectFieldsValidator()
+    validator(
+        {
+            'identifier': {
+                'text': text,
+            },
+        },
+        MockedProjectFieldsSerializer(),
+    )
+
+
+@pytest.mark.parametrize('text', ['-1', '11'])
+def test_validator_range_error(db, project_fields_settings, text):
+    Question.objects.filter(uri=question_uri).update(minimum=0, maximum=10)
+
+    validator = ProjectFieldsValidator()
+    with pytest.raises(RestFrameworkValidationError) as excinfo:
+        validator(
+            {
+                'identifier': {
+                    'text': text,
+                },
+            },
+            MockedProjectFieldsSerializer(),
+        )
+
+    assert 'text' in excinfo.value.detail['identifier']
+
+
+@pytest.mark.parametrize('text', ['-1', '101'])
+def test_validator_range_widget_error(db, project_fields_settings, text):
+    # the range widget has a default range of 0 to 100
+    Question.objects.filter(uri=question_uri).update(widget_type='range', minimum=None, maximum=None)
+
+    validator = ProjectFieldsValidator()
+    with pytest.raises(RestFrameworkValidationError) as excinfo:
+        validator(
+            {
+                'identifier': {
+                    'text': text,
+                },
+            },
+            MockedProjectFieldsSerializer(),
+        )
+
+    assert 'text' in excinfo.value.detail['identifier']
