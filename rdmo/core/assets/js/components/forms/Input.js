@@ -41,9 +41,13 @@ const Input = ({
 
   return (
     <div className={classNames('form-group', className)}>
-      <label className={classNames('form-label', { 'mb-0': help && helpPosition === 'top' })} htmlFor={id}>
-        {label}
-      </label>
+      {
+        !isEmpty(label) && (
+          <label className={classNames('form-label', { 'mb-0': help && helpPosition === 'top' })} htmlFor={id}>
+            {label}
+          </label>
+        )
+      }
       {
         help && helpPosition === 'top' && <div className="form-text mb-2">{help}</div>
       }

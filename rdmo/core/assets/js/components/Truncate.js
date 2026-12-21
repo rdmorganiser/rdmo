@@ -24,7 +24,7 @@ const Truncate = ({ text }) => {
 }
 
 Truncate.propTypes = {
-  text: PropTypes.string.isRequired
+  text: PropTypes.node.isRequired
 }
 
 export default Truncate
