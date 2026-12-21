@@ -217,8 +217,6 @@ class ProjectViewSet(ModelViewSet):
             return self._cached_queryset
 
         queryset = queryset.prefetch_related(
-            'snapshots',
-            'views',
             Prefetch('memberships', queryset=membership_queryset, to_attr='prefetched_memberships'),
         ).select_related('catalog', 'visibility')
 
@@ -1143,16 +1141,14 @@ class ProjectViewSet(ModelViewSet):
         membership.save()
 
         # add all tasks to project
-        if self.request.data.get('tasks') is None:
-            if not settings.PROJECT_TASKS_SYNC:
-                for task in filter_tasks_or_views_for_project(Task, project):
-                    project.tasks.add(task)
+        if not settings.PROJECT_TASKS_SYNC:
+            for task in filter_tasks_or_views_for_project(Task, project):
+                project.tasks.add(task)
 
-        if self.request.data.get('views') is None:
-            # add all views to project
-            if not settings.PROJECT_VIEWS_SYNC:
-                for view in filter_tasks_or_views_for_project(View, project):
-                    project.views.add(view)
+        # add all views to project
+        if not settings.PROJECT_VIEWS_SYNC:
+            for view in filter_tasks_or_views_for_project(View, project):
+                project.views.add(view)
 
 
 class ProjectNestedViewSetMixin(NestedViewSetMixin):

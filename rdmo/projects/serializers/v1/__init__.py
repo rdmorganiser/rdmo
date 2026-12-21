@@ -260,14 +260,12 @@ class ProjectSerializer(MarkdownSerializerMixin, serializers.ModelSerializer):
             'highest_role',
             'last_changed',
             'site',
-            'views',
             'progress_total',
             'progress_count',
             'visibility',
             'ancestors',
             'permissions',
         )
-        read_only_fields = ('snapshots',)
         validators = [
             ProjectParentValidator(),
         ]
@@ -294,12 +292,6 @@ class ProjectSerializer(MarkdownSerializerMixin, serializers.ModelSerializer):
         project = super().update(instance, validated_data)
         save_project_fields(self.context['project_fields'], project, project_fields_data)
         return project
-
-    def validate_views(self, value):
-        """Block updates to views if syncing is enabled."""
-        if settings.PROJECT_VIEWS_SYNC and value:
-            raise serializers.ValidationError(_('Selecting views is disabled.'))
-        return value
 
     def get_permissions(self, obj) -> dict[str, bool]:
         request = self.context.get('request')
@@ -373,7 +365,6 @@ class ProjectListSerializer(ProjectSerializer):
     class Meta:
         model = Project
         fields = ProjectSerializer.Meta.fields
-        read_only_fields = ProjectSerializer.Meta.read_only_fields
 
     def get_permissions(self, obj) -> dict[str, bool]:
         request = self.context.get('request')
@@ -396,7 +387,6 @@ class ProjectCopySerializer(ProjectSerializer):
     class Meta:
         model = Project
         fields = ProjectSerializer.Meta.fields
-        read_only_fields = ProjectSerializer.Meta.read_only_fields
 
 
 class ProjectResolveSerializer(serializers.Serializer):
