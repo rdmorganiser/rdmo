@@ -2,7 +2,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: RDMO\n"
 "Report-Msgid-Bugs-To: \n"
-"POT-Creation-Date: 2026-12-20 14:34+0100\n"
+"POT-Creation-Date: 2026-12-21 12:02+0100\n"
 "PO-Revision-Date: 2025-12-09 07:12+0100\n"
 "Last-Translator: Giacomo Lanza <giacomo.lanza@ptb.de>\n"
 "Language-Team: RDMO <rdmo-team@listserv.dfn.de>\n"
@@ -70,7 +70,7 @@ msgid "Submit"
 msgstr "Absenden"
 
 #: core/assets/js/utils/errors.js:41
-#: projects/assets/js/project/components/areas/questionnaire/main/question/QuestionError.js:26
+#: projects/assets/js/project/utils/question.js:45
 msgid "An unknown error has occurred. Please contact support."
 msgstr ""
 "Ein unbekannter Fehler ist aufgetreten. Bitte kontaktieren Sie den Support."
@@ -254,6 +254,14 @@ msgstr "Nach URI-Präfix filtern"
 #: management/assets/js/components/common/Filter.js:31
 msgid "All URI prefixes"
 msgstr "Alle URI-Präfixe"
+
+#: management/assets/js/components/common/Filter.js:47
+msgid "Filter by sites"
+msgstr "Nach Sites filtern"
+
+#: management/assets/js/components/common/Filter.js:47
+msgid "All sites"
+msgstr "Alle Sites"
 
 #: management/assets/js/components/common/Links.js:82
 #: management/assets/js/components/import/ImportElement.js:54
@@ -1852,16 +1860,6 @@ msgstr "Aus einer Datei importieren, die von Ihrem Computer hochgeladen wird."
 msgid "Drop or select a file"
 msgstr "Datei hierher ziehen oder auswählen"
 
-#: projects/assets/js/common/utils/projectFields.js:24
-msgid ""
-"This field could not be saved, since somebody else did so while you were "
-"editing. You will need to reload the page to make changes, but your input "
-"will be overwritten."
-msgstr ""
-"Dieses Feld konnte nicht gespeichert werden, da jemand anderes dies getan "
-"hat, während Sie es bearbeitet haben. Sie müssen die Seite neu laden, um "
-"Änderungen vorzunehmen, aber Ihre Eingaben werden dabei überschrieben."
-
 #: projects/assets/js/project/actions/exportActions.js:19
 msgid "Exports"
 msgstr "Exporte"
@@ -2660,31 +2658,6 @@ msgstr "Dies ist eine Standardantwort, die angepasst werden kann."
 msgid "Erase input"
 msgstr "Eingabe löschen"
 
-#: projects/assets/js/project/components/areas/questionnaire/main/question/QuestionError.js:10
-msgid ""
-"This field could not be saved because someone else saved it while you were "
-"editing it. You will need to reload the page to make changes, but be aware "
-"that your input will be overwritten."
-msgstr ""
-"Dieses Feld konnte nicht gespeichert werden, da es jemand anderes "
-"gespeichert hat, während Sie es bearbeitet haben. Sie müssen die Seite neu "
-"laden, um Änderungen vorzunehmen, aber Ihre Eingaben werden dabei "
-"überschrieben."
-
-#: projects/assets/js/project/components/areas/questionnaire/main/question/QuestionError.js:14
-msgid "You have reached the file quota for this project."
-msgstr "Sie haben das Upload-Limit für dieses Projekt erreicht."
-
-#: projects/assets/js/project/components/areas/questionnaire/main/question/QuestionError.js:20
-msgid ""
-"This field could not be saved because someone else removed it while you were "
-"editing it. To continue, you must reload the page, but be aware that your "
-"input will be lost."
-msgstr ""
-"Dieses Feld konnte nicht gespeichert werden, da es während Ihrer Bearbeitung "
-"von jemand anderem entfernt wurde. Sie müssen die Seite neu laden, um "
-"fortzufahren, aber Ihre Eingaben gehen dabei verloren."
-
 #: projects/assets/js/project/components/areas/questionnaire/main/question/QuestionHelpToggle.js:22
 msgid "Hide help"
 msgstr "Hilfe ausblenden"
@@ -2902,6 +2875,31 @@ msgstr "Übersicht über alle Fragen und Antworten, optional mit Hilfetexten."
 #: projects/assets/js/project/selectors/transfer.js:38
 msgid "Export / Import"
 msgstr "Export / Import"
+
+#: projects/assets/js/project/utils/question.js:29
+msgid ""
+"This field could not be saved because someone else saved it while you were "
+"editing it. You will need to reload the page to make changes, but be aware "
+"that your input will be overwritten."
+msgstr ""
+"Dieses Feld konnte nicht gespeichert werden, da es jemand anderes "
+"gespeichert hat, während Sie es bearbeitet haben. Sie müssen die Seite neu "
+"laden, um Änderungen vorzunehmen, aber Ihre Eingaben werden dabei "
+"überschrieben."
+
+#: projects/assets/js/project/utils/question.js:33
+msgid "You have reached the file quota for this project."
+msgstr "Sie haben das Upload-Limit für dieses Projekt erreicht."
+
+#: projects/assets/js/project/utils/question.js:39
+msgid ""
+"This field could not be saved because someone else removed it while you were "
+"editing it. To continue, you must reload the page, but be aware that your "
+"input will be lost."
+msgstr ""
+"Dieses Feld konnte nicht gespeichert werden, da es während Ihrer Bearbeitung "
+"von jemand anderem entfernt wurde. Sie müssen die Seite neu laden, um "
+"fortzufahren, aber Ihre Eingaben gehen dabei verloren."
 
 #: projects/assets/js/projects/components/Imports.js:42
 #: projects/assets/js/projects/components/Main.js:382

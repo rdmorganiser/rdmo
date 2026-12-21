@@ -2,7 +2,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: RDMO\n"
 "Report-Msgid-Bugs-To: \n"
-"POT-Creation-Date: 2026-12-20 19:03+0100\n"
+"POT-Creation-Date: 2026-12-21 12:02+0100\n"
 "PO-Revision-Date: 2025-12-09 07:13+0100\n"
 "Last-Translator: Giacomo Lanza <giacomo.lanza@ptb.de>\n"
 "Language-Team: RDMO <dmp@cc.in2p3.fr>\n"
@@ -70,7 +70,7 @@ msgid "Submit"
 msgstr "Envoyer"
 
 #: core/assets/js/utils/errors.js:41
-#: projects/assets/js/project/components/areas/questionnaire/main/question/QuestionError.js:26
+#: projects/assets/js/project/utils/question.js:45
 msgid "An unknown error has occurred. Please contact support."
 msgstr "Une erreur inconnue s'est produite. Veuillez contacter le support."
 
@@ -253,6 +253,14 @@ msgstr "Filtrer par préfixe URI"
 #: management/assets/js/components/common/Filter.js:31
 msgid "All URI prefixes"
 msgstr "Tous les préfixes URI"
+
+#: management/assets/js/components/common/Filter.js:47
+msgid "Filter by sites"
+msgstr "Filtrer par sites"
+
+#: management/assets/js/components/common/Filter.js:47
+msgid "All sites"
+msgstr "Tous les sites"
 
 #: management/assets/js/components/common/Links.js:82
 #: management/assets/js/components/import/ImportElement.js:54
@@ -1305,7 +1313,7 @@ msgstr "Importer depuis"
 msgid "Import one element"
 msgid_plural "Import %s elements"
 msgstr[0] "Importer un élément"
-msgstr[1] "Importer %s des éléments"
+msgstr[1] "Importer %s éléments"
 
 #: management/assets/js/components/import/ImportElement.js:40
 msgid "Make unavailable"
@@ -1465,9 +1473,10 @@ msgstr[1] "%s avertissements se sont produits."
 msgid "This attribute is used for <b>%s values</b> in <b>one project</b>."
 msgid_plural ""
 "This attribute is used for <b>%s values</b> in <b>%s projects</b>."
-msgstr[0] "Cet attribut est utilisé pour <b>%s valeurs d'un projet</b>."
+msgstr[0] ""
+"Cet attribut est utilisé pour <b>%s valeurs</b> dans <b>un projet</b>."
 msgstr[1] ""
-"Cet attribut est utilisé pour <b>%s valeurs</b> des <b>%s projets</b>."
+"Cet attribut est utilisé pour <b>%s valeurs</b> dans <b>%s projets</b>."
 
 #: management/assets/js/components/info/AttributeInfo.js:52
 #, javascript-format
@@ -1558,9 +1567,9 @@ msgstr[1] "Cette condition est utilisée pour <b>%s tâches</b>."
 msgid "This option is used for <b>%s values</b> in <b>one project</b>."
 msgid_plural "This option is used for <b>%s values</b> in <b>%s projects</b>."
 msgstr[0] ""
-"Cette option est utilisé comme <b>%s valeurs</b> dans <b> un projet</b>."
+"Cette option est utilisée pour <b>%s valeurs</b> dans <b>un projet</b>."
 msgstr[1] ""
-"Cette option est utilisé comme <b>%s valeurs</b> dans <b>%s projets</b>."
+"Cette option est utilisée pour <b>%s valeurs</b> dans <b>%s projets</b>."
 
 #: management/assets/js/components/info/OptionInfo.js:37
 #, javascript-format
@@ -1848,16 +1857,6 @@ msgstr "Importer depuis un fichier téléversé depuis votre ordinateur."
 #: projects/assets/js/projects/components/Imports.js:79
 msgid "Drop or select a file"
 msgstr "Déposez ou sélectionnez un fichier"
-
-#: projects/assets/js/common/utils/projectFields.js:24
-msgid ""
-"This field could not be saved, since somebody else did so while you were "
-"editing. You will need to reload the page to make changes, but your input "
-"will be overwritten."
-msgstr ""
-"Ce champ n'a pas pu être sauvegardé, car quelqu'un d'autre l'a fait pendant "
-"que vous étiez en train de le modifier. Vous devrez recharger la page pour "
-"apporter des modifications, mais vos données seront écrasées."
 
 #: projects/assets/js/project/actions/exportActions.js:19
 msgid "Exports"
@@ -2657,30 +2656,6 @@ msgstr "Il s'agit d'une réponse par défaut qui peut être personnalisée."
 msgid "Erase input"
 msgstr "Effacer l'entrée"
 
-#: projects/assets/js/project/components/areas/questionnaire/main/question/QuestionError.js:10
-msgid ""
-"This field could not be saved because someone else saved it while you were "
-"editing it. You will need to reload the page to make changes, but be aware "
-"that your input will be overwritten."
-msgstr ""
-"Ce champ n'a pas pu être enregistré, car quelqu'un d'autre l'a enregistré "
-"pendant que vous le modifiiez. Vous devrez recharger la page pour apporter "
-"des modifications, mais sachez que vos données seront écrasées."
-
-#: projects/assets/js/project/components/areas/questionnaire/main/question/QuestionError.js:14
-msgid "You have reached the file quota for this project."
-msgstr "Vous avez atteint le quota de fichiers pour ce projet."
-
-#: projects/assets/js/project/components/areas/questionnaire/main/question/QuestionError.js:20
-msgid ""
-"This field could not be saved because someone else removed it while you were "
-"editing it. To continue, you must reload the page, but be aware that your "
-"input will be lost."
-msgstr ""
-"Ce champ n'a pas pu être enregistré, car quelqu'un d'autre l'a supprimé "
-"pendant que vous le modifiiez. Pour continuer, vous devez recharger la page, "
-"mais sachez que vos données seront perdues."
-
 #: projects/assets/js/project/components/areas/questionnaire/main/question/QuestionHelpToggle.js:22
 msgid "Hide help"
 msgstr "Masquer l'aide"
@@ -2903,6 +2878,30 @@ msgstr ""
 #: projects/assets/js/project/selectors/transfer.js:38
 msgid "Export / Import"
 msgstr "Exporter / Importer"
+
+#: projects/assets/js/project/utils/question.js:29
+msgid ""
+"This field could not be saved because someone else saved it while you were "
+"editing it. You will need to reload the page to make changes, but be aware "
+"that your input will be overwritten."
+msgstr ""
+"Ce champ n'a pas pu être enregistré, car quelqu'un d'autre l'a enregistré "
+"pendant que vous le modifiiez. Vous devrez recharger la page pour apporter "
+"des modifications, mais sachez que vos données seront écrasées."
+
+#: projects/assets/js/project/utils/question.js:33
+msgid "You have reached the file quota for this project."
+msgstr "Vous avez atteint le quota de fichiers pour ce projet."
+
+#: projects/assets/js/project/utils/question.js:39
+msgid ""
+"This field could not be saved because someone else removed it while you were "
+"editing it. To continue, you must reload the page, but be aware that your "
+"input will be lost."
+msgstr ""
+"Ce champ n'a pas pu être enregistré, car quelqu'un d'autre l'a supprimé "
+"pendant que vous le modifiiez. Pour continuer, vous devez recharger la page, "
+"mais sachez que vos données seront perdues."
 
 #: projects/assets/js/projects/components/Imports.js:42
 #: projects/assets/js/projects/components/Main.js:382

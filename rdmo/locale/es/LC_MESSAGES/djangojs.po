@@ -7,7 +7,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: \n"
 "Report-Msgid-Bugs-To: \n"
-"POT-Creation-Date: 2026-12-20 19:03+0100\n"
+"POT-Creation-Date: 2026-12-21 12:02+0100\n"
 "PO-Revision-Date: 2025-12-09 07:14+0100\n"
 "Last-Translator: Giacomo Lanza <giacomo.lanza@ptb.de>\n"
 "Language-Team: \n"
@@ -75,7 +75,7 @@ msgid "Submit"
 msgstr "Enviar"
 
 #: core/assets/js/utils/errors.js:41
-#: projects/assets/js/project/components/areas/questionnaire/main/question/QuestionError.js:26
+#: projects/assets/js/project/utils/question.js:45
 msgid "An unknown error has occurred. Please contact support."
 msgstr ""
 "Se ha producido un error desconocido. Póngase en contacto con el servicio de "
@@ -260,6 +260,14 @@ msgstr "Filtrar por prefijo URI"
 #: management/assets/js/components/common/Filter.js:31
 msgid "All URI prefixes"
 msgstr "Todos los prefijos del URI"
+
+#: management/assets/js/components/common/Filter.js:47
+msgid "Filter by sites"
+msgstr "Filtrar por sitios"
+
+#: management/assets/js/components/common/Filter.js:47
+msgid "All sites"
+msgstr "Todos los sitios"
 
 #: management/assets/js/components/common/Links.js:82
 #: management/assets/js/components/import/ImportElement.js:54
@@ -1565,8 +1573,10 @@ msgstr[1] "Esta condición se utiliza para <b>%s tareas</b>."
 #, javascript-format
 msgid "This option is used for <b>%s values</b> in <b>one project</b>."
 msgid_plural "This option is used for <b>%s values</b> in <b>%s projects</b>."
-msgstr[0] "This option is used for <b>%s values</b> in <b>one project</b>."
-msgstr[1] "This option is used for <b>%s values</b> in <b>%s projects</b>."
+msgstr[0] ""
+"Esta opción se utiliza para <b>%s valores</b> en <b>un proyecto</b>."
+msgstr[1] ""
+"Esta opción se utiliza para <b>%s valores</b> en <b>%s proyectos</b>."
 
 #: management/assets/js/components/info/OptionInfo.js:37
 #, javascript-format
@@ -1852,16 +1862,6 @@ msgstr "Importar desde un archivo que se sube desde su ordenador."
 #: projects/assets/js/projects/components/Imports.js:79
 msgid "Drop or select a file"
 msgstr "Suelte o seleccione un archivo"
-
-#: projects/assets/js/common/utils/projectFields.js:24
-msgid ""
-"This field could not be saved, since somebody else did so while you were "
-"editing. You will need to reload the page to make changes, but your input "
-"will be overwritten."
-msgstr ""
-"Este campo no se pudo guardar, ya que otra persona lo hizo mientras usted "
-"estaba editando. Tendrá que recargar la página para hacer cambios, pero su "
-"entrada se sobrescribirá."
 
 #: projects/assets/js/project/actions/exportActions.js:19
 msgid "Exports"
@@ -2658,30 +2658,6 @@ msgstr "Esta es una respuesta predeterminada que se puede personalizar."
 msgid "Erase input"
 msgstr "Borrar entrada"
 
-#: projects/assets/js/project/components/areas/questionnaire/main/question/QuestionError.js:10
-msgid ""
-"This field could not be saved because someone else saved it while you were "
-"editing it. You will need to reload the page to make changes, but be aware "
-"that your input will be overwritten."
-msgstr ""
-"Este campo no se ha podido guardar porque otra persona lo ha guardado "
-"mientras usted lo estaba editando. Tendrá que recargar la página para hacer "
-"cambios, pero tenga en cuenta que su entrada se sobrescribirá."
-
-#: projects/assets/js/project/components/areas/questionnaire/main/question/QuestionError.js:14
-msgid "You have reached the file quota for this project."
-msgstr "Ha alcanzado la cuota de archivos para este proyecto."
-
-#: projects/assets/js/project/components/areas/questionnaire/main/question/QuestionError.js:20
-msgid ""
-"This field could not be saved because someone else removed it while you were "
-"editing it. To continue, you must reload the page, but be aware that your "
-"input will be lost."
-msgstr ""
-"Este campo no se ha podido guardar porque otra persona lo ha eliminado "
-"mientras usted lo estaba editando. Para continuar, debe recargar la página, "
-"pero tenga en cuenta que su entrada se perderá."
-
 #: projects/assets/js/project/components/areas/questionnaire/main/question/QuestionHelpToggle.js:22
 msgid "Hide help"
 msgstr "Ocultar ayuda"
@@ -2902,6 +2878,30 @@ msgstr ""
 #: projects/assets/js/project/selectors/transfer.js:38
 msgid "Export / Import"
 msgstr "Exportar / Importar"
+
+#: projects/assets/js/project/utils/question.js:29
+msgid ""
+"This field could not be saved because someone else saved it while you were "
+"editing it. You will need to reload the page to make changes, but be aware "
+"that your input will be overwritten."
+msgstr ""
+"Este campo no se ha podido guardar porque otra persona lo ha guardado "
+"mientras usted lo estaba editando. Tendrá que recargar la página para hacer "
+"cambios, pero tenga en cuenta que su entrada se sobrescribirá."
+
+#: projects/assets/js/project/utils/question.js:33
+msgid "You have reached the file quota for this project."
+msgstr "Ha alcanzado la cuota de archivos para este proyecto."
+
+#: projects/assets/js/project/utils/question.js:39
+msgid ""
+"This field could not be saved because someone else removed it while you were "
+"editing it. To continue, you must reload the page, but be aware that your "
+"input will be lost."
+msgstr ""
+"Este campo no se ha podido guardar porque otra persona lo ha eliminado "
+"mientras usted lo estaba editando. Para continuar, debe recargar la página, "
+"pero tenga en cuenta que su entrada se perderá."
 
 #: projects/assets/js/projects/components/Imports.js:42
 #: projects/assets/js/projects/components/Main.js:382
