@@ -150,10 +150,12 @@ class ProjectFieldSerializer(serializers.ModelSerializer):
             'external_id',
             'unit',
             'value_type',
+            'disabled',
         )
         read_only_fields = (
             'created',
             'value_type',
+            'disabled',
         )
 
 

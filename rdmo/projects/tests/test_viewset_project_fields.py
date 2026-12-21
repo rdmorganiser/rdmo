@@ -188,7 +188,18 @@ def test_detail_value(db, client, login, project_fields_settings):
         'external_id': '',
         'unit': '',
         'value_type': 'text',
+        'disabled': False,
     }
+
+
+def test_detail_value_disabled(db, client, login, project_fields_settings):
+    Value.objects.filter(project_id=project_id, attribute__uri=attribute_uri).update(disabled=True)
+
+    login('owner')
+
+    response = client.get(reverse(urlnames['detail'], args=[project_id]))
+    assert response.status_code == 200
+    assert response.json()['fields']['identifier']['disabled'] is True
 
 
 def test_fields(db, client, login, settings):

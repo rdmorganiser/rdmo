@@ -41,7 +41,13 @@ const ProjectField = ({ className, question, value, disabled = false, debounce =
   const currentSet = { set_prefix: '', set_index: 0, element: question }
 
   const renderInput = () => {
-    const props = { question, value, currentSet, disabled, onChange }
+    const props = {
+      question,
+      value,
+      currentSet,
+      disabled: disabled || !!value.disabled,
+      onChange
+    }
 
     switch (question.widget_type) {
       case 'date':
