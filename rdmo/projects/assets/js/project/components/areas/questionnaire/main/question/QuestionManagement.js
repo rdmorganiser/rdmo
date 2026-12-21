@@ -16,7 +16,7 @@ const QuestionManagement = ({ question }) => {
     <div className="project-questionnaire-management mb-2">
       <div className="border p-2 rounded-2">
         <div className="float-end">
-          <Tooltip title={<Html html={templates.project_questionnaire_management_help} />} placement="bottom">
+          <Tooltip title={<Html html={templates.project_questionnaire_management_tooltip} />} placement="bottom">
             <i className="bi bi-info-circle text-muted cursor-help" tabIndex={0} />
           </Tooltip>
         </div>

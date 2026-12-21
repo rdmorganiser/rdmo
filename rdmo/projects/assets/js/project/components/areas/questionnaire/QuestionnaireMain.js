@@ -2,6 +2,7 @@ import React from 'react'
 import { useSelector } from 'react-redux'
 
 import Html from 'rdmo/core/assets/js/components/Html'
+import Template from 'rdmo/core/assets/js/components/Template'
 
 import Contact from './main/Contact'
 import Page from './main/page/Page'
@@ -23,6 +24,7 @@ const QuestionnaireMain = () => {
           <Page />
         </div>
         <div className="col-md-3">
+          <Template template="project_questionnaire_sidebar" />
           <Navigation />
           <Progress />
           <ManagementButton />

@@ -72,50 +72,6 @@ def bootstrap_form_field(field, **kwargs):
         return render_to_string(f'core/forms/bootstrap_{field.widget_type}.html', context)
 
 
-@register.simple_tag(takes_context=True)
-def bootstrap_form(context, **kwargs):
-    form_context = {}
-
-    if 'form' in kwargs:
-        form_context['form'] = kwargs['form']
-    else:
-        form_context['form'] = context['form']
-
-    if 'next' in kwargs:
-        form_context['next'] = kwargs['next']
-    elif 'next' in context:
-        form_context['next'] = context['next']
-
-    if 'action_url_name' in kwargs:
-        form_context['action'] = reverse(kwargs['action_url_name'])
-
-    if 'submit' in kwargs:
-        form_context['submit'] = kwargs['submit']
-
-    if 'delete' in kwargs:
-        form_context['delete'] = kwargs['delete']
-
-    return render_to_string('core/bootstrap_form.html', form_context, request=context.request)
-
-
-@register.simple_tag(takes_context=True)
-def bootstrap_delete_form(context, **kwargs):
-    form_context = {}
-
-    if 'next' in kwargs:
-        form_context['next'] = kwargs['next']
-    elif 'next' in context:
-        form_context['next'] = context['next']
-
-    if 'action_url_name' in kwargs:
-        form_context['action'] = reverse(kwargs['action_url_name'])
-
-    if 'submit' in kwargs:
-        form_context['submit'] = kwargs['submit']
-
-    return render_to_string('core/bootstrap_delete_form.html', form_context, request=context.request)
-
-
 @register.filter(is_safe=True)
 @stringfilter
 def markdown(value):

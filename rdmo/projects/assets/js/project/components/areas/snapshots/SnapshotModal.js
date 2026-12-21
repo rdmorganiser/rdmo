@@ -66,6 +66,7 @@ const SnapshotModal = ({ show, onClose, snapshot }) => {
         <Input
           className="mt-2"
           label={gettext('Title')}
+          help={<Template template="project_snapshots_title_help" />}
           value={formData.title}
           onChange={(value) => setField('title', value)}
           errors={errors.title}
@@ -73,7 +74,7 @@ const SnapshotModal = ({ show, onClose, snapshot }) => {
         <Textarea
           id="snapshot-description"
           className="mt-2"
-          help={<Template template="project_view_snapshot_description_help" />}
+          help={<Template template="project_snapshots_description_help" />}
           label={gettext('Description')}
           name="description"
           value={formData.description}

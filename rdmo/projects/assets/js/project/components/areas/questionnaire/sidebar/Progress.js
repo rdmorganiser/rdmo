@@ -2,6 +2,8 @@ import React from 'react'
 import { useSelector } from 'react-redux'
 import { isNil } from 'lodash'
 
+import Template from 'rdmo/core/assets/js/components/Template'
+
 const Progress = () => {
   const progress = useSelector((state) => state.progress.progress)
 
@@ -16,6 +18,8 @@ const Progress = () => {
   return (
     <>
       <h3>{gettext('Progress')}</h3>
+
+      <Template template="project_questionnaire_progress_help" />
 
       <div className="project-questionnaire-progress mb-3">
         {low && <div className="project-questionnaire-progress-count">{label}</div>}
