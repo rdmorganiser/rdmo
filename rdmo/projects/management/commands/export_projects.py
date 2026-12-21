@@ -8,7 +8,7 @@ from django.db.models import Prefetch
 from rdmo.core.plugins import get_plugin
 from rdmo.core.utils import render_to_format
 from rdmo.projects.models import Project
-from rdmo.projects.utils import get_value_path
+from rdmo.projects.utils import flatten_answer_tree_data, get_answer_tree_verbose, get_value_path
 from rdmo.questions.models import Question, QuestionSet
 from rdmo.views.models import View
 from rdmo.views.utils import ProjectWrapper
@@ -17,7 +17,6 @@ logger = logging.getLogger(__name__)
 
 
 class Command(BaseCommand):
-
     def add_arguments(self, parser):
         parser.add_argument('--answers', action='store_true', help='Export the answers instead of a project')
         parser.add_argument('--view', help='Export a specific view instead of a project')
@@ -37,14 +36,22 @@ class Command(BaseCommand):
 
     def get_queryset(self):
         return Project.objects.prefetch_related(
-            Prefetch('catalog__sections__questionsets',
-                     queryset=QuestionSet.objects.select_related('attribute')),
-            Prefetch('catalog__sections__questionsets__questions',
-                     queryset=Question.objects.select_related('attribute')),
-            Prefetch('catalog__sections__questionsets__questionsets',
-                     queryset=QuestionSet.objects.select_related('attribute')),
-            Prefetch('catalog__sections__questionsets__questionsets__questions',
-                     queryset=Question.objects.select_related('attribute')),
+            Prefetch(
+                'catalog__sections__questionsets',
+                queryset=QuestionSet.objects.select_related('attribute'),
+            ),
+            Prefetch(
+                'catalog__sections__questionsets__questions',
+                queryset=Question.objects.select_related('attribute'),
+            ),
+            Prefetch(
+                'catalog__sections__questionsets__questionsets',
+                queryset=QuestionSet.objects.select_related('attribute'),
+            ),
+            Prefetch(
+                'catalog__sections__questionsets__questionsets__questions',
+                queryset=Question.objects.select_related('attribute'),
+            ),
         )
 
     def export_answers(self):
@@ -54,17 +61,28 @@ class Command(BaseCommand):
             raise CommandError(f'Format "{self.format}" is not supported for answers.')
 
         for project in self.get_queryset():
+            nodes = []
+            project.prefetch_catalog()
+            if project.catalog:
+                nodes = flatten_answer_tree_data(
+                    project.get_answer_tree(
+                        snapshot=current_snapshot, verbose=get_answer_tree_verbose(include_answers=True)
+                    )
+                )
+
             context = {
                 'project': project,
-                'current_snapshot': current_snapshot,
-                'project_wrapper': ProjectWrapper(project, current_snapshot),
+                'snapshot': current_snapshot,
+                'answer_tree_nodes': nodes,
+                'include_answers': True,
                 'title': project.title,
                 'format': self.format,
-                'resource_path': get_value_path(project, current_snapshot)
+                'resource_path': get_value_path(project, current_snapshot),
             }
 
-            response = render_to_format(None, context['format'], context['title'],
-                                        'projects/project_answers_export.html', context)
+            response = render_to_format(
+                None, context['format'], context['title'], 'projects/project_answers_export.html', context
+            )
             self.write_file(self.path / str(project.id) / 'answers', response)
 
     def export_view(self, key):
@@ -87,22 +105,21 @@ class Command(BaseCommand):
                 'project_wrapper': ProjectWrapper(project, current_snapshot),
                 'title': project.title,
                 'format': self.format,
-                'resource_path': get_value_path(project, current_snapshot)
+                'resource_path': get_value_path(project, current_snapshot),
             }
 
-            response = render_to_format(None, context['format'], context['title'],
-                                        'projects/project_view_export.html', context)
+            response = render_to_format(
+                None, context['format'], context['title'], 'projects/project_view_export.html', context
+            )
             self.write_file(self.path / str(project.id) / key, response)
 
     def export_projects(self):
         for project in self.get_queryset():
-            export_plugin = get_plugin('PROJECT_EXPORTS', self.format)
-            if export_plugin is None:
+            export_plugin = get_plugin('PROJECT_EXPORTS', self.format, project=project)
+            if export_plugin is None or not export_plugin.implements('download'):
                 raise CommandError(f'Format "{self.format}" is not supported.')
 
-            export_plugin.project = project
-            export_plugin.snapshot = None
-            response = export_plugin.render()
+            response = export_plugin.download()
 
             self.write_file(self.path / str(project.id), response)
 

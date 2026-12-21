@@ -29,15 +29,18 @@ repos:
     hooks:
       - id: ruff-check
         args: [--fix, --exit-non-zero-on-fix]
+      - id: ruff-format
   - repo: https://github.com/pre-commit/mirrors-eslint
     rev: 918ba831e73a40eaa71797a31018d05e1a04a772  # frozen: v10.17.0
     hooks:
       - id: eslint
         args: [--fix, --color]
+        language_version: 26.15.1
         additional_dependencies:
-          - eslint@8.56.0
-          - eslint-plugin-react@7.37.0
-          - react@18.3.1
+          - eslint@8.57.1
+          - eslint-plugin-react@7.37.5
+          - eslint-plugin-simple-import-sort@12.1.1
+          - react@19.3.1
   - repo: https://github.com/rdmorganiser/mirrors-typos
     rev: b272b97b0cff36ebb2d788e8bb52d4f42303e485  # frozen: v1.53.0
     hooks:

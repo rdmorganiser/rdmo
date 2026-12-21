@@ -33,7 +33,6 @@ from .validators import (
 
 
 class CatalogAdminForm(ElementAdminForm):
-
     class Meta:
         model = Catalog
         fields = '__all__'
@@ -44,7 +43,6 @@ class CatalogAdminForm(ElementAdminForm):
 
 
 class SectionAdminForm(ElementAdminForm):
-
     class Meta:
         model = Section
         fields = '__all__'
@@ -55,7 +53,6 @@ class SectionAdminForm(ElementAdminForm):
 
 
 class PageAdminForm(ElementAdminForm):
-
     class Meta:
         model = Page
         fields = '__all__'
@@ -66,7 +63,6 @@ class PageAdminForm(ElementAdminForm):
 
 
 class QuestionSetAdminForm(ElementAdminForm):
-
     class Meta:
         model = QuestionSet
         fields = '__all__'
@@ -95,17 +91,16 @@ class CatalogSectionInline(admin.TabularInline):
 @admin.register(Catalog)
 class CatalogAdmin(admin.ModelAdmin):
     form = CatalogAdminForm
-    inlines = (CatalogSectionInline, )
+    inlines = (CatalogSectionInline,)
 
     search_fields = ['uri', *get_language_fields('title')]
     list_display = ('uri', 'title', 'projects_count', 'available')
-    readonly_fields = ('uri', )
-    list_filter = ('available', )
+    readonly_fields = ('uri',)
+    list_filter = ('available',)
     filter_horizontal = ('editors', 'sites', 'groups')
 
     def get_queryset(self, request):
-        return super().get_queryset(request) \
-                      .annotate(projects_count=models.Count('projects'))
+        return super().get_queryset(request).annotate(projects_count=models.Count('projects'))
 
     def projects_count(self, obj):
         return obj.projects_count
@@ -119,13 +114,13 @@ class SectionPageInline(admin.TabularInline):
 @admin.register(Section)
 class SectionAdmin(admin.ModelAdmin):
     form = SectionAdminForm
-    inlines = (SectionPageInline, )
+    inlines = (SectionPageInline,)
 
     search_fields = ['uri', *get_language_fields('title')]
     list_display = ('uri', 'title')
-    readonly_fields = ('uri', )
-    list_filter = ('catalogs', )
-    filter_horizontal = ('editors', )
+    readonly_fields = ('uri',)
+    list_filter = ('catalogs',)
+    filter_horizontal = ('editors',)
 
 
 class PageQuestionSetInline(admin.TabularInline):
@@ -145,7 +140,7 @@ class PageAdmin(admin.ModelAdmin):
 
     search_fields = ['uri', *get_language_fields('title'), *get_language_fields('help')]
     list_display = ('uri', 'attribute', 'is_collection')
-    readonly_fields = ('uri', )
+    readonly_fields = ('uri',)
     list_filter = ('sections__catalogs', 'sections', 'is_collection')
     filter_horizontal = ('editors', 'conditions')
 
@@ -168,7 +163,7 @@ class QuestionSetAdmin(admin.ModelAdmin):
 
     search_fields = ['uri', *get_language_fields('title'), *get_language_fields('help')]
     list_display = ('uri', 'attribute', 'is_collection')
-    readonly_fields = ('uri', )
+    readonly_fields = ('uri',)
     list_filter = ('pages__sections__catalogs', 'pages__sections', 'pages', 'is_collection')
     filter_horizontal = ('editors', 'conditions')
 
@@ -179,7 +174,13 @@ class QuestionAdmin(admin.ModelAdmin):
 
     search_fields = ['uri', *get_language_fields('help'), *get_language_fields('text')]
     list_display = ('uri', 'attribute', 'text', 'is_collection')
-    readonly_fields = ('uri', )
-    list_filter = ('pages__sections__catalogs', 'pages__sections', 'pages', 'is_collection',
-                   'widget_type', 'value_type')
+    readonly_fields = ('uri',)
+    list_filter = (
+        'pages__sections__catalogs',
+        'pages__sections',
+        'pages',
+        'is_collection',
+        'widget_type',
+        'value_type',
+    )
     filter_horizontal = ('editors', 'optionsets', 'conditions')

@@ -2,7 +2,6 @@ from rdmo.core.utils import get_languages
 
 
 class OptionSetRendererMixin:
-
     def render_optionset(self, xml, optionset):
         if optionset['uri'] not in self.uris:
             self.uris.add(optionset['uri'])
@@ -15,10 +14,15 @@ class OptionSetRendererMixin:
 
             xml.startElement('options', {})
             for optionset_option in optionset['optionset_options']:
-                self.render_text_element(xml, 'option', {
-                    'dc:uri': optionset_option['option']['uri'],
-                    'order': str(optionset_option['order'])
-                }, None)
+                self.render_text_element(
+                    xml,
+                    'option',
+                    {
+                        'dc:uri': optionset_option['option']['uri'],
+                        'order': str(optionset_option['order']),
+                    },
+                    None,
+                )
             xml.endElement('options')
 
             xml.startElement('conditions', {})
@@ -37,7 +41,6 @@ class OptionSetRendererMixin:
 
 
 class OptionRendererMixin:
-
     def render_option(self, xml, option):
         if option['uri'] not in self.uris:
             self.uris.add(option['uri'])

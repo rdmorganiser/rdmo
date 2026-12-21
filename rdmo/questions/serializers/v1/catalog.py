@@ -15,20 +15,23 @@ from .section import SectionNestedSerializer
 
 
 class CatalogSectionSerializer(serializers.ModelSerializer):
-
     class Meta:
         model = CatalogSection
         fields = (
             'section',
-            'order'
+            'order',
         )
 
 
-class CatalogSerializer(ThroughModelSerializerMixin, TranslationSerializerMixin,
-                        ElementModelSerializerMixin, ElementWarningSerializerMixin,
-                        ReadOnlyObjectPermissionSerializerMixin, MarkdownSerializerMixin,
-                        serializers.ModelSerializer):
-
+class CatalogSerializer(
+    ThroughModelSerializerMixin,
+    TranslationSerializerMixin,
+    ElementModelSerializerMixin,
+    ElementWarningSerializerMixin,
+    ReadOnlyObjectPermissionSerializerMixin,
+    MarkdownSerializerMixin,
+    serializers.ModelSerializer,
+):
     markdown_fields = ('title', 'help')
 
     model = serializers.SerializerMethodField()
@@ -64,21 +67,17 @@ class CatalogSerializer(ThroughModelSerializerMixin, TranslationSerializerMixin,
         )
         trans_fields = (
             'title',
-            'help'
+            'help',
         )
-        through_fields = (
-            ('sections', 'catalog', 'section', 'catalog_sections'),
-        )
+        through_fields = (('sections', 'catalog', 'section', 'catalog_sections'),)
         extra_kwargs = {
-            'uri_path': {'required': True}
+            'uri_path': {'required': True},
         }
         validators = (
             CatalogUniqueURIValidator(),
             CatalogLockedValidator(),
         )
-        warning_fields = (
-            'title',
-        )
+        warning_fields = ('title',)
 
 
 class CatalogNestedSerializer(
@@ -86,7 +85,7 @@ class CatalogNestedSerializer(
     ElementWarningSerializerMixin,
     ReadOnlyObjectPermissionSerializerMixin,
     MarkdownSerializerMixin,
-    serializers.ModelSerializer
+    serializers.ModelSerializer,
 ):
     markdown_fields = ('title',)
 
@@ -114,20 +113,20 @@ class CatalogNestedSerializer(
             'read_only',
             'elements',
         )
-        warning_fields = (
-            'title',
-        )
+        warning_fields = ('title',)
 
     def get_elements(self, obj):
         for element in obj.elements:
             yield SectionNestedSerializer(element, context=self.context).data
 
 
-class CatalogIndexSerializer(serializers.ModelSerializer):
+class CatalogIndexSerializer(ElementModelSerializerMixin, serializers.ModelSerializer):
+    model = serializers.SerializerMethodField()
 
     class Meta:
         model = Catalog
         fields = (
             'id',
-            'uri'
+            'model',
+            'uri',
         )

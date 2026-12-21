@@ -1,4 +1,6 @@
-import 'bootstrap-sass'
+import { clearLocalStorage } from './utils/localStorage'
+import { isAuthenticated } from './utils/meta'
 
-window.$ = require('jquery')
-window.Cookies = require('js-cookie')
+if (!isAuthenticated) {
+  clearLocalStorage()
+}

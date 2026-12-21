@@ -13,7 +13,7 @@ def test_get_ns_tag(settings):
     xml_path = Path(settings.BASE_DIR) / 'xml/elements/attributes.xml'
     root = read_xml_file(xml_path)
     nsmap = get_ns_map(root)
-    assert get_ns_tag('dc:uri', nsmap) == "{http://purl.org/dc/elements/1.1/}uri"
+    assert get_ns_tag('dc:uri', nsmap) == '{http://purl.org/dc/elements/1.1/}uri'
 
 
 def test_get_uri(settings):

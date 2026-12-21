@@ -15,6 +15,7 @@ from .helpers_xml import read_xml_and_parse_to_root_and_elements
 
 fields_to_be_changed = (('comment',),)
 
+
 def test_create_conditions(db, settings):
     Condition.objects.all().delete()
 

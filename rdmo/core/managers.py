@@ -5,7 +5,6 @@ from .constants import PERMISSIONS
 
 
 class CurrentSiteQuerySetMixin:
-
     def filter_current_site(self):
         if settings.MULTISITE:
             return self.filter(sites=settings.SITE_ID)
@@ -14,14 +13,12 @@ class CurrentSiteQuerySetMixin:
 
 
 class GroupsQuerySetMixin:
-
     def filter_group(self, user):
         groups = user.groups.all()
         return self.filter(models.Q(groups=None) | models.Q(groups__in=groups))
 
 
 class AvailabilityQuerySetMixin:
-
     def filter_availability(self, user):
         if user.has_perms(PERMISSIONS[self.model._meta.label_lower]):
             return self
@@ -30,18 +27,15 @@ class AvailabilityQuerySetMixin:
 
 
 class CurrentSiteManagerMixin:
-
     def filter_current_site(self):
         return self.get_queryset().filter_current_site()
 
 
 class GroupsManagerMixin:
-
     def filter_group(self, user):
         return self.get_queryset().filter_group(user)
 
 
 class AvailabilityManagerMixin:
-
     def filter_availability(self, user):
         return self.get_queryset().filter_availability(user)

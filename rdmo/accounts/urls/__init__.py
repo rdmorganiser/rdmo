@@ -15,7 +15,7 @@ from ..views import (
 urlpatterns = [
     # edit own profile
     re_path(r'^$', profile_update, name='profile_update'),
-    re_path('^remove', remove_user, name='profile_remove'),
+    re_path('^remove/', remove_user, name='profile_remove'),
 ]
 
 if settings.ACCOUNT_TERMS_OF_USE:
@@ -26,27 +26,24 @@ if settings.ACCOUNT_TERMS_OF_USE:
 
 if settings.SHIBBOLETH:
     urlpatterns += [
-        re_path('^shibboleth/login/',
-                shibboleth_login, name='shibboleth_login'),
-        re_path('^shibboleth/logout/',
-                shibboleth_logout, name='shibboleth_logout'),
+        re_path('^shibboleth/login/', shibboleth_login, name='shibboleth_login'),
+        re_path('^shibboleth/logout/', shibboleth_logout, name='shibboleth_logout'),
     ]
 
 if settings.ACCOUNT or settings.SOCIALACCOUNT:
     # include django-allauth urls
     urlpatterns += [
-        re_path(r'^', include('allauth.urls'))
+        re_path(r'^', include('allauth.urls')),
     ]
 else:
     urlpatterns += [
-        re_path('^login/',
-                auth_views.LoginView.as_view(template_name='account/login.html'), name='account_login'),
-        re_path('^logout/',
-                auth_views.LogoutView.as_view(next_page=settings.LOGIN_REDIRECT_URL), name='account_logout'),
+        re_path('^login/', auth_views.LoginView.as_view(template_name='account/login.html'), name='account_login'),
+        re_path(
+            '^logout/', auth_views.LogoutView.as_view(next_page=settings.LOGIN_REDIRECT_URL), name='account_logout'
+        ),
     ]
-
 
 if settings.ACCOUNT_ALLOW_USER_TOKEN:
     urlpatterns += [
-        re_path(r'^token/$', token, name='account_token')
+        re_path(r'^token/$', token, name='account_token'),
     ]

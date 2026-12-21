@@ -7,8 +7,9 @@ from django.conf import settings
 from django.urls import reverse
 
 from rdmo.core.constants import VALUE_TYPE_FILE, VALUE_TYPE_TEXT
+from rdmo.domain.models import Attribute
 
-from ..models import Value
+from ..models import Project, Value
 
 users = (
     ('owner', 'owner'),
@@ -28,7 +29,7 @@ view_value_permission_map = {
     'guest': [1, 3, 5, 12],
     'user': [12],
     'api': [1, 2, 3, 4, 5, 12],
-    'site': [1, 2, 3, 4, 5, 12]
+    'site': [1, 2, 3, 4, 5, 12],
 }
 
 add_value_permission_map = change_value_permission_map = delete_value_permission_map = copy_value_permission_map = {
@@ -36,7 +37,7 @@ add_value_permission_map = change_value_permission_map = delete_value_permission
     'manager': [1, 3, 5],
     'author': [1, 3, 5],
     'api': [1, 2, 3, 4, 5, 12],
-    'site': [1, 2, 3, 4, 5, 12]
+    'site': [1, 2, 3, 4, 5, 12],
 }
 
 urlnames = {
@@ -44,17 +45,24 @@ urlnames = {
     'detail': 'v1-projects:project-value-detail',
     'copy-set': 'v1-projects:project-value-copy-set',
     'delete-set': 'v1-projects:project-value-delete-set',
-    'file': 'v1-projects:project-value-file'
+    'file': 'v1-projects:project-value-file',
 }
 
 projects = [1, 2, 3, 4, 5, 12]
 values = [
-    1, 2, 3, 4, 5, 6, 7, 238,  # from Test <1>
-    242,                       # from Parent <2>
-    247,                       # from Child1 <3>
-    248,                       # from Child2 <4>
-    249,                       # from Child11 <5>
-    456                        # from Internal <12>
+    1,
+    2,
+    3,
+    4,
+    5,
+    6,
+    7,
+    238,  # from Test <1>
+    242,  # from Parent <2>
+    247,  # from Child1 <3>
+    248,  # from Child2 <4>
+    249,  # from Child11 <5>
+    456,  # from Internal <12>
 ]
 values_visible = [456]
 
@@ -63,7 +71,7 @@ option_id = 1
 
 set_values = [
     (84, 33),
-    (85, 34)
+    (85, 34),
 ]
 set_questionsets = [42, 43]
 
@@ -75,7 +83,7 @@ value_texts = (
     ('boolean', '1'),
     ('datetime', '1337-01-13T13:37+13:37'),
     ('email', 'user@lorem.ipsum'),
-    ('phone', '+49 (0) 1337 12345678')
+    ('phone', '+49 (0) 1337 12345678'),
 )
 
 
@@ -94,9 +102,12 @@ def test_list(db, client, username, password, project_id):
         if username == 'user':
             assert sorted([item['id'] for item in response.json()]) == values_visible
         else:
-            values_list = Value.objects.filter(project_id=project_id) \
-                                       .filter(snapshot_id=None) \
-                                       .order_by('id').values_list('id', flat=True)
+            values_list = (
+                Value.objects.filter(project_id=project_id)
+                .filter(snapshot_id=None)
+                .order_by('id')
+                .values_list('id', flat=True)
+            )
             assert sorted([item['id'] for item in response.json()]) == list(values_list)
 
     else:
@@ -133,7 +144,7 @@ def test_create_text(db, client, username, password, project_id, value_type, val
         'collection_index': 0,
         'text': value_text,
         'value_type': value_type,
-        'unit': ''
+        'unit': '',
     }
     response = client.post(url, data)
 
@@ -161,7 +172,7 @@ def test_create_option(db, client, username, password, project_id, value_type, v
         'text': value_text,
         'option': option_id,
         'value_type': value_type,
-        'unit': ''
+        'unit': '',
     }
     response = client.post(url, data)
 
@@ -189,7 +200,7 @@ def test_create_external(db, client, username, password, project_id, value_type,
         'text': value_text,
         'external_id': '1',
         'value_type': value_type,
-        'unit': ''
+        'unit': '',
     }
     response = client.post(url, data)
 
@@ -215,7 +226,7 @@ def test_create_missing_attribute(db, client):
         'collection_index': 0,
         'text': 'Lorem ipsum',
         'value_type': VALUE_TYPE_TEXT,
-        'unit': ''
+        'unit': '',
     }
     response = client.post(url, data)
 
@@ -238,15 +249,16 @@ def test_update(db, client, username, password, value_id):
         'collection_index': 0,
         'text': 'Lorem ipsum',
         'value_type': VALUE_TYPE_TEXT,
-        'unit': ''
+        'unit': '',
     }
     response = client.put(url, data, content_type='application/json')
 
     if value.project_id in change_value_permission_map.get(username, []):
         assert response.status_code == 200
         assert isinstance(response.json(), dict)
-        assert response.json().get('id') in Value.objects.filter(project_id=value.project_id) \
-                                                         .values_list('id', flat=True)
+        assert response.json().get('id') in Value.objects.filter(project_id=value.project_id).values_list(
+            'id', flat=True
+        )
 
     elif value.project_id in view_value_permission_map.get(username, []):
         assert response.status_code == 403
@@ -286,9 +298,9 @@ def test_copy_set(db, client, username, password, value_id, set_values_count):
         'attribute': set_value.attribute.id,
         'set_prefix': set_value.set_prefix,
         'set_index': 2,
-        'text': 'new'
+        'text': 'new',
     }
-    response = client.post(url, data=json.dumps(dict(**data, copy_set_value=value_id)), content_type="application/json")
+    response = client.post(url, data=json.dumps(dict(**data, copy_set_value=value_id)), content_type='application/json')
 
     if set_value.project_id in copy_value_permission_map.get(username, []):
         assert response.status_code == 201
@@ -309,6 +321,41 @@ def test_copy_set(db, client, username, password, value_id, set_values_count):
     else:
         assert response.status_code == 404
         assert Value.objects.count() == values_count
+
+
+@pytest.mark.parametrize('set_prefix', ['10', '11'])
+def test_copy_set_excludes_sibling_prefix(db, client, set_prefix):
+    # Arrange: select tab 2 (index 1) and add an answer in tab 11 or 12.
+    client.login(username='owner', password='owner')
+    set_value = Value.objects.get(id=85)
+    attribute = Attribute.objects.get(uri='http://example.com/terms/domain/blocks/a')
+    Value.objects.create(
+        project=set_value.project,
+        attribute=attribute,
+        set_prefix=set_prefix,
+        text='Sibling answer',
+    )
+
+    # Act: copy tab 2 into a new tab with index 2.
+    url = reverse(urlnames['copy-set'], args=[set_value.project_id])
+    data = {
+        'copy_set_value': set_value.id,
+        'attribute': set_value.attribute_id,
+        'set_prefix': '',
+        'set_index': 2,
+        'text': 'new',
+    }
+    response = client.post(url, data=json.dumps(data), content_type='application/json')
+
+    # Assert: copying succeeds without copying the sibling's answer.
+    assert response.status_code == 201
+    assert not Value.objects.filter(
+        project=set_value.project,
+        snapshot=None,
+        attribute=attribute,
+        set_prefix='2',
+        text='Sibling answer',
+    ).exists()
 
 
 @pytest.mark.parametrize('username,password', users)
@@ -336,6 +383,53 @@ def test_delete_set(db, client, username, password, project_id, value_id, set_va
         assert Value.objects.count() == values_count
 
 
+def test_delete_set_without_catalog_preserves_values(db, client):
+    project = Project.objects.get(pk=1)
+    project.catalog.delete()
+    project.refresh_from_db()
+
+    value = project.values.filter(snapshot=None).first()
+    original_ids = set(project.values.values_list('id', flat=True))
+    client.login(username='owner', password='owner')
+    response = client.delete(reverse(urlnames['delete-set'], args=[project.pk, value.pk]))
+    assert response.status_code == 409
+    assert response.json() == {'detail': 'This project has no catalog.'}
+    assert set(project.values.values_list('id', flat=True)) == original_ids
+
+
+def test_delete_set_without_catalog_forbidden(db, client):
+    project = Project.objects.get(pk=1)
+    project.catalog.delete()
+    value = project.values.filter(snapshot=None).first()
+
+    client.login(username='guest', password='guest')
+    response = client.delete(reverse(urlnames['delete-set'], args=[project.pk, value.pk]))
+
+    assert response.status_code == 403
+
+
+@pytest.mark.parametrize('set_prefix', ['10', '11'])
+def test_delete_set_preserves_sibling_prefix(db, client, set_prefix):
+    # Arrange: select tab 2 (index 1) and add an answer in tab 11 or 12.
+    client.login(username='owner', password='owner')
+    set_value = Value.objects.get(id=85)
+    attribute = Attribute.objects.get(uri='http://example.com/terms/domain/blocks/a')
+    sibling_value = Value.objects.create(
+        project=set_value.project,
+        attribute=attribute,
+        set_prefix=set_prefix,
+        text='Sibling answer',
+    )
+
+    # Act: delete tab 2 through the set endpoint.
+    url = reverse(urlnames['delete-set'], args=[set_value.project_id, set_value.id])
+    response = client.delete(url)
+
+    # Assert: deletion succeeds and the sibling's answer remains stored.
+    assert response.status_code == 204
+    assert Value.objects.filter(id=sibling_value.id).exists()
+
+
 @pytest.mark.parametrize('username,password', users)
 @pytest.mark.parametrize('value_id', values)
 def test_file_get(db, client, files, username, password, value_id):
@@ -348,7 +442,7 @@ def test_file_get(db, client, files, username, password, value_id):
     if value.value_type == VALUE_TYPE_FILE and value.project_id in view_value_permission_map.get(username, []):
         assert response.status_code == 200
         assert response['Content-Type'] == value.file_type
-        assert response['Content-Disposition'] == f'attachment; filename={value.file_name}'
+        assert response['Content-Disposition'] == f'attachment; filename="{value.file_name}"'
         assert response.content == value.file.read()
     else:
         assert response.status_code == 404

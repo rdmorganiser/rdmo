@@ -14,10 +14,14 @@ from ..models import View
 from ..validators import ViewLockedValidator, ViewUniqueURIValidator
 
 
-class ViewSerializer(TranslationSerializerMixin, ElementModelSerializerMixin,
-                     ElementWarningSerializerMixin, ReadOnlyObjectPermissionSerializerMixin,
-                     MarkdownSerializerMixin, serializers.ModelSerializer):
-
+class ViewSerializer(
+    TranslationSerializerMixin,
+    ElementModelSerializerMixin,
+    ElementWarningSerializerMixin,
+    ReadOnlyObjectPermissionSerializerMixin,
+    MarkdownSerializerMixin,
+    serializers.ModelSerializer,
+):
     markdown_fields = ('title', 'help')
 
     model = serializers.SerializerMethodField()
@@ -59,29 +63,29 @@ class ViewSerializer(TranslationSerializerMixin, ElementModelSerializerMixin,
             'help',
             'warning',
             'read_only',
-            'projects_count'
+            'projects_count',
         )
         trans_fields = (
             'title',
-            'help'
+            'help',
         )
         extra_kwargs = {
-            'uri_path': {'required': True}
+            'uri_path': {'required': True},
         }
         validators = (
             ViewUniqueURIValidator(),
-            ViewLockedValidator()
+            ViewLockedValidator(),
         )
-        warning_fields = (
-            'title',
-        )
+        warning_fields = ('title',)
 
 
-class ViewIndexSerializer(serializers.ModelSerializer):
+class ViewIndexSerializer(ElementModelSerializerMixin, serializers.ModelSerializer):
+    model = serializers.SerializerMethodField()
 
     class Meta:
         model = View
         fields = (
             'id',
-            'uri'
+            'model',
+            'uri',
         )

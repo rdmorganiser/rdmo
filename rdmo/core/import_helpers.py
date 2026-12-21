@@ -10,6 +10,7 @@ ELEMENT_COMMON_FIELDS = (
     'comment',
 )
 
+
 @dataclass(frozen=True)
 class ThroughInstanceMapper:
     field_name: str

@@ -2,6 +2,10 @@ import pytest
 
 from django.urls import reverse
 
+from rdmo.questions.models import Catalog
+
+from ..models import Project
+
 users = (
     ('owner', 'owner'),
     ('manager', 'manager'),
@@ -20,14 +24,13 @@ view_questionset_permission_map = {
     'guest': [1, 3, 5, 12],
     'user': [12],
     'api': [1, 2, 3, 4, 5, 12],
-    'site': [1, 2, 3, 4, 5, 12]
+    'site': [1, 2, 3, 4, 5, 12],
 }
 
 urlnames = {
     'list': 'v1-projects:project-page-list',
     'detail': 'v1-projects:project-page-detail',
     'continue': 'v1-projects:project-page-get-continue',
-
 }
 
 projects = [1, 2, 3, 4, 5, 12]
@@ -50,12 +53,25 @@ def test_detail(db, client, username, password, project_id, page_id):
         assert response.status_code == 404
 
 
+def test_detail_without_catalog(db, client):
+    project = Project.objects.get(pk=1)
+    project.catalog.delete()
+    project.refresh_from_db()
+
+    client.login(username='owner', password='owner')
+    url = reverse(urlnames['detail'], args=[project.pk, 1])
+    response = client.get(url)
+
+    assert response.status_code == 404
+    assert response.json() == {'detail': 'This project has no catalog.'}
+
+
 def test_detail_order_in_page(db, client):
     project_id = 1
     username = 'owner'
     ordered_page = 16
     ordered_page_question_ids = {
-        16: [18, 19, 32, 33, 34, 89, 35, 36, 82]
+        16: [18, 19, 32, 33, 34, 89, 35, 36, 82],
     }
 
     client.login(username=username, password=username)
@@ -64,7 +80,7 @@ def test_detail_order_in_page(db, client):
     response = client.get(url)
 
     data = response.json()
-    questions = [i for i in data['elements'] if i['model'] == "questions.question"]
+    questions = [i for i in data['elements'] if i['model'] == 'questions.question']
     question_ids = [i['id'] for i in questions]
 
     assert response.status_code == 200
@@ -86,7 +102,7 @@ def test_detail_page_with_nested_questionsets(db, client):
 
     assert response.status_code == 200
     data = response.json()
-    questionsets = [i for i in data['elements'] if i['model'] == "questions.questionset"]
+    questionsets = [i for i in data['elements'] if i['model'] == 'questions.questionset']
     questionsets_ids = [i['id'] for i in questionsets]
     assert questionsets_ids == nested_questionsets_id
     element_ids = [i['id'] for qs in questionsets for i in qs['elements']]
@@ -145,8 +161,39 @@ def test_continue(db, client, username, password, project_id):
         assert response.status_code == 404
 
 
+def test_continue_without_catalog(db, client):
+    project = Project.objects.get(pk=1)
+    project.catalog.delete()
+    project.refresh_from_db()
+
+    client.login(username='owner', password='owner')
+    url = reverse(urlnames['continue'], args=[project.pk])
+    response = client.get(url)
+
+    assert response.status_code == 404
+    assert response.json() == {'detail': 'This project has no catalog.'}
+
+
+@pytest.mark.parametrize('unavailable_on_site', [False, True])
+def test_continue_unavailable_catalog(db, client, unavailable_on_site, settings):
+    project = Project.objects.get(pk=1)
+    catalog = project.catalog
+    if unavailable_on_site:
+        settings.MULTISITE = True
+        catalog.sites.clear()
+    else:
+        catalog.available = False
+        catalog.save()
+    client.login(username='owner', password='owner')
+    url = reverse(urlnames['continue'], args=[project.pk])
+    response = client.get(url)
+
+    assert response.status_code == 200
+
+
 def test_continue_catalog_without_pages(db, client):
     from rdmo.questions.models.page import Page
+
     project_id = 1
     username = 'owner'
     Page.objects.all().delete()
@@ -157,4 +204,18 @@ def test_continue_catalog_without_pages(db, client):
     response = client.get(url)
 
     if project_id in view_questionset_permission_map.get(username, []):
-        assert response.status_code == 404
+        assert response.status_code == 200
+        assert response.json() == {}
+
+
+def test_continue_empty_catalog(db, client):
+    project = Project.objects.get(pk=1)
+    catalog = Catalog.objects.create(uri_path='empty', title_lang1='Empty catalog')
+    project.catalog = catalog
+    project.save()
+    client.login(username='owner', password='owner')
+    url = reverse(urlnames['continue'], args=[project.pk])
+    response = client.get(url)
+
+    assert response.status_code == 404
+    assert response.json() == {'detail': 'This catalog has no sections.'}

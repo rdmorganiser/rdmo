@@ -1,30 +1,27 @@
 import React from 'react'
 import PropTypes from 'prop-types'
-import WarningsListGroup from './WarningsListGroup'
 import isUndefined from 'lodash/isUndefined'
+import uniqueId from 'lodash/uniqueId'
 
-const Warnings = ({elementWarnings, elementModel, elementURI, shouldShowURI = true}) => {
-  const show = !isUndefined(elementWarnings) && Object.keys(elementWarnings).length > 0
-  const warningsHeadingText = <strong>{gettext('Warnings')}</strong>
+const Warnings = ({ elementWarnings }) => {
+  // flatten the warnings, which are grouped by uri, and filter out duplicate warnings
+  const warnings = isUndefined(elementWarnings) ? [] : [...new Set(Object.values(elementWarnings).flat())]
 
-  return show && (
-    <div className="panel panel-warning mt-10 mb-0">
-      <div className="panel-heading">{warningsHeadingText}</div>
-      <WarningsListGroup
-        elementWarnings={elementWarnings}
-        elementModel={elementModel}
-        elementURI={elementURI}
-        shouldShowURI={shouldShowURI}
-      />
+  return warnings.length > 0 && (
+    <div className="alert alert-warning my-2" role="alert">
+      <ul className="list-unstyled mb-0">
+        {
+          warnings.map(message => (
+            <li key={uniqueId('warning-message')}>{message}</li>
+          ))
+        }
+      </ul>
     </div>
   )
 }
 
 Warnings.propTypes = {
-  elementWarnings: PropTypes.object.isRequired,
-  elementModel: PropTypes.string.isRequired,
-  elementURI: PropTypes.string.isRequired,
-  shouldShowURI: PropTypes.bool
+  elementWarnings: PropTypes.object
 }
 
 export default Warnings

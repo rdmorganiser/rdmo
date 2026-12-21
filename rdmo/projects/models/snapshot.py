@@ -2,30 +2,32 @@ from django.db import models
 from django.urls import reverse
 from django.utils.translation import gettext_lazy as _
 
+from rdmo.core.constants import VALUE_TYPE_FILE
 from rdmo.core.models import Model
 
 from ..managers import SnapshotManager
 
 
 class Snapshot(Model):
-
     objects = SnapshotManager()
 
     project = models.ForeignKey(
-        'Project', related_name='snapshots',
-        on_delete=models.CASCADE, null=True,
+        'Project',
+        related_name='snapshots',
+        on_delete=models.CASCADE,
+        null=True,
         verbose_name=_('Project'),
-        help_text=_('The project this snapshot belongs to.')
+        help_text=_('The project this snapshot belongs to.'),
     )
     title = models.CharField(
         max_length=256,
         verbose_name=_('Title'),
-        help_text=_('The title for this snapshot.')
+        help_text=_('The title for this snapshot.'),
     )
     description = models.TextField(
         blank=True,
         verbose_name=_('Description'),
-        help_text=_('A description for this snapshot (optional).')
+        help_text=_('A description for this snapshot (optional).'),
     )
 
     class Meta:
@@ -54,6 +56,12 @@ class Snapshot(Model):
 
                 if value.file:
                     value.copy_file(value.file_name, value.file)
+
+    def delete(self):
+        # remove the files for this snapshot individually, to ensure cleanup
+        for value in self.values.filter(value_type=VALUE_TYPE_FILE):
+            value.file.delete(save=False)
+        super().delete()
 
     def rollback(self):
         # remove all current values for this project

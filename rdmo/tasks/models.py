@@ -10,142 +10,186 @@ from rdmo.core.utils import join_url
 from rdmo.domain.models import Attribute
 from rdmo.questions.models import Catalog
 
+from .constants import TaskAreas, TaskTypes
 from .managers import TaskManager
 
 
 class Task(TranslationMixin, models.Model):
-
     uri = models.URLField(
-        max_length=800, blank=True,
+        max_length=800,
+        blank=True,
         verbose_name=_('URI'),
-        help_text=_('The Uniform Resource Identifier of this task (auto-generated).')
+        help_text=_('The Uniform Resource Identifier of this task (auto-generated).'),
     )
     uri_prefix = models.URLField(
         max_length=256,
         verbose_name=_('URI Prefix'),
-        help_text=_('The prefix for the URI of this task.')
+        help_text=_('The prefix for the URI of this task.'),
     )
     uri_path = models.CharField(
-        max_length=512, blank=True, default="",
+        max_length=512,
+        blank=True,
+        default='',
         verbose_name=_('URI Path'),
-        help_text=_('The path for the URI of this task.')
+        help_text=_('The path for the URI of this task.'),
     )
     comment = models.TextField(
         blank=True,
         verbose_name=_('Comment'),
-        help_text=_('Additional internal information about this task.')
+        help_text=_('Additional internal information about this task.'),
     )
     locked = models.BooleanField(
         default=False,
         verbose_name=_('Locked'),
-        help_text=_('Designates whether this task can be changed.')
+        help_text=_('Designates whether this task can be changed.'),
     )
     order = models.IntegerField(
         default=0,
         verbose_name=_('Order'),
-        help_text=_('The position of this task in lists.')
+        help_text=_('The position of this task in lists.'),
     )
     catalogs = models.ManyToManyField(
-        Catalog, blank=True,
+        Catalog,
+        blank=True,
         verbose_name=_('Catalogs'),
-        help_text=_('The catalogs this task can be used with. '
-                    'An empty list implies that this task can be used with every catalog.')
+        help_text=_(
+            'The catalogs this task can be used with. '
+            'An empty list implies that this task can be used with every catalog.'
+        ),
     )
     sites = models.ManyToManyField(
-        Site, blank=True,
+        Site,
+        blank=True,
         verbose_name=_('Sites'),
-        help_text=_('The sites this task belongs to (in a multi site setup).')
+        help_text=_('The sites this task belongs to (in a multi site setup).'),
     )
     editors = models.ManyToManyField(
-        Site, related_name='tasks_as_editor', blank=True,
+        Site,
+        related_name='tasks_as_editor',
+        blank=True,
         verbose_name=_('Editors'),
-        help_text=_('The sites that can edit this task (in a multi site setup).')
+        help_text=_('The sites that can edit this task (in a multi site setup).'),
     )
     groups = models.ManyToManyField(
-        Group, blank=True,
+        Group,
+        blank=True,
         verbose_name=_('Group'),
-        help_text=_('The groups for which this task is active.')
+        help_text=_('The groups for which this task is active.'),
+    )
+    task_type = models.CharField(
+        blank=False,
+        choices=TaskTypes,
+        default=TaskTypes.TASK,
+        max_length=16,
+        verbose_name=_('Task type'),
+        help_text=_('Type of this task (determines how it is displayed in the dashboard).'),
+    )
+    task_area = models.CharField(
+        blank=True,
+        choices=TaskAreas,
+        max_length=16,
+        verbose_name=_('Task area'),
+        help_text=_('Area in the dashboard this task belongs to (determines which button is shown).'),
     )
     title_lang1 = models.CharField(
-        max_length=256, blank=True,
+        max_length=256,
+        blank=True,
         verbose_name=_('Title (primary)'),
-        help_text=_('The title for this task (in the primary language).')
+        help_text=_('The title for this task (in the primary language).'),
     )
     title_lang2 = models.CharField(
-        max_length=256, blank=True,
+        max_length=256,
+        blank=True,
         verbose_name=_('Title (secondary)'),
-        help_text=_('The title for this task (in the secondary language).')
+        help_text=_('The title for this task (in the secondary language).'),
     )
     title_lang3 = models.CharField(
-        max_length=256, blank=True,
+        max_length=256,
+        blank=True,
         verbose_name=_('Title (tertiary)'),
-        help_text=_('The title for this task (in the tertiary language).')
+        help_text=_('The title for this task (in the tertiary language).'),
     )
     title_lang4 = models.CharField(
-        max_length=256, blank=True,
+        max_length=256,
+        blank=True,
         verbose_name=_('Title (quaternary)'),
-        help_text=_('The title for this task (in the quaternary language).')
+        help_text=_('The title for this task (in the quaternary language).'),
     )
     title_lang5 = models.CharField(
-        max_length=256, blank=True,
+        max_length=256,
+        blank=True,
         verbose_name=_('Title (quinary)'),
-        help_text=_('The title for this task (in the quinary language).')
+        help_text=_('The title for this task (in the quinary language).'),
     )
     text_lang1 = models.TextField(
         blank=True,
         verbose_name=_('Text (primary)'),
-        help_text=_('The text for this task (in the primary language).')
+        help_text=_('The text for this task (in the primary language).'),
     )
     text_lang2 = models.TextField(
         blank=True,
         verbose_name=_('Text (secondary)'),
-        help_text=_('The text for this task (in the secondary language).')
+        help_text=_('The text for this task (in the secondary language).'),
     )
     text_lang3 = models.TextField(
         blank=True,
         verbose_name=_('Text (tertiary)'),
-        help_text=_('The text for this task (in the tertiary language).')
+        help_text=_('The text for this task (in the tertiary language).'),
     )
     text_lang4 = models.TextField(
         blank=True,
         verbose_name=_('Text (quaternary)'),
-        help_text=_('The text for this task (in the quaternary language).')
+        help_text=_('The text for this task (in the quaternary language).'),
     )
     text_lang5 = models.TextField(
         blank=True,
         verbose_name=_('Text (quinary)'),
-        help_text=_('The text for this task (in the quinary language).')
+        help_text=_('The text for this task (in the quinary language).'),
     )
     start_attribute = models.ForeignKey(
-        Attribute, blank=True, null=True, on_delete=models.SET_NULL, related_name='tasks_as_start',
+        Attribute,
+        blank=True,
+        null=True,
+        on_delete=models.SET_NULL,
+        related_name='tasks_as_start',
         verbose_name=_('Start date attribute'),
-        help_text=_('The attribute that is setting the start date for this task.')
+        help_text=_('The attribute that is setting the start date for this task.'),
     )
     end_attribute = models.ForeignKey(
-        Attribute, blank=True, null=True, on_delete=models.SET_NULL, related_name='tasks_as_end',
+        Attribute,
+        blank=True,
+        null=True,
+        on_delete=models.SET_NULL,
+        related_name='tasks_as_end',
         verbose_name=_('End date attribute'),
-        help_text=_('The attribute that is setting the end date for this task '
-                    '(optional, if no end date attribute is given, the start date attribute sets also the end date).')
+        help_text=_(
+            'The attribute that is setting the end date for this task '
+            '(optional, if no end date attribute is given, the start date attribute sets also the end date).'
+        ),
     )
     days_before = models.IntegerField(
-        blank=True, null=True,
+        blank=True,
+        null=True,
         verbose_name=_('Days before'),
-        help_text=_('Additional days before the start date.')
+        help_text=_('Additional days before the start date.'),
     )
     days_after = models.IntegerField(
-        blank=True, null=True,
+        blank=True,
+        null=True,
         verbose_name=_('Days after'),
-        help_text=_('Additional days after the end date.')
+        help_text=_('Additional days after the end date.'),
     )
     conditions = models.ManyToManyField(
-        Condition, blank=True, related_name='tasks',
+        Condition,
+        blank=True,
+        related_name='tasks',
         verbose_name=_('Conditions'),
-        help_text=_('The list of conditions evaluated for this task.')
+        help_text=_('The list of conditions evaluated for this task.'),
     )
     available = models.BooleanField(
         default=True,
         verbose_name=_('Available'),
-        help_text=_('Designates whether this task is generally available for projects.')
+        help_text=_('Designates whether this task is generally available for projects.'),
     )
 
     objects = TaskManager()
@@ -177,6 +221,10 @@ class Task(TranslationMixin, models.Model):
     @property
     def is_locked(self):
         return self.locked
+
+    @property
+    def is_sendable(self):
+        return self.task_type in [TaskTypes.TASK, TaskTypes.RECOMMENDATION]
 
     @classmethod
     def build_uri(cls, uri_prefix, uri_path):

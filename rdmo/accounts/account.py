@@ -1,6 +1,7 @@
 from django.conf import settings
 from django.contrib.auth.models import Group
 from django.forms import BooleanField
+from django.urls import reverse
 
 from allauth.account.adapter import DefaultAccountAdapter
 from allauth.account.forms import LoginForm as AllauthLoginForm
@@ -11,7 +12,6 @@ from .models import ConsentFieldValue
 
 
 class AccountAdapter(DefaultAccountAdapter):
-
     def is_open_for_signup(self, request):
         return settings.ACCOUNT_SIGNUP
 
@@ -24,9 +24,11 @@ class AccountAdapter(DefaultAccountAdapter):
 
         return user
 
+    def get_password_change_redirect_url(self, request):
+        return reverse('projects')
+
 
 class LoginForm(AllauthLoginForm):
-
     def __init__(self, *args, **kwargs):
         super().__init__(*args, **kwargs)
 
@@ -37,7 +39,6 @@ class LoginForm(AllauthLoginForm):
 
 
 class SignupForm(AllauthSignupForm, ProfileForm):
-
     use_required_attribute = False
 
     def __init__(self, *args, **kwargs):
@@ -48,8 +49,6 @@ class SignupForm(AllauthSignupForm, ProfileForm):
             self.fields['consent'] = BooleanField(required=True)
 
     def signup(self, request, user):
-        self._save_additional_values(user)
-
         # store the consent field
         if settings.ACCOUNT_TERMS_OF_USE:
             if self.cleaned_data['consent']:

@@ -12,13 +12,20 @@ from ..models import Task
 from ..validators import TaskLockedValidator, TaskUniqueURIValidator
 
 
-class TaskSerializer(TranslationSerializerMixin, ElementModelSerializerMixin,
-                     ElementWarningSerializerMixin, ReadOnlyObjectPermissionSerializerMixin,
-                     MarkdownSerializerMixin, serializers.ModelSerializer):
-
+class TaskSerializer(
+    TranslationSerializerMixin,
+    ElementModelSerializerMixin,
+    ElementWarningSerializerMixin,
+    ReadOnlyObjectPermissionSerializerMixin,
+    MarkdownSerializerMixin,
+    serializers.ModelSerializer,
+):
     markdown_fields = ('title', 'text')
 
     model = serializers.SerializerMethodField()
+
+    task_type_display = serializers.CharField(source='get_task_type_display', read_only=True)
+    task_area_display = serializers.CharField(source='get_task_area_display', read_only=True)
 
     warning = serializers.SerializerMethodField()
     read_only = serializers.SerializerMethodField()
@@ -43,6 +50,10 @@ class TaskSerializer(TranslationSerializerMixin, ElementModelSerializerMixin,
             'sites',
             'editors',
             'groups',
+            'task_type',
+            'task_type_display',
+            'task_area',
+            'task_area_display',
             'start_attribute',
             'end_attribute',
             'days_before',
@@ -54,31 +65,32 @@ class TaskSerializer(TranslationSerializerMixin, ElementModelSerializerMixin,
             'read_only',
             'condition_uris',
             'projects_count',
+            'is_sendable',
         )
         trans_fields = (
             'title',
-            'text'
+            'text',
         )
         extra_kwargs = {
-            'uri_path': {'required': True}
+            'uri_path': {'required': True},
         }
         validators = (
             TaskUniqueURIValidator(),
-            TaskLockedValidator()
+            TaskLockedValidator(),
         )
-        warning_fields = (
-            'title',
-        )
+        warning_fields = ('title',)
 
     def get_condition_uris(self, obj) -> list[str]:
         return [condition.uri for condition in obj.conditions.all()]
 
 
-class TaskIndexSerializer(serializers.ModelSerializer):
+class TaskIndexSerializer(ElementModelSerializerMixin, serializers.ModelSerializer):
+    model = serializers.SerializerMethodField()
 
     class Meta:
         model = Task
         fields = (
             'id',
-            'uri'
+            'model',
+            'uri',
         )

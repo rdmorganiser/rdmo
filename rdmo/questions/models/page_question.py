@@ -2,15 +2,18 @@ from django.db import models
 
 
 class PageQuestion(models.Model):
-
     page = models.ForeignKey(
-        'Page', on_delete=models.CASCADE, related_name='page_questions'
+        'Page',
+        on_delete=models.CASCADE,
+        related_name='page_questions',
     )
     question = models.ForeignKey(
-        'Question', on_delete=models.CASCADE, related_name='question_pages'
+        'Question',
+        on_delete=models.CASCADE,
+        related_name='question_pages',
     )
     order = models.IntegerField(
-        default=0
+        default=0,
     )
 
     class Meta:

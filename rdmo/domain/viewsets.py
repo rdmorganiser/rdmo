@@ -23,16 +23,16 @@ from .serializers.v1 import (
 
 
 class AttributeViewSet(ModelViewSet):
-    permission_classes = (HasModelPermission | HasObjectPermission, )
+    permission_classes = (HasModelPermission | HasObjectPermission,)
 
     filter_backends = (SearchFilter, DjangoFilterBackend)
-    search_fields = ('uri', )
+    search_fields = ('uri',)
     filterset_fields = (
         'uri',
         'uri_prefix',
         'path',
         'key',
-        'parent'
+        'parent',
     )
 
     def get_queryset(self):
@@ -42,18 +42,22 @@ class AttributeViewSet(ModelViewSet):
         elif self.action in ('export', 'detail_export'):
             return queryset.select_related('parent')
         else:
-            return queryset.annotate(
-                values_count=models.Count('values')
-            ).annotate(
-                projects_count=models.Count('values__project', distinct=True)
-            ).prefetch_related(
-                'conditions',
-                'pages',
-                'questionsets',
-                'questions',
-                'tasks_as_start',
-                'tasks_as_end',
-                'editors',
+            return (
+                queryset.annotate(
+                    values_count=models.Count('values'),
+                )
+                .annotate(
+                    projects_count=models.Count('values__project', distinct=True),
+                )
+                .prefetch_related(
+                    'conditions',
+                    'pages',
+                    'questionsets',
+                    'questions',
+                    'tasks_as_start',
+                    'tasks_as_end',
+                    'editors',
+                )
             )
 
     def get_serializer_class(self):
@@ -87,9 +91,15 @@ class AttributeViewSet(ModelViewSet):
             delimiter = ',' if export_format == 'csvcomma' else ';'
             return render_to_csv('domain', rows, delimiter)
         else:
-            return render_to_format(self.request, export_format, 'domain', 'domain/export/attributes.html', {
-                'attributes': queryset
-            })
+            return render_to_format(
+                self.request,
+                export_format,
+                'domain',
+                'domain/export/attributes.html',
+                {
+                    'attributes': queryset,
+                },
+            )
 
     @action(detail=True, url_path='export(?:/(?P<export_format>[a-z]+))?')
     def detail_export(self, request, pk=None, export_format='xml'):
@@ -110,16 +120,18 @@ class AttributeViewSet(ModelViewSet):
             return render_to_csv('domain', rows, delimiter)
         else:
             return render_to_format(
-                self.request, export_format, instance.key, 'domain/export/attributes.html', {
-                    'attributes': attributes
-                }
+                self.request,
+                export_format,
+                instance.key,
+                'domain/export/attributes.html',
+                {
+                    'attributes': attributes,
+                },
             )
 
     def get_export_serializer_context(self, attributes, parent=None):
         attribute_list = [parent, *attributes] if parent else attributes
 
         return {
-            'attribute_map': {
-                attribute.pk: attribute for attribute in attribute_list
-            }
+            'attribute_map': {attribute.pk: attribute for attribute in attribute_list},
         }

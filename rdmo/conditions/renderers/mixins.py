@@ -1,5 +1,4 @@
 class ConditionRendererMixin:
-
     def render_condition(self, xml, condition):
         if condition['uri'] not in self.uris:
             self.uris.add(condition['uri'])
@@ -11,9 +10,14 @@ class ConditionRendererMixin:
             self.render_text_element(xml, 'source', {'dc:uri': condition['source']['uri']}, None)
             self.render_text_element(xml, 'relation', {}, condition['relation'])
             self.render_text_element(xml, 'target_text', {}, condition['target_text'])
-            self.render_text_element(xml, 'target_option', {
-                'dc:uri': condition['target_option']['uri'] if condition['target_option'] is not None else None
-            }, None)
+            self.render_text_element(
+                xml,
+                'target_option',
+                {
+                    'dc:uri': condition['target_option']['uri'] if condition['target_option'] is not None else None,
+                },
+                None,
+            )
             xml.endElement('condition')
 
         if self.context.get('attributes'):

@@ -16,24 +16,12 @@ users = (
 )
 
 status_map = {
-    'list': {
-        'editor': 200, 'reviewer': 200, 'api': 200, 'user': 403, 'anonymous': 401
-    },
-    'detail': {
-        'editor': 200, 'reviewer': 200, 'api': 200, 'user': 404, 'anonymous': 401
-    },
-    'nested': {
-        'editor': 200, 'reviewer': 200, 'api': 200, 'user': 404, 'anonymous': 401
-    },
-    'create': {
-        'editor': 201, 'reviewer': 403, 'api': 201, 'user': 403, 'anonymous': 401
-    },
-    'update': {
-        'editor': 200, 'reviewer': 403, 'api': 200, 'user': 404, 'anonymous': 401
-    },
-    'delete': {
-        'editor': 204, 'reviewer': 403, 'api': 204, 'user': 404, 'anonymous': 401
-    }
+    'list': {'editor': 200, 'reviewer': 200, 'api': 200, 'user': 403, 'anonymous': 401},
+    'detail': {'editor': 200, 'reviewer': 200, 'api': 200, 'user': 404, 'anonymous': 401},
+    'nested': {'editor': 200, 'reviewer': 200, 'api': 200, 'user': 404, 'anonymous': 401},
+    'create': {'editor': 201, 'reviewer': 403, 'api': 201, 'user': 403, 'anonymous': 401},
+    'update': {'editor': 200, 'reviewer': 403, 'api': 200, 'user': 404, 'anonymous': 401},
+    'delete': {'editor': 204, 'reviewer': 403, 'api': 204, 'user': 404, 'anonymous': 401},
 }
 
 urlnames = {
@@ -43,7 +31,7 @@ urlnames = {
     'export': 'v1-questions:section-export',
     'detail': 'v1-questions:section-detail',
     'detail_export': 'v1-questions:section-detail-export',
-    'copy': 'v1-questions:section-copy'
+    'copy': 'v1-questions:section-copy',
 }
 
 export_formats = ('xml', 'html')
@@ -125,7 +113,7 @@ def test_create(db, client, username, password):
             'uri_path': f'{instance.uri_path}_new_{username}',
             'comment': instance.comment,
             'title_en': instance.title_lang1,
-            'title_de': instance.title_lang2
+            'title_de': instance.title_lang2,
         }
         response = client.post(url, data, content_type='application/json')
         assert response.status_code == status_map['create'][username], response.json()
@@ -149,7 +137,7 @@ def test_create_catalog(db, client, username, password):
                 'comment': instance.comment,
                 'title_en': instance.title_lang1,
                 'title_de': instance.title_lang2,
-                'catalogs': [catalog.id]
+                'catalogs': [catalog.id],
             }
             response = client.post(url, data, content_type='application/json')
             assert response.status_code == status_map['create'][username], response.json()
@@ -157,8 +145,9 @@ def test_create_catalog(db, client, username, password):
             if response.status_code == 201:
                 new_instance = Section.objects.get(id=response.json().get('id'))
                 catalog.refresh_from_db()
-                assert [*catalog_sections, (new_instance.id, order)] == \
-                    list(catalog.catalog_sections.values_list('section', 'order'))
+                assert [*catalog_sections, (new_instance.id, order)] == list(
+                    catalog.catalog_sections.values_list('section', 'order')
+                )
 
 
 @pytest.mark.parametrize('username,password', users)
@@ -167,10 +156,13 @@ def test_create_m2m(db, client, username, password):
     instances = Section.objects.all()
 
     for instance in instances:
-        section_pages = [{
-            'page': section_page.page_id,
-            'order': section_page.order
-        } for section_page in instance.section_pages.all()[:1]]
+        section_pages = [
+            {
+                'page': section_page.page_id,
+                'order': section_page.order,
+            }
+            for section_page in instance.section_pages.all()[:1]
+        ]
 
         url = reverse(urlnames['list'])
         data = {
@@ -179,7 +171,7 @@ def test_create_m2m(db, client, username, password):
             'comment': instance.comment,
             'pages': section_pages,
             'title_en': instance.title_lang1,
-            'title_de': instance.title_lang2
+            'title_de': instance.title_lang2,
         }
 
         response = client.post(url, data, content_type='application/json')
@@ -187,10 +179,13 @@ def test_create_m2m(db, client, username, password):
 
         if response.status_code == 201:
             new_instance = Section.objects.get(id=response.json().get('id'))
-            assert section_pages == [{
-                'page': section_page.page_id,
-                'order': section_page.order
-            } for section_page in new_instance.section_pages.all()]
+            assert section_pages == [
+                {
+                    'page': section_page.page_id,
+                    'order': section_page.order,
+                }
+                for section_page in new_instance.section_pages.all()
+            ]
 
 
 @pytest.mark.parametrize('username,password', users)
@@ -208,7 +203,7 @@ def test_update(db, client, username, password):
             'uri_path': instance.uri_path,
             'comment': instance.comment,
             'title_en': instance.title_lang1,
-            'title_de': instance.title_lang2
+            'title_de': instance.title_lang2,
         }
         response = client.put(url, data, content_type='application/json')
         assert response.status_code == status_map['update'][username], response.json()
@@ -224,10 +219,13 @@ def test_update_m2m(db, client, username, password):
     instances = Section.objects.all()
 
     for instance in instances:
-        pages = [{
-            'page': section_page.page_id,
-            'order': section_page.order
-        } for section_page in instance.section_pages.all()[:1]]
+        pages = [
+            {
+                'page': section_page.page_id,
+                'order': section_page.order,
+            }
+            for section_page in instance.section_pages.all()[:1]
+        ]
 
         url = reverse(urlnames['detail'], args=[instance.pk])
         data = {
@@ -236,17 +234,20 @@ def test_update_m2m(db, client, username, password):
             'comment': instance.comment,
             'pages': pages,
             'title_en': instance.title_lang1,
-            'title_de': instance.title_lang2
+            'title_de': instance.title_lang2,
         }
         response = client.put(url, data, content_type='application/json')
         assert response.status_code == status_map['update'][username], response.json()
 
         if response.status_code == 200:
             instance.refresh_from_db()
-            assert pages == [{
-                'page': section_page.page_id,
-                'order': section_page.order
-            } for section_page in instance.section_pages.all()]
+            assert pages == [
+                {
+                    'page': section_page.page_id,
+                    'order': section_page.order,
+                }
+                for section_page in instance.section_pages.all()
+            ]
 
 
 @pytest.mark.parametrize('username,password', users)

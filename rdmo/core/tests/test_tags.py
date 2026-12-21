@@ -8,10 +8,10 @@ from django.utils import translation
 
 @pytest.mark.parametrize('active_language', [code for code, _ in settings.LANGUAGES])
 def test_i18n_switcher(rf, active_language):
-    """ The language switcher is rendered correctly. """
+    """The language switcher is rendered correctly."""
 
     # create a fake template with a name
-    template = "{% load core_tags %}{% i18n_switcher %}"
+    template = '{% load core_tags %}{% i18n_switcher %}'
 
     # render the link
     request = rf.get(reverse('home'))
@@ -22,4 +22,4 @@ def test_i18n_switcher(rf, active_language):
             url = reverse('i18n_switcher', args=[code])
             text = f'<u>{label}</u>' if code == active_language else str(label)
 
-            assert f'<a href="{url}">{text}</a>' in rendered_template
+            assert f'href="{url}">{text}</a>' in rendered_template

@@ -31,15 +31,13 @@ Examples:
 ```python
 # use parenthesis and indent nicely
 last_changed_subquery = Subquery(
-    Value.objects.filter(project=OuterRef('pk'))
-    .order_by('-updated')
-    .values('updated')[:1]
+    Value.objects.filter(project=OuterRef('pk')).order_by('-updated').values('updated')[:1]
 )
 
 # multi line strings have the space at the end
 Error(
-    "When ACCOUNT_TERMS_OF_USE is enabled, "
-    "The TermsAndConditionsRedirectMiddleware is missing from the middlewares.",
+    'When ACCOUNT_TERMS_OF_USE is enabled, the TermsAndConditionsRedirectMiddleware is missing from the middlewares. '
+    'Please add rdmo.accounts.middleware.TermsAndConditionsRedirectMiddleware to MIDDLEWARE.',
     ...,
 )
 

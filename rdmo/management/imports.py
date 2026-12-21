@@ -40,23 +40,25 @@ from rdmo.views.imports import import_helper_view
 logger = logging.getLogger(__name__)
 
 ELEMENT_IMPORT_HELPERS = {
-    "domain.attribute": import_helper_attribute,
-    "options.option": import_helper_option,
-    "conditions.condition": import_helper_condition,
-    "options.optionset": import_helper_optionset,
-    "questions.question": import_helper_question,
-    "questions.questionset": import_helper_questionset,
-    "questions.section": import_helper_section,
-    "questions.page": import_helper_page,
-    "questions.catalog": import_helper_catalog,
-    "tasks.task": import_helper_task,
-    "views.view": import_helper_view
+    'domain.attribute': import_helper_attribute,
+    'options.option': import_helper_option,
+    'conditions.condition': import_helper_condition,
+    'options.optionset': import_helper_optionset,
+    'questions.question': import_helper_question,
+    'questions.questionset': import_helper_questionset,
+    'questions.section': import_helper_section,
+    'questions.page': import_helper_page,
+    'questions.catalog': import_helper_catalog,
+    'tasks.task': import_helper_task,
+    'views.view': import_helper_view,
 }
 
 
-def import_elements(uploaded_elements: OrderedDict,
-                    save: bool = True,
-                    request: HttpRequest | None = None) -> list[dict]:
+def import_elements(
+    uploaded_elements: OrderedDict,
+    save: bool = True,
+    request: HttpRequest | None = None,
+) -> list[dict]:
     imported_elements = []
     uploaded_elements_initial_ordering = {uri: n for n, uri in enumerate(uploaded_elements.keys())}
     uploaded_uris = set(uploaded_elements.keys())
@@ -73,31 +75,28 @@ def import_elements(uploaded_elements: OrderedDict,
             element=uploaded_element,
             save=save,
             request=request,
-            current_site=current_site
+            current_site=current_site,
         )
         element[ImportElementFields.WARNINGS] = {
-            k: val for
-            k, val in element[ImportElementFields.WARNINGS].items()
-            if k not in uploaded_uris
+            k: val for k, val in element[ImportElementFields.WARNINGS].items() if k not in uploaded_uris
         }
         imported_elements.append(element)
 
     # sort elements back to initial order of uploaded elements
     imported_elements = sorted(
         imported_elements,
-        key=lambda x: uploaded_elements_initial_ordering.get(x['uri'],
-        float('inf'))
+        key=lambda x: uploaded_elements_initial_ordering.get(x['uri'], float('inf')),
     )
 
     return imported_elements
 
 
 def import_element(
-        element: dict | None = None,
-        save: bool = True,
-        request: HttpRequest | None = None,
-        current_site = None
-    ) -> dict:
+    element: dict | None = None,
+    save: bool = True,
+    request: HttpRequest | None = None,
+    current_site=None,
+) -> dict:
 
     initialize_import_element_dict(element)
 

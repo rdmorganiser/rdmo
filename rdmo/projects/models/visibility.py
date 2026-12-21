@@ -9,25 +9,27 @@ from rdmo.core.models import Model
 
 
 class Visibility(Model):
-
     project = models.OneToOneField(
-        'Project', on_delete=models.CASCADE,
+        'Project',
+        on_delete=models.CASCADE,
         verbose_name=_('Project'),
-        help_text=_('The project for this visibility.')
+        help_text=_('The project for this visibility.'),
     )
     sites = models.ManyToManyField(
-        Site, blank=True,
+        Site,
+        blank=True,
         verbose_name=_('Sites'),
-        help_text=_('The sites for which the project is visible (in a multi site setup).')
+        help_text=_('The sites for which the project is visible (in a multi site setup).'),
     )
     groups = models.ManyToManyField(
-        Group, blank=True,
+        Group,
+        blank=True,
         verbose_name=_('Group'),
-        help_text=_('The groups for which the project is visible.')
+        help_text=_('The groups for which the project is visible.'),
     )
 
     class Meta:
-        ordering = ('project', )
+        ordering = ('project',)
         verbose_name = _('Visibility')
         verbose_name_plural = _('Visibilities')
 
@@ -35,9 +37,7 @@ class Visibility(Model):
         return str(self.project)
 
     def is_visible(self, user):
-        return (
-            not self.sites.exists() or self.sites.filter(id=settings.SITE_ID).exists()
-        ) and (
+        return (not self.sites.exists() or self.sites.filter(id=settings.SITE_ID).exists()) and (
             not self.groups.exists() or self.groups.filter(id__in=[group.id for group in user.groups.all()]).exists()
         )
 
@@ -49,10 +49,10 @@ class Visibility(Model):
             return ngettext_lazy(
                 'This project can be accessed by all users on %(sites)s and in the group %(groups)s.',
                 'This project can be accessed by all users on %(sites)s and in the groups %(groups)s.',
-                len(groups)
+                len(groups),
             ) % {
                 'sites': ', '.join(sites),
-                'groups': ', '.join(groups)
+                'groups': ', '.join(groups),
             }
         elif sites:
             return _('This project can be accessed by all users on %s.') % ', '.join(sites)
@@ -60,7 +60,7 @@ class Visibility(Model):
             return ngettext_lazy(
                 'This project can be accessed by all users in the group %s.',
                 'This project can be accessed by all users in the groups %s.',
-                len(groups)
+                len(groups),
             ) % ', '.join(groups)
         else:
             return _('This project can be accessed by all users.')

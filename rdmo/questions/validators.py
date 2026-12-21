@@ -6,37 +6,31 @@ from .models import Catalog, Page, Question, QuestionSet, Section
 
 
 class CatalogUniqueURIValidator(UniqueURIValidator):
-
     model = Catalog
     models = (Catalog, Section, Page, QuestionSet, Question)
 
 
 class SectionUniqueURIValidator(UniqueURIValidator):
-
     model = Section
     models = (Catalog, Section, Page, QuestionSet, Question)
 
 
 class PageUniqueURIValidator(UniqueURIValidator):
-
     model = Page
     models = (Catalog, Section, Page, QuestionSet, Question)
 
 
 class QuestionSetUniqueURIValidator(UniqueURIValidator):
-
     model = QuestionSet
     models = (Catalog, Section, Page, QuestionSet, Question)
 
 
 class QuestionUniqueURIValidator(UniqueURIValidator):
-
     model = Question
     models = (Catalog, Section, Page, QuestionSet, Question)
 
 
 class QuestionSetQuestionSetValidator(InstanceValidator):
-
     def __call__(self, data, serializer=None):
         instance = self.get_instance(serializer)
 
@@ -58,10 +52,17 @@ class QuestionSetQuestionSetValidator(InstanceValidator):
                 obj = view.get_object()
                 for questionset in questionsets:
                     if obj in [questionset, *questionset.descendants]:
-                        self.raise_validation_error({
-                            'questionset': [_('A question set may not be cloned to be a child of itself or one of '
-                                              'its descendants.')]
-                        }, serializer)
+                        self.raise_validation_error(
+                            {
+                                'questionset': [
+                                    _(
+                                        'A question set may not be cloned to be a child of itself or one of '
+                                        'its descendants.'
+                                    )
+                                ],
+                            },
+                            serializer,
+                        )
             if not instance:
                 return
 
@@ -71,31 +72,29 @@ class QuestionSetQuestionSetValidator(InstanceValidator):
 
         for questionset in questionsets:
             if instance in [questionset, *questionset.descendants]:
-                self.raise_validation_error({
-                    'questionsets': [_('A question set may not be a child of itself or one of its descendants.')]
-                }, serializer)
+                self.raise_validation_error(
+                    {
+                        'questionsets': [_('A question set may not be a child of itself or one of its descendants.')],
+                    },
+                    serializer,
+                )
 
 
 class CatalogLockedValidator(LockedValidator):
-
     pass
 
 
 class SectionLockedValidator(LockedValidator):
-
-    parent_fields = ('catalogs', )
+    parent_fields = ('catalogs',)
 
 
 class PageLockedValidator(LockedValidator):
-
-    parent_fields = ('sections', )
+    parent_fields = ('sections',)
 
 
 class QuestionSetLockedValidator(LockedValidator):
-
     parent_fields = ('pages', 'parents')
 
 
 class QuestionLockedValidator(LockedValidator):
-
     parent_fields = ('pages', 'questionsets')

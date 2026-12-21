@@ -7,5 +7,7 @@ class CoreConfig(AppConfig):
     verbose_name = _('Core')
 
     def ready(self):
+        from . import checks  # noqa: F401
+
         if apps.is_installed('drf_spectacular'):
             from . import schema  # noqa: F401

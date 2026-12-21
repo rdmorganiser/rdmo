@@ -10,7 +10,13 @@ from rdmo.core.views import CSRFViewMixin, PermissionRedirectMixin, StoreIdViewM
 logger = logging.getLogger(__name__)
 
 
-class ManagementView(LoginRequiredMixin, PermissionRedirectMixin, RulesPermissionRequiredMixin,
-                     CSRFViewMixin, StoreIdViewMixin, TemplateView):
+class ManagementView(
+    LoginRequiredMixin,
+    PermissionRedirectMixin,
+    RulesPermissionRequiredMixin,
+    CSRFViewMixin,
+    StoreIdViewMixin,
+    TemplateView,
+):
     template_name = 'management/management.html'
     permission_required = 'management.view_management'

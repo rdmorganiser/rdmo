@@ -6,8 +6,8 @@ from rdmo.core.managers import AvailabilityQuerySetMixin
 class ViewQuerySet(AvailabilityQuerySetMixin, QuerySet):
     pass
 
-class ViewManager(Manager):
 
+class ViewManager(Manager):
     def get_queryset(self) -> ViewQuerySet:
         return ViewQuerySet(self.model, using=self._db)
 

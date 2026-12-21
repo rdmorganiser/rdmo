@@ -14,168 +14,197 @@ from ..prefetch import get_page_prefetch_lookups
 
 
 class Page(Model, TranslationMixin):
-
     objects = PageManager()
 
     uri = models.URLField(
-        max_length=800, blank=True,
+        max_length=800,
+        blank=True,
         verbose_name=_('URI'),
-        help_text=_('The Uniform Resource Identifier of this page (auto-generated).')
+        help_text=_('The Uniform Resource Identifier of this page (auto-generated).'),
     )
     uri_prefix = models.URLField(
         max_length=256,
         verbose_name=_('URI Prefix'),
-        help_text=_('The prefix for the URI of this page.')
+        help_text=_('The prefix for the URI of this page.'),
     )
     uri_path = models.CharField(
-        max_length=512, blank=True,
+        max_length=512,
+        blank=True,
         verbose_name=_('URI Path'),
-        help_text=_('The path for the URI of this page.')
+        help_text=_('The path for the URI of this page.'),
     )
     comment = models.TextField(
         blank=True,
         verbose_name=_('Comment'),
-        help_text=_('Additional internal information about this page.')
+        help_text=_('Additional internal information about this page.'),
     )
     locked = models.BooleanField(
         default=False,
         verbose_name=_('Locked'),
-        help_text=_('Designates whether this page (and its questionsets and questions) can be changed.')
+        help_text=_('Designates whether this page (and its questionsets and questions) can be changed.'),
     )
     attribute = models.ForeignKey(
-        Attribute, blank=True, null=True, related_name='pages',
+        Attribute,
+        blank=True,
+        null=True,
+        related_name='pages',
         on_delete=models.SET_NULL,
         verbose_name=_('Attribute'),
-        help_text=_('The attribute this page belongs to.')
+        help_text=_('The attribute this page belongs to.'),
     )
     is_collection = models.BooleanField(
         default=False,
         verbose_name=_('is collection'),
-        help_text=_('Designates whether this page is a collection.')
+        help_text=_('Designates whether this page is a collection.'),
     )
     questionsets = models.ManyToManyField(
-        'QuestionSet', through='PageQuestionSet', blank=True, related_name='pages',
+        'QuestionSet',
+        through='PageQuestionSet',
+        blank=True,
+        related_name='pages',
         verbose_name=_('Question sets'),
-        help_text=_('The question sets of this page.')
+        help_text=_('The question sets of this page.'),
     )
     questions = models.ManyToManyField(
-        'Question', through='PageQuestion', blank=True, related_name='pages',
+        'Question',
+        through='PageQuestion',
+        blank=True,
+        related_name='pages',
         verbose_name=_('Questions'),
-        help_text=_('The questions of this page.')
+        help_text=_('The questions of this page.'),
     )
     editors = models.ManyToManyField(
-        Site, related_name='pages_as_editor', blank=True,
+        Site,
+        related_name='pages_as_editor',
+        blank=True,
         verbose_name=_('Editors'),
-        help_text=_('The sites that can edit this page (in a multi site setup).')
+        help_text=_('The sites that can edit this page (in a multi site setup).'),
     )
     title_lang1 = models.CharField(
-        max_length=256, blank=True,
+        max_length=256,
+        blank=True,
         verbose_name=_('Title (primary)'),
-        help_text=_('The title for this page (in the primary language).')
+        help_text=_('The title for this page (in the primary language).'),
     )
     title_lang2 = models.CharField(
-        max_length=256, blank=True,
+        max_length=256,
+        blank=True,
         verbose_name=_('Title (secondary)'),
-        help_text=_('The title for this page (in the secondary language).')
+        help_text=_('The title for this page (in the secondary language).'),
     )
     title_lang3 = models.CharField(
-        max_length=256, blank=True,
+        max_length=256,
+        blank=True,
         verbose_name=_('Title (tertiary)'),
-        help_text=_('The title for this page (in the tertiary language).')
+        help_text=_('The title for this page (in the tertiary language).'),
     )
     title_lang4 = models.CharField(
-        max_length=256, blank=True,
+        max_length=256,
+        blank=True,
         verbose_name=_('Title (quaternary)'),
-        help_text=_('The title for this page (in the quaternary language).')
+        help_text=_('The title for this page (in the quaternary language).'),
     )
     title_lang5 = models.CharField(
-        max_length=256, blank=True,
+        max_length=256,
+        blank=True,
         verbose_name=_('Title (quinary)'),
-        help_text=_('The title for this page (in the quinary language).')
+        help_text=_('The title for this page (in the quinary language).'),
     )
     short_title_lang1 = models.CharField(
-        max_length=32, blank=True,
+        max_length=32,
+        blank=True,
         verbose_name=_('Short title (primary)'),
-        help_text=_('The short title for this page (in the primary language), used in the navigation.')
+        help_text=_('The short title for this page (in the primary language), used in the navigation.'),
     )
     short_title_lang2 = models.CharField(
-        max_length=32, blank=True,
+        max_length=32,
+        blank=True,
         verbose_name=_('Short title (secondary)'),
-        help_text=_('The short title for this page (in the secondary language), used in the navigation.')
+        help_text=_('The short title for this page (in the secondary language), used in the navigation.'),
     )
     short_title_lang3 = models.CharField(
-        max_length=32, blank=True,
+        max_length=32,
+        blank=True,
         verbose_name=_('Short title (tertiary)'),
-        help_text=_('The short title for this page (in the tertiary language), used in the navigation.')
+        help_text=_('The short title for this page (in the tertiary language), used in the navigation.'),
     )
     short_title_lang4 = models.CharField(
-        max_length=32, blank=True,
+        max_length=32,
+        blank=True,
         verbose_name=_('Short title (quaternary)'),
-        help_text=_('The short title for this page (in the quaternary language), used in the navigation.')
+        help_text=_('The short title for this page (in the quaternary language), used in the navigation.'),
     )
     short_title_lang5 = models.CharField(
-        max_length=32, blank=True,
+        max_length=32,
+        blank=True,
         verbose_name=_('Short title (quinary)'),
-        help_text=_('The short title for this page (in the quinary language), used in the navigation.')
+        help_text=_('The short title for this page (in the quinary language), used in the navigation.'),
     )
     help_lang1 = models.TextField(
         blank=True,
         verbose_name=_('Help (primary)'),
-        help_text=_('The help text for this page (in the primary language).')
+        help_text=_('The help text for this page (in the primary language).'),
     )
     help_lang2 = models.TextField(
         blank=True,
         verbose_name=_('Help (secondary)'),
-        help_text=_('The help text for this page (in the secondary language).')
+        help_text=_('The help text for this page (in the secondary language).'),
     )
     help_lang3 = models.TextField(
         blank=True,
         verbose_name=_('Help (tertiary)'),
-        help_text=_('The help text for this page (in the tertiary language).')
+        help_text=_('The help text for this page (in the tertiary language).'),
     )
     help_lang4 = models.TextField(
         blank=True,
         verbose_name=_('Help (quaternary)'),
-        help_text=_('The help text for this page (in the quaternary language).')
+        help_text=_('The help text for this page (in the quaternary language).'),
     )
     help_lang5 = models.TextField(
         blank=True,
         verbose_name=_('Help (quinary)'),
-        help_text=_('The help text for this page (in the quinary language).')
+        help_text=_('The help text for this page (in the quinary language).'),
     )
     verbose_name_lang1 = models.CharField(
-        max_length=256, blank=True,
+        max_length=256,
+        blank=True,
         verbose_name=_('Name (primary)'),
-        help_text=_('The name displayed for this page (in the primary language).')
+        help_text=_('The name displayed for this page (in the primary language).'),
     )
     verbose_name_lang2 = models.CharField(
-        max_length=256, blank=True,
+        max_length=256,
+        blank=True,
         verbose_name=_('Name (secondary)'),
-        help_text=_('The name displayed for this page (in the secondary language).')
+        help_text=_('The name displayed for this page (in the secondary language).'),
     )
     verbose_name_lang3 = models.CharField(
-        max_length=256, blank=True,
+        max_length=256,
+        blank=True,
         verbose_name=_('Name (tertiary)'),
-        help_text=_('The name displayed for this page (in the tertiary language).')
+        help_text=_('The name displayed for this page (in the tertiary language).'),
     )
     verbose_name_lang4 = models.CharField(
-        max_length=256, blank=True,
+        max_length=256,
+        blank=True,
         verbose_name=_('Name (quaternary)'),
-        help_text=_('The name displayed for this page (in the quaternary language).')
+        help_text=_('The name displayed for this page (in the quaternary language).'),
     )
     verbose_name_lang5 = models.CharField(
-        max_length=256, blank=True,
+        max_length=256,
+        blank=True,
         verbose_name=_('Name (quinary)'),
-        help_text=_('The name displayed for this page (in the quinary language).')
+        help_text=_('The name displayed for this page (in the quinary language).'),
     )
     conditions = models.ManyToManyField(
-        Condition, blank=True, related_name='pages',
+        Condition,
+        blank=True,
+        related_name='pages',
         verbose_name=_('Conditions'),
-        help_text=_('List of conditions evaluated for this page.')
+        help_text=_('List of conditions evaluated for this page.'),
     )
 
     class Meta:
-        ordering = ('uri', )
+        ordering = ('uri',)
         verbose_name = _('Page')
         verbose_name_plural = _('Pages')
 
@@ -239,6 +268,7 @@ class Page(Model, TranslationMixin):
             'uri': self.uri,
             'title': self.title,
             'short_title': self.short_title,
+            'help': self.help,
             'is_collection': self.is_collection,
             'attribute': self.attribute.uri if self.attribute else None,
             'conditions': [condition.uri for condition in self.conditions.all()],
