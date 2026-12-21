@@ -42,8 +42,6 @@ class SnapshotSerializer(serializers.ModelSerializer):
     values = serializers.SerializerMethodField()
 
     catalog = serializers.CharField(source='catalog.uri', default=None, read_only=True)
-    tasks = serializers.SerializerMethodField()
-    views = serializers.SerializerMethodField()
 
     class Meta:
         model = Snapshot
@@ -51,8 +49,6 @@ class SnapshotSerializer(serializers.ModelSerializer):
             'title',
             'description',
             'catalog',
-            'tasks',
-            'views',
             'values',
             'created',
             'updated',
@@ -62,12 +58,6 @@ class SnapshotSerializer(serializers.ModelSerializer):
         values = Value.objects.filter(project=obj.project, snapshot=obj).select_related('attribute', 'option')
         serializer = ValueSerializer(instance=values, many=True)
         return serializer.data
-
-    def get_tasks(self, obj):
-        return [task.uri for task in obj.project.tasks.all()]
-
-    def get_views(self, obj):
-        return [view.uri for view in obj.project.views.all()]
 
 
 class ProjectSnapshotSerializer(serializers.ModelSerializer):
@@ -94,8 +84,6 @@ class ProjectSerializer(serializers.ModelSerializer):
     values = serializers.SerializerMethodField()
 
     catalog = serializers.CharField(source='catalog.uri', default=None, read_only=True)
-    tasks = serializers.SerializerMethodField()
-    views = serializers.SerializerMethodField()
 
     class Meta:
         model = Project
@@ -103,8 +91,6 @@ class ProjectSerializer(serializers.ModelSerializer):
             'title',
             'description',
             'catalog',
-            'tasks',
-            'views',
             'snapshots',
             'values',
             'created',
@@ -115,9 +101,3 @@ class ProjectSerializer(serializers.ModelSerializer):
         values = Value.objects.filter(project=obj, snapshot=None).select_related('attribute', 'option')
         serializer = ValueSerializer(instance=values, many=True)
         return serializer.data
-
-    def get_tasks(self, obj):
-        return [task.uri for task in obj.tasks.all()]
-
-    def get_views(self, obj):
-        return [view.uri for view in obj.views.all()]

@@ -16,18 +16,6 @@ class XMLRenderer(BaseXMLRenderer):
         self.render_text_element(xml, 'description', {}, project['description'])
         self.render_text_element(xml, 'catalog', {'dc:uri': project['catalog']}, None)
 
-        if project.get('tasks'):
-            xml.startElement('tasks', {})
-            for task in project['tasks']:
-                self.render_text_element(xml, 'task', {'dc:uri': task}, None)
-            xml.endElement('tasks')
-
-        if project.get('views'):
-            xml.startElement('views', {})
-            for view in project['views']:
-                self.render_text_element(xml, 'view', {'dc:uri': view}, None)
-            xml.endElement('views')
-
         if project.get('snapshots'):
             xml.startElement('snapshots', {})
             for snapshot in project['snapshots']:
