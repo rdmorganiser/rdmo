@@ -74,6 +74,19 @@
     .answer {
         margin-bottom: 1.5rem;
     }
+
+    .card-body > span {
+        display: block; // TODO: let the Html component use div as container
+
+        > p:last-child {
+            margin-bottom: 0;
+        }
+
+        // hide paragraphs which only contain an empty value, i.e. <p><span></span></p>
+        p:has(> span:empty:only-child) {
+            display: none;
+        }
+    }
 }
 
 .project-questionnaire-overview {
