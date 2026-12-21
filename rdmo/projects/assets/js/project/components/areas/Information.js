@@ -27,12 +27,16 @@ const Information = () => {
         </div>
       </div>
 
-      <div className="card card-tile mb-4">
-        <div className="card-body">
-          <h3>{gettext('Project hierarchy')}</h3>
-          <HierarchyTree hierarchy={hierarchy} />
-        </div>
-      </div>
+      {
+        hierarchy.children?.length > 0 && (
+          <div className="card card-tile mb-4">
+            <div className="card-body">
+              <h3>{gettext('Project hierarchy')}</h3>
+              <HierarchyTree hierarchy={hierarchy} />
+            </div>
+          </div>
+        )
+      }
 
       {
         (perms.can_add_visibility || perms.can_change_visibility) && (
