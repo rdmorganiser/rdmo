@@ -64,17 +64,23 @@ def test_messages_make_no_fuzzy_matching():
 
 
 @pytest.mark.parametrize(
-    'locale,expected_args',
+    'locale,expected_options',
     [
-        (None, ['django-admin', 'compilemessages']),
-        ('de', ['django-admin', 'compilemessages', '-l', 'de']),
+        (None, {}),
+        ('de', {'locale': ['de']}),
     ],
 )
-def test_messages_compile(mocker, rdmo_dir, locale, expected_args):
-    subprocess_call = mocker.patch.object(messages.subprocess, 'check_call')
+def test_messages_compile(mocker, rdmo_dir, locale, expected_options):
+    cwds = []
+    commands = mocker.patch.object(
+        messages, 'call_command', side_effect=lambda *args, **kwargs: cwds.append(Path.cwd())
+    )
 
     args = ['compile'] if locale is None else ['compile', '--locale', locale]
     call_command(messages.Command(), *args)
 
-    subprocess_call.assert_called_once_with(expected_args, cwd='rdmo')
+    assert commands.call_args_list == [mocker.call('compilemessages', **expected_options)]
+
+    # compilemessages runs inside the rdmo directory, and the working directory is restored afterwards
+    assert cwds == [rdmo_dir]
     assert Path.cwd() == rdmo_dir.parent
