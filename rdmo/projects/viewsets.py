@@ -1718,23 +1718,21 @@ class ProjectPageViewSet(ProjectNestedViewSetMixin, RetrieveModelMixin, GenericV
 
     @action(detail=False, url_path='continue', permission_classes=(HasModelPermission | HasProjectPagePermission,))
     def get_continue(self, request, pk=None, parent_lookup_project=None):
-        self.check_catalog()
+        queryset = self.get_queryset()
+
         if not self.project.catalog.elements:
             raise NotFound(_('This catalogue has no sections.'))
 
         if not self.project.catalog.pages:
             return Response({})
 
-        try:
-            continuation = Continuation.objects.get(project=self.project, user=self.request.user)
+        page = None
+        continuation = Continuation.objects.filter(project=self.project, user=self.request.user).first()
+        if continuation is not None:
+            page = queryset.filter(id=continuation.page_id).first()
 
-            try:
-                page = Page.objects.filter_by_catalog(self.project.catalog).get(id=continuation.page_id)
-            except Page.DoesNotExist:
-                page = self.project.catalog.pages[0]
-
-        except Continuation.DoesNotExist:
-            page = self.project.catalog.pages[0]
+        if page is None:
+            page = queryset.get(id=self.project.catalog.pages[0].id)
 
         serializer = self.get_serializer(page)
         return Response(serializer.data)

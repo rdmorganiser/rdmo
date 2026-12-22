@@ -57,13 +57,6 @@
 
         <li><hr class="dropdown-divider"></li>
 
-        {% if settings.ACCOUNT_LOGOUT_ON_GET %}
-        <li>
-            <a class="dropdown-item" href="{{ settings.LOGOUT_URL }}">
-                {% trans 'Logout' %}
-            </a>
-        </li>
-        {% else %}
         <li>
             <form class="d-inline" action="{{ settings.LOGOUT_URL }}" method="POST">
                 {% csrf_token %}
@@ -72,7 +65,6 @@
                 </button>
             </form>
         </li>
-        {% endif %}
     </ul>
 </li>
 

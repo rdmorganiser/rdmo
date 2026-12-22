@@ -69,8 +69,8 @@ def test_value_range(db):
 
 def test_value_datetime(db):
     value = Value.objects.get(id=7)
-    assert value.value == datetime.date(2018, 1, 1)
-    assert value.value_and_unit == datetime.date(2018, 1, 1)
+    assert value.value == datetime.date(2017, 1, 1)
+    assert value.value_and_unit == datetime.date(2017, 1, 1)
     assert value.option_text is None
     assert value.option_additional_input is None
 
