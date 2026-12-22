@@ -45,7 +45,7 @@ view_issue_permission_map = {
     'site': [1, 2, 3, 4, 5, 12],
 }
 
-add_issue_permission_map = delete_issue_permission_map = {
+delete_issue_permission_map = {
     'owner': [1, 2, 3, 4, 5, 12],
     'manager': [1, 3, 5],
     'api': [1, 2, 3, 4, 5, 12],
@@ -122,6 +122,7 @@ def test_list(db, client, username, password, project_id):
             values_list = Issue.objects.filter(project_id=project_id).order_by('id').values_list('id', flat=True)
             assert sorted([item['id'] for item in response_items]) == list(values_list)
 
+        assert all(isinstance(item['active'], bool) for item in response_items)
         assert all(isinstance(item['resolve'], bool) for item in response_items)
         assert all(isinstance(item['dates'], list) for item in response_items)
     else:
@@ -373,6 +374,7 @@ def test_detail(db, client, username, password, issue_id):
         response_data = response.json()
         assert isinstance(response_data, dict)
         assert response_data['id'] == issue_id
+        assert isinstance(response_data['active'], bool)
         assert isinstance(response_data['resolve'], bool)
         assert isinstance(response_data['dates'], list)
     else:
@@ -387,12 +389,145 @@ def test_create(db, client, username, password, project_id):
     url = reverse(urlnames['list'], args=[project_id])
     response = client.post(url)
 
-    if project_id in add_issue_permission_map.get(username, []):
-        assert response.status_code == 405
-    elif project_id in view_issue_permission_map.get(username, []):
-        assert response.status_code == 403
+    if project_id in view_issue_permission_map.get(username, []):
+        assert response.status_code == 200
+
+        project = Project.objects.get(id=project_id)
+        task_ids = set(project.tasks.values_list('id', flat=True))
+
+        # every task of the project has exactly one issue, which is active
+        issues = list(project.issues.filter(task_id__in=task_ids))
+        assert sorted(issue.task_id for issue in issues) == sorted(task_ids)
+        assert all(issue.active for issue in issues)
+
+        response_items = response.json()
+        assert sorted(item['id'] for item in response_items) == sorted(project.issues.values_list('id', flat=True))
+        assert all(isinstance(item['resolve'], bool) for item in response_items)
+        assert all(isinstance(item['dates'], list) for item in response_items)
     else:
         assert response.status_code == 404
+
+
+def test_create_missing_issues(db, client):
+    project = Project.objects.get(id=1)
+    task_ids = set(project.tasks.values_list('id', flat=True))
+    project.issues.all().delete()
+
+    client.login(username='owner', password='owner')
+    url = reverse(urlnames['list'], args=[project.id])
+    response = client.post(url)
+
+    assert response.status_code == 200
+    assert {item['task']['id'] for item in response.json()} == task_ids
+    assert set(project.issues.values_list('task_id', flat=True)) == task_ids
+    assert all(issue.status == Issue.ISSUE_STATUS_OPEN and issue.active for issue in project.issues.all())
+
+    # a second request does not create any new issues
+    issue_ids = set(project.issues.values_list('id', flat=True))
+    response = client.post(url)
+
+    assert response.status_code == 200
+    assert set(project.issues.values_list('id', flat=True)) == issue_ids
+
+
+def test_create_keeps_issues_of_unused_tasks(db, client):
+    # a guidance task without catalogs, which always resolves
+    issue = Issue.objects.get(id=10)
+    assert issue.task.task_type == TaskTypes.GUIDANCE
+    issue.status = Issue.ISSUE_STATUS_CLOSED
+    issue.save()
+
+    client.login(username='owner', password='owner')
+    url = reverse(urlnames['list'], args=[issue.project_id])
+
+    # the task is not used for the project anymore, but the issue is kept
+    issue.task.catalogs.set([Catalog.objects.get(id=2)])
+
+    response = client.post(url)
+    assert response.status_code == 200
+    assert next(item for item in response.json() if item['id'] == issue.id)['resolve'] is False
+
+    # fetch the issue again, since Issue.active is a cached_property
+    issue = Issue.objects.get(id=issue.id)
+    assert issue.active is False
+    assert issue.resolve is False
+    assert issue.status == Issue.ISSUE_STATUS_CLOSED
+
+    # the task is used for the project again
+    issue.task.catalogs.clear()
+
+    response = client.post(url)
+    assert response.status_code == 200
+    assert next(item for item in response.json() if item['id'] == issue.id)['resolve'] is True
+
+    issue = Issue.objects.get(id=issue.id)
+    assert issue.active is True
+    assert issue.status == Issue.ISSUE_STATUS_CLOSED
+    assert Issue.objects.filter(project=issue.project, task=issue.task).count() == 1
+
+
+def test_project_catalog_change(db, client):
+    # the task of this issue is only used for the catalog of the project
+    issue = Issue.objects.get(id=1)
+    project = issue.project
+    catalog = project.catalog
+    assert list(issue.task.catalogs.all()) == [catalog]
+
+    issue.status = Issue.ISSUE_STATUS_IN_PROGRESS
+    issue.save()
+    resource_ids = set(issue.resources.values_list('id', flat=True))
+    assert resource_ids
+
+    client.login(username='owner', password='owner')
+    list_url = reverse(urlnames['list'], args=[project.id])
+    detail_urls = (
+        reverse(urlnames['detail'], args=[project.id, issue.id]),
+        reverse('v1-projects:issue-detail', args=[issue.id]),
+    )
+
+    # change the catalog of the project to another catalog and back again, the issue is
+    # inactive in between, but kept with its status and resources, and not duplicated
+    for catalog_id, active in ((2, False), (catalog.id, True)):
+        project.catalog = Catalog.objects.get(id=catalog_id)
+        project.save()
+
+        response = client.post(list_url)
+        assert response.status_code == 200
+        assert next(item for item in response.json() if item['id'] == issue.id)['active'] is active
+
+        for detail_url in detail_urls:
+            response = client.get(detail_url)
+            assert response.status_code == 200
+            assert response.json()['active'] is active
+            assert response.json()['status'] == Issue.ISSUE_STATUS_IN_PROGRESS
+            assert {resource['id'] for resource in response.json()['resources']} == resource_ids
+
+        assert set(IssueResource.objects.filter(issue=issue).values_list('id', flat=True)) == resource_ids
+        assert Issue.objects.filter(project=project, task=issue.task).count() == 1
+
+
+def test_list_filter_active(db, client):
+    # the task of this issue is not used for the project anymore
+    issue = Issue.objects.get(id=10)
+    issue.task.catalogs.set([Catalog.objects.get(id=2)])
+    issue_ids = set(issue.project.issues.values_list('id', flat=True))
+
+    client.login(username='owner', password='owner')
+    url = reverse(urlnames['list'], args=[issue.project_id])
+
+    response = client.get(url, {'active': 'true'})
+    assert response.status_code == 200
+    assert {item['id'] for item in response.json()} == issue_ids - {issue.id}
+    assert all(item['active'] for item in response.json())
+
+    response = client.get(url, {'active': 'false'})
+    assert response.status_code == 200
+    assert [item['id'] for item in response.json()] == [issue.id]
+    assert response.json()[0]['active'] is False
+
+    response = client.get(url)
+    assert response.status_code == 200
+    assert {item['id'] for item in response.json()} == issue_ids
 
 
 @pytest.mark.parametrize('username,password', users)

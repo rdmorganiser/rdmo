@@ -7,6 +7,7 @@ from rdmo.core.serializers import (
     ReadOnlyObjectPermissionSerializerMixin,
     TranslationSerializerMixin,
 )
+from rdmo.projects.models import Project
 
 from ..models import Task
 from ..validators import TaskLockedValidator, TaskUniqueURIValidator
@@ -32,7 +33,7 @@ class TaskSerializer(
 
     condition_uris = serializers.SerializerMethodField()
 
-    projects_count = serializers.IntegerField(read_only=True)
+    projects_count = serializers.SerializerMethodField()
 
     class Meta:
         model = Task
@@ -82,6 +83,12 @@ class TaskSerializer(
 
     def get_condition_uris(self, obj) -> list[str]:
         return [condition.uri for condition in obj.conditions.all()]
+
+    def get_projects_count(self, obj) -> int | None:
+        # the project counts are only needed for the detail view
+        if self.parent is not None:
+            return None
+        return Project.objects.filter_task_or_view(obj).count()
 
 
 class TaskIndexSerializer(ElementModelSerializerMixin, serializers.ModelSerializer):

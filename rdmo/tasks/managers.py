@@ -1,15 +1,17 @@
 from django.db.models import Manager, QuerySet
 
-from rdmo.core.managers import AvailabilityQuerySetMixin
+from rdmo.core.managers import (
+    AvailabilityManagerMixin,
+    AvailabilityQuerySetMixin,
+    EligibilityManagerMixin,
+    EligibilityQuerySetMixin,
+)
 
 
-class TaskQuerySet(AvailabilityQuerySetMixin, QuerySet):
+class TaskQuerySet(AvailabilityQuerySetMixin, EligibilityQuerySetMixin, QuerySet):
     pass
 
 
-class TaskManager(Manager):
+class TaskManager(AvailabilityManagerMixin, EligibilityManagerMixin, Manager):
     def get_queryset(self) -> TaskQuerySet:
         return TaskQuerySet(self.model, using=self._db)
-
-    def filter_availability(self, user) -> QuerySet:
-        return self.get_queryset().filter_availability(user)

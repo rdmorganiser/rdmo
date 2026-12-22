@@ -9,6 +9,7 @@ from rdmo.core.serializers import (
     ReadOnlyObjectPermissionSerializerMixin,
     TranslationSerializerMixin,
 )
+from rdmo.projects.models import Project
 
 from ..models import View
 from ..validators import ViewLockedValidator, ViewUniqueURIValidator
@@ -29,7 +30,7 @@ class ViewSerializer(
     warning = serializers.SerializerMethodField()
     read_only = serializers.SerializerMethodField()
 
-    projects_count = serializers.IntegerField(read_only=True)
+    projects_count = serializers.SerializerMethodField()
 
     def validate(self, data):
         # try to render the template to see that the syntax is ok
@@ -77,6 +78,12 @@ class ViewSerializer(
             ViewLockedValidator(),
         )
         warning_fields = ('title',)
+
+    def get_projects_count(self, obj) -> int | None:
+        # the project counts are only needed for the detail view
+        if self.parent is not None:
+            return None
+        return Project.objects.filter_task_or_view(obj).count()
 
 
 class ViewIndexSerializer(ElementModelSerializerMixin, serializers.ModelSerializer):

@@ -221,6 +221,8 @@ class ProjectSerializer(MarkdownSerializerMixin, serializers.ModelSerializer):
     parent = ParentField(required=False, allow_null=True)
     parent_title = serializers.CharField(source='parent.title', read_only=True)
 
+    site = serializers.PrimaryKeyRelatedField(read_only=True)
+
     owners = ProjectUserSerializer(many=True, read_only=True)
     managers = ProjectUserSerializer(many=True, read_only=True)
     authors = ProjectUserSerializer(many=True, read_only=True)
@@ -260,14 +262,12 @@ class ProjectSerializer(MarkdownSerializerMixin, serializers.ModelSerializer):
             'highest_role',
             'last_changed',
             'site',
-            'views',
             'progress_total',
             'progress_count',
             'visibility',
             'ancestors',
             'permissions',
         )
-        read_only_fields = ('snapshots',)
         validators = [
             ProjectParentValidator(),
         ]
@@ -294,12 +294,6 @@ class ProjectSerializer(MarkdownSerializerMixin, serializers.ModelSerializer):
         project = super().update(instance, validated_data)
         save_project_fields(self.context['project_fields'], project, project_fields_data)
         return project
-
-    def validate_views(self, value):
-        """Block updates to views if syncing is enabled."""
-        if settings.PROJECT_VIEWS_SYNC and value:
-            raise serializers.ValidationError(_('Selecting views is disabled.'))
-        return value
 
     def get_permissions(self, obj) -> dict[str, bool]:
         request = self.context.get('request')
@@ -373,7 +367,6 @@ class ProjectListSerializer(ProjectSerializer):
     class Meta:
         model = Project
         fields = ProjectSerializer.Meta.fields
-        read_only_fields = ProjectSerializer.Meta.read_only_fields
 
     def get_permissions(self, obj) -> dict[str, bool]:
         request = self.context.get('request')
@@ -396,7 +389,6 @@ class ProjectCopySerializer(ProjectSerializer):
     class Meta:
         model = Project
         fields = ProjectSerializer.Meta.fields
-        read_only_fields = ProjectSerializer.Meta.read_only_fields
 
 
 class ProjectResolveSerializer(serializers.Serializer):
@@ -761,9 +753,11 @@ class ProjectIssueQuestionSerializer(serializers.ModelSerializer):
 
 
 class ProjectIssueSerializer(serializers.ModelSerializer):
-    task = ProjectIssueTaskSerializer(read_only=True)
+    task = ProjectIssueTaskSerializer(read_only=True, allow_null=True)
     resources = ProjectIssueResourceSerializer(read_only=True, many=True)
     questions = ProjectIssueQuestionSerializer(read_only=True, many=True)
+
+    active = serializers.BooleanField(read_only=True)
     resolve = serializers.BooleanField(read_only=True)
     dates = serializers.ReadOnlyField()
 
@@ -773,16 +767,12 @@ class ProjectIssueSerializer(serializers.ModelSerializer):
             'id',
             'task',
             'status',
+            'active',
             'resolve',
             'resources',
             'dates',
             'questions',
         )
-
-
-class ProjectIssueListSerializer(ProjectIssueSerializer):
-    resolve = serializers.BooleanField(source='prepared_resolve', read_only=True)
-    dates = serializers.ReadOnlyField(source='prepared_dates')
 
 
 class ProjectSnapshotSerializer(serializers.ModelSerializer):
@@ -1018,9 +1008,12 @@ class IssueQuestionSerializer(serializers.ModelSerializer):
 
 class IssueSerializer(serializers.ModelSerializer):
     project = serializers.PrimaryKeyRelatedField(read_only=True)
-    task = IssueTaskSerializer(read_only=True)
+
+    task = IssueTaskSerializer(read_only=True, allow_null=True)
     resources = IssueResourceSerializer(read_only=True, many=True)
     questions = IssueQuestionSerializer(read_only=True, many=True)
+
+    active = serializers.BooleanField(read_only=True)
     resolve = serializers.BooleanField(read_only=True)
     dates = serializers.ReadOnlyField()
 
@@ -1031,6 +1024,7 @@ class IssueSerializer(serializers.ModelSerializer):
             'project',
             'task',
             'status',
+            'active',
             'resolve',
             'resources',
             'dates',

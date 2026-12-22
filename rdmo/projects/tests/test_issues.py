@@ -4,8 +4,8 @@ from rdmo.conditions.constants import RelationTypes
 from rdmo.conditions.models import Condition
 from rdmo.tasks.constants import TaskTypes
 
-from ..issues import compute_dates, compute_resolve
-from ..models import Value
+from ..issues import annotate_issues, compute_dates, compute_resolve
+from ..models import Integration, Issue, IssueResource, Value
 
 
 def test_compute_resolution_task_without_conditions():
@@ -43,3 +43,35 @@ def test_compute_dates_without_offsets():
     assert compute_dates([start_date], [], days_before=None, days_after=None) == [
         {'start_date': start_date},
     ]
+
+
+def test_issue_is_kept_and_inactive_when_task_is_deleted(db):
+    issue = Issue.objects.filter(task__isnull=False).first()
+
+    # use a non-default status and add a resource, to check that both survive the deletion of the task
+    issue.status = Issue.ISSUE_STATUS_IN_PROGRESS
+    issue.save()
+    integration = Integration.objects.create(project=issue.project, title='Test', provider_key='github')
+    IssueResource.objects.create(issue=issue, integration=integration, url='https://example.com/issues/1')
+    resources = list(issue.resources.order_by('pk').values_list('pk', 'integration_id', 'url'))
+
+    issue.task.delete()
+
+    issue = Issue.objects.get(pk=issue.pk)
+    assert issue.task is None
+    assert issue.status == Issue.ISSUE_STATUS_IN_PROGRESS
+    assert list(issue.resources.order_by('pk').values_list('pk', 'integration_id', 'url')) == resources
+    assert issue.active is False
+    assert issue.resolve is False
+    assert issue.dates == []
+    assert issue.questions == []
+
+    assert not Issue.objects.filter(pk=issue.pk).filter_active().exists()
+    assert Issue.objects.filter(pk=issue.pk).exclude_active().exists()
+
+    issues = list(Issue.objects.filter(pk=issue.pk).annotate_active())
+    annotate_issues(issues)
+    annotated_issue = issues[0]
+    assert annotated_issue.active is False
+    assert annotated_issue.resolve is False
+    assert annotated_issue.dates == []

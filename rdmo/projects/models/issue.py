@@ -1,3 +1,5 @@
+from functools import cached_property
+
 from django.db import models
 from django.urls import reverse
 from django.utils.translation import gettext_lazy as _
@@ -29,7 +31,9 @@ class Issue(models.Model):
     )
     task = models.ForeignKey(
         Task,
-        on_delete=models.CASCADE,
+        on_delete=models.SET_NULL,
+        null=True,
+        blank=True,
         related_name='issues',
         verbose_name=_('Task'),
         help_text=_('The task for this issue.'),
@@ -41,13 +45,18 @@ class Issue(models.Model):
         verbose_name=_('Status'),
         help_text=_('The status for this issue.'),
     )
-
     objects = IssueManager()
 
     class Meta:
         ordering = ('project__title', 'task__uri')
         verbose_name = _('Issue')
         verbose_name_plural = _('Issues')
+        constraints = (
+            models.UniqueConstraint(
+                fields=('project', 'task'),
+                name='projects_issue_unique_project_task',
+            ),
+        )
 
     def __str__(self):
         return f'{self.project.title} / {self.task} / {self.status}'
@@ -55,8 +64,19 @@ class Issue(models.Model):
     def get_absolute_url(self):
         return reverse('project', kwargs={'pk': self.project.pk})
 
-    @property
+    @cached_property
+    def active(self):
+        # designates whether the task of this issue is (still) used for the project
+        return Issue.objects.filter(pk=self.pk).filter_active().exists()
+
+    @cached_property
     def resolve(self):
+        # use annotate_issues() to compute this for many issues at once
+
+        # issues whose task is not (or no longer) used for the project never resolve
+        if not self.active:
+            return False
+
         # skip fetching conditions for task types that always resolve.
         conditions = list(self.task.conditions.all()) if self.task.task_type == TaskTypes.TASK else ()
         attribute_values_map = {}
@@ -67,8 +87,12 @@ class Issue(models.Model):
 
         return compute_resolve(self.task.task_type, conditions, attribute_values_map)
 
-    @property
+    @cached_property
     def dates(self):
+        # use annotate_issues() to compute this for many issues at once
+        if self.task is None:
+            return []
+
         values = self.project.values.filter(snapshot=None)
         start_attribute_id = self.task.start_attribute_id
         end_attribute_id = self.task.end_attribute_id
@@ -83,7 +107,7 @@ class Issue(models.Model):
 
     @property
     def questions(self):
-        if self.project.catalog is None:
+        if self.task is None or self.project.catalog is None:
             return []
 
         source_ids = {

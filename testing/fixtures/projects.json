@@ -6579,11 +6579,7 @@
       "lft": 1,
       "rght": 2,
       "tree_id": 4,
-      "level": 0,
-      "views": [
-        1,
-        2
-      ]
+      "level": 0
     }
   },
   {
@@ -6602,11 +6598,7 @@
       "lft": 1,
       "rght": 8,
       "tree_id": 3,
-      "level": 0,
-      "views": [
-        1,
-        2
-      ]
+      "level": 0
     }
   },
   {
@@ -6625,11 +6617,7 @@
       "lft": 2,
       "rght": 5,
       "tree_id": 3,
-      "level": 1,
-      "views": [
-        1,
-        2
-      ]
+      "level": 1
     }
   },
   {
@@ -6648,11 +6636,7 @@
       "lft": 6,
       "rght": 7,
       "tree_id": 3,
-      "level": 1,
-      "views": [
-        1,
-        2
-      ]
+      "level": 1
     }
   },
   {
@@ -6671,11 +6655,7 @@
       "lft": 3,
       "rght": 4,
       "tree_id": 3,
-      "level": 2,
-      "views": [
-        1,
-        2
-      ]
+      "level": 2
     }
   },
   {
@@ -6694,11 +6674,7 @@
       "lft": 1,
       "rght": 2,
       "tree_id": 5,
-      "level": 0,
-      "views": [
-        1,
-        2
-      ]
+      "level": 0
     }
   },
   {
@@ -6717,12 +6693,7 @@
       "lft": 1,
       "rght": 2,
       "tree_id": 2,
-      "level": 0,
-      "views": [
-        1,
-        2,
-        3
-      ]
+      "level": 0
     }
   },
   {
@@ -6741,11 +6712,7 @@
       "lft": 1,
       "rght": 2,
       "tree_id": 1,
-      "level": 0,
-      "views": [
-        1,
-        2
-      ]
+      "level": 0
     }
   },
   {

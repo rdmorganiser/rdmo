@@ -30,7 +30,6 @@ class ProjectAdminForm(forms.ModelForm):
             'title',
             'description',
             'catalog',
-            'views',
         ]
 
     def clean(self):
@@ -109,7 +108,7 @@ class InviteAdmin(admin.ModelAdmin):
 @admin.register(Issue)
 class IssueAdmin(admin.ModelAdmin):
     search_fields = ('project__title', 'task__uri', 'status')
-    list_display = ('project', 'task', 'status')
+    list_display = ('project', 'task', 'status', 'active')
     list_filter = ('status',)
 
 

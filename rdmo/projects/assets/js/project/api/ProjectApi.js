@@ -23,7 +23,7 @@ export default class ProjectApi extends BaseApi {
   }
 
   static fetchProjectIssues(projectId) {
-    return this.get(`/api/v1/projects/projects/${projectId}/issues/`)
+    return this.post(`/api/v1/projects/projects/${projectId}/issues/`)
   }
 
   static updateProjectIssue(projectId, issueId, data) {

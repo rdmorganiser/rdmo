@@ -658,3 +658,29 @@ def test_import_values_without_file_attributes(db):
     project = save_project(import_project, current_project, include=['values.0'])
     value = project.values.get(snapshot=None, attribute=attribute, set_prefix='', set_index=0, collection_index=0)
     assert value.text == 'Imported'
+
+
+def test_save_project_creates_issues(db):
+    # a new project gets the issues for its tasks
+    import_project = Project(title='Imported', catalog=Catalog.objects.get(id=1))
+    import_project._values = []
+    import_project._snapshots = []
+
+    project = save_project(import_project)
+    assert project.issues.exists()
+    assert {i.task_id for i in project.issues.all()} == {t.id for t in project.tasks.all()}
+
+
+def test_save_project_updates_issues(db):
+    # an updated project gets the missing issues for its tasks
+    current_project = Project.objects.get(id=1)
+    current_project.issues.all().delete()
+
+    import_project = Project(title=current_project.title, catalog=current_project.catalog)
+    import_project._values = []
+    import_project._snapshots = []
+
+    fetch_current_project(import_project, current_project)
+    project = save_project(import_project, current_project, include=[])
+    assert project.issues.exists()
+    assert {i.task_id for i in project.issues.all()} == {t.id for t in project.tasks.all()}

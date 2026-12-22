@@ -204,12 +204,32 @@ class ProjectInviteViewSetExtension(ParentLookupIdMixin, ModelViewSetMixin, View
 
 class ProjectIssueViewSetExtension(ParentLookupIdMixin, ViewExtension):
     target_class = 'rdmo.projects.viewsets.ProjectIssueViewSet'
-    actions = ('list', 'retrieve', 'update', 'partial_update', 'send_content', 'send_email', 'send_integration')
+    actions = (
+        'list',
+        'create',
+        'retrieve',
+        'update',
+        'partial_update',
+        'send_content',
+        'send_email',
+        'send_integration',
+    )
 
     def get_extend_schema_args(self, action):
         schema_args = super().get_extend_schema_args(action)
 
-        if action == 'send_content':
+        if action == 'create':
+            from rdmo.projects.serializers.v1 import ProjectIssueSerializer
+
+            schema_args.update(
+                {
+                    'description': 'Creates the missing issues for the tasks of the project '
+                    'and returns all issues of the project.',
+                    'request': None,
+                    'responses': {200: ProjectIssueSerializer(many=True)},
+                }
+            )
+        elif action == 'send_content':
             schema_args.update(
                 {
                     'responses': {

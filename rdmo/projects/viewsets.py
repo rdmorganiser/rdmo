@@ -38,7 +38,6 @@ from rdmo.core.views import ChoicesViewSet
 from rdmo.options.models import OptionSet
 from rdmo.questions.models import Catalog, Page, Question, QuestionSet
 from rdmo.questions.prefetch import get_page_prefetch_lookups
-from rdmo.tasks.models import Task
 from rdmo.views.models import View
 
 from .constants import ROLE_CHOICES, ROLE_RANKS
@@ -46,6 +45,7 @@ from .exceptions import CatalogMissingConflict, CatalogMissingNotFound
 from .exports.utils import get_exports, handle_download, handle_export
 from .filters import (
     AttributeFilterBackend,
+    IssueActiveFilterBackend,
     OptionFilterBackend,
     ProjectDateFilterBackend,
     ProjectOrderingFilter,
@@ -56,7 +56,7 @@ from .filters import (
 )
 from .imports.copy import copy_project
 from .imports.utils import get_imports, handle_import, handle_upload
-from .issues import compute_issues_list
+from .issues import annotate_issues
 from .models import Continuation, Integration, Invite, Issue, Membership, Project, Snapshot, Value, Visibility
 from .permissions import (
     HasProjectCreateImportsModelPermission,
@@ -69,6 +69,8 @@ from .permissions import (
     HasProjectImportsObjectPermission,
     HasProjectIssueSendModelPermission,
     HasProjectIssueSendObjectPermission,
+    HasProjectIssueSyncModelPermission,
+    HasProjectIssueSyncObjectPermission,
     HasProjectLeavePermission,
     HasProjectPagePermission,
     HasProjectPermission,
@@ -98,7 +100,6 @@ from .serializers.v1 import (
     ProjectInviteCreateSerializer,
     ProjectInviteSerializer,
     ProjectInviteUpdateSerializer,
-    ProjectIssueListSerializer,
     ProjectIssueSendEmailSerializer,
     ProjectIssueSendIntegrationSerializer,
     ProjectIssueSerializer,
@@ -123,7 +124,6 @@ from .serializers.v1 import (
 from .serializers.v1.overview import CatalogSerializer, ProjectOverviewSerializer
 from .serializers.v1.page import PageSerializer, QuestionSerializer
 from .signals import value_created, value_deleted, value_updated
-from .sync import filter_tasks_or_views_for_project
 from .utils import (
     check_conditions,
     check_options,
@@ -217,8 +217,6 @@ class ProjectViewSet(ModelViewSet):
             return self._cached_queryset
 
         queryset = queryset.prefetch_related(
-            'snapshots',
-            'views',
             Prefetch('memberships', queryset=membership_queryset, to_attr='prefetched_memberships'),
         ).select_related('catalog', 'visibility')
 
@@ -1142,17 +1140,8 @@ class ProjectViewSet(ModelViewSet):
         membership = Membership(project=project, user=self.request.user, role='owner')
         membership.save()
 
-        # add all tasks to project
-        if self.request.data.get('tasks') is None:
-            if not settings.PROJECT_TASKS_SYNC:
-                for task in filter_tasks_or_views_for_project(Task, project):
-                    project.tasks.add(task)
-
-        if self.request.data.get('views') is None:
-            # add all views to project
-            if not settings.PROJECT_VIEWS_SYNC:
-                for view in filter_tasks_or_views_for_project(View, project):
-                    project.views.add(view)
+        # create the issues for the tasks of the new project
+        project.sync_issues()
 
 
 class ProjectNestedViewSetMixin(NestedViewSetMixin):
@@ -1323,7 +1312,7 @@ class ProjectIssueViewSet(
     permission_classes = (HasModelPermission | HasProjectPermission,)
     serializer_class = ProjectIssueSerializer
 
-    filter_backends = (DjangoFilterBackend,)
+    filter_backends = (DjangoFilterBackend, IssueActiveFilterBackend)
     filterset_fields = (
         'task',
         'task__uri',
@@ -1331,23 +1320,28 @@ class ProjectIssueViewSet(
         'status',
     )
 
-    def get_queryset(self):
-        queryset = self.project.issues.select_related('task').prefetch_related('resources')
-        if self.action == 'list':
-            queryset = queryset.prefetch_related(condition_prefetch('task__conditions'))
-        return queryset
+    def get_permissions(self):
+        if self.action == 'create':
+            return [(HasProjectIssueSyncModelPermission | HasProjectIssueSyncObjectPermission)()]
+        return super().get_permissions()
 
-    def get_serializer_class(self):
-        if self.action == 'list':
-            return ProjectIssueListSerializer
-        return super().get_serializer_class()
+    def get_queryset(self):
+        return (
+            self.project.issues.select_related('task')
+            .prefetch_related('resources', condition_prefetch('task__conditions'))
+            .annotate_active()
+        )
 
     def list(self, request, *args, **kwargs):
         issues = list(self.filter_queryset(self.get_queryset()))
-        issues = compute_issues_list(self.project, issues)
+        annotate_issues(issues)
 
         serializer = self.get_serializer(issues, many=True)
         return Response(serializer.data)
+
+    def create(self, request, *args, **kwargs):
+        self.project.sync_issues()
+        return self.list(request, *args, **kwargs)
 
     @action(
         detail=True,
@@ -1804,7 +1798,7 @@ class IssueViewSet(ReadOnlyModelViewSet):
     permission_classes = (HasModelPermission | HasProjectsPermission,)
     serializer_class = IssueSerializer
 
-    filter_backends = (DjangoFilterBackend,)
+    filter_backends = (DjangoFilterBackend, IssueActiveFilterBackend)
     filterset_fields = (
         'task',
         'task__uri',
@@ -1813,7 +1807,19 @@ class IssueViewSet(ReadOnlyModelViewSet):
     )
 
     def get_queryset(self):
-        return Issue.objects.filter_user(self.request.user).prefetch_related('resources').select_related('task')
+        return (
+            Issue.objects.filter_user(self.request.user)
+            .annotate_active()
+            .select_related('task')
+            .prefetch_related('resources', 'project__catalog', condition_prefetch('task__conditions'))
+        )
+
+    def list(self, request, *args, **kwargs):
+        issues = list(self.filter_queryset(self.get_queryset()))
+        annotate_issues(issues)
+
+        serializer = self.get_serializer(issues, many=True)
+        return Response(serializer.data)
 
 
 class SnapshotViewSet(ReadOnlyModelViewSet):

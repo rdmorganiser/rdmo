@@ -425,10 +425,7 @@ def test_create_parent(db, client, username, password, project_id):
 
 @pytest.mark.parametrize('username,password', users)
 @pytest.mark.parametrize('project_id', projects)
-@pytest.mark.parametrize('sync', [True, False])
-def test_create_tasks(db, client, settings, username, password, project_id, sync):
-    settings.PROJECT_TASKS_SYNC = sync
-
+def test_create_tasks(db, client, username, password, project_id):
     client.login(username=username, password=password)
 
     task = Task.objects.get(id=task_id)
@@ -454,16 +451,16 @@ def test_create_tasks(db, client, settings, username, password, project_id, sync
             available_tasks = Task.objects.filter(sites=site_id).exclude(id=task_id)
 
         assert {t.id for t in available_tasks} == {t.id for t in project.tasks.all()}
+
+        # the issues for the tasks are created with the project
+        assert {i.task_id for i in project.issues.all()} == {t.id for t in project.tasks.all()}
     else:
         assert response.status_code == 401
 
 
 @pytest.mark.parametrize('username,password', users)
 @pytest.mark.parametrize('project_id', projects)
-@pytest.mark.parametrize('sync', [True, False])
-def test_create_views(db, client, settings, username, password, project_id, sync):
-    settings.PROJECT_VIEWS_SYNC = sync
-
+def test_create_views(db, client, username, password, project_id):
     client.login(username=username, password=password)
 
     view = View.objects.get(id=view_id)
@@ -523,15 +520,13 @@ def test_copy(db, files, client, username, password, project_id):
             if key in ['title', 'description', 'catalog']:
                 assert value == data[key]
 
-            # TODO: add checks once rdmo.project.handlers is rebased
-            # elif key == 'tasks':
-            #     assert value == list(project.tasks.values_list('id', flat=True))
-            # elif key == 'views':
-            #     assert value == list(project.views.values_list('id', flat=True))
-
         assert Project.objects.count() == project_count + 1
         assert Snapshot.objects.count() == snapshot_count + project_snapshots_count
         assert Value.objects.count() == value_count + project_values_count
+
+        # the issues for the tasks are created with the copy
+        project_copy = Project.objects.get(id=response.json()['id'])
+        assert {i.task_id for i in project_copy.issues.all()} == {t.id for t in project_copy.tasks.all()}
     else:
         if password:
             assert response.status_code == 404
@@ -681,6 +676,23 @@ def test_update(db, client, username, password, project_id):
         assert Project.objects.get(id=project_id).description == project.description
 
 
+def test_update_site_read_only(db, client):
+    client.login(username='owner', password='owner')
+    project = Project.objects.get(pk=project_id)
+
+    url = reverse(urlnames['detail'], args=[project_id])
+    data = {
+        'title': project.title,
+        'catalog': project.catalog.id,
+        'site': 2,
+    }
+    response = client.put(url, data, content_type='application/json')
+
+    assert response.status_code == 200
+    assert response.json()['site'] == site_id
+    assert Project.objects.get(pk=project_id).site_id == site_id
+
+
 @pytest.mark.parametrize('stale_progress', [False, True])
 def test_update_replacement_catalog(db, client, stale_progress):
     project = Project.objects.get(pk=1)
@@ -770,20 +782,6 @@ def test_update_parent(db, client, username, password, project_id):
             assert response.status_code == 401
 
         assert Project.objects.get(pk=project_id).parent == project.parent
-
-
-def test_update_project_views_not_allowed(db, client, settings):
-    settings.PROJECT_VIEWS_SYNC = True
-
-    client.login(username='owner', password='owner')
-    url = reverse(urlnames['detail'], args=[project_id])
-    data = {
-        'views': [1],
-    }
-    response = client.put(url, data, content_type='application/json')
-
-    assert response.status_code == 400
-    assert 'Selecting views is disabled' in ' '.join(response.json()['views'])
 
 
 @pytest.mark.parametrize('username,password', users)

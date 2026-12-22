@@ -9,6 +9,8 @@ from rest_framework.filters import BaseFilterBackend, OrderingFilter, SearchFilt
 
 from django_filters import CharFilter, FilterSet
 
+from rdmo.core.utils import is_truthy
+
 from .models import Membership, Project
 
 
@@ -190,3 +192,15 @@ class OptionFilterBackend(BaseFilterBackend):
                 queryset = queryset.filter(option=None)
 
         return queryset
+
+
+class IssueActiveFilterBackend(BaseFilterBackend):
+    def filter_queryset(self, request, queryset, view):
+        active = request.GET.get('active')
+        if view.detail or active is None:
+            return queryset
+
+        if is_truthy(active):
+            return queryset.filter_active()
+        else:
+            return queryset.exclude_active()

@@ -2,6 +2,8 @@ import pytest
 
 from django.urls import reverse
 
+from rdmo.questions.models import Catalog
+
 from ..models import Issue
 
 users = (
@@ -62,10 +64,40 @@ def test_list(db, client, username, password):
             )
             assert sorted([item['id'] for item in response_items]) == list(values_list)
 
+        assert all(isinstance(item['active'], bool) for item in response_items)
         assert all(isinstance(item['resolve'], bool) for item in response_items)
         assert all(isinstance(item['dates'], list) for item in response_items)
     else:
         assert response.status_code == 401
+
+
+def test_list_filter_active(db, client):
+    # the task of this issue is not used for the project anymore
+    issue = Issue.objects.get(id=10)
+    issue.task.catalogs.set([Catalog.objects.get(id=2)])
+
+    client.login(username='owner', password='owner')
+    url = reverse(urlnames['list'])
+
+    response = client.get(url)
+    assert response.status_code == 200
+    issue_ids = {item['id'] for item in response.json()}
+    assert issue.id in issue_ids
+
+    response = client.get(url, {'active': 'true'})
+    assert response.status_code == 200
+    active_ids = {item['id'] for item in response.json()}
+    assert issue.id not in active_ids
+    assert all(item['active'] for item in response.json())
+
+    response = client.get(url, {'active': 'false'})
+    assert response.status_code == 200
+    inactive_ids = {item['id'] for item in response.json()}
+    assert issue.id in inactive_ids
+    assert not any(item['active'] for item in response.json())
+
+    assert active_ids | inactive_ids == issue_ids
+    assert not active_ids & inactive_ids
 
 
 @pytest.mark.parametrize('username,password', users)
@@ -82,6 +114,7 @@ def test_detail(db, client, username, password, issue_id):
         response_data = response.json()
         assert isinstance(response_data, dict)
         assert response_data['id'] == issue_id
+        assert isinstance(response_data['active'], bool)
         assert isinstance(response_data['resolve'], bool)
         assert isinstance(response_data['dates'], list)
     elif password:
