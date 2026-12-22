@@ -56,7 +56,7 @@ invalid_date_strings = [
     (
         '2025-02-31',
         (
-            'day is out of range for month',  # Python 3.10
+            'day is out of range for month',
             'day 31 must be in range 1..28 for month 2 in year 2025',  # Python 3.14
         ),
     ),

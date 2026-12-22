@@ -2,7 +2,7 @@ import logging
 import tempfile
 import time
 from collections import defaultdict
-from enum import Enum
+from enum import StrEnum
 from os.path import join as pj
 from pathlib import Path
 from random import randint
@@ -21,7 +21,7 @@ from rdmo.core.validators import LockedValidator
 logger = logging.getLogger(__name__)
 
 
-class ImportElementFields(str, Enum):
+class ImportElementFields(StrEnum):
     DIFF = 'updated_and_changed'
     NEW = 'new_data'
     CURRENT = 'current_data'
