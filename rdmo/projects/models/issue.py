@@ -49,6 +49,12 @@ class Issue(models.Model):
         ordering = ('project__title', 'task__uri')
         verbose_name = _('Issue')
         verbose_name_plural = _('Issues')
+        constraints = (
+            models.UniqueConstraint(
+                fields=('project', 'task'),
+                name='projects_issue_unique_project_task',
+            ),
+        )
 
     def __str__(self):
         return f'{self.project.title} / {self.task} / {self.status}'

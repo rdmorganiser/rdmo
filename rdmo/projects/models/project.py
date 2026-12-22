@@ -1,6 +1,6 @@
 from django.conf import settings
 from django.contrib.sites.models import Site
-from django.db import models, transaction
+from django.db import models
 from django.db.models.signals import pre_delete
 from django.dispatch import receiver
 from django.urls import reverse
@@ -195,18 +195,17 @@ class Project(MPTTModel, Model):
             verbose=verbose,
         ).compute(values)
 
-    @transaction.atomic
     def sync_issues(self):
-        # lock the project row, so that concurrent requests do not create the same issues twice
-        Project.objects.select_for_update().only('pk').get(pk=self.pk)
-
         task_ids = set(self.tasks.values_list('id', flat=True))
         issue_task_ids = set(self.issues.values_list('task_id', flat=True))
         missing_task_ids = task_ids - issue_task_ids
 
         # create the issues for the missing tasks
         Issue = self.issues.model
-        Issue.objects.bulk_create([Issue(project=self, task_id=task_id) for task_id in missing_task_ids])
+        Issue.objects.bulk_create(
+            [Issue(project=self, task_id=task_id) for task_id in missing_task_ids],
+            ignore_conflicts=True,
+        )
 
     def get_cached_ancestors(self):
         # this caches the ancestors, different to a @cached_property, this is also done
