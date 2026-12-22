@@ -1,4 +1,4 @@
-from datetime import datetime, timedelta, timezone
+from datetime import UTC, datetime, timedelta, timezone
 
 import pytest
 
@@ -11,7 +11,7 @@ cest = timezone(timedelta(hours=2))
 valid_dates = [
     # like RDMO exports them
     ('2018-07-23T13:29:20.935000+02:00', datetime(2018, 7, 23, 13, 29, 20, 935000, tzinfo=cest)),
-    ('2018-07-23T11:29:20Z', datetime(2018, 7, 23, 11, 29, 20, tzinfo=timezone.utc)),
+    ('2018-07-23T11:29:20Z', datetime(2018, 7, 23, 11, 29, 20, tzinfo=UTC)),
     # without a timezone, the date is interpreted in the current timezone
     ('2018-07-23T13:29:20', make_aware(datetime(2018, 7, 23, 13, 29, 20))),
     ('2018-07-23', make_aware(datetime(2018, 7, 23))),
