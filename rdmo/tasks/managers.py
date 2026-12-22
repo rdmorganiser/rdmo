@@ -3,15 +3,15 @@ from django.db.models import Manager, QuerySet
 from rdmo.core.managers import (
     AvailabilityManagerMixin,
     AvailabilityQuerySetMixin,
-    ProjectFilterManagerMixin,
-    ProjectFilterQuerySetMixin,
+    EligibilityManagerMixin,
+    EligibilityQuerySetMixin,
 )
 
 
-class TaskQuerySet(AvailabilityQuerySetMixin, ProjectFilterQuerySetMixin, QuerySet):
+class TaskQuerySet(AvailabilityQuerySetMixin, EligibilityQuerySetMixin, QuerySet):
     pass
 
 
-class TaskManager(AvailabilityManagerMixin, ProjectFilterManagerMixin, Manager):
+class TaskManager(AvailabilityManagerMixin, EligibilityManagerMixin, Manager):
     def get_queryset(self) -> TaskQuerySet:
         return TaskQuerySet(self.model, using=self._db)

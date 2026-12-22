@@ -3,15 +3,15 @@ from django.db.models import Manager, QuerySet
 from rdmo.core.managers import (
     AvailabilityManagerMixin,
     AvailabilityQuerySetMixin,
-    ProjectFilterManagerMixin,
-    ProjectFilterQuerySetMixin,
+    EligibilityManagerMixin,
+    EligibilityQuerySetMixin,
 )
 
 
-class ViewQuerySet(AvailabilityQuerySetMixin, ProjectFilterQuerySetMixin, QuerySet):
+class ViewQuerySet(AvailabilityQuerySetMixin, EligibilityQuerySetMixin, QuerySet):
     pass
 
 
-class ViewManager(AvailabilityManagerMixin, ProjectFilterManagerMixin, Manager):
+class ViewManager(AvailabilityManagerMixin, EligibilityManagerMixin, Manager):
     def get_queryset(self) -> ViewQuerySet:
         return ViewQuerySet(self.model, using=self._db)

@@ -26,7 +26,7 @@ class AvailabilityQuerySetMixin:
             return self.filter(available=True)
 
 
-class ProjectFilterQuerySetMixin:
+class EligibilityQuerySetMixin:
     def filter_project(self, project):
         # get all instances which have no catalog/group or the catalog/group of the project
         queryset = self.filter(models.Q(catalogs=None) | models.Q(catalogs=project.catalog)).filter(
@@ -68,6 +68,6 @@ class AvailabilityManagerMixin:
         return self.get_queryset().filter_availability(user)
 
 
-class ProjectFilterManagerMixin:
+class EligibilityManagerMixin:
     def filter_project(self, project):
         return self.get_queryset().filter_project(project)

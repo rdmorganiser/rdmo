@@ -137,7 +137,7 @@ class IssueQuerySet(models.QuerySet):
         return self.filter(project__site=settings.SITE_ID)
 
     def filter_eligible(self):
-        # mirrors ProjectFilterQuerySetMixin.filter_project, but for the task and project
+        # mirrors EligibilityQuerySetMixin.filter_project, but for the task and project
         # of each issue, so that it can be evaluated for many issues in a single query
         from .models import Membership
 
