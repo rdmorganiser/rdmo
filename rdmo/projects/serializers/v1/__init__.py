@@ -756,6 +756,8 @@ class ProjectIssueSerializer(serializers.ModelSerializer):
     task = ProjectIssueTaskSerializer(read_only=True)
     resources = ProjectIssueResourceSerializer(read_only=True, many=True)
     questions = ProjectIssueQuestionSerializer(read_only=True, many=True)
+
+    active = serializers.BooleanField(read_only=True)
     resolve = serializers.BooleanField(read_only=True)
     dates = serializers.ReadOnlyField()
 
@@ -765,6 +767,7 @@ class ProjectIssueSerializer(serializers.ModelSerializer):
             'id',
             'task',
             'status',
+            'active',
             'resolve',
             'resources',
             'dates',
@@ -1010,9 +1013,12 @@ class IssueQuestionSerializer(serializers.ModelSerializer):
 
 class IssueSerializer(serializers.ModelSerializer):
     project = serializers.PrimaryKeyRelatedField(read_only=True)
+
     task = IssueTaskSerializer(read_only=True)
     resources = IssueResourceSerializer(read_only=True, many=True)
     questions = IssueQuestionSerializer(read_only=True, many=True)
+
+    active = serializers.BooleanField(read_only=True)
     resolve = serializers.BooleanField(read_only=True)
     dates = serializers.ReadOnlyField()
 
@@ -1023,6 +1029,7 @@ class IssueSerializer(serializers.ModelSerializer):
             'project',
             'task',
             'status',
+            'active',
             'resolve',
             'resources',
             'dates',

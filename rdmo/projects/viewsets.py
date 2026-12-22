@@ -45,6 +45,7 @@ from .exceptions import CatalogMissingConflict, CatalogMissingNotFound
 from .exports.utils import get_exports, handle_download, handle_export
 from .filters import (
     AttributeFilterBackend,
+    IssueActiveFilterBackend,
     OptionFilterBackend,
     ProjectDateFilterBackend,
     ProjectOrderingFilter,
@@ -1312,13 +1313,12 @@ class ProjectIssueViewSet(
     permission_classes = (HasModelPermission | HasProjectPermission,)
     serializer_class = ProjectIssueSerializer
 
-    filter_backends = (DjangoFilterBackend,)
+    filter_backends = (DjangoFilterBackend, IssueActiveFilterBackend)
     filterset_fields = (
         'task',
         'task__uri',
         'task__task_type',
         'status',
-        'active',
     )
 
     def get_permissions(self):
@@ -1809,7 +1809,6 @@ class IssueViewSet(ReadOnlyModelViewSet):
         'task__uri',
         'task__task_type',
         'status',
-        'active',
     )
 
     def get_queryset(self):

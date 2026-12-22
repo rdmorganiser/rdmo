@@ -223,8 +223,8 @@ class ProjectIssueViewSetExtension(ParentLookupIdMixin, ViewExtension):
 
             schema_args.update(
                 {
-                    'description': 'Creates the missing issues for the tasks of the project, updates the active '
-                    'flag of the existing issues, and returns all issues of the project.',
+                    'description': 'Creates the missing issues for the tasks of the project '
+                    'and returns all issues of the project.',
                     'request': None,
                     'responses': {200: ProjectIssueListSerializer(many=True)},
                 }

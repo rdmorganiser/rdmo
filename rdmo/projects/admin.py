@@ -109,7 +109,7 @@ class InviteAdmin(admin.ModelAdmin):
 class IssueAdmin(admin.ModelAdmin):
     search_fields = ('project__title', 'task__uri', 'status')
     list_display = ('project', 'task', 'status', 'active')
-    list_filter = ('status', 'active')
+    list_filter = ('status',)
 
 
 @admin.register(IssueResource)

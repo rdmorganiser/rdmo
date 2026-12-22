@@ -292,9 +292,6 @@ class IssueManager(CurrentSiteManagerMixin, models.Manager):
     def filter_user(self, user):
         return self.get_queryset().filter_user(user)
 
-    def active(self):
-        return self.get_queryset().active()
-
 
 class IntegrationManager(CurrentSiteManagerMixin, models.Manager):
     def get_queryset(self):

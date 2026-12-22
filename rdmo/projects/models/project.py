@@ -208,10 +208,6 @@ class Project(MPTTModel, Model):
         Issue = self.issues.model
         Issue.objects.bulk_create([Issue(project=self, task_id=task_id) for task_id in missing_task_ids])
 
-        # (de-)activate the existing issues, depending on whether their task is (still) used for this project
-        self.issues.filter(active=False, task_id__in=task_ids).update(active=True)
-        self.issues.filter(active=True).exclude(task_id__in=task_ids).update(active=False)
-
     def get_cached_ancestors(self):
         # this caches the ancestors, different to a @cached_property, this is also done
         # in the __init__ of ProjectSerializer

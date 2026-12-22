@@ -1,3 +1,5 @@
+from functools import cached_property
+
 from django.db import models
 from django.urls import reverse
 from django.utils.translation import gettext_lazy as _
@@ -41,12 +43,6 @@ class Issue(models.Model):
         verbose_name=_('Status'),
         help_text=_('The status for this issue.'),
     )
-    active = models.BooleanField(
-        default=True,
-        verbose_name=_('Active'),
-        help_text=_('Designates whether the task of this issue is (still) used for the project.'),
-    )
-
     objects = IssueManager()
 
     class Meta:
@@ -60,8 +56,14 @@ class Issue(models.Model):
     def get_absolute_url(self):
         return reverse('project', kwargs={'pk': self.project.pk})
 
+    @cached_property
+    def active(self):
+        # designates whether the task of this issue is (still) used for the project
+        return self.project.tasks.filter(pk=self.task_id).exists()
+
     @property
     def resolve(self):
+        # issues whose task is not (or no longer) used for the project never resolve
         if not self.active:
             return False
 
