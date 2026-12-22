@@ -753,7 +753,7 @@ class ProjectIssueQuestionSerializer(serializers.ModelSerializer):
 
 
 class ProjectIssueSerializer(serializers.ModelSerializer):
-    task = ProjectIssueTaskSerializer(read_only=True)
+    task = ProjectIssueTaskSerializer(read_only=True, allow_null=True)
     resources = ProjectIssueResourceSerializer(read_only=True, many=True)
     questions = ProjectIssueQuestionSerializer(read_only=True, many=True)
 
@@ -1009,7 +1009,7 @@ class IssueQuestionSerializer(serializers.ModelSerializer):
 class IssueSerializer(serializers.ModelSerializer):
     project = serializers.PrimaryKeyRelatedField(read_only=True)
 
-    task = IssueTaskSerializer(read_only=True)
+    task = IssueTaskSerializer(read_only=True, allow_null=True)
     resources = IssueResourceSerializer(read_only=True, many=True)
     questions = IssueQuestionSerializer(read_only=True, many=True)
 
