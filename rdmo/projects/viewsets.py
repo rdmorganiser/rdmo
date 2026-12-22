@@ -1797,7 +1797,7 @@ class IssueViewSet(ReadOnlyModelViewSet):
     permission_classes = (HasModelPermission | HasProjectsPermission,)
     serializer_class = IssueSerializer
 
-    filter_backends = (DjangoFilterBackend,)
+    filter_backends = (DjangoFilterBackend, IssueActiveFilterBackend)
     filterset_fields = (
         'task',
         'task__uri',
