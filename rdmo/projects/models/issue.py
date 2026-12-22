@@ -31,7 +31,9 @@ class Issue(models.Model):
     )
     task = models.ForeignKey(
         Task,
-        on_delete=models.CASCADE,
+        on_delete=models.SET_NULL,
+        null=True,
+        blank=True,
         related_name='issues',
         verbose_name=_('Task'),
         help_text=_('The task for this issue.'),
@@ -88,6 +90,9 @@ class Issue(models.Model):
     @cached_property
     def dates(self):
         # use annotate_issues() to compute this for many issues at once
+        if self.task is None:
+            return []
+
         values = self.project.values.filter(snapshot=None)
         start_attribute_id = self.task.start_attribute_id
         end_attribute_id = self.task.end_attribute_id
@@ -102,7 +107,7 @@ class Issue(models.Model):
 
     @property
     def questions(self):
-        if self.project.catalog is None:
+        if self.task is None or self.project.catalog is None:
             return []
 
         source_ids = {

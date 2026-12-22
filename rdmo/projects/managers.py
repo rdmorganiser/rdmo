@@ -145,6 +145,7 @@ class IssueQuerySet(models.QuerySet):
         owner_groups = memberships.filter(role='owner').order_by().values('user__groups')
 
         queryset = self.filter(
+            Q(task__isnull=False),
             Q(task__catalogs=None) | Q(task__catalogs=models.F('project__catalog_id')),
             Q(task__groups=None) | Q(task__groups__in=owner_groups),
             Q(task__available=True)

@@ -49,11 +49,13 @@ def compute_dates(start_dates, end_dates, *, days_before, days_after):
 
 def annotate_issues(issues):
     # compute resolve and dates for issues of one or more projects with one query for the values,
-    # relies on select_related('task'), condition_prefetch('task__conditions') and annotate_active()
+    # relies on select_related('task'), condition_prefetch('task__conditions') and annotate_active(),
+    # issues whose task was deleted are skipped, Issue.resolve and Issue.dates handle them
     from .models import Value
 
+    issues = [issue for issue in issues if issue.task is not None]
     if not issues:
-        return issues
+        return
 
     source_ids = {condition.source_id for issue in issues for condition in issue.task.conditions.all()}
     date_attribute_ids = {
@@ -86,5 +88,3 @@ def annotate_issues(issues):
             days_before=issue.task.days_before,
             days_after=issue.task.days_after,
         )
-
-    return issues

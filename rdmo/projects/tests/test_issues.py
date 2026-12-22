@@ -4,8 +4,8 @@ from rdmo.conditions.constants import RelationTypes
 from rdmo.conditions.models import Condition
 from rdmo.tasks.constants import TaskTypes
 
-from ..issues import compute_dates, compute_resolve
-from ..models import Value
+from ..issues import annotate_issues, compute_dates, compute_resolve
+from ..models import Issue, Value
 
 
 def test_compute_resolution_task_without_conditions():
@@ -43,3 +43,25 @@ def test_compute_dates_without_offsets():
     assert compute_dates([start_date], [], days_before=None, days_after=None) == [
         {'start_date': start_date},
     ]
+
+
+def test_issue_is_kept_and_inactive_when_task_is_deleted(db):
+    issue = Issue.objects.filter(task__isnull=False).first()
+    issue.task.delete()
+
+    issue = Issue.objects.get(pk=issue.pk)
+    assert issue.task is None
+    assert issue.active is False
+    assert issue.resolve is False
+    assert issue.dates == []
+    assert issue.questions == []
+
+    assert not Issue.objects.filter(pk=issue.pk).filter_active().exists()
+    assert Issue.objects.filter(pk=issue.pk).exclude_active().exists()
+
+    issues = list(Issue.objects.filter(pk=issue.pk).annotate_active())
+    annotate_issues(issues)
+    annotated_issue = issues[0]
+    assert annotated_issue.active is False
+    assert annotated_issue.resolve is False
+    assert annotated_issue.dates == []

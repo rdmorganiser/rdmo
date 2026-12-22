@@ -1333,7 +1333,8 @@ class ProjectIssueViewSet(
         )
 
     def list(self, request, *args, **kwargs):
-        issues = annotate_issues(list(self.filter_queryset(self.get_queryset())))
+        issues = list(self.filter_queryset(self.get_queryset()))
+        annotate_issues(issues)
 
         serializer = self.get_serializer(issues, many=True)
         return Response(serializer.data)
@@ -1814,7 +1815,8 @@ class IssueViewSet(ReadOnlyModelViewSet):
         )
 
     def list(self, request, *args, **kwargs):
-        issues = annotate_issues(list(self.filter_queryset(self.get_queryset())))
+        issues = list(self.filter_queryset(self.get_queryset()))
+        annotate_issues(issues)
 
         serializer = self.get_serializer(issues, many=True)
         return Response(serializer.data)
