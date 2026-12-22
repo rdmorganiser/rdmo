@@ -69,9 +69,9 @@ class ProjectQuerySet(TreeQuerySet):
         # projects that have those memberships
         return self.filter(memberships__in=memberships).distinct()
 
-    def filter_projects_for_task_or_view(self, instance):
-        # unavailable instances are not used for any project,
-        # the permissions of the project members are not considered here
+    def filter_task_or_view(self, instance):
+        # the reverse of EligibilityManagerMixin.filter_project, but unavailable instances are not
+        # used for any project, the permissions of the project members are not considered here
         if not instance.available:
             return self.none()
 
@@ -309,8 +309,8 @@ class ProjectManager(CurrentSiteManagerMixin, TreeManager):
     def filter_groups(self, groups):
         return self.get_queryset().filter_groups(groups)
 
-    def filter_projects_for_task_or_view(self, instance):
-        return self.get_queryset().filter_projects_for_task_or_view(instance)
+    def filter_task_or_view(self, instance):
+        return self.get_queryset().filter_task_or_view(instance)
 
     def prefetch_ancestors(self, projects):
         # collect the constraints for all projects

@@ -97,21 +97,21 @@ def test_filter_project_equals_manager(project):
 
 
 @pytest.mark.parametrize('multisite', [False, True])
-def test_filter_projects_for_task_or_view(db, settings, multisite):
+def test_filter_task_or_view(db, settings, multisite):
     settings.MULTISITE = multisite
 
     # without unavailable views, the projects are the same as for View.objects.filter_project
     View.objects.update(available=True)
     for instance in View.objects.all():
         projects = {project for project in Project.objects.all() if instance in project.views}
-        assert set(Project.objects.filter_projects_for_task_or_view(instance)) == projects
+        assert set(Project.objects.filter_task_or_view(instance)) == projects
 
 
-def test_filter_projects_for_task_or_view_unavailable(project, view):
-    assert project in Project.objects.filter_projects_for_task_or_view(view)
+def test_filter_task_or_view_unavailable(project, view):
+    assert project in Project.objects.filter_task_or_view(view)
 
     view.available = False
     view.save()
 
     # unavailable views are not counted for any project, regardless of the permissions of the members
-    assert not Project.objects.filter_projects_for_task_or_view(view).exists()
+    assert not Project.objects.filter_task_or_view(view).exists()
