@@ -13,9 +13,7 @@ const QuestionAddValueHelp = ({ question, show }) => {
   const readOnly = useSelector(selectReadOnly)
 
   return show && hasAddValueHelp(question, templates, readOnly) && (
-    <div className="help-text mb-2">
-      <Template template="project_questionnaire_add_value_help" />
-    </div>
+    <Template template="project_questionnaire_add_value_help" />
   )
 }
 
