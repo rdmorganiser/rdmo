@@ -59,10 +59,12 @@ class Issue(models.Model):
     @cached_property
     def active(self):
         # designates whether the task of this issue is (still) used for the project
-        return self.project.tasks.filter(pk=self.task_id).exists()
+        return Issue.objects.filter(pk=self.pk).filter_active().exists()
 
-    @property
+    @cached_property
     def resolve(self):
+        # use annotate_issues() to compute this for many issues at once
+
         # issues whose task is not (or no longer) used for the project never resolve
         if not self.active:
             return False
@@ -77,8 +79,9 @@ class Issue(models.Model):
 
         return compute_resolve(self.task.task_type, conditions, attribute_values_map)
 
-    @property
+    @cached_property
     def dates(self):
+        # use annotate_issues() to compute this for many issues at once
         values = self.project.values.filter(snapshot=None)
         start_attribute_id = self.task.start_attribute_id
         end_attribute_id = self.task.end_attribute_id

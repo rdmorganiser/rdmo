@@ -33,23 +33,17 @@ class ProjectFilterQuerySetMixin:
             models.Q(groups=None) | models.Q(groups__in=project.groups)
         )
 
-        # unavailable instances are only included if all members of the project have
-        # the view permission for the model (e.g. tasks.view_task or views.view_view)
-        app_label, codename = self.model._meta.app_label, f'view_{self.model._meta.model_name}'
-        members_without_permission = project.memberships.exclude(
-            models.Q(user__is_superuser=True)
-            | models.Q(
-                user__user_permissions__content_type__app_label=app_label,
-                user__user_permissions__codename=codename,
+        # unavailable instances are only included if the project is not visible, has members,
+        # and all members have the view permission for the model (e.g. tasks.view_task or views.view_view)
+        if project.has_visibility:
+            queryset = queryset.filter(available=True)
+        else:
+            members_with_permission = project.memberships.filter_view_permission(self.model)
+            members_without_permission = project.memberships.exclude(pk__in=members_with_permission)
+            queryset = queryset.filter(
+                models.Q(available=True)
+                | (models.Exists(project.memberships.all()) & ~models.Exists(members_without_permission))
             )
-            | models.Q(
-                user__groups__permissions__content_type__app_label=app_label,
-                user__groups__permissions__codename=codename,
-            )
-            | models.Q(user__role__editor=project.site_id)
-            | models.Q(user__role__reviewer=project.site_id),
-        )
-        queryset = queryset.filter(models.Q(available=True) | ~models.Exists(members_without_permission))
 
         if settings.MULTISITE:
             queryset = queryset.filter(sites=project.site_id)

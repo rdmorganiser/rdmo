@@ -775,11 +775,6 @@ class ProjectIssueSerializer(serializers.ModelSerializer):
         )
 
 
-class ProjectIssueListSerializer(ProjectIssueSerializer):
-    resolve = serializers.BooleanField(source='prepared_resolve', read_only=True)
-    dates = serializers.ReadOnlyField(source='prepared_dates')
-
-
 class ProjectSnapshotSerializer(serializers.ModelSerializer):
     class Meta:
         model = Snapshot

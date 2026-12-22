@@ -56,7 +56,7 @@ from .filters import (
 )
 from .imports.copy import copy_project
 from .imports.utils import get_imports, handle_import, handle_upload
-from .issues import compute_issues_list
+from .issues import annotate_issues
 from .models import Continuation, Integration, Invite, Issue, Membership, Project, Snapshot, Value, Visibility
 from .permissions import (
     HasProjectCreateImportsModelPermission,
@@ -100,7 +100,6 @@ from .serializers.v1 import (
     ProjectInviteCreateSerializer,
     ProjectInviteSerializer,
     ProjectInviteUpdateSerializer,
-    ProjectIssueListSerializer,
     ProjectIssueSendEmailSerializer,
     ProjectIssueSendIntegrationSerializer,
     ProjectIssueSerializer,
@@ -1327,19 +1326,14 @@ class ProjectIssueViewSet(
         return super().get_permissions()
 
     def get_queryset(self):
-        queryset = self.project.issues.select_related('task').prefetch_related('resources')
-        if self.action in ('list', 'create'):
-            queryset = queryset.prefetch_related(condition_prefetch('task__conditions'))
-        return queryset
-
-    def get_serializer_class(self):
-        if self.action in ('list', 'create'):
-            return ProjectIssueListSerializer
-        return super().get_serializer_class()
+        return (
+            self.project.issues.select_related('task')
+            .prefetch_related('resources', condition_prefetch('task__conditions'))
+            .annotate_active()
+        )
 
     def list(self, request, *args, **kwargs):
-        issues = list(self.filter_queryset(self.get_queryset()))
-        issues = compute_issues_list(self.project, issues)
+        issues = annotate_issues(list(self.filter_queryset(self.get_queryset())))
 
         serializer = self.get_serializer(issues, many=True)
         return Response(serializer.data)
@@ -1812,7 +1806,18 @@ class IssueViewSet(ReadOnlyModelViewSet):
     )
 
     def get_queryset(self):
-        return Issue.objects.filter_user(self.request.user).prefetch_related('resources').select_related('task')
+        return (
+            Issue.objects.filter_user(self.request.user)
+            .annotate_active()
+            .select_related('task')
+            .prefetch_related('resources', 'project__catalog', condition_prefetch('task__conditions'))
+        )
+
+    def list(self, request, *args, **kwargs):
+        issues = annotate_issues(list(self.filter_queryset(self.get_queryset())))
+
+        serializer = self.get_serializer(issues, many=True)
+        return Response(serializer.data)
 
 
 class SnapshotViewSet(ReadOnlyModelViewSet):

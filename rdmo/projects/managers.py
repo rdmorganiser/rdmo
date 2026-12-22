@@ -6,6 +6,7 @@ from mptt.models import TreeManager
 from mptt.querysets import TreeQuerySet
 
 from rdmo.core.managers import CurrentSiteManagerMixin
+from rdmo.tasks.models import Task
 
 
 class ProjectQuerySet(TreeQuerySet):
@@ -98,6 +99,24 @@ class MembershipQuerySet(models.QuerySet):
     def filter_current_site(self):
         return self.filter(project__site=settings.SITE_ID)
 
+    def filter_view_permission(self, model):
+        # memberships whose user has the view permission for the model (e.g. tasks.view_task),
+        # as superuser, directly or through a group, or as editor/reviewer for the site of the project
+        app_label, codename = model._meta.app_label, f'view_{model._meta.model_name}'
+        return self.filter(
+            Q(user__is_superuser=True)
+            | Q(
+                user__user_permissions__content_type__app_label=app_label,
+                user__user_permissions__codename=codename,
+            )
+            | Q(
+                user__groups__permissions__content_type__app_label=app_label,
+                user__groups__permissions__codename=codename,
+            )
+            | Q(user__role__editor=models.F('project__site_id'))
+            | Q(user__role__reviewer=models.F('project__site_id'))
+        ).distinct()
+
     def filter_user(self, user):
         if user.is_authenticated:
             if user.has_perm('projects.view_membership'):
@@ -116,6 +135,45 @@ class MembershipQuerySet(models.QuerySet):
 class IssueQuerySet(models.QuerySet):
     def filter_current_site(self):
         return self.filter(project__site=settings.SITE_ID)
+
+    def filter_eligible(self):
+        # mirrors ProjectFilterQuerySetMixin.filter_project, but for the task and project
+        # of each issue, so that it can be evaluated for many issues in a single query
+        from .models import Membership
+
+        memberships = Membership.objects.filter(project_id=models.OuterRef('project_id'))
+        owner_groups = memberships.filter(role='owner').order_by().values('user__groups')
+
+        queryset = self.filter(
+            Q(task__catalogs=None) | Q(task__catalogs=models.F('project__catalog_id')),
+            Q(task__groups=None) | Q(task__groups__in=owner_groups),
+            Q(task__available=True)
+            | (
+                Q(project__visibility=None)
+                & models.Exists(memberships)
+                & ~models.Exists(memberships.exclude(pk__in=Membership.objects.filter_view_permission(Task)))
+            ),
+        )
+
+        if settings.MULTISITE:
+            return queryset.filter(task__sites=models.F('project__site_id'))
+        else:
+            return queryset.filter(Q(task__sites=None) | Q(task__sites=models.F('project__site_id')))
+
+    def exists_active(self):
+        # use a correlated subquery, so that the joins on the m2m fields of the task
+        # do not duplicate the rows of the outer queryset (and no distinct is needed)
+        return models.Exists(self.model.objects.filter(pk=models.OuterRef('pk')).filter_eligible())
+
+    def filter_active(self):
+        return self.filter(self.exists_active())
+
+    def exclude_active(self):
+        return self.exclude(self.exists_active())
+
+    def annotate_active(self):
+        # the annotation overrides the cached_property Issue.active
+        return self.annotate(active=self.exists_active())
 
     def filter_user(self, user):
         if user.is_authenticated:
@@ -284,6 +342,9 @@ class MembershipManager(CurrentSiteManagerMixin, models.Manager):
     def filter_user(self, user):
         return self.get_queryset().filter_user(user)
 
+    def filter_view_permission(self, model):
+        return self.get_queryset().filter_view_permission(model)
+
 
 class IssueManager(CurrentSiteManagerMixin, models.Manager):
     def get_queryset(self):
@@ -291,6 +352,15 @@ class IssueManager(CurrentSiteManagerMixin, models.Manager):
 
     def filter_user(self, user):
         return self.get_queryset().filter_user(user)
+
+    def filter_active(self):
+        return self.get_queryset().filter_active()
+
+    def exclude_active(self):
+        return self.get_queryset().exclude_active()
+
+    def annotate_active(self):
+        return self.get_queryset().annotate_active()
 
 
 class IntegrationManager(CurrentSiteManagerMixin, models.Manager):

@@ -219,14 +219,14 @@ class ProjectIssueViewSetExtension(ParentLookupIdMixin, ViewExtension):
         schema_args = super().get_extend_schema_args(action)
 
         if action == 'create':
-            from rdmo.projects.serializers.v1 import ProjectIssueListSerializer
+            from rdmo.projects.serializers.v1 import ProjectIssueSerializer
 
             schema_args.update(
                 {
                     'description': 'Creates the missing issues for the tasks of the project '
                     'and returns all issues of the project.',
                     'request': None,
-                    'responses': {200: ProjectIssueListSerializer(many=True)},
+                    'responses': {200: ProjectIssueSerializer(many=True)},
                 }
             )
         elif action == 'send_content':

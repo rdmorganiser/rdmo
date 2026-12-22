@@ -200,8 +200,7 @@ class IssueActiveFilterBackend(BaseFilterBackend):
         if view.detail or active is None:
             return queryset
 
-        tasks = view.project.tasks
         if is_truthy(active):
-            return queryset.filter(task__in=tasks)
+            return queryset.filter_active()
         else:
-            return queryset.exclude(task__in=tasks)
+            return queryset.exclude_active()
