@@ -42,6 +42,18 @@ def test_filter_project_sites_multisite(settings, project, task):
     assert task in project.tasks
 
 
+def test_filter_project_sites_multisite_without_site(settings, project, task):
+    settings.MULTISITE = True
+    project.site = None
+    project.save()
+
+    # a project without a site gets no tasks, not even the tasks without sites (with MULTISITE)
+    assert task not in project.tasks
+
+    task.sites.set([Site.objects.get(id=1)])
+    assert task not in project.tasks
+
+
 def test_filter_project_groups(project, task):
     group = Group.objects.create(name='Test group')
 

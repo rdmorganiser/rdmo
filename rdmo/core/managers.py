@@ -46,6 +46,8 @@ class EligibilityQuerySetMixin:
             )
 
         if settings.MULTISITE:
+            if project.site_id is None:
+                return self.none()
             queryset = queryset.filter(sites=project.site_id)
         else:
             queryset = queryset.filter(models.Q(sites=None) | models.Q(sites=project.site_id))

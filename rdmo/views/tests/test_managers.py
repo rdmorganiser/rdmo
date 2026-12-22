@@ -58,6 +58,18 @@ def test_filter_project_sites_multisite(settings, project, view):
     assert view in project.views
 
 
+def test_filter_project_sites_multisite_without_site(settings, project, view):
+    settings.MULTISITE = True
+    project.site = None
+    project.save()
+
+    # a project without a site gets no views, not even the views without sites (with MULTISITE)
+    assert view not in project.views
+
+    view.sites.set([Site.objects.get(id=1)])
+    assert view not in project.views
+
+
 def test_filter_project_groups(project, view):
     group = Group.objects.create(name='Test group')
 
