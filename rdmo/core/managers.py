@@ -52,9 +52,9 @@ class ProjectFilterQuerySetMixin:
         queryset = queryset.filter(models.Q(available=True) | ~models.Exists(members_without_permission))
 
         if settings.MULTISITE:
-            queryset = queryset.filter(sites=project.site)
+            queryset = queryset.filter(sites=project.site_id)
         else:
-            queryset = queryset.filter(models.Q(sites=None) | models.Q(sites=project.site))
+            queryset = queryset.filter(models.Q(sites=None) | models.Q(sites=project.site_id))
 
         return queryset.distinct()
 
