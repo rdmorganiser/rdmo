@@ -62,6 +62,7 @@ def test_list(db, client, username, password):
             )
             assert sorted([item['id'] for item in response_items]) == list(values_list)
 
+        assert all(isinstance(item['active'], bool) for item in response_items)
         assert all(isinstance(item['resolve'], bool) for item in response_items)
         assert all(isinstance(item['dates'], list) for item in response_items)
     else:
@@ -82,6 +83,7 @@ def test_detail(db, client, username, password, issue_id):
         response_data = response.json()
         assert isinstance(response_data, dict)
         assert response_data['id'] == issue_id
+        assert isinstance(response_data['active'], bool)
         assert isinstance(response_data['resolve'], bool)
         assert isinstance(response_data['dates'], list)
     elif password:

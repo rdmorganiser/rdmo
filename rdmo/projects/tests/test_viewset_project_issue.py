@@ -122,6 +122,7 @@ def test_list(db, client, username, password, project_id):
             values_list = Issue.objects.filter(project_id=project_id).order_by('id').values_list('id', flat=True)
             assert sorted([item['id'] for item in response_items]) == list(values_list)
 
+        assert all(isinstance(item['active'], bool) for item in response_items)
         assert all(isinstance(item['resolve'], bool) for item in response_items)
         assert all(isinstance(item['dates'], list) for item in response_items)
     else:
@@ -373,6 +374,7 @@ def test_detail(db, client, username, password, issue_id):
         response_data = response.json()
         assert isinstance(response_data, dict)
         assert response_data['id'] == issue_id
+        assert isinstance(response_data['active'], bool)
         assert isinstance(response_data['resolve'], bool)
         assert isinstance(response_data['dates'], list)
     else:
@@ -462,6 +464,46 @@ def test_create_keeps_issues_of_unused_tasks(db, client):
     assert issue.active is True
     assert issue.status == Issue.ISSUE_STATUS_CLOSED
     assert Issue.objects.filter(project=issue.project, task=issue.task).count() == 1
+
+
+def test_project_catalog_change(db, client):
+    # the task of this issue is only used for the catalog of the project
+    issue = Issue.objects.get(id=1)
+    project = issue.project
+    catalog = project.catalog
+    assert list(issue.task.catalogs.all()) == [catalog]
+
+    issue.status = Issue.ISSUE_STATUS_IN_PROGRESS
+    issue.save()
+    resource_ids = set(issue.resources.values_list('id', flat=True))
+    assert resource_ids
+
+    client.login(username='owner', password='owner')
+    list_url = reverse(urlnames['list'], args=[project.id])
+    detail_urls = (
+        reverse(urlnames['detail'], args=[project.id, issue.id]),
+        reverse('v1-projects:issue-detail', args=[issue.id]),
+    )
+
+    # change the catalog of the project to another catalog and back again, the issue is
+    # inactive in between, but kept with its status and resources, and not duplicated
+    for catalog_id, active in ((2, False), (catalog.id, True)):
+        project.catalog = Catalog.objects.get(id=catalog_id)
+        project.save()
+
+        response = client.post(list_url)
+        assert response.status_code == 200
+        assert next(item for item in response.json() if item['id'] == issue.id)['active'] is active
+
+        for detail_url in detail_urls:
+            response = client.get(detail_url)
+            assert response.status_code == 200
+            assert response.json()['active'] is active
+            assert response.json()['status'] == Issue.ISSUE_STATUS_IN_PROGRESS
+            assert {resource['id'] for resource in response.json()['resources']} == resource_ids
+
+        assert set(IssueResource.objects.filter(issue=issue).values_list('id', flat=True)) == resource_ids
+        assert Issue.objects.filter(project=project, task=issue.task).count() == 1
 
 
 def test_list_filter_active(db, client):

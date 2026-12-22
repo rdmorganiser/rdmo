@@ -3,7 +3,7 @@ import pytest
 from django.contrib.auth.models import Group, User
 from django.contrib.sites.models import Site
 
-from rdmo.projects.models import Membership, Project
+from rdmo.projects.models import Membership, Project, Visibility
 from rdmo.questions.models import Catalog
 from rdmo.views.models import View
 
@@ -95,6 +95,30 @@ def test_filter_project_availability(project, view):
     # without the member, all members have the permission
     project.memberships.filter(user__username='user').delete()
     assert view in project.views
+
+
+def test_filter_project_availability_visibility(project, view):
+    view.available = False
+    view.save()
+
+    # all members of the project have the view permission
+    project.memberships.filter(user__username='user').delete()
+    Membership.objects.create(project=project, user=User.objects.get(username='admin'), role='owner')
+    assert view in project.views
+
+    # unavailable views are not used for visible projects
+    Visibility.objects.create(project=project)
+    assert view not in Project.objects.get(pk=project.pk).views
+
+
+def test_filter_project_availability_without_members(project, view):
+    project.memberships.all().delete()
+    assert view in project.views
+
+    # unavailable views are not used for projects without members
+    view.available = False
+    view.save()
+    assert view not in project.views
 
 
 def test_filter_project_no_duplicates(project, view):

@@ -3,7 +3,7 @@ import pytest
 from django.contrib.auth.models import Group, User
 from django.contrib.sites.models import Site
 
-from rdmo.projects.models import Membership, Project
+from rdmo.projects.models import Membership, Project, Visibility
 from rdmo.questions.models import Catalog
 from rdmo.tasks.models import Task
 
@@ -72,6 +72,30 @@ def test_filter_project_availability(project, task):
     project.memberships.filter(user__username='user').delete()
     Membership.objects.create(project=project, user=User.objects.get(username='admin'), role='owner')
     assert task in project.tasks
+
+
+def test_filter_project_availability_visibility(project, task):
+    task.available = False
+    task.save()
+
+    # all members of the project have the view permission
+    project.memberships.filter(user__username='user').delete()
+    Membership.objects.create(project=project, user=User.objects.get(username='admin'), role='owner')
+    assert task in project.tasks
+
+    # unavailable tasks are not used for visible projects
+    Visibility.objects.create(project=project)
+    assert task not in Project.objects.get(pk=project.pk).tasks
+
+
+def test_filter_project_availability_without_members(project, task):
+    project.memberships.all().delete()
+    assert task in project.tasks
+
+    # unavailable tasks are not used for projects without members
+    task.available = False
+    task.save()
+    assert task not in project.tasks
 
 
 @pytest.mark.parametrize('multisite', [False, True])
