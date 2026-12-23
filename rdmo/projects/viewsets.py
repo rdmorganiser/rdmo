@@ -180,9 +180,6 @@ class ProjectViewSet(ModelViewSet):
         return get_project_fields()
 
     def get_queryset(self):
-        if hasattr(self, '_cached_queryset'):
-            return self._cached_queryset
-
         # for the user action (below), we need to set filter_for_user to s to filter the
         # projects for the current user regardless of their permissions, e.g. for admins
         filter_for_user = self.action == 'user'
@@ -213,8 +210,7 @@ class ProjectViewSet(ModelViewSet):
             return queryset
 
         if self.action == 'index':
-            self._cached_queryset = queryset.values('id', 'title').order_by('title', 'id')
-            return self._cached_queryset
+            return queryset.values('id', 'title').order_by('title', 'id')
 
         queryset = queryset.prefetch_related(
             Prefetch('memberships', queryset=membership_queryset, to_attr='prefetched_memberships'),
@@ -290,11 +286,7 @@ class ProjectViewSet(ModelViewSet):
         )
 
         # order queryset by last_changed by default
-        queryset = queryset.order_by('-last_changed')
-
-        # cache queryset and return
-        self._cached_queryset = queryset
-        return self._cached_queryset
+        return queryset.order_by('-last_changed')
 
     def get_serializer_class(self):
         if self.action in ['list', 'user']:

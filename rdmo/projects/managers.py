@@ -42,13 +42,15 @@ class ProjectQuerySet(TreeQuerySet):
                 else:
                     current_site_filter = Q()
 
-                # create queryset by combining all three filters
-                queryset = self.filter(user_filter | visibility_filter | current_site_filter)
-
-                # add descendant projects
-                for instance in queryset:
-                    queryset |= instance.get_descendants()
-                return queryset.distinct()
+                # combine all three filters and find the matching projects among the ancestors of each
+                # project (including the project itself), so that descendant projects are included as well
+                ancestors = self.model.objects.filter(
+                    user_filter | visibility_filter | current_site_filter,
+                    tree_id=models.OuterRef('tree_id'),
+                    lft__lte=models.OuterRef('lft'),
+                    rght__gte=models.OuterRef('rght'),
+                )
+                return self.filter(models.Exists(ancestors))
         else:
             return self.none()
 
