@@ -4,12 +4,14 @@ from django.http import Http404
 from django.utils.functional import cached_property
 from django.utils.translation import gettext_lazy as _
 
+from rest_framework.exceptions import ValidationError
+
 from rdmo.core.plugins import PluginResponse, PluginSession
 
 from ...models import Project
 from ...serializers.imports import ProjectSerializer
 from ..copy import get_value_copy
-from ..utils import fetch_current_project, fetch_labels, save_project, validate_project
+from ..utils import fetch_current_project, fetch_labels, get_import_token, save_project, validate_project
 from . import Import
 
 
@@ -36,7 +38,7 @@ class ParentImport(Import):
 
     @property
     def session(self):
-        return PluginSession(self)
+        return PluginSession(self, scope=self.current_project.id)
 
     @property
     def response(self):
@@ -78,11 +80,14 @@ class ParentImport(Import):
         if 'import' in self.request.POST:
             # the preview was confirmed (with the import button), the checked fields
             # are imported from the selected project
-            ancestor = self.get_ancestor()
-            if ancestor is None:
+            self.ancestor = self.get_ancestor()
+            if self.ancestor is None:
                 raise Http404
 
-            self.project = self.get_project(ancestor)
+            self.project = self.get_project()
+
+            if self.request.POST.get('token') != self.get_token():
+                raise ValidationError({'non_field_errors': [_('The import was changed in the meantime.')]})
 
             fetch_current_project(self.project, self.current_project)
 
@@ -90,7 +95,7 @@ class ParentImport(Import):
 
             if not validate_project(self.project, self.current_project, include=fields):
                 fetch_labels(self.project)
-                return self.render_preview(ancestor)
+                return self.render_preview()
 
             save_project(self.project, self.current_project, include=fields)
 
@@ -107,14 +112,13 @@ class ParentImport(Import):
             return self.render_form(form)
 
         self.session.set('ancestor', form.cleaned_data['ancestor'])
-        ancestor = self.get_ancestor()
-
-        self.project = self.get_project(ancestor)
+        self.ancestor = self.get_ancestor()
+        self.project = self.get_project()
 
         fetch_current_project(self.project, self.current_project)
         fetch_labels(self.project)
 
-        return self.render_preview(ancestor)
+        return self.render_preview()
 
     def render_form(self, form):
         return self.response.html(
@@ -125,10 +129,11 @@ class ParentImport(Import):
             },
         )
 
-    def render_preview(self, ancestor):
+    def render_preview(self):
         return self.response.json(
             {
-                'file_name': ancestor.title,
+                'file_name': self.ancestor.title,
+                'token': self.get_token(),
                 **ProjectSerializer(self.project).data,
             }
         )
@@ -138,7 +143,7 @@ class ParentImport(Import):
         ancestor_id = self.session.get('ancestor')
         return next((ancestor for ancestor in self.ancestors if ancestor.id == ancestor_id), None)
 
-    def get_project(self, ancestor):
+    def get_project(self):
         # the title, the description and the catalog are taken from the current project, so that only
         # the values of the selected project are imported, snapshots of the selected project are not imported
         project = Project(
@@ -151,10 +156,10 @@ class ParentImport(Import):
         project._snapshots = []
         project._values = [
             get_value_copy(value)
-            for value in ancestor.values.filter(snapshot=None).select_related('attribute', 'option')
+            for value in self.ancestor.values.filter(snapshot=None).select_related('attribute', 'option')
         ]
 
-        if ancestor.catalog_id != self.current_project.catalog_id:
+        if self.ancestor.catalog_id != self.current_project.catalog_id:
             project._warnings = {
                 'non_field_warnings': [
                     _('The selected project uses a different catalogue, so some answers might not be shown.'),
@@ -162,3 +167,15 @@ class ParentImport(Import):
             }
 
         return project
+
+    def get_token(self):
+        # the checked fields refer to the position of the values in the list, so the token changes
+        # if a different project is selected or if values are added or removed
+        return get_import_token(
+            self.current_project.id,
+            self.ancestor.id,
+            *(
+                f'{value.attribute_id}/{value.set_prefix}/{value.set_index}/{value.collection_index}'
+                for value in self.project._values
+            ),
+        )

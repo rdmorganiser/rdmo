@@ -113,9 +113,9 @@ def get_imports(request=None, current_project=None):
     }
 
 
-def get_import_token(tmp_file_name):
-    # identifies an uploaded file, without exposing its path, since the name of the file is unique
-    return hashlib.sha256(str(tmp_file_name).encode()).hexdigest()
+def get_import_token(*parts):
+    # identifies the preview of an import, without exposing the parts (e.g. the path of an uploaded file)
+    return hashlib.sha256(' '.join(str(part) for part in parts).encode()).hexdigest()
 
 
 def get_datetime(text):
