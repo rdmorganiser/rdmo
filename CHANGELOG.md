@@ -1,5 +1,231 @@
 # Changelog 📔
 
+## [RDMO 3.0.0 RC1](https://github.com/rdmorganiser/rdmo/releases/tag/3.0.0rc1) (December 23, 2026)
+
+### Main changes ⭐
+
+#### General
+
+- Determine the tasks and views of a project automatically from their catalogs, sites, groups
+  and availability. A separate synchronisation is not needed anymore (#1879, #1934)
+- Keep projects usable when their catalog is unavailable or was deleted (#1708, #1823)
+- Use descriptive page titles in the browser (#528)
+- Revise all English and German texts and complete the French, Italian and Spanish translations (#1929).
+  The new French, Italian and Spanish translations were created with the help of AI, and we
+  are happy about feedback from the community.
+
+#### Home page
+
+- Add a new, modular home page, which can be customised in a theme using `core/home_en.html`
+  and `core/home_de.html` (#1388)
+- Include the login form, the Shibboleth login and the buttons for social accounts directly in the header
+- Configure the header images and their attribution using `HOME_IMAGES` and `HOME_IMAGES_TIMEOUT`
+- Add a new navigation bar and restyle all account pages (login, signup, profile, terms of use)
+
+#### Projects page
+
+- Rework the projects table, the filters and the pending invitations (#1522)
+- Create, update, copy and delete projects in modals without leaving the page (#1537)
+- Optionally import values from the parent project when creating a project (#1915)
+- Search while typing, without a separate search button (#1881)
+
+#### Project page
+
+The project page was rewritten as an interactive dashboard with a sidebar and separate areas (#1136):
+
+- **Dashboard**
+  - Show the tasks of the project as steps, tasks, recommendations and further actions (#1584, #1593)
+  - Mark tasks as done directly in the dashboard and show or hide closed tasks
+  - Show the dates of a task and the questions and answers which triggered it (#1618, #1651)
+  - Send tasks by email or using an integration, including attachments (#1667, #1789)
+- **Documents**
+  - Show and download the views, the answers and (new) the empty questionnaire in one place, for
+    the current data or for a snapshot (#1476)
+  - Optionally include the help texts in the answers and questions (#403, #1728)
+  - Show only the questions which are relevant according to the conditions, include the titles of
+    question sets, and preserve line breaks (#1680, #1681, #1722, #1779)
+- **Snapshots**
+  - Create, update, roll back, export and (new) delete snapshots (#1530, #1876)
+- **Project information**
+  - Edit title, description, catalog and parent project in one form, which is saved automatically
+  - Add custom fields to the project form using `PROJECT_FIELDS`, which are connected to questions
+    like in the questionnaire (#497, #1908)
+  - Show the full project hierarchy, including siblings (#919, #1890)
+  - Copy or delete the project and set its visibility (#1611, #1612)
+- **Project members**
+  - Manage members and invites in one place, with explanations for the different roles (#1414)
+  - Rename "Memberships" to "Members" (#782)
+- **Export and import**
+  - Add a new area for all export and import plugins (#584, #1869)
+  - Compare the imported values with the current values and select which of them should be imported
+  - Import values from the parent project or any other ancestor
+- **Integrations**
+  - Manage integrations, which now have a title, and show their webhook URL (#1713, #1806)
+
+#### Questionnaire (formerly interview)
+
+- Rename the interview to questionnaire and integrate it into the project page (#781, #1821)
+- Add an overview page with all sections, their pages, the number of answered questions, and a marker
+  where to continue (#1793, #1826)
+- Group questions into cards (#1845)
+- Hide the help texts of questions by default and show them using a "Help" button (#1844)
+- Keep the tabs visible when scrolling and switch to a dropdown if there are too many of them (#1818, #1858)
+- Add an input field to the range slider and validate the minimum and maximum (#1423)
+- Allow plugins to disable the input for certain values, e.g. if they are filled automatically (#830, #1866)
+- Prevent the loss of input which is entered while a value is being saved, and warn before leaving
+  the page with unsaved changes (#1861)
+- Show a modal instead of a separate page when the questionnaire is completed
+- Show helpful messages for catalogs without sections or pages (#1832)
+
+#### Management
+
+- Rework the management interface using Bootstrap 5.3, add icons, and improve the display on small
+  screens (#1433, #1525, #1836)
+- Redesign the import of elements and show it in the main area, without a separate sidebar (#1905)
+- Keep the headers with the buttons visible when scrolling (#842, #1905)
+- Add a type (task, recommendation, step, guidance) and an area to tasks, which determine how they
+  are displayed in the dashboard (#1593)
+- Add buttons to copy the URI of selected elements
+- Keep the parent element when copying elements in the nested view (#1385)
+
+### Breaking changes ⚠️
+
+#### Requirements
+
+- Drop support for Python 3.10. Python 3.11 or higher is required (#1648)
+
+#### Tasks and views
+
+- `PROJECT_TASKS_SYNC`, `PROJECT_VIEWS_SYNC` and the management command `sync_projects` were removed (#1934).
+- **Tasks and views which were manually selected for a project are lost.** The status of existing tasks is kept.
+- Existing tasks get the type "task". The other types are always displayed and ignore the conditions of the task.
+
+#### Settings
+
+| Setting | Change |
+|---|---|
+| `PROJECT_EXPORTS`, `PROJECT_IMPORTS`, `PROJECT_ISSUE_PROVIDERS`, `OPTIONSET_PROVIDERS` | now a dictionary, see below |
+| `PROJECT_SNAPSHOT_EXPORTS` | removed, use `snapshots = True` in the export plugin |
+| `PROJECT_IMPORTS_LIST` | removed |
+| `PROJECT_TASKS_SYNC`, `PROJECT_VIEWS_SYNC` | removed |
+| `EXPORT_CONTENT_DISPOSITION` | removed, use `EXPORT_DISPLAY` |
+| `OVERLAYS` | removed |
+| `COMPRESS_*` | removed, `django-compressor` is not used anymore |
+
+The settings for plugins are now dictionaries with the key and the class of the plugin. The
+label is set in the plugin itself:
+
+```python
+# before
+PROJECT_EXPORTS += [
+    ('example', _('Example'), 'rdmo_example.exports.ExampleExport'),
+]
+
+# now
+PROJECT_EXPORTS.update(
+    {
+        'example': 'rdmo_example.exports.ExampleExport',
+    }
+)
+```
+
+The default exports are now `xml`, `csv` and `json`. The CSV export with semicolons can be added again using:
+
+```python
+PROJECT_EXPORTS.update(
+    {
+        'csvsemicolon': 'rdmo.projects.exports.CSVSemicolonExport',
+    }
+)
+```
+
+The following settings are new:
+
+| Setting | Default | Description |
+|---|---|---|
+| `HOME_IMAGES` | 3 images | Images for the header of the home page |
+| `HOME_IMAGES_TIMEOUT` | `6000` | Time in ms after which the image changes |
+| `PROJECT_FIELDS` | `{}` | Additional fields for the project form, e.g. `{'identifier': '<URI of a question>'}` |
+| `PROJECT_SELECT_CATALOG` | `'radio'` | Use radio buttons or a dropdown (`'select'`) for the catalog |
+| `PROJECT_HIERARCHY_FULL` | `True` | Show the full project hierarchy or only the ancestors and descendants of the project |
+| `PROJECT_IMPORT_MAX_SIZE` | `'100Mb'` | Maximum size for imported files |
+| `EXPORT_DISPLAY` | `['pdf']` | Formats which are opened in the browser instead of being downloaded |
+
+#### Plugins
+
+All export, import, issue provider and option set provider plugins need to be checked, and
+most of them need to be updated (#1869):
+
+- `label` (and optionally `description`) are attributes of the plugin class.
+- **Exports** implement `download()` to return a file, or `render()` and `submit()` to
+  show a form.
+- **Imports** implement `upload()` and `check()` for uploaded files, and `render()` and
+  `submit()` for a form or the preview. `process()` was removed.
+- **Issue providers** use `send_issue(self, issue, subject, message, attachments)` and
+  `webhook(self)`. The request and the integration are available as `self.request` and
+  `self.integration`. `add_label` and `send_label` should be set.
+- `render()` and `submit()` do not return a rendered page anymore, but a response created
+  with `rdmo.core.plugins.PluginResponse`. Data can be stored in the session using `PluginSession`.
+- `rdmo.services.providers.OauthProviderMixin` was replaced by `rdmo.services.client.OauthClient`.
+- `RDMOXMLExport` and `RDMOXMLImport` were renamed to `XMLExport` and `XMLImport`. `URLImport`,
+  `OauthIssueProvider`, `SimpleIssueProvider` and `SimpleProvider` were removed from the package.
+   Example plugins can be found in [`testing/plugins`](https://github.com/rdmorganiser/rdmo/tree/3.0.0rc1/testing/plugins).
+
+`python manage.py check` reports many of the common problems with plugins.
+
+#### Themes
+
+**Existing themes do not work with RDMO 3.0.0 and need to be created again:**
+
+- The interface uses Bootstrap 5.3 instead of Bootstrap 3, and Bootstrap Icons instead of
+  Font Awesome. jQuery is not included anymore.
+- SCSS files are not compiled by RDMO anymore. Colors, fonts and sizes can be adjusted using
+  CSS variables (`--rdmo-*`) in `static/core/css/app.css`, which is empty by default.
+- `{% load compress %}` and `{% compress %}` need to be removed from all templates.
+- Most templates were changed, renamed or removed (#1927), in particular:
+  - `core/home_text_*.html` → `core/home_*.html`
+  - `core/base_footer.html` and `core/footer_text_*.html` were removed, the footer is part
+    of `core/home_*.html`
+  - `projects/project_interview_*.html` → `projects/project_questionnaire_*.html`
+  - `projects/project_detail_*.html` and `projects/overlays/*` were removed
+- The `make_theme` script was not updated for RDMO 3.0.0, yet (#1935).
+
+#### URLs and API
+
+- Most URLs below `/projects/<id>/` have changed, e.g. `/projects/<id>/interview/` is now
+  `/projects/<id>/questionnaire/`.
+- `/api/v1/projects/projects/<id>/answers/` now returns the rendered answers. The previous response
+  is available at `/api/v1/projects/projects/<id>/answers-tree/`.
+- `snapshots` and `views` were removed from the response of `/api/v1/projects/projects/`.
+- The issues of a project are created when the dashboard is opened, or with a `POST` request
+  to `/api/v1/projects/projects/<id>/issues/`.
+- `/api/v1/overlays/` was removed.
+
+### Bug fixes 🐛
+
+- Fix copying or deleting a tab, which could affect answers in other tabs if a page had more than 11 tabs (#1839)
+- Fix file names of exported PDF files (#1899)
+- Fix the order of new child elements in the management interface (#1880)
+- Fix empty links in the management interface (#1430)
+- Remove files when newer snapshots are removed during a rollback (#1455)
+- Use the cookie settings of Django for the language and CSRF cookies (#937, #1824)
+- Clear the local storage of the browser on logout and remove the `storeid` cookie (#1900)
+- Escape user input consistently in the user interface and the admin interface
+
+### Maintenance and dependencies 🔧
+
+- Migrate the front end to React 19 and Redux Toolkit (#1825, #1918)
+- Use Node.js 26 and npm 11 to build the front end (#1556)
+- Remove `django-compressor`, `django-libsass`, jQuery and Font Awesome (#1757)
+- Build all static files of the front end with webpack and remove them from the repository (#1757)
+- Remove the `overlays` app and its database table (#1757, #1857)
+- Add API endpoints for documents, exports, imports, integrations, roles and the project hierarchy
+- Optimize the database queries for projects, tasks and integrations (#1531, #1891)
+- Add the `rebuild_mptt` management command to rebuild the trees of attributes and projects
+- Use `uv` in the `build` management command if it is available, and refactor the `messages` command (#1928)
+- Use `ruff format` for the Python code and stricter `eslint` rules (#1572, #1924)
+- Refactor the tests and update the fixtures (#1029, #1827, #1930)
+
 ## [RDMO 2.5.2](https://github.com/rdmorganiser/rdmo/releases/tag/2.5.2) (October 6, 2026)
 
 ### Important ⚠️
