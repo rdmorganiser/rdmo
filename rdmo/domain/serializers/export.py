@@ -4,7 +4,6 @@ from ..models import Attribute
 
 
 class AttributeExportSerializer(serializers.ModelSerializer):
-
     parent = serializers.SerializerMethodField()
     parent_uri = serializers.SerializerMethodField()
 

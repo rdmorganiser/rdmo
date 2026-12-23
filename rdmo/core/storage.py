@@ -5,7 +5,6 @@ from rdmo import __version__
 
 
 class VersionedStaticFilesStorage(StaticFilesStorage):
-
     def url(self, name):
         url = super().url(name)
 

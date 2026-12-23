@@ -16,13 +16,13 @@ class ModelHelper:
     """Helper class to bundle information about models for test cases."""
 
     model: Model
-    form_field: str = "URI Path"
-    db_field: str = "uri_path"
+    form_field: str = 'URI path'
+    db_field: str = 'uri_path'
     has_nested: bool = False
 
     @property
     def url(self) -> str:
-        return f"{self.model._meta.model_name}s"
+        return f'{self.model._meta.model_name}s'
 
     @property
     def verbose_name(self) -> str:
@@ -35,16 +35,13 @@ class ModelHelper:
         return self.model._meta.verbose_name_plural
 
 
-
 model_helpers = (
     ModelHelper(Catalog, has_nested=True),
     ModelHelper(Section, has_nested=True),
     ModelHelper(PageModel, has_nested=True),
     ModelHelper(QuestionSet, has_nested=True),
     ModelHelper(Question),
-    ModelHelper(
-        Attribute, has_nested=True, form_field="Key", db_field="key"
-    ),
+    ModelHelper(Attribute, has_nested=True, form_field='Key', db_field='key'),
     ModelHelper(OptionSet, has_nested=True),
     ModelHelper(Option),
     ModelHelper(Condition),

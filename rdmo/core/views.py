@@ -33,12 +33,18 @@ def home(request):
         if settings.LOGIN_FORM:
             if settings.ACCOUNT or settings.SOCIALACCOUNT:
                 from rdmo.accounts.account import LoginForm
-                return render(request, 'core/home.html', {
-                    'form': LoginForm(),
-                    'signup_url': reverse("account_signup")
-                })
+
+                return render(
+                    request,
+                    'core/home.html',
+                    {
+                        'form': LoginForm(),
+                        'signup_url': reverse('account_signup'),
+                    },
+                )
             else:
                 from django.contrib.auth.forms import AuthenticationForm
+
                 return render(request, 'core/home.html', {'form': AuthenticationForm()})
         else:
             return render(request, 'core/home.html')
@@ -61,19 +67,18 @@ def api(request):
 
     context['module_urls'] = [
         request.build_absolute_uri(reverse(f'v1-{name}:api-root'))
-            for name in [
-                'accounts',
-                'conditions',
-                'core',
-                'domain',
-                'management',
-                'options',
-                'overlays',
-                'projects',
-                'questions',
-                'tasks',
-                'views'
-            ]
+        for name in [
+            'accounts',
+            'conditions',
+            'core',
+            'domain',
+            'management',
+            'options',
+            'projects',
+            'questions',
+            'tasks',
+            'views',
+        ]
     ]
 
     return render(request, 'core/api.html', context)
@@ -87,7 +92,16 @@ def i18n_switcher(request, language):
 
     # get the response, set the cookie and return
     response = HttpResponseRedirect(referer)
-    response.set_cookie(settings.LANGUAGE_COOKIE_NAME, language)
+    response.set_cookie(
+        settings.LANGUAGE_COOKIE_NAME,
+        language,
+        max_age=settings.LANGUAGE_COOKIE_AGE,
+        path=settings.LANGUAGE_COOKIE_PATH,
+        domain=settings.LANGUAGE_COOKIE_DOMAIN,
+        secure=settings.LANGUAGE_COOKIE_SECURE,
+        httponly=settings.LANGUAGE_COOKIE_HTTPONLY,
+        samesite=settings.LANGUAGE_COOKIE_SAMESITE,
+    )
     return response
 
 
@@ -108,26 +122,21 @@ def internal_server_error(request):
 
 
 class CSRFViewMixin(View):
-
     @method_decorator(ensure_csrf_cookie)
     def get(self, request, *args, **kwargs):
         return super().get(self, request, *args, **kwargs)
 
+    def get_context_data(self, **kwargs):
+        context = super().get_context_data(**kwargs)
+        context['csrf_header_name'] = settings.CSRF_HEADER_NAME.removeprefix('HTTP_').replace('_', '-')
+        return context
+
 
 class StoreIdViewMixin(View):
-
-    def render_to_response(self, context, **response_kwargs):
-        response = super().render_to_response(context, **response_kwargs)
-        response.set_cookie(
-            'storeid',
-            self.get_store_id(),
-            path=settings.SESSION_COOKIE_PATH,
-            domain=settings.SESSION_COOKIE_DOMAIN,
-            secure=settings.SESSION_COOKIE_SECURE,
-            httponly=False,
-            samesite=settings.SESSION_COOKIE_SAMESITE,
-        )
-        return response
+    def get_context_data(self, **kwargs):
+        context = super().get_context_data(**kwargs)
+        context['store_id'] = self.get_store_id()
+        return context
 
     def get_store_id(self):
         session_key = self.request.session.session_key or 'anonymous'
@@ -135,7 +144,6 @@ class StoreIdViewMixin(View):
 
 
 class RedirectViewMixin(View):
-
     def post(self, request, *args, **kwargs):
         if 'cancel' in request.POST:
             return HttpResponseRedirect(get_next(request))
@@ -158,7 +166,6 @@ class RedirectViewMixin(View):
 
 
 class PermissionRedirectMixin:
-
     def handle_no_permission(self):
         if self.request.user.is_authenticated:
             raise PermissionDenied(self.get_permission_denied_message())
@@ -178,8 +185,9 @@ class ChoicesViewSet(mixins.ListModelMixin, viewsets.GenericViewSet):
 
 
 class SettingsViewSet(viewsets.GenericViewSet):
-
     def list(self, request, *args, **kwargs):
-        return Response({
-            'default_uri_prefix': settings.DEFAULT_URI_PREFIX
-        })
+        return Response(
+            {
+                'default_uri_prefix': settings.DEFAULT_URI_PREFIX,
+            }
+        )

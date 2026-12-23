@@ -7,27 +7,43 @@ from django.core.management.base import BaseCommand
 
 class Command(BaseCommand):
     def add_arguments(self, parser):
-        parser.add_argument('--id',
-                            default='.*',
-                            help='find users by id')
-        parser.add_argument('--email',
-                            default='.*',
-                            help='find users by email')
-        parser.add_argument('--username',
-                            default='.*',
-                            help='find users by username')
-        parser.add_argument('--first_name',
-                            default='.*',
-                            help='find users by first name')
-        parser.add_argument('--last_name',
-                            default='.*',
-                            help='find users by last name')
-        parser.add_argument('-p', '--print',
-                            action='store_true',
-                            help='print found users, do not save them to csv')
-        parser.add_argument('-o', '--output_file',
-                            default='found_users.csv',
-                            help='output file, default is "found_users.csv"')
+        parser.add_argument(
+            '--id',
+            default='.*',
+            help='find users by id',
+        )
+        parser.add_argument(
+            '--email',
+            default='.*',
+            help='find users by email',
+        )
+        parser.add_argument(
+            '--username',
+            default='.*',
+            help='find users by username',
+        )
+        parser.add_argument(
+            '--first_name',
+            default='.*',
+            help='find users by first name',
+        )
+        parser.add_argument(
+            '--last_name',
+            default='.*',
+            help='find users by last name',
+        )
+        parser.add_argument(
+            '-p',
+            '--print',
+            action='store_true',
+            help='print found users, do not save them to csv',
+        )
+        parser.add_argument(
+            '-o',
+            '--output_file',
+            default='found_users.csv',
+            help='output file, default is "found_users.csv"',
+        )
 
     def save_csv(self, data, filename):
         if data:

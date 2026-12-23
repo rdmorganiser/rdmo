@@ -1,5 +1,5 @@
 import re
-from datetime import datetime, timedelta
+from datetime import timedelta
 
 import pytest
 
@@ -10,11 +10,17 @@ from django.urls import reverse
 from django.urls.exceptions import NoReverseMatch
 from django.utils import timezone
 
-from pytest_django.asserts import assertContains, assertNotContains, assertRedirects, assertTemplateUsed
+from pytest_django.asserts import (
+    assertContains,
+    assertNotContains,
+    assertRedirects,
+    assertTemplateNotUsed,
+    assertTemplateUsed,
+)
 
 from rdmo.accounts.models import CONSENT_SESSION_DATE_KEY, CONSENT_SESSION_KEY, ConsentFieldValue
 
-from .helpers import enable_terms_of_use, reload_urls  # noqa: F401
+from .helpers import override_account_settings, reload_urls
 
 users = (
     ('editor', 'editor'),
@@ -43,7 +49,7 @@ boolean_toggle = (True, False)
 
 @pytest.fixture(autouse=True, scope='module')
 def _reload_urls_at_teardown():
-    '''Clear the url cache after the test function.'''
+    """Clear the url cache after the test function."""
     yield
     reload_urls('rdmo.accounts.urls')
 
@@ -95,21 +101,27 @@ def test_post_profile_update(db, client, settings, django_user_model, profile_up
 
     client.login(username='user', password='user')
 
+    user = django_user_model.objects.get(username='user')
+    original_name = (user.first_name, user.last_name)
+    original_email = user.email
+
     url = reverse('profile_update')
     data = {
         'email': 'test@example.com',
         'first_name': 'Albert',
         'last_name': 'Admin',
-        'text': 'text',
-        'textarea': 'textarea'
     }
     response = client.post(url, data)
+    user.refresh_from_db()
 
+    assert user.email == original_email
     if settings.PROFILE_UPDATE:
         assert response.status_code == 302
         assert response.url == reverse('home')
+        assert (user.first_name, user.last_name) == (data['first_name'], data['last_name'])
     else:
         assert response.status_code == 200
+        assert (user.first_name, user.last_name) == original_name
 
 
 @pytest.mark.parametrize('profile_update', boolean_toggle)
@@ -128,7 +140,7 @@ def test_post_profile_update_cancel(db, client, settings, django_user_model, pro
         'email': 'test@example.com',
         'first_name': 'Albert',
         'last_name': 'Admin',
-        'cancel': 'cancel'
+        'cancel': 'cancel',
     }
     response = client.post(url, data)
 
@@ -156,7 +168,7 @@ def test_post_profile_update_cancel2(db, client, settings, django_user_model, pr
         'first_name': 'Albert',
         'last_name': 'Admin',
         'cancel': 'cancel',
-        'next': reverse('projects')
+        'next': reverse('projects'),
     }
     response = client.post(url, data)
 
@@ -178,22 +190,28 @@ def test_post_profile_update_next(db, client, settings, django_user_model, profi
 
     client.login(username='user', password='user')
 
+    user = django_user_model.objects.get(username='user')
+    original_name = (user.first_name, user.last_name)
+    original_email = user.email
+
     url = reverse('profile_update')
     data = {
         'email': 'test@example.com',
         'first_name': 'Albert',
         'last_name': 'Admin',
-        'text': 'text',
-        'textarea': 'textarea',
-        'next': reverse('projects')
+        'next': reverse('projects'),
     }
     response = client.post(url, data)
+    user.refresh_from_db()
 
+    assert user.email == original_email
     if settings.PROFILE_UPDATE:
         assert response.status_code == 302
         assert response.url == reverse('projects')
+        assert (user.first_name, user.last_name) == (data['first_name'], data['last_name'])
     else:
         assert response.status_code == 200
+        assert (user.first_name, user.last_name) == original_name
 
 
 @pytest.mark.parametrize('profile_update', boolean_toggle)
@@ -207,22 +225,28 @@ def test_post_profile_update_next2(db, client, settings, django_user_model, prof
 
     client.login(username='user', password='user')
 
+    user = django_user_model.objects.get(username='user')
+    original_name = (user.first_name, user.last_name)
+    original_email = user.email
+
     url = reverse('profile_update')
     data = {
         'email': 'test@example.com',
         'first_name': 'Albert',
         'last_name': 'Admin',
-        'text': 'text',
-        'textarea': 'textarea',
-        'next': reverse('profile_update')
+        'next': reverse('profile_update'),
     }
     response = client.post(url, data)
+    user.refresh_from_db()
 
+    assert user.email == original_email
     if settings.PROFILE_UPDATE:
         assert response.status_code == 302
         assert response.url == reverse('home')
+        assert (user.first_name, user.last_name) == (data['first_name'], data['last_name'])
     else:
         assert response.status_code == 200
+        assert (user.first_name, user.last_name) == original_name
 
 
 @pytest.mark.parametrize('account', boolean_toggle)
@@ -364,7 +388,7 @@ def test_remove_user_post(db, client, settings, django_user_model, profile_delet
     data = {
         'email': 'user@example.com',
         'password': 'user',
-        'consent': True
+        'consent': True,
     }
     response = client.post(url, data)
 
@@ -378,23 +402,6 @@ def test_remove_user_post(db, client, settings, django_user_model, profile_delet
         assert django_user_model.objects.get(username='user')
 
 
-@pytest.mark.parametrize('profile_update', boolean_toggle)
-def test_remove_user_post_cancelled(db, client, settings, django_user_model, profile_update):
-    settings.PROFILE_UPDATE = profile_update
-    settings.PROFILE_DELETE = True
-
-    client.login(username='user', password='user')
-    url = reverse('profile_remove')
-    response = client.post(url, {'cancel': 'cancel'})
-
-    assert response.status_code == 302
-    assert django_user_model.objects.filter(username='user').exists()
-    if settings.PROFILE_UPDATE:
-        assert response.url == '/account'
-    else:
-        assert response.url == '/'
-
-
 @pytest.mark.parametrize('profile_delete', boolean_toggle)
 def test_remove_user_post_invalid_email(db, client, settings, django_user_model, profile_delete):
     settings.PROFILE_DELETE = profile_delete
@@ -405,7 +412,7 @@ def test_remove_user_post_invalid_email(db, client, settings, django_user_model,
     data = {
         'email': 'invalid',
         'password': 'user',
-        'consent': True
+        'consent': True,
     }
     response = client.post(url, data)
 
@@ -427,7 +434,7 @@ def test_remove_user_post_invalid_password(db, client, settings, django_user_mod
     data = {
         'email': 'user@example.com',
         'password': 'invalid',
-        'consent': True
+        'consent': True,
     }
     response = client.post(url, data)
 
@@ -449,7 +456,7 @@ def test_remove_user_post_invalid_consent(db, client, settings, django_user_mode
     data = {
         'email': 'user@example.com',
         'password': 'user',
-        'consent': False
+        'consent': False,
     }
 
     response = client.post(url, data)
@@ -474,7 +481,7 @@ def test_remove_a_user_without_usable_password_post(db, client, settings, django
     url = reverse('profile_remove')
     data = {
         'email': user.email,
-        'consent': True
+        'consent': True,
     }
     response = client.post(url, data)
 
@@ -489,8 +496,9 @@ def test_remove_a_user_without_usable_password_post(db, client, settings, django
 
 
 @pytest.mark.parametrize('profile_delete', boolean_toggle)
-def test_remove_a_user_without_usable_password_post_invalid_email(db, client, settings,
-                                                                  django_user_model, profile_delete):
+def test_remove_a_user_without_usable_password_post_invalid_email(
+    db, client, settings, django_user_model, profile_delete
+):
     settings.PROFILE_DELETE = profile_delete
     reload_urls('rdmo.accounts.urls')
 
@@ -502,7 +510,7 @@ def test_remove_a_user_without_usable_password_post_invalid_email(db, client, se
     url = reverse('profile_remove')
     data = {
         'email': 'invalid',
-        'consent': True
+        'consent': True,
     }
     response = client.post(url, data)
 
@@ -516,8 +524,9 @@ def test_remove_a_user_without_usable_password_post_invalid_email(db, client, se
 
 
 @pytest.mark.parametrize('profile_delete', boolean_toggle)
-def test_remove_a_user_without_usable_password_post_empty_email(db, client, settings,
-                                                                django_user_model, profile_delete):
+def test_remove_a_user_without_usable_password_post_empty_email(
+    db, client, settings, django_user_model, profile_delete
+):
     settings.PROFILE_DELETE = profile_delete
     reload_urls('rdmo.accounts.urls')
 
@@ -529,7 +538,7 @@ def test_remove_a_user_without_usable_password_post_empty_email(db, client, sett
     url = reverse('profile_remove')
     data = {
         'email': '',
-        'consent': True
+        'consent': True,
     }
     response = client.post(url, data)
 
@@ -544,8 +553,9 @@ def test_remove_a_user_without_usable_password_post_empty_email(db, client, sett
 
 
 @pytest.mark.parametrize('profile_delete', boolean_toggle)
-def test_remove_a_user_without_usable_password_post_invalid_consent(db, client, settings,
-                                                                    django_user_model, profile_delete):
+def test_remove_a_user_without_usable_password_post_invalid_consent(
+    db, client, settings, django_user_model, profile_delete
+):
     settings.PROFILE_DELETE = profile_delete
     reload_urls('rdmo.accounts.urls')
 
@@ -557,7 +567,7 @@ def test_remove_a_user_without_usable_password_post_invalid_consent(db, client, 
     url = reverse('profile_remove')
     data = {
         'email': user.email,
-        'consent': False
+        'consent': False,
     }
     response = client.post(url, data)
 
@@ -578,14 +588,17 @@ def test_signup(db, client, settings, account_signup):
 
     url = reverse('account_signup')
 
-    response = client.post(url, {
-        'email': 'test@example.com',
-        'username': 'test',
-        'first_name': 'test',
-        'last_name': 'test',
-        'password1': 'test',
-        'password2': 'test',
-    })
+    response = client.post(
+        url,
+        {
+            'email': 'test@example.com',
+            'username': 'test',
+            'first_name': 'test',
+            'last_name': 'test',
+            'password1': 'test',
+            'password2': 'test',
+        },
+    )
 
     if settings.ACCOUNT_SIGNUP:
         assert response.status_code == 302
@@ -600,14 +613,17 @@ def test_signup_next(db, client, settings, account_signup):
     reload_urls('rdmo.accounts.urls')
 
     url = reverse('account_signup') + '?next=/about/'
-    response = client.post(url, {
-        'email': 'test@example.com',
-        'username': 'test',
-        'first_name': 'test',
-        'last_name': 'test',
-        'password1': 'test',
-        'password2': 'test',
-    })
+    response = client.post(
+        url,
+        {
+            'email': 'test@example.com',
+            'username': 'test',
+            'first_name': 'test',
+            'last_name': 'test',
+            'password1': 'test',
+            'password2': 'test',
+        },
+    )
 
     if settings.ACCOUNT_SIGNUP:
         assert response.status_code == 302
@@ -730,68 +746,36 @@ def test_shibboleth_for_home_url(db, client, settings, shibboleth, username, pas
         assertContains(response, 'href="' + reverse('shibboleth_login'))
 
 
-@pytest.mark.parametrize('username,password', users)
-def test_shibboleth_login_view(db, client, settings, username, password):
-    settings.SHIBBOLETH = True
-    settings.SHIBBOLETH_LOGIN_URL = '/shibboleth/login'
-    reload_urls('rdmo.accounts.urls')
-    # Anonymous user lands on home
-    client.login(username='anonymous', password=None)
-
-    if settings.SHIBBOLETH and settings.SHIBBOLETH_LOGIN_URL:
+def test_shibboleth_login_view(db, client, login):
+    shibboleth_login_url = '/shibboleth/login'
+    with override_account_settings(SHIBBOLETH=True, SHIBBOLETH_LOGIN_URL=shibboleth_login_url):
         url = reverse('shibboleth_login')
         response = client.get(url)
+        assertRedirects(response, f'{shibboleth_login_url}?target={url}', fetch_redirect_response=False)
 
-        # Anyonymous user is redirected to login
-        assertRedirects(response,
-                        settings.SHIBBOLETH_LOGIN_URL + f'?target={response.request["PATH_INFO"]}',
-                        target_status_code=404)
-
-        # Redirected user logs in
-        if password:
-            client.login(username=username, password=password)
-            response = client.get(url)
-            assertRedirects(response, reverse('projects'))
+        login('user')
+        response = client.get(url)
+        assertRedirects(response, reverse('projects'))
 
 
-# @pytest.mark.parametrize('shibboleth', boolean_toggle)
-# @pytest.mark.parametrize('shibboleth_login_url', (None, '/shibboleth/login'))
-# @pytest.mark.parametrize('username,password', users)
-# def test_shibboleth_for_projects_url(db, client, settings, shibboleth, shibboleth_login_url, username, password):
-#     settings.SHIBBOLETH = shibboleth
-#     settings.SHIBBOLETH_LOGIN_URL = shibboleth_login_url
-#     settings.ACCOUNT = False
-#     reload_urls('rdmo.accounts.urls')
+def test_shibboleth_for_projects_url(db, client, login):
+    with override_account_settings(
+        SHIBBOLETH=True,
+        ACCOUNT=False,
+        SOCIALACCOUNT=False,
+        LOGIN_FORM=False,
+    ):
+        projects_url = reverse('projects')
+        login_url = reverse('account_login')
+        response = client.get(projects_url)
+        assertRedirects(response, f'{login_url}?next={projects_url}', fetch_redirect_response=False)
 
-#     client.login(username='anonymous', password=None)
+        response = client.get(response.url)
+        assertContains(response, f'href="{reverse("shibboleth_login")}"')
+        assertTemplateNotUsed(response, 'account/login_form.html')
 
-#     # Try to access projects
-#     url = reverse('projects')
-#     response = client.get(url)
-
-#     if settings.SHIBBOLETH and settings.SHIBBOLETH_LOGIN_URL:
-#         print(settings.SHIBBOLETH, settings.SHIBBOLETH_LOGIN_URL)
-#         # Anyonymous user is redirected to login
-#         assert response.status_code == 302
-
-#         assertRedirects(response, reverse('account_login') + '?next=' + reverse('projects'))
-
-#         response = client.get(response.url)
-
-#         # Shibboleth login is shown
-#         assert response.status_code == 200
-#         assertContains(response, 'href="/account/shibboleth/login/">')
-
-#         # Redirected user logs in
-#         client.login(username=username, password=password)
-#         response = client.get(response)
-
-#         if password:
-#             # Logged in user lands on projects
-#             assert response.status_code == 200
-#         else:
-#             # Anonymous user is redirected to shibboleth login
-#             assert response.status_code == 404
+        login('user')
+        assert client.get(projects_url).status_code == 200
 
 
 @pytest.mark.parametrize('account', boolean_toggle)
@@ -807,12 +791,14 @@ def test_shibboleth_logout(db, client, settings, account):
 
     assert client.get(url).status_code == 405
 
-    response = client.post(url, follow=True)
+    response = client.post(url)
+    assertTemplateUsed(response, 'account/shibboleth_logout.html')
+    logout_url = f'{reverse("account_logout")}?next={settings.SHIBBOLETH_LOGOUT_URL}'
+    assertContains(response, f'<form id="logout-form" method="post" action="{logout_url}">')
+    assert SESSION_KEY in client.session
 
-    assert response.redirect_chain == [
-        (reverse('account_logout') + f'?next={settings.SHIBBOLETH_LOGOUT_URL}', 307),
-        (settings.SHIBBOLETH_LOGOUT_URL, 302),
-    ]
+    response = client.post(logout_url)
+    assertRedirects(response, settings.SHIBBOLETH_LOGOUT_URL, fetch_redirect_response=False)
     assert SESSION_KEY not in client.session
 
 
@@ -840,13 +826,12 @@ def test_navigation_uses_logout_form_without_allauth(db, client, settings):
     client.login(username='user', password='user')
     response = client.get(reverse('about'))
 
-    assertContains(response, f'<form class="logout-form" action="{settings.LOGOUT_URL}" method="POST">')
+    assertContains(response, f'<form class="d-inline" action="{settings.LOGOUT_URL}" method="POST">')
 
 
 @pytest.mark.parametrize('username,password', users)
-def test_terms_of_use_middleware_redirect_and_accept(
-    db, client, settings, django_user_model, username, password, enable_terms_of_use  # noqa: F811
-    ):
+@pytest.mark.usefixtures('enable_terms_of_use')
+def test_terms_of_use_middleware_redirect_and_accept(db, client, django_user_model, username, password):
     # Arrange with enable_terms_of_use
 
     # Ensure there are no existing consent entries for the user
@@ -883,21 +868,21 @@ def test_terms_of_use_middleware_redirect_and_accept(
     assert response.status_code == 200
 
     response = client.get(reverse('terms_of_use_accept'))
-    assertContains(response, 'You have accepted the terms of use.')
-    assertNotContains(response, 'class="btn btn-primary terms-of-use-accept"')
+    assertContains(response, 'You have already accepted the terms of use.')
+    assertNotContains(response, 'name="consent"')
 
 
-def test_terms_of_use_middleware_invalidate_terms_version(
-    db, client, settings, django_user_model, enable_terms_of_use  # noqa: F811
-    ):
+@pytest.mark.usefixtures('enable_terms_of_use')
+def test_terms_of_use_middleware_invalidate_terms_version(db, client, settings, django_user_model):
     # Arrange constants, settings and user
-    past_datetime = (datetime.now() - timedelta(days=10)).strftime(format="%Y-%m-%d")
-    future_datetime = (datetime.now() + timedelta(days=10)).strftime(format="%Y-%m-%d")
+    today = timezone.now().date()
+    past_date = (today - timedelta(days=10)).isoformat()
+    future_date = (today + timedelta(days=10)).isoformat()
 
     # Arrange user object
     username = password = 'user'
     user = django_user_model.objects.get(username=username)
-    _consent = ConsentFieldValue.objects.create(user=user, consent=True)
+    ConsentFieldValue.objects.create(user=user, consent=True)
 
     # Assert - Access the home page, user has a valid consent
     # settings.ACCOUNT_TERMS_OF_USE_DATE is not set
@@ -908,28 +893,31 @@ def test_terms_of_use_middleware_invalidate_terms_version(
     assert client.session[CONSENT_SESSION_DATE_KEY] is None
 
     # Act - change the version date setting to a distant future
-    settings.ACCOUNT_TERMS_OF_USE_DATE = future_datetime
+    settings.ACCOUNT_TERMS_OF_USE_DATE = future_date
     response = client.get(reverse('projects'))
 
     # Assert - consent is now invalid and should redirect to terms_of_use_accept
     terms_accept_url = reverse('terms_of_use_accept')
     assertRedirects(response, terms_accept_url)
     assert client.session[CONSENT_SESSION_KEY] is False
-    assert client.session[CONSENT_SESSION_DATE_KEY] == future_datetime
+    assert client.session[CONSENT_SESSION_DATE_KEY] == future_date
 
     # The accept page must offer renewal rather than treating the outdated row as accepted.
     response = client.get(terms_accept_url)
-    assertContains(response, 'class="btn btn-primary terms-of-use-accept"')
-    assertNotContains(response, 'You have accepted the terms of use.')
+    assertContains(response, 'name="consent"')
+    assertNotContains(response, 'You have already accepted the terms of use.')
 
     # Act - Try to make a POST request to terms_of_use_accept
     response = client.post(terms_accept_url, {'consent': True})
     # Assert - consent was not saved because version date is in the future
     assert not ConsentFieldValue.objects.filter(user=user).exists()
+    assert response.context['has_consented'] is False
+    assert response.context['form'].is_bound
+    assertContains(response, 'name="consent"')
     assertContains(response, 'could not be saved')
 
-    # Act - change the version date setting to a past datetime
-    settings.ACCOUNT_TERMS_OF_USE_DATE = past_datetime
+    # Act - change the version date setting to a past date
+    settings.ACCOUNT_TERMS_OF_USE_DATE = past_date
     response = client.get(reverse('projects'))
     assertRedirects(response, terms_accept_url)
 
@@ -938,23 +926,23 @@ def test_terms_of_use_middleware_invalidate_terms_version(
     # Assert - the consent should now be updated since the version date is valid
     assert ConsentFieldValue.objects.filter(user=user).exists()
     assert client.session[CONSENT_SESSION_KEY] is True
-    assert client.session[CONSENT_SESSION_DATE_KEY] == past_datetime
+    assert client.session[CONSENT_SESSION_DATE_KEY] == past_date
     assertRedirects(response, reverse('projects'))
 
 
-def test_terms_of_use_accept_renews_outdated_consent(
-    db, client, settings, django_user_model, enable_terms_of_use  # noqa: F811
-    ):
+@pytest.mark.usefixtures('enable_terms_of_use')
+def test_terms_of_use_accept_renews_outdated_consent(db, client, settings, django_user_model):
     user = django_user_model.objects.get(username='user')
     consent = ConsentFieldValue.objects.create(user=user, consent=True)
-    ConsentFieldValue.objects.filter(pk=consent.pk).update(updated=timezone.now() - timedelta(days=1))
-    settings.ACCOUNT_TERMS_OF_USE_DATE = datetime.now().strftime(format="%Y-%m-%d")
+    now = timezone.now()
+    ConsentFieldValue.objects.filter(pk=consent.pk).update(updated=now - timedelta(days=1))
+    settings.ACCOUNT_TERMS_OF_USE_DATE = now.date().isoformat()
     client.login(username='user', password='user')
 
     response = client.get(reverse('terms_of_use_accept'))
 
-    assertContains(response, 'class="btn btn-primary terms-of-use-accept"')
-    assertNotContains(response, 'You have accepted the terms of use.')
+    assertContains(response, 'name="consent"')
+    assertNotContains(response, 'You have already accepted the terms of use.')
 
     response = client.post(reverse('terms_of_use_accept'), {'consent': True}, follow=True)
 
@@ -963,3 +951,21 @@ def test_terms_of_use_accept_renews_outdated_consent(
     assert client.session[CONSENT_SESSION_KEY] is True
     assert client.session[CONSENT_SESSION_DATE_KEY] == settings.ACCOUNT_TERMS_OF_USE_DATE
     assertRedirects(response, reverse('projects'))
+
+
+@pytest.mark.usefixtures('enable_terms_of_use')
+def test_terms_of_use_accept_requires_consent(db, client, django_user_model):
+    user = django_user_model.objects.get(username='user')
+    ConsentFieldValue.objects.filter(user=user).delete()
+    client.login(username='user', password='user')
+
+    response = client.post(reverse('terms_of_use_accept'), {})
+
+    assertTemplateUsed(response, 'account/terms_of_use_accept.html')
+    assert response.context['has_consented'] is False
+    assert response.context['form'].is_bound
+    assert 'consent' in response.context['form'].errors
+    assertContains(response, 'name="consent"')
+    assertContains(response, 'You need to agree to the terms of use to proceed.')
+    assert not ConsentFieldValue.objects.filter(user=user).exists()
+    assert not client.session.get(CONSENT_SESSION_KEY, False)

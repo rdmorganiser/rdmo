@@ -12,49 +12,96 @@ from .test_viewset_condition import export_formats, urlnames
 
 STATUS_CODES = {
     'detail': {
-        'https://foo.com/terms/conditions/foo-condition': {
-            'user': 404, 'reviewer': 200, 'editor': 200,
-            'example-reviewer': 200, 'example-editor': 200, 'foo-user': 404,
-            'foo-reviewer': 200, 'foo-editor': 200, 'bar-user': 404,
-            'bar-reviewer': 404, 'bar-editor': 404, 'anonymous': 401,
+        'https://foo.example.com/terms/conditions/foo-condition': {
+            'user': 404,
+            'reviewer': 200,
+            'editor': 200,
+            'example-reviewer': 200,
+            'example-editor': 200,
+            'foo-user': 404,
+            'foo-reviewer': 200,
+            'foo-editor': 200,
+            'bar-user': 404,
+            'bar-reviewer': 404,
+            'bar-editor': 404,
+            'anonymous': 401,
         },
-        'https://bar.com/terms/conditions/bar-condition': {
-            'user': 404, 'reviewer': 200, 'editor': 200,
-            'example-reviewer': 200, 'example-editor': 200, 'foo-user': 404,
-            'foo-reviewer': 404, 'foo-editor': 404, 'bar-user': 404,
-            'bar-reviewer': 200, 'bar-editor': 200, 'anonymous': 401,
+        'https://bar.example.com/terms/conditions/bar-condition': {
+            'user': 404,
+            'reviewer': 200,
+            'editor': 200,
+            'example-reviewer': 200,
+            'example-editor': 200,
+            'foo-user': 404,
+            'foo-reviewer': 404,
+            'foo-editor': 404,
+            'bar-user': 404,
+            'bar-reviewer': 200,
+            'bar-editor': 200,
+            'anonymous': 401,
         },
     },
     'update': {
-        'https://foo.com/terms/conditions/foo-condition': {
-            'user': 404, 'reviewer': 403, 'editor': 200,
-            'example-reviewer': 404, 'example-editor': 404, 'foo-user': 404,
-            'foo-reviewer': 403, 'foo-editor': 200, 'bar-user': 404,
-            'bar-reviewer': 404, 'bar-editor': 404, 'anonymous': 401,
+        'https://foo.example.com/terms/conditions/foo-condition': {
+            'user': 404,
+            'reviewer': 403,
+            'editor': 200,
+            'example-reviewer': 404,
+            'example-editor': 404,
+            'foo-user': 404,
+            'foo-reviewer': 403,
+            'foo-editor': 200,
+            'bar-user': 404,
+            'bar-reviewer': 404,
+            'bar-editor': 404,
+            'anonymous': 401,
         },
-        'https://bar.com/terms/conditions/bar-condition': {
-            'user': 404, 'reviewer': 403, 'editor': 200,
-            'example-reviewer': 404, 'example-editor': 404, 'foo-user': 404,
-            'foo-reviewer': 404, 'foo-editor': 404, 'bar-user': 404,
-            'bar-reviewer': 403, 'bar-editor': 200, 'anonymous': 401,
+        'https://bar.example.com/terms/conditions/bar-condition': {
+            'user': 404,
+            'reviewer': 403,
+            'editor': 200,
+            'example-reviewer': 404,
+            'example-editor': 404,
+            'foo-user': 404,
+            'foo-reviewer': 404,
+            'foo-editor': 404,
+            'bar-user': 404,
+            'bar-reviewer': 403,
+            'bar-editor': 200,
+            'anonymous': 401,
         },
     },
     'delete': {
-        'https://foo.com/terms/conditions/foo-condition': {
-            'user': 404, 'reviewer': 403, 'editor': 204,
-            'example-reviewer': 404, 'example-editor': 404, 'foo-user': 404,
-            'foo-reviewer': 403, 'foo-editor': 204, 'bar-user': 404,
-            'bar-reviewer': 404, 'bar-editor': 404, 'anonymous': 401,
+        'https://foo.example.com/terms/conditions/foo-condition': {
+            'user': 404,
+            'reviewer': 403,
+            'editor': 204,
+            'example-reviewer': 404,
+            'example-editor': 404,
+            'foo-user': 404,
+            'foo-reviewer': 403,
+            'foo-editor': 204,
+            'bar-user': 404,
+            'bar-reviewer': 404,
+            'bar-editor': 404,
+            'anonymous': 401,
         },
-        'https://bar.com/terms/conditions/bar-condition': {
-            'user': 404, 'reviewer': 403, 'editor': 204,
-            'example-reviewer': 404, 'example-editor': 404, 'foo-user': 404,
-            'foo-reviewer': 404, 'foo-editor': 404, 'bar-user': 404,
-            'bar-reviewer': 403, 'bar-editor': 204, 'anonymous': 401,
+        'https://bar.example.com/terms/conditions/bar-condition': {
+            'user': 404,
+            'reviewer': 403,
+            'editor': 204,
+            'example-reviewer': 404,
+            'example-editor': 404,
+            'foo-user': 404,
+            'foo-reviewer': 404,
+            'foo-editor': 404,
+            'bar-user': 404,
+            'bar-reviewer': 403,
+            'bar-editor': 204,
+            'anonymous': 401,
         },
     },
 }
-
 
 
 @pytest.mark.parametrize('username,password', users)
@@ -100,7 +147,8 @@ def test_detail(db, client, username, password):
         url = reverse(urlnames['detail'], args=[instance.pk])
         response = client.get(url)
         assert response.status_code == STATUS_CODES['detail'].get(instance.uri, status_map['detail'])[username], (
-            response.json(), instance.editors.all()
+            response.json(),
+            instance.editors.all(),
         )
 
 
@@ -118,7 +166,7 @@ def test_create(db, client, username, password):
             'source': instance.source.pk,
             'relation': instance.relation,
             'target_text': instance.target_text,
-            'target_option': instance.target_option.pk if instance.target_option else ''
+            'target_option': instance.target_option.pk if instance.target_option else '',
         }
         response = client.post(url, data)
         assert response.status_code == status_map['create'][username], response.json()
@@ -141,7 +189,7 @@ def test_create_optionset(db, client, username, password):
                 'relation': instance.relation,
                 'target_text': instance.target_text,
                 'target_option': instance.target_option.pk if instance.target_option else '',
-                'optionsets': [optionset.id]
+                'optionsets': [optionset.id],
             }
             response = client.post(url, data)
             assert response.status_code == status_map['create'][username], response.json()
@@ -168,7 +216,7 @@ def test_create_page(db, client, username, password):
                 'relation': instance.relation,
                 'target_text': instance.target_text,
                 'target_option': instance.target_option.pk if instance.target_option else '',
-                'pages': [page.id]
+                'pages': [page.id],
             }
             response = client.post(url, data)
             assert response.status_code == status_map['create'][username], response.json()
@@ -195,7 +243,7 @@ def test_create_questionset(db, client, username, password):
                 'relation': instance.relation,
                 'target_text': instance.target_text,
                 'target_option': instance.target_option.pk if instance.target_option else '',
-                'questionsets': [questionset.id]
+                'questionsets': [questionset.id],
             }
             response = client.post(url, data)
             assert response.status_code == status_map['create'][username], response.json()
@@ -222,7 +270,7 @@ def test_create_question(db, client, username, password):
                 'relation': instance.relation,
                 'target_text': instance.target_text,
                 'target_option': instance.target_option.pk if instance.target_option else '',
-                'questions': [question.id]
+                'questions': [question.id],
             }
             response = client.post(url, data)
             assert response.status_code == status_map['create'][username], response.json()
@@ -249,7 +297,7 @@ def test_create_task(db, client, username, password):
                 'relation': instance.relation,
                 'target_text': instance.target_text,
                 'target_option': instance.target_option.pk if instance.target_option else '',
-                'tasks': [task.id]
+                'tasks': [task.id],
             }
             response = client.post(url, data)
             assert response.status_code == status_map['create'][username], response.json()
@@ -273,11 +321,12 @@ def test_update(db, client, username, password):
             'source': instance.source.pk,
             'relation': instance.relation,
             'target_text': instance.target_text,
-            'target_option': instance.target_option.pk if instance.target_option else None
+            'target_option': instance.target_option.pk if instance.target_option else None,
         }
         response = client.put(url, data, content_type='application/json')
         assert response.status_code == STATUS_CODES['update'].get(instance.uri, status_map['update'])[username], (
-            response.json(), instance.editors.all()
+            response.json(),
+            instance.editors.all(),
         )
 
 

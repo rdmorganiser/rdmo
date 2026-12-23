@@ -6,8 +6,7 @@ from rdmo.questions.models import Catalog
 
 
 class CatalogSerializer(MarkdownSerializerMixin, serializers.ModelSerializer):
-
-    markdown_fields = ('title', )
+    markdown_fields = ('title', 'help')
 
     class Meta:
         ref_name = 'ProjectCatalogSerializer'
@@ -16,12 +15,12 @@ class CatalogSerializer(MarkdownSerializerMixin, serializers.ModelSerializer):
         fields = (
             'id',
             'title',
-            'available'
+            'help',
+            'available',
         )
 
 
 class ProjectOverviewSerializer(serializers.ModelSerializer):
-
     catalog = CatalogSerializer()
 
     permissions = serializers.SerializerMethodField()
@@ -34,7 +33,7 @@ class ProjectOverviewSerializer(serializers.ModelSerializer):
             'catalog',
             'permissions',
             'created',
-            'updated'
+            'updated',
         )
 
     def get_permissions(self, obj):
@@ -44,5 +43,5 @@ class ProjectOverviewSerializer(serializers.ModelSerializer):
                 'can_add_value': request.user.has_perm('projects.add_value_object', obj),
                 'can_change_value': request.user.has_perm('projects.change_value_object', obj),
                 'can_delete_value': request.user.has_perm('projects.delete_value_object', obj),
-                'can_view_management': request.user.has_perm('management.view_management', obj)
+                'can_view_management': request.user.has_perm('management.view_management', obj),
             }

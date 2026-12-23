@@ -1,13 +1,9 @@
-import { useMemo } from 'react'
-import { filterUriPrefix, filterSearch} from './filter'
-
-const filterChanged = (selectFilterChanged, element) => {
-  return element.changed || element.created
-}
+import { filterSearch, filterUriPrefix} from './filter'
+import { isChanged } from './imports'
 
 function filterElementsByChanged(elements, selectFilterChanged) {
   if (!selectFilterChanged) return elements
-  return elements.filter((element) => filterChanged(selectFilterChanged, element))
+  return elements.filter(isChanged)
 }
 
 function filterElementsByUri(elements, searchString) {
@@ -20,13 +16,12 @@ function filterElementsByUriPrefix(elements, searchUriPrefix) {
   return elements.filter((element) => filterUriPrefix(searchUriPrefix, element))
 }
 
-const useFilteredElements = (elements, selectFilterChanged, selectedUriPrefix, searchString) => {
-  return useMemo(() => {
-    let filteredElements = filterElementsByChanged(elements, selectFilterChanged)
-    filteredElements = filterElementsByUriPrefix(filteredElements, selectedUriPrefix)
-    filteredElements = filterElementsByUri(filteredElements, searchString)
-    return filteredElements
-  }, [elements, selectFilterChanged, selectedUriPrefix, searchString])
+function filterImportElements(elements, selectFilterChanged, selectedUriPrefix, searchString) {
+  let filteredElements = elements
+  filteredElements = filterElementsByChanged(filteredElements, selectFilterChanged)
+  filteredElements = filterElementsByUriPrefix(filteredElements, selectedUriPrefix)
+  filteredElements = filterElementsByUri(filteredElements, searchString)
+  return filteredElements
 }
 
-export default useFilteredElements
+export default filterImportElements

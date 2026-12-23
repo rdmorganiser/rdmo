@@ -13,67 +13,129 @@ from .test_viewset_view import export_formats, urlnames
 
 STATUS_CODES = {
     'detail': {
-        'https://foo.com/terms/views/foo-view': {
-            'user': 404, 'reviewer': 200, 'editor': 200,
-            'example-reviewer': 200, 'example-editor': 200, 'foo-user': 404,
-            'foo-reviewer': 200, 'foo-editor': 200, 'bar-user': 404,
-            'bar-reviewer': 404, 'bar-editor': 404, 'anonymous': 401,
+        'https://foo.example.com/terms/views/foo-view': {
+            'user': 404,
+            'reviewer': 200,
+            'editor': 200,
+            'example-reviewer': 200,
+            'example-editor': 200,
+            'foo-user': 404,
+            'foo-reviewer': 200,
+            'foo-editor': 200,
+            'bar-user': 404,
+            'bar-reviewer': 404,
+            'bar-editor': 404,
+            'anonymous': 401,
         },
-        'https://bar.com/terms/views/bar-view': {
-            'user': 404, 'reviewer': 200, 'editor': 200,
-            'example-reviewer': 200, 'example-editor': 200, 'foo-user': 404,
-            'foo-reviewer': 404, 'foo-editor': 404, 'bar-user': 404,
-            'bar-reviewer': 200, 'bar-editor': 200, 'anonymous': 401,
+        'https://bar.example.com/terms/views/bar-view': {
+            'user': 404,
+            'reviewer': 200,
+            'editor': 200,
+            'example-reviewer': 200,
+            'example-editor': 200,
+            'foo-user': 404,
+            'foo-reviewer': 404,
+            'foo-editor': 404,
+            'bar-user': 404,
+            'bar-reviewer': 200,
+            'bar-editor': 200,
+            'anonymous': 401,
         },
     },
     'update': {
-        'https://foo.com/terms/views/foo-view': {
-            'user': 404, 'reviewer': 403, 'editor': 200,
-            'example-reviewer': 404, 'example-editor': 404, 'foo-user': 404,
-            'foo-reviewer': 403, 'foo-editor': 200, 'bar-user': 404,
-            'bar-reviewer': 404, 'bar-editor': 404, 'anonymous': 401,
+        'https://foo.example.com/terms/views/foo-view': {
+            'user': 404,
+            'reviewer': 403,
+            'editor': 200,
+            'example-reviewer': 404,
+            'example-editor': 404,
+            'foo-user': 404,
+            'foo-reviewer': 403,
+            'foo-editor': 200,
+            'bar-user': 404,
+            'bar-reviewer': 404,
+            'bar-editor': 404,
+            'anonymous': 401,
         },
-        'https://bar.com/terms/views/bar-view': {
-            'user': 404, 'reviewer': 403, 'editor': 200,
-            'example-reviewer': 404, 'example-editor': 404, 'foo-user': 404,
-            'foo-reviewer': 404, 'foo-editor': 404, 'bar-user': 404,
-            'bar-reviewer': 403, 'bar-editor': 200, 'anonymous': 401,
+        'https://bar.example.com/terms/views/bar-view': {
+            'user': 404,
+            'reviewer': 403,
+            'editor': 200,
+            'example-reviewer': 404,
+            'example-editor': 404,
+            'foo-user': 404,
+            'foo-reviewer': 404,
+            'foo-editor': 404,
+            'bar-user': 404,
+            'bar-reviewer': 403,
+            'bar-editor': 200,
+            'anonymous': 401,
         },
     },
     'delete': {
-        'https://foo.com/terms/views/foo-view': {
-            'user': 404, 'reviewer': 403, 'editor': 204,
-            'example-reviewer': 404, 'example-editor': 404, 'foo-user': 404,
-            'foo-reviewer': 403, 'foo-editor': 204, 'bar-user': 404,
-            'bar-reviewer': 404, 'bar-editor': 404, 'anonymous': 401,
+        'https://foo.example.com/terms/views/foo-view': {
+            'user': 404,
+            'reviewer': 403,
+            'editor': 204,
+            'example-reviewer': 404,
+            'example-editor': 404,
+            'foo-user': 404,
+            'foo-reviewer': 403,
+            'foo-editor': 204,
+            'bar-user': 404,
+            'bar-reviewer': 404,
+            'bar-editor': 404,
+            'anonymous': 401,
         },
-        'https://bar.com/terms/views/bar-view': {
-            'user': 404, 'reviewer': 403, 'editor': 204,
-            'example-reviewer': 404, 'example-editor': 404, 'foo-user': 404,
-            'foo-reviewer': 404, 'foo-editor': 404, 'bar-user': 404,
-            'bar-reviewer': 403, 'bar-editor': 204, 'anonymous': 401,
+        'https://bar.example.com/terms/views/bar-view': {
+            'user': 404,
+            'reviewer': 403,
+            'editor': 204,
+            'example-reviewer': 404,
+            'example-editor': 404,
+            'foo-user': 404,
+            'foo-reviewer': 404,
+            'foo-editor': 404,
+            'bar-user': 404,
+            'bar-reviewer': 403,
+            'bar-editor': 204,
+            'anonymous': 401,
         },
     },
     'toggle-site': {
-        'https://foo.com/terms/views/foo-view': {
-            'user': 403, 'reviewer': 403, 'editor': 200,
-            'example-reviewer': 403, 'example-editor': 200, 'foo-user': 403,
-            'foo-reviewer': 403, 'foo-editor': 403, 'bar-user': 403,
-            'bar-reviewer': 403, 'bar-editor': 403, 'anonymous': 401,
+        'https://foo.example.com/terms/views/foo-view': {
+            'user': 403,
+            'reviewer': 403,
+            'editor': 200,
+            'example-reviewer': 403,
+            'example-editor': 200,
+            'foo-user': 403,
+            'foo-reviewer': 403,
+            'foo-editor': 403,
+            'bar-user': 403,
+            'bar-reviewer': 403,
+            'bar-editor': 403,
+            'anonymous': 401,
         },
-        'https://bar.com/terms/views/bar-view': {
-            'user': 403, 'reviewer': 403, 'editor': 200,
-            'example-reviewer': 403, 'example-editor': 200, 'foo-user': 403,
-            'foo-reviewer': 403, 'foo-editor': 403, 'bar-user': 403,
-            'bar-reviewer': 403, 'bar-editor': 403, 'anonymous': 401,
+        'https://bar.example.com/terms/views/bar-view': {
+            'user': 403,
+            'reviewer': 403,
+            'editor': 200,
+            'example-reviewer': 403,
+            'example-editor': 200,
+            'foo-user': 403,
+            'foo-reviewer': 403,
+            'foo-editor': 403,
+            'bar-user': 403,
+            'bar-reviewer': 403,
+            'bar-editor': 403,
+            'anonymous': 401,
         },
     },
 }
 
 
 urlnames['view-toggle-site'] = 'v1-views:view-toggle-site'
-
-
 
 
 @pytest.mark.parametrize('username,password', users)
@@ -109,9 +171,9 @@ def test_detail(db, client, username, password):
     for instance in instances:
         url = reverse(urlnames['detail'], args=[instance.pk])
         response = client.get(url)
-        assert response.status_code == (
-            STATUS_CODES['detail'].get(instance.uri, status_map['detail'])[username]
-        ), response.json()
+        assert response.status_code == (STATUS_CODES['detail'].get(instance.uri, status_map['detail'])[username]), (
+            response.json()
+        )
 
 
 @pytest.mark.parametrize('username,password', users)
@@ -129,7 +191,7 @@ def test_create(db, client, username, password):
             'title_en': instance.title_lang1,
             'title_de': instance.title_lang2,
             'help_en': instance.help_lang1,
-            'help_de': instance.help_lang2
+            'help_de': instance.help_lang2,
         }
         response = client.post(url, data)
         assert response.status_code == status_map['create'][username], response.json()
@@ -150,12 +212,12 @@ def test_update(db, client, username, password):
             'title_en': instance.title_lang1,
             'title_de': instance.title_lang2,
             'help_en': instance.help_lang1,
-            'help_de': instance.help_lang2
+            'help_de': instance.help_lang2,
         }
         response = client.put(url, data, content_type='application/json')
-        assert response.status_code == (
-            STATUS_CODES['update'].get(instance.uri, status_map['update'])[username]
-        ), response.json()
+        assert response.status_code == (STATUS_CODES['update'].get(instance.uri, status_map['update'])[username]), (
+            response.json()
+        )
 
 
 @pytest.mark.parametrize('username,password', users)
@@ -211,8 +273,8 @@ def test_update_view_toggle_site(db, client, username, password, add_or_remove, 
         url = reverse(urlnames['view-toggle-site'], kwargs={'pk': instance.pk})
 
         response = client.post(url, {}, content_type='application/json')
-        assert response.status_code == (
-            STATUS_CODES['toggle-site'].get(instance.uri, status_map['toggle-site'])[username]
+        assert (
+            response.status_code == (STATUS_CODES['toggle-site'].get(instance.uri, status_map['toggle-site'])[username])
         ), response.json()
         instance.refresh_from_db()
         after_has_current_site = instance.sites.filter(id=current_site.id).exists()

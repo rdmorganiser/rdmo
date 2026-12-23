@@ -12,7 +12,6 @@ from rdmo import __version__
 
 
 class BaseXMLRenderer(BaseRenderer):
-
     media_type = 'application/xml'
     format = 'xml'
 
@@ -27,7 +26,7 @@ class BaseXMLRenderer(BaseRenderer):
 
         stream = StringIO()
 
-        xml = SimplerXMLGenerator(stream, "utf-8")
+        xml = SimplerXMLGenerator(stream, 'utf-8')
         xml.startDocument()
         self.render_document(xml, data)
         xml.endDocument()

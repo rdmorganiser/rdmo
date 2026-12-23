@@ -2,29 +2,19 @@ from rdmo.core.renderers import BaseXMLRenderer
 
 
 class XMLRenderer(BaseXMLRenderer):
-
     def render_document(self, xml, project):
-        xml.startElement('project', {
-            'xmlns:dc': 'http://purl.org/dc/elements/1.1/',
-            'version': self.version,
-            'required': self.required,
-            'created': self.created
-        })
+        xml.startElement(
+            'project',
+            {
+                'xmlns:dc': 'http://purl.org/dc/elements/1.1/',
+                'version': self.version,
+                'required': self.required,
+                'created': self.created,
+            },
+        )
         self.render_text_element(xml, 'title', {}, project['title'])
         self.render_text_element(xml, 'description', {}, project['description'])
         self.render_text_element(xml, 'catalog', {'dc:uri': project['catalog']}, None)
-
-        if project.get('tasks'):
-            xml.startElement('tasks', {})
-            for task in project['tasks']:
-                self.render_text_element(xml, 'task', {'dc:uri': task}, None)
-            xml.endElement('tasks')
-
-        if project.get('views'):
-            xml.startElement('views', {})
-            for view in project['views']:
-                self.render_text_element(xml, 'view', {'dc:uri': view}, None)
-            xml.endElement('views')
 
         if project.get('snapshots'):
             xml.startElement('snapshots', {})
@@ -70,6 +60,7 @@ class XMLRenderer(BaseXMLRenderer):
         self.render_text_element(xml, 'value_type', {}, value['value_type'])
         self.render_text_element(xml, 'unit', {}, value['unit'])
         self.render_text_element(xml, 'external_id', {}, value['external_id'])
+        self.render_text_element(xml, 'disabled', {}, value['disabled'])
         self.render_text_element(xml, 'created', {}, value['created'])
         self.render_text_element(xml, 'updated', {}, value['updated'])
         xml.endElement('value')

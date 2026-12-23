@@ -13,19 +13,13 @@ users = (
 )
 
 status_map = {
-    'list': {
-        'editor': 405, 'reviewer': 403, 'api': 405, 'user': 403, 'anonymous': 401
-    },
-    'create': {
-        'editor': 200, 'reviewer': 403, 'api': 200, 'user': 403, 'anonymous': 401
-    },
-    'create_error': {
-        'editor': 400, 'reviewer': 403, 'api': 400, 'user': 403, 'anonymous': 401
-    }
+    'list': {'editor': 405, 'reviewer': 403, 'api': 405, 'user': 403, 'anonymous': 401},
+    'create': {'editor': 200, 'reviewer': 403, 'api': 200, 'user': 403, 'anonymous': 401},
+    'create_error': {'editor': 400, 'reviewer': 403, 'api': 400, 'user': 403, 'anonymous': 401},
 }
 
 urlnames = {
-    'list': 'v1-management:import-list'
+    'list': 'v1-management:import-list',
 }
 
 

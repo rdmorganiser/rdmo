@@ -41,7 +41,7 @@ const codeClass = {
 }
 
 const verboseNames = {
-  'questions.catalog': gettext('Catalog'),
+  'questions.catalog': gettext('Catalogue'),
   'questions.section': gettext('Section'),
   'questions.page': gettext('Page'),
   'questions.questionset': gettext('Question set'),
@@ -54,4 +54,18 @@ const verboseNames = {
   'views.view': gettext('View')
 }
 
-export { elementTypes, elementModules, codeClass, verboseNames }
+const elementLabels = {
+  catalogs: gettext('Catalogues'),
+  sections: gettext('Sections'),
+  pages: gettext('Pages'),
+  questionsets: gettext('Question sets'),
+  questions: gettext('Questions'),
+  attributes: gettext('Attributes'),
+  optionsets: gettext('Option sets'),
+  options: gettext('Options'),
+  conditions: gettext('Conditions'),
+  tasks: gettext('Tasks'),
+  views: gettext('Views')
+}
+
+export { codeClass, elementLabels, elementModules, elementTypes, verboseNames }

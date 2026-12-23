@@ -7,7 +7,6 @@ from rdmo.core.utils import get_languages
 
 
 class SearchFilter(BaseFilterBackend):
-
     def filter_queryset(self, request, queryset, view):
         if view.detail:
             return queryset

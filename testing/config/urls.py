@@ -7,10 +7,8 @@ urlpatterns = [
     path('', home, name='home'),
     path('about/', about, name='about'),
     path('api/', api, name='api'),
-
     path('', include('rdmo.core.urls')),
     path('api/v1/', include('rdmo.core.urls.v1')),
     path('api/v1/', include('rdmo.core.urls.v1.openapi')),
-
     path('admin/', admin.site.urls),
 ]

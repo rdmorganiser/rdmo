@@ -9,6 +9,8 @@ from rest_framework.filters import BaseFilterBackend, OrderingFilter, SearchFilt
 
 from django_filters import CharFilter, FilterSet
 
+from rdmo.core.utils import is_truthy
+
 from .models import Membership, Project
 
 
@@ -21,7 +23,6 @@ class ProjectFilter(FilterSet):
 
 
 class ProjectUserFilterBackend(BaseFilterBackend):
-
     def filter_queryset(self, request, queryset, view):
         if view.detail:
             return queryset
@@ -35,8 +36,19 @@ class ProjectUserFilterBackend(BaseFilterBackend):
         return queryset
 
 
-class ProjectSearchFilterBackend(SearchFilter):
+class ProjectRoleFilterBackend(BaseFilterBackend):
+    def filter_queryset(self, request, queryset, view):
+        if view.detail:
+            return queryset
 
+        role = request.GET.get('role')
+        if role:
+            queryset = queryset.filter(Q(current_role=role) | Q(highest_role=role))
+
+        return queryset
+
+
+class ProjectSearchFilterBackend(SearchFilter):
     def filter_queryset(self, request, queryset, view):
         if view.detail:
             return queryset
@@ -45,21 +57,22 @@ class ProjectSearchFilterBackend(SearchFilter):
         if search_terms:
             for search_term in search_terms:
                 queryset = queryset.filter(
-                    Q(title__icontains=search_term) | (
-                        Q(memberships__role='owner') & (
-                            Q(memberships__user__username__icontains=search_term) |
-                            Q(memberships__user__first_name__icontains=search_term) |
-                            Q(memberships__user__last_name__icontains=search_term) |
-                            Q(memberships__user__email__icontains=search_term)
+                    Q(title__icontains=search_term)
+                    | (
+                        Q(memberships__role='owner')
+                        & (
+                            Q(memberships__user__username__icontains=search_term)
+                            | Q(memberships__user__first_name__icontains=search_term)
+                            | Q(memberships__user__last_name__icontains=search_term)
+                            | Q(memberships__user__email__icontains=search_term)
                         )
-                    )
+                    ),
                 )
 
         return queryset
 
 
 class ProjectDateFilterBackend(BaseFilterBackend):
-
     def filter_queryset(self, request, queryset, view):
         if view.detail:
             return queryset
@@ -102,7 +115,6 @@ class ProjectDateFilterBackend(BaseFilterBackend):
 
 
 class ProjectOrderingFilter(OrderingFilter):
-
     def filter_queryset(self, request, queryset, view):
         if view.detail:
             return queryset
@@ -112,10 +124,10 @@ class ProjectOrderingFilter(OrderingFilter):
             if 'owner' in ordering or '-owner' in ordering:
                 # annotate with the first owner, ordered by last_name, first_name
                 owner_subquery = Subquery(
-                    Membership.objects.filter(project=OuterRef('pk'), role='owner') \
-                                      .annotate(owner=Concat(F('user__last_name'), F('user__first_name'))) \
-                                      .order_by('owner') \
-                                      [:1].values('owner')
+                    Membership.objects.filter(project=OuterRef('pk'), role='owner')
+                    .annotate(owner=Concat(F('user__last_name'), F('user__first_name')))
+                    .order_by('owner')[:1]
+                    .values('owner'),
                 )
                 queryset = queryset.annotate(owner=owner_subquery)
 
@@ -124,11 +136,8 @@ class ProjectOrderingFilter(OrderingFilter):
                 queryset = queryset.annotate(progress=(F('progress_count') + F('progress_total')))
 
             elif 'role' in ordering or '-role' in ordering:
-                # annotate with the progress ratio
-                role_subquery = Subquery(
-                    Membership.objects.filter(project=OuterRef('pk'), user=request.user).values('role')
-                )
-                queryset = queryset.annotate(role=role_subquery)
+                # just order by highest_role
+                queryset = queryset.annotate(role=F('highest_role'))
 
             # order the queryset
             queryset = queryset.order_by(*ordering)
@@ -137,7 +146,6 @@ class ProjectOrderingFilter(OrderingFilter):
 
 
 class SnapshotFilterBackend(BaseFilterBackend):
-
     def filter_queryset(self, request, queryset, view):
         if view.detail:
             return queryset
@@ -159,7 +167,6 @@ class SnapshotFilterBackend(BaseFilterBackend):
 
 
 class AttributeFilterBackend(BaseFilterBackend):
-
     def filter_queryset(self, request, queryset, view):
         if view.detail:
             return queryset
@@ -173,7 +180,6 @@ class AttributeFilterBackend(BaseFilterBackend):
 
 
 class OptionFilterBackend(BaseFilterBackend):
-
     def filter_queryset(self, request, queryset, view):
         if view.detail:
             return queryset
@@ -186,3 +192,15 @@ class OptionFilterBackend(BaseFilterBackend):
                 queryset = queryset.filter(option=None)
 
         return queryset
+
+
+class IssueActiveFilterBackend(BaseFilterBackend):
+    def filter_queryset(self, request, queryset, view):
+        active = request.GET.get('active')
+        if view.detail or active is None:
+            return queryset
+
+        if is_truthy(active):
+            return queryset.filter_active()
+        else:
+            return queryset.exclude_active()

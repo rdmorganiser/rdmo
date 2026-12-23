@@ -53,7 +53,7 @@ def test_update_views_with_changed_fields(db, settings, updated_fields):
     assert len(imported_and_changed) == len(changed_elements)
     # compare two ordered lists with "updated_and_changed" dicts
     for test, imported in zip(changed_elements, imported_and_changed, strict=True):
-       assert test[ImportElementFields.DIFF] == imported[ImportElementFields.DIFF]
+        assert test[ImportElementFields.DIFF] == imported[ImportElementFields.DIFF]
 
 
 def test_create_legacy_tasks(db, settings):

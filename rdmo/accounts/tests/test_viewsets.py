@@ -10,14 +10,14 @@ users = (
     ('api', 'api'),  # has all roles for all sites, same as superuser
     ('admin', 'admin'),  # superuser
     ('user', 'user'),
-    ('anonymous', None)
+    ('anonymous', None),
 )
 
 more_example_users = (
     'example-user',
     'example-manager',
     'example-editor',
-    'example-reviewer'
+    'example-reviewer',
 )
 
 members_from_other_sites = (
@@ -33,26 +33,17 @@ members_from_other_sites = (
 )
 
 status_map = {
-    'list': {
-        'editor': 403,  'reviewer': 403, 'site': 403, 'api': 200, 'user': 403, 'anonymous': 401, 'admin' : 200
-    },
-    'detail': {
-        'editor': 404,  'reviewer': 404, 'site': 404, 'api': 200, 'user': 404, 'anonymous': 401, 'admin' : 200
-    },
-    'create': {
-        'editor': 403,  'reviewer': 403, 'site': 403, 'api': 403, 'user': 403, 'anonymous': 401, 'admin' : 405
-    },
-    'update': {
-        'editor': 405,  'reviewer': 405, 'site': 405, 'api': 405, 'user': 405, 'anonymous': 401, 'admin' : 405
-    },
-    'delete': {
-        'editor': 405,  'reviewer': 405, 'site': 405, 'api': 405, 'user': 405, 'anonymous': 401, 'admin' : 405
-    }
+    'list': {'editor': 403, 'reviewer': 403, 'site': 403, 'api': 200, 'user': 403, 'anonymous': 401, 'admin': 200},
+    'detail': {'editor': 404, 'reviewer': 404, 'site': 404, 'api': 200, 'user': 404, 'anonymous': 401, 'admin': 200},
+    'create': {'editor': 403, 'reviewer': 403, 'site': 403, 'api': 403, 'user': 403, 'anonymous': 401, 'admin': 405},
+    'update': {'editor': 405, 'reviewer': 405, 'site': 405, 'api': 405, 'user': 405, 'anonymous': 401, 'admin': 405},
+    'delete': {'editor': 405, 'reviewer': 405, 'site': 405, 'api': 405, 'user': 405, 'anonymous': 401, 'admin': 405},
 }
 
 urlnames = {
     'list': 'v1-accounts:user-list',
-    'detail': 'v1-accounts:user-detail'
+    'detail': 'v1-accounts:user-detail',
+    'current': 'v1-accounts:user-current',
 }
 
 
@@ -85,6 +76,21 @@ def test_detail(db, client, username, password):
             assert response.status_code == 404, response.json()
         else:
             assert response.status_code == status_map['detail'][username], response.json()
+
+
+@pytest.mark.parametrize('username,password', users)
+def test_current(db, client, username, password):
+    client.login(username=username, password=password)
+
+    url = reverse(urlnames['current'])
+    response = client.get(url)
+    response_data = response.json()
+
+    if password:
+        assert response.status_code == 200
+        assert response_data['permissions']
+    else:
+        assert response.status_code == 401
 
 
 @pytest.mark.parametrize('username,password', users)

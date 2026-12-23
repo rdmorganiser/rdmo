@@ -2,7 +2,7 @@ from django import forms
 from django.contrib import admin
 from django.db.models import Prefetch
 from django.urls import reverse
-from django.utils.safestring import mark_safe
+from django.utils.html import format_html
 from django.utils.translation import gettext_lazy as _
 
 from .models import (
@@ -22,7 +22,6 @@ from .validators import ProjectParentValidator
 
 
 class ProjectAdminForm(forms.ModelForm):
-
     class Meta:
         model = Project
         fields = [
@@ -31,9 +30,7 @@ class ProjectAdminForm(forms.ModelForm):
             'title',
             'description',
             'catalog',
-            'views'
         ]
-
 
     def clean(self):
         super().clean()
@@ -54,8 +51,8 @@ class ProjectAdmin(admin.ModelAdmin):
             Prefetch(
                 'memberships',
                 queryset=Membership.objects.filter(role='owner').select_related('user'),
-                to_attr='owner_memberships'
-            )
+                to_attr='owner_memberships',
+            ),
         )
 
     def owners(self, obj):
@@ -82,15 +79,11 @@ class VisibilityAdmin(admin.ModelAdmin):
 
     @admin.display(description=_('Sites'))
     def sites_list_display(self, obj):
-        return _('all Sites') if obj.sites.count() == 0 else ', '.join([
-            site.domain for site in obj.sites.all()
-        ])
+        return _('all sites') if obj.sites.count() == 0 else ', '.join([site.domain for site in obj.sites.all()])
 
     @admin.display(description=_('Groups'))
     def groups_list_display(self, obj):
-        return _('all Groups') if obj.groups.count() == 0 else ', '.join([
-            group.name for group in obj.groups.all()
-        ])
+        return _('all groups') if obj.groups.count() == 0 else ', '.join([group.name for group in obj.groups.all()])
 
 
 @admin.register(Integration)
@@ -115,8 +108,8 @@ class InviteAdmin(admin.ModelAdmin):
 @admin.register(Issue)
 class IssueAdmin(admin.ModelAdmin):
     search_fields = ('project__title', 'task__uri', 'status')
-    list_display = ('project', 'task', 'status')
-    list_filter = ('status', )
+    list_display = ('project', 'task', 'status', 'active')
+    list_filter = ('status',)
 
 
 @admin.register(IssueResource)
@@ -135,14 +128,13 @@ class SnapshotAdmin(admin.ModelAdmin):
             Prefetch(
                 'project__memberships',
                 queryset=Membership.objects.filter(role='owner').select_related('user'),
-                to_attr='owner_memberships'
-            )
+                to_attr='owner_memberships',
+            ),
         ).select_related('project')
 
     def project_title(self, obj):
         url = reverse('admin:projects_project_change', args=[obj.project.id])
-        link = f'<a href="{url}">{obj.project.title}</a>'
-        return mark_safe(link)
+        return format_html('<a href="{}">{}</a>', url, obj.project.title)
 
     def project_owners(self, obj):
         return [membership.user.get_full_name() for membership in obj.project.owner_memberships]
@@ -151,17 +143,28 @@ class SnapshotAdmin(admin.ModelAdmin):
 @admin.register(Value)
 class ValueAdmin(admin.ModelAdmin):
     search_fields = ('attribute__uri', 'project__title', 'snapshot__title', 'project__user__username')
-    list_display = ('attribute', 'set_prefix', 'set_index', 'collection_index', 'set_collection', 'value_type',
-                    'project_title', 'project_owners', 'snapshot_title', 'updated', 'created')
-    list_filter = ('value_type', )
+    list_display = (
+        'attribute',
+        'set_prefix',
+        'set_index',
+        'collection_index',
+        'set_collection',
+        'value_type',
+        'project_title',
+        'project_owners',
+        'snapshot_title',
+        'updated',
+        'created',
+    )
+    list_filter = ('value_type',)
 
     def get_queryset(self, request):
         return Value.objects.prefetch_related(
             Prefetch(
                 'project__memberships',
                 queryset=Membership.objects.filter(role='owner').select_related('user'),
-                to_attr='owner_memberships'
-            )
+                to_attr='owner_memberships',
+            ),
         ).select_related('attribute', 'project', 'snapshot')
 
     def snapshot_title(self, obj):
@@ -170,8 +173,7 @@ class ValueAdmin(admin.ModelAdmin):
 
     def project_title(self, obj):
         url = reverse('admin:projects_project_change', args=[obj.project.id])
-        link = f'<a href="{url}">{obj.project.title}</a>'
-        return mark_safe(link)
+        return format_html('<a href="{}">{}</a>', url, obj.project.title)
 
     def project_owners(self, obj):
         return [membership.user.get_full_name() for membership in obj.project.owner_memberships]

@@ -12,97 +12,113 @@ from ..prefetch import get_section_prefetch_lookups
 
 
 class Section(Model, TranslationMixin):
-
     objects = SectionManager()
 
     uri = models.URLField(
-        max_length=800, blank=True,
+        max_length=800,
+        blank=True,
         verbose_name=_('URI'),
-        help_text=_('The Uniform Resource Identifier of this section (auto-generated).')
+        help_text=_('The Uniform Resource Identifier of this section (auto-generated).'),
     )
     uri_prefix = models.URLField(
         max_length=256,
-        verbose_name=_('URI Prefix'),
-        help_text=_('The prefix for the URI of this section.')
+        verbose_name=_('URI prefix'),
+        help_text=_('The prefix for the URI of this section.'),
     )
     uri_path = models.CharField(
-        max_length=512, blank=True,
-        verbose_name=_('URI Path'),
-        help_text=_('The path for the URI of this section.')
+        max_length=512,
+        blank=True,
+        verbose_name=_('URI path'),
+        help_text=_('The path for the URI of this section.'),
     )
     comment = models.TextField(
         blank=True,
         verbose_name=_('Comment'),
-        help_text=_('Additional internal information about this section.')
+        help_text=_('Additional internal information about this section.'),
     )
     locked = models.BooleanField(
         default=False,
         verbose_name=_('Locked'),
-        help_text=_('Designates whether this section (and its question sets and questions) can be changed.')
+        help_text=_('Designates whether this section (and its question sets and questions) can be changed.'),
     )
     pages = models.ManyToManyField(
-        'Page', through='SectionPage', blank=True, related_name='sections',
+        'Page',
+        through='SectionPage',
+        blank=True,
+        related_name='sections',
         verbose_name=_('Pages'),
-        help_text=_('The pages of this section.')
+        help_text=_('The pages of this section.'),
     )
     editors = models.ManyToManyField(
-        Site, related_name='sections_as_editor', blank=True,
+        Site,
+        related_name='sections_as_editor',
+        blank=True,
         verbose_name=_('Editors'),
-        help_text=_('The sites that can edit this section (in a multi site setup).')
+        help_text=_('The sites that can edit this section (in a multi-site setup).'),
     )
     title_lang1 = models.CharField(
-        max_length=256, blank=True,
-        verbose_name=_('Title (primary)'),
-        help_text=_('The title for this section (in the primary language).')
+        max_length=256,
+        blank=True,
+        verbose_name=_('Title (primary language)'),
+        help_text=_('The title for this section (in the primary language).'),
     )
     title_lang2 = models.CharField(
-        max_length=256, blank=True,
-        verbose_name=_('Title (secondary)'),
-        help_text=_('The title for this section (in the secondary language).')
+        max_length=256,
+        blank=True,
+        verbose_name=_('Title (secondary language)'),
+        help_text=_('The title for this section (in the secondary language).'),
     )
     title_lang3 = models.CharField(
-        max_length=256, blank=True,
-        verbose_name=_('Title (tertiary)'),
-        help_text=_('The title for this section (in the tertiary language).')
+        max_length=256,
+        blank=True,
+        verbose_name=_('Title (tertiary language)'),
+        help_text=_('The title for this section (in the tertiary language).'),
     )
     title_lang4 = models.CharField(
-        max_length=256, blank=True,
-        verbose_name=_('Title (quaternary)'),
-        help_text=_('The title for this section (in the quaternary language).')
+        max_length=256,
+        blank=True,
+        verbose_name=_('Title (quaternary language)'),
+        help_text=_('The title for this section (in the quaternary language).'),
     )
     title_lang5 = models.CharField(
-        max_length=256, blank=True,
-        verbose_name=_('Title (quinary)'),
-        help_text=_('The title for this section (in the quinary language).')
+        max_length=256,
+        blank=True,
+        verbose_name=_('Title (quinary language)'),
+        help_text=_('The title for this section (in the quinary language).'),
     )
     short_title_lang1 = models.CharField(
-        max_length=32, blank=True,
-        verbose_name=_('Short title (primary)'),
-        help_text=_('The short title for this section (in the primary language), used in the navigation.')
+        max_length=32,
+        blank=True,
+        verbose_name=_('Short title (primary language)'),
+        help_text=_('The short title for this section (in the primary language), used in the navigation.'),
     )
     short_title_lang2 = models.CharField(
-        max_length=32, blank=True,
-        verbose_name=_('Short title (secondary)'),
-        help_text=_('The short title for this section (in the secondary language), used in the navigation.')
+        max_length=32,
+        blank=True,
+        verbose_name=_('Short title (secondary language)'),
+        help_text=_('The short title for this section (in the secondary language), used in the navigation.'),
     )
     short_title_lang3 = models.CharField(
-        max_length=32, blank=True,
-        verbose_name=_('Short title (tertiary)'),
-        help_text=_('The short title for this section (in the tertiary language), used in the navigation.')
+        max_length=32,
+        blank=True,
+        verbose_name=_('Short title (tertiary language)'),
+        help_text=_('The short title for this section (in the tertiary language), used in the navigation.'),
     )
     short_title_lang4 = models.CharField(
-        max_length=32, blank=True,
-        verbose_name=_('Short title (quaternary)'),
-        help_text=_('The short title for this section (in the quaternary language), used in the navigation.')
+        max_length=32,
+        blank=True,
+        verbose_name=_('Short title (quaternary language)'),
+        help_text=_('The short title for this section (in the quaternary language), used in the navigation.'),
     )
     short_title_lang5 = models.CharField(
-        max_length=32, blank=True,
-        verbose_name=_('Short title (quinary)'),
-        help_text=_('The short title for this section (in the quinary language), used in the navigation.')
+        max_length=32,
+        blank=True,
+        verbose_name=_('Short title (quinary language)'),
+        help_text=_('The short title for this section (in the quinary language), used in the navigation.'),
     )
 
     class Meta:
-        ordering = ('uri', )
+        ordering = ('uri',)
         verbose_name = _('Section')
         verbose_name_plural = _('Sections')
 
@@ -148,7 +164,7 @@ class Section(Model, TranslationMixin):
             'title': self.title,
             'short_title': self.short_title,
             'elements': elements,
-            'pages': elements
+            'pages': elements,
         }
 
     @classmethod

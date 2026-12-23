@@ -1,10 +1,27 @@
 {% extends 'core/export.html' %}
 {% load i18n %}
+{% load core_tags %}
 
 {% block body %}
+<h1>
+    {% if include_answers %}
+    {% blocktrans with catalog=project.catalog.title|markdown title=project.title trimmed %}
+    Answers to <em>{{ catalog }}</em> for <em>{{ title }}</em>
+    {% endblocktrans %}
+    {% else %}
+    {% blocktrans with catalog=project.catalog.title|markdown title=project.title trimmed %}
+    Questions from <em>{{ catalog }}</em> for <em>{{ title }}</em>
+    {% endblocktrans %}
+    {% endif %}
+</h1>
 
-    <h1>{% blocktrans with title=project.title %}Answers for <em>{{ title }}</em>{% endblocktrans%}</h1>
+{% if include_help %}
+    {% if include_answers %}
+<p>{% trans 'The following is a summary of the project information provided by you and your collaborators.' %}</p>
+    {% else %}
+<p>{% trans 'The following is a list of all questions in the current questionnaire for this project.' %}</p>
+    {% endif %}
+{% endif %}
 
-    {% include 'projects/project_answers_tree.html' %}
-
+{% include 'projects/project_answers.html' %}
 {% endblock %}

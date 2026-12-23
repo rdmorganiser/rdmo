@@ -19,7 +19,6 @@ from .prefetch import (
 
 
 class CatalogQuerySet(CurrentSiteQuerySetMixin, GroupsQuerySetMixin, AvailabilityQuerySetMixin, models.QuerySet):
-
     def filter_catalog(self, catalog):
         return self.filter(models.Q(catalogs=None) | models.Q(catalogs=catalog))
 
@@ -27,16 +26,10 @@ class CatalogQuerySet(CurrentSiteQuerySetMixin, GroupsQuerySetMixin, Availabilit
         return self.prefetch_related(*get_catalog_prefetch_lookups(**kwargs))
 
     def filter_for_user(self, user):
-        return (
-            self.filter_current_site()
-                .filter_group(user)
-                .filter_availability(user)
-                .order_by('-available', 'order')
-        )
+        return self.filter_current_site().filter_group(user).filter_availability(user).order_by('-available', 'order')
 
 
 class CatalogManager(CurrentSiteManagerMixin, GroupsManagerMixin, AvailabilityManagerMixin, models.Manager):
-
     def get_queryset(self):
         return CatalogQuerySet(self.model, using=self._db)
 
@@ -51,13 +44,11 @@ class CatalogManager(CurrentSiteManagerMixin, GroupsManagerMixin, AvailabilityMa
 
 
 class SectionQuerySet(models.QuerySet):
-
     def prefetch_elements(self, **kwargs):
         return self.prefetch_related(*get_section_prefetch_lookups(**kwargs))
 
 
 class SectionManager(models.Manager):
-
     def get_queryset(self):
         return SectionQuerySet(self.model, using=self._db)
 
@@ -66,7 +57,6 @@ class SectionManager(models.Manager):
 
 
 class PageQuerySet(models.QuerySet):
-
     def prefetch_elements(self, **kwargs):
         return self.prefetch_related(*get_page_prefetch_lookups(**kwargs))
 
@@ -76,7 +66,6 @@ class PageQuerySet(models.QuerySet):
 
 
 class PageManager(models.Manager):
-
     def get_queryset(self):
         return PageQuerySet(self.model, using=self._db)
 
@@ -88,7 +77,6 @@ class PageManager(models.Manager):
 
 
 class QuestionSetQuerySet(models.QuerySet):
-
     def prefetch_elements(self, **kwargs):
         return self.prefetch_related(*get_questionset_prefetch_lookups(**kwargs))
 
@@ -98,7 +86,6 @@ class QuestionSetQuerySet(models.QuerySet):
 
 
 class QuestionSetManager(models.Manager):
-
     def get_queryset(self):
         return QuestionSetQuerySet(self.model, using=self._db)
 
@@ -110,7 +97,6 @@ class QuestionSetManager(models.Manager):
 
 
 class QuestionQuerySet(models.QuerySet):
-
     def prefetch_elements(self, **kwargs):
         return self.prefetch_related(*get_question_prefetch_lookups(**kwargs))
 
@@ -120,7 +106,6 @@ class QuestionQuerySet(models.QuerySet):
 
 
 class QuestionManager(models.Manager):
-
     def get_queryset(self):
         return QuestionQuerySet(self.model, using=self._db)
 

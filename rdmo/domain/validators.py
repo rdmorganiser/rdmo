@@ -6,7 +6,6 @@ from .models import Attribute
 
 
 class AttributeUniqueURIValidator(UniqueURIValidator):
-
     model = Attribute
 
     def get_uri(self, data, instance, serializer):
@@ -31,7 +30,6 @@ class AttributeUniqueURIValidator(UniqueURIValidator):
 
 
 class AttributeParentValidator(InstanceValidator):
-
     def __call__(self, data, serializer=None):
         instance = self.get_instance(serializer)
 
@@ -51,22 +49,30 @@ class AttributeParentValidator(InstanceValidator):
                 if view and getattr(view, 'action', None) == 'copy':
                     # get the original from the view when cloning an attribute
                     if parent in view.get_object().get_descendants(include_self=True):
-                        self.raise_validation_error({
-                            'parent': [
-                                _('An attribute may not be cloned to be a child of itself or one of its descendants.')
-                            ]
-                        }, serializer)
+                        self.raise_validation_error(
+                            {
+                                'parent': [
+                                    _(
+                                        'An attribute may not be cloned to be a child of'
+                                        ' itself or one of its descendants.'
+                                    ),
+                                ],
+                            },
+                            serializer,
+                        )
 
             # only check updated attributes
             if instance is not None and instance.pk:
                 if parent in instance.get_descendants(include_self=True):
-                    self.raise_validation_error({
-                        'parent': [
-                            _('An attribute may not be moved to be a child of itself or one of its descendants.')
-                        ]
-                    }, serializer)
+                    self.raise_validation_error(
+                        {
+                            'parent': [
+                                _('An attribute may not be moved to be a child of itself or one of its descendants.'),
+                            ],
+                        },
+                        serializer,
+                    )
 
 
 class AttributeLockedValidator(LockedValidator):
-
-    parent_fields = ('parent', )
+    parent_fields = ('parent',)

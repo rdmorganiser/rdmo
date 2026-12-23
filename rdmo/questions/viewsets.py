@@ -55,7 +55,7 @@ class CatalogViewSet(ElementToggleCurrentSiteViewSetMixin, ModelViewSet):
         'uri_prefix',
         'uri_path',
         'comment',
-        'sites'
+        'sites',
     )
 
     def get_queryset(self):
@@ -100,15 +100,19 @@ class CatalogViewSet(ElementToggleCurrentSiteViewSetMixin, ModelViewSet):
             serializer = CatalogExportSerializer(
                 queryset,
                 many=True,
-                context=get_serializer_context(queryset, export_flags)
+                context=get_serializer_context(queryset, export_flags),
             )
             xml = CatalogRenderer().render(serializer.data, context=export_flags)
             return XMLResponse(xml, name='catalogs')
         else:
             return render_to_format(
-                self.request, export_format, 'questions', 'questions/export/catalogs.html', {
-                    'catalogs': queryset
-                }
+                self.request,
+                export_format,
+                'questions',
+                'questions/export/catalogs.html',
+                {
+                    'catalogs': queryset,
+                },
             )
 
     @action(detail=True, url_path='export(?:/(?P<export_format>[a-z]+))?')
@@ -118,20 +122,24 @@ class CatalogViewSet(ElementToggleCurrentSiteViewSetMixin, ModelViewSet):
             export_flags = get_export_flags(self.request)
             serializer = CatalogExportSerializer(
                 instance,
-                context=get_serializer_context([instance], export_flags)
+                context=get_serializer_context([instance], export_flags),
             )
             xml = CatalogRenderer().render([serializer.data], context=export_flags)
             return XMLResponse(xml, name=instance.uri_path)
         else:
             return render_to_format(
-                self.request, export_format, instance.uri_path, 'questions/export/catalogs.html', {
-                    'catalogs': [instance]
-                }
+                self.request,
+                export_format,
+                instance.uri_path,
+                'questions/export/catalogs.html',
+                {
+                    'catalogs': [instance],
+                },
             )
 
 
 class SectionViewSet(ModelViewSet):
-    permission_classes = (HasModelPermission | HasObjectPermission, )
+    permission_classes = (HasModelPermission | HasObjectPermission,)
     serializer_class = SectionSerializer
 
     filter_backends = (SearchFilter, DjangoFilterBackend)
@@ -140,7 +148,7 @@ class SectionViewSet(ModelViewSet):
         'uri',
         'uri_prefix',
         'uri_path',
-        'comment'
+        'comment',
     )
 
     def get_queryset(self):
@@ -182,15 +190,19 @@ class SectionViewSet(ModelViewSet):
             serializer = SectionExportSerializer(
                 queryset,
                 many=True,
-                context=get_serializer_context(queryset, export_flags)
+                context=get_serializer_context(queryset, export_flags),
             )
             xml = SectionRenderer().render(serializer.data, context=export_flags)
             return XMLResponse(xml, name='sections')
         else:
             return render_to_format(
-                self.request, export_format, 'questions', 'questions/export/sections.html', {
-                    'sections': queryset
-                }
+                self.request,
+                export_format,
+                'questions',
+                'questions/export/sections.html',
+                {
+                    'sections': queryset,
+                },
             )
 
     @action(detail=True, url_path='export(?:/(?P<export_format>[a-z]+))?')
@@ -200,20 +212,24 @@ class SectionViewSet(ModelViewSet):
             export_flags = get_export_flags(self.request)
             serializer = SectionExportSerializer(
                 instance,
-                context=get_serializer_context([instance], export_flags)
+                context=get_serializer_context([instance], export_flags),
             )
             xml = SectionRenderer().render([serializer.data], context=export_flags)
             return XMLResponse(xml, name=instance.uri_path)
         else:
             return render_to_format(
-                self.request, export_format, instance.uri_path, 'questions/export/sections.html', {
-                    'sections': [instance]
-                }
+                self.request,
+                export_format,
+                instance.uri_path,
+                'questions/export/sections.html',
+                {
+                    'sections': [instance],
+                },
             )
 
 
 class PageViewSet(ModelViewSet):
-    permission_classes = (HasModelPermission | HasObjectPermission, )
+    permission_classes = (HasModelPermission | HasObjectPermission,)
     serializer_class = PageSerializer
 
     filter_backends = (SearchFilter, DjangoFilterBackend)
@@ -224,7 +240,7 @@ class PageViewSet(ModelViewSet):
         'uri_prefix',
         'uri_path',
         'comment',
-        'is_collection'
+        'is_collection',
     )
 
     def get_queryset(self):
@@ -268,15 +284,19 @@ class PageViewSet(ModelViewSet):
             serializer = PageExportSerializer(
                 queryset,
                 many=True,
-                context=get_serializer_context(queryset, export_flags)
+                context=get_serializer_context(queryset, export_flags),
             )
             xml = PageRenderer().render(serializer.data, context=export_flags)
             return XMLResponse(xml, name='pages')
         else:
             return render_to_format(
-                self.request, export_format, 'questions', 'questions/export/pages.html', {
-                    'pages': queryset
-                }
+                self.request,
+                export_format,
+                'questions',
+                'questions/export/pages.html',
+                {
+                    'pages': queryset,
+                },
             )
 
     @action(detail=True, url_path='export(?:/(?P<export_format>[a-z]+))?')
@@ -286,20 +306,24 @@ class PageViewSet(ModelViewSet):
             export_flags = get_export_flags(self.request)
             serializer = PageExportSerializer(
                 instance,
-                context=get_serializer_context([instance], export_flags)
+                context=get_serializer_context([instance], export_flags),
             )
             xml = PageRenderer().render([serializer.data], context=export_flags)
             return XMLResponse(xml, name=instance.uri_path)
         else:
             return render_to_format(
-                self.request, export_format, instance.uri_path, 'questions/export/pages.html', {
-                    'pages': [instance]
-                }
+                self.request,
+                export_format,
+                instance.uri_path,
+                'questions/export/pages.html',
+                {
+                    'pages': [instance],
+                },
             )
 
 
 class QuestionSetViewSet(ModelViewSet):
-    permission_classes = (HasModelPermission | HasObjectPermission, )
+    permission_classes = (HasModelPermission | HasObjectPermission,)
     serializer_class = QuestionSetSerializer
 
     filter_backends = (SearchFilter, DjangoFilterBackend)
@@ -310,7 +334,7 @@ class QuestionSetViewSet(ModelViewSet):
         'uri_prefix',
         'uri_path',
         'comment',
-        'is_collection'
+        'is_collection',
     )
 
     def get_queryset(self):
@@ -356,15 +380,19 @@ class QuestionSetViewSet(ModelViewSet):
             serializer = QuestionSetExportSerializer(
                 queryset,
                 many=True,
-                context=get_serializer_context(queryset, export_flags)
+                context=get_serializer_context(queryset, export_flags),
             )
             xml = QuestionSetRenderer().render(serializer.data, context=export_flags)
             return XMLResponse(xml, name='questionsets')
         else:
             return render_to_format(
-                self.request, export_format, 'questionsets', 'questions/export/questionsets.html', {
-                    'questionsets': queryset
-                }
+                self.request,
+                export_format,
+                'questionsets',
+                'questions/export/questionsets.html',
+                {
+                    'questionsets': queryset,
+                },
             )
 
     @action(detail=True, url_path='export(?:/(?P<export_format>[a-z]+))?')
@@ -374,20 +402,24 @@ class QuestionSetViewSet(ModelViewSet):
             export_flags = get_export_flags(self.request)
             serializer = QuestionSetExportSerializer(
                 instance,
-                context=get_serializer_context([instance], export_flags)
+                context=get_serializer_context([instance], export_flags),
             )
             xml = QuestionSetRenderer().render([serializer.data], context=export_flags)
             return XMLResponse(xml, name=instance.uri_path)
         else:
             return render_to_format(
-                self.request, export_format, instance.uri_path, 'questions/export/questionsets.html', {
-                    'questionsets': [instance]
-                }
+                self.request,
+                export_format,
+                instance.uri_path,
+                'questions/export/questionsets.html',
+                {
+                    'questionsets': [instance],
+                },
             )
 
 
 class QuestionViewSet(ModelViewSet):
-    permission_classes = (HasModelPermission | HasObjectPermission, )
+    permission_classes = (HasModelPermission | HasObjectPermission,)
     serializer_class = QuestionSerializer
 
     filter_backends = (SearchFilter, DjangoFilterBackend)
@@ -401,7 +433,7 @@ class QuestionViewSet(ModelViewSet):
         'value_type',
         'widget_type',
         'unit',
-        'comment'
+        'comment',
     )
 
     def get_queryset(self):
@@ -421,7 +453,7 @@ class QuestionViewSet(ModelViewSet):
                 'optionsets',
                 'pages',
                 'questionsets',
-                'editors'
+                'editors',
             ).select_related('attribute')
 
     @action(detail=False)
@@ -438,15 +470,19 @@ class QuestionViewSet(ModelViewSet):
             serializer = QuestionExportSerializer(
                 queryset,
                 many=True,
-                context=get_serializer_context(queryset, export_flags)
+                context=get_serializer_context(queryset, export_flags),
             )
             xml = QuestionRenderer().render(serializer.data, context=export_flags)
             return XMLResponse(xml, name='questions')
         else:
             return render_to_format(
-                self.request, export_format, 'questions', 'questions/export/questions.html', {
-                    'questions': queryset
-                }
+                self.request,
+                export_format,
+                'questions',
+                'questions/export/questions.html',
+                {
+                    'questions': queryset,
+                },
             )
 
     @action(detail=True, url_path='export(?:/(?P<export_format>[a-z]+))?')
@@ -456,23 +492,27 @@ class QuestionViewSet(ModelViewSet):
             export_flags = get_export_flags(self.request)
             serializer = QuestionExportSerializer(
                 instance,
-                context=get_serializer_context([instance], export_flags)
+                context=get_serializer_context([instance], export_flags),
             )
             xml = QuestionRenderer().render([serializer.data], context=export_flags)
             return XMLResponse(xml, name=instance.uri_path)
         else:
             return render_to_format(
-                self.request, export_format, instance.uri_path, 'questions/export/questions.html', {
-                    'questions': [instance]
-                }
+                self.request,
+                export_format,
+                instance.uri_path,
+                'questions/export/questions.html',
+                {
+                    'questions': [instance],
+                },
             )
 
 
 class WidgetTypeViewSet(ChoicesViewSet):
-    permission_classes = (IsAuthenticated, )
+    permission_classes = (IsAuthenticated,)
     queryset = WIDGET_TYPE_CHOICES
 
 
 class ValueTypeViewSet(ChoicesViewSet):
-    permission_classes = (IsAuthenticated, )
+    permission_classes = (IsAuthenticated,)
     queryset = VALUE_TYPE_CHOICES

@@ -1,83 +1,98 @@
 import React from 'react'
-import PropTypes from 'prop-types'
-import get from 'lodash/get'
+import { useDispatch, useSelector } from 'react-redux'
+import { isEmpty } from 'lodash'
 
+import { useConfig, useConfigToggle } from 'rdmo/core/assets/js/hooks'
+
+import { createElement } from '../../actions/elementActions'
 import { getUriPrefixes } from '../../utils/filter'
 
-import { FilterString, FilterUriPrefix, FilterSite } from '../common/Filter'
-import { Checkbox } from '../common/Checkboxes'
 import { BackButton, NewButton } from '../common/Buttons'
-
+import Dropdown from '../common/Dropdown'
+import { FilterSite, FilterString, FilterUriPrefix } from '../common/Filter'
 import Page from '../element/Page'
 
-const Pages = ({ config, pages, configActions, elementActions }) => {
+const Pages = () => {
+  const dispatch = useDispatch()
 
-  const updateFilterString = (value) => configActions.updateConfig('filter.pages.search', value)
-  const updateFilterUriPrefix = (value) => configActions.updateConfig('filter.pages.uri_prefix', value)
-  const updateFilterEditor = (value) => configActions.updateConfig('filter.editors', value)
+  const settings = useSelector((state) => state.settings)
+  const sites = useSelector((state) => state.sites)
+  const pages = useSelector((state) => state.elements.pages)
 
-  const updateDisplayPagesURI = (value) => configActions.updateConfig('display.uri.pages', value)
-  const updateDisplayAttributesURI = (value) => configActions.updateConfig('display.uri.attributes', value)
-  const updateDisplayConditionsURI = (value) => configActions.updateConfig('display.uri.conditions', value)
+  const [filterString, setFilterString] = useConfig('filter.pages.search', '')
+  const [filterUriPrefix, setFilterUriPrefix] = useConfig('filter.pages.uri_prefix', '')
+  const [filterEditor, setFilterEditor] = useConfig('filter.editors', '')
 
-  const createPage = () => elementActions.createElement('pages')
+  const [displayUriPages, toggleDisplayUriPages] = useConfigToggle('display.uri.pages', true)
+  const [displayUriAttributes, toggleDisplayUriAttributes] = useConfigToggle('display.uri.attributes', true)
+  const [displayUriConditions, toggleDisplayUriConditions] = useConfigToggle('display.uri.conditions', true)
+
+
+  const createPage = () => dispatch(createElement('pages'))
 
   return (
-    <div className="panel panel-default">
-      <div className="panel-heading">
-        <div className="pull-right">
-          <BackButton />
-          <NewButton onClick={createPage} />
+    <div className="card card-tile">
+      <div className="card-sticky">
+        <div className="card-header">
+          <div className="d-flex flex-column flex-sm-row align-items-sm-center gap-2">
+            <strong className="flex-grow-1 text-center text-sm-start">{gettext('Pages')}</strong>
+            <BackButton />
+            <NewButton onClick={createPage} />
+          </div>
         </div>
-        <strong>{gettext('Pages')}</strong>
-      </div>
 
-      <div className="panel-body">
-        <div className="row">
-          <div className={config.settings.multisite ? 'col-sm-6' : 'col-sm-8'}>
-            <FilterString value={get(config, 'filter.pages.search', '')} onChange={updateFilterString}
-                          label={gettext('Filter pages')} />
-          </div>
-          <div className="col-sm-4">
-            <FilterUriPrefix value={get(config, 'filter.pages.uri_prefix', '')} onChange={updateFilterUriPrefix}
-                             options={getUriPrefixes(pages)} />
-          </div>
-          {
-            config.settings.multisite && <div className="col-sm-2">
-              <FilterSite value={get(config, 'filter.editors', '')} onChange={updateFilterEditor}
-                          options={config.sites} label={gettext('Filter editors')} allLabel={gettext('All editors')} />
+        <div className="card-body">
+          <div className="mb-lg-2">
+            <div className="row">
+              <div className={settings.multisite ? 'col-sm-6' : 'col-sm-8'}>
+                <FilterString
+                  value={filterString} onChange={setFilterString}
+                  label={gettext('Filter pages')} />
+              </div>
+              <div className="col-sm-4">
+                <FilterUriPrefix
+                  value={filterUriPrefix} onChange={setFilterUriPrefix}
+                  options={getUriPrefixes(pages)} />
+              </div>
+              {
+                settings.multisite && (
+                  <div className="col-sm-2">
+                    <FilterSite
+                      value={filterEditor} onChange={setFilterEditor}
+                      options={sites} label={gettext('Filter by editors')} allLabel={gettext('All editors')} />
+                  </div>
+                )
+              }
             </div>
-          }
-        </div>
-        <div className="checkboxes">
-          <span className="mr-10">{gettext('Show URIs:')}</span>
-          <Checkbox label={<code className="code-questions">{gettext('Pages')}</code>}
-                    value={get(config, 'display.uri.pages', true)} onChange={updateDisplayPagesURI} />
-          <Checkbox label={<code className="code-domain">{gettext('Attributes')}</code>}
-                    value={get(config, 'display.uri.attributes', true)} onChange={updateDisplayAttributesURI} />
-          <Checkbox label={<code className="code-conditions">{gettext('Conditions')}</code>}
-                    value={get(config, 'display.uri.conditions', true)} onChange={updateDisplayConditionsURI} />
+          </div>
+          <Dropdown
+            label={gettext('Show URIs')} autoClose="outside"
+            items={
+              [
+                { label: gettext('Pages'), active: displayUriPages, onClick: toggleDisplayUriPages },
+                { label: gettext('Attributes'), active: displayUriAttributes, onClick: toggleDisplayUriAttributes },
+                { label: gettext('Conditions'), active: displayUriConditions, onClick: toggleDisplayUriConditions }
+              ]
+            } />
         </div>
       </div>
 
-      <ul className="list-group">
       {
-        pages.map((page, index) => (
-          <Page key={index} config={config} page={page}
-                configActions={configActions} elementActions={elementActions}
-                filter="pages" filterEditors={true} />
-        ))
+        !isEmpty(pages) && (
+          <ul className="list-group list-group-flush border-top">
+            {
+              pages.map((page, index) => (
+                <Page
+                  key={index} page={page}
+                  filter="pages" filterEditors={true} />
+              ))
+            }
+          </ul>
+
+        )
       }
-      </ul>
     </div>
   )
-}
-
-Pages.propTypes = {
-  config: PropTypes.object.isRequired,
-  pages: PropTypes.array.isRequired,
-  configActions: PropTypes.object.isRequired,
-  elementActions: PropTypes.object.isRequired
 }
 
 export default Pages

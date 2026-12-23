@@ -23,7 +23,7 @@ def resolve_file(file_name: str) -> tuple[Path | None, str | None]:
     file = Path(file_name).resolve()
     if file.exists():
         return file, None
-    return  None, _('This file does not exists.')
+    return None, _('This file does not exist.')
 
 
 def read_xml(file: Path) -> tuple[xmlElement | None, str | None]:
@@ -37,9 +37,9 @@ def read_xml(file: Path) -> tuple[xmlElement | None, str | None]:
 
 def validate_root(root: xmlElement | None) -> tuple[bool, str | None]:
     if root is None:
-        return False, _('The content of the XML file does not consist of well-formed data or markup.')
+        return False, _('The content of the XML file does not consist of correctly formatted data or markup.')
     if root.tag != 'rdmo':
-        return False, _('This XML does not contain RDMO content.')
+        return False, _('This XML file does not contain RDMO content.')
     return True, None
 
 
@@ -60,11 +60,12 @@ def validate_and_get_xml_version_from_root(root: xmlElement) -> tuple[Version | 
             return None, errors
 
         if required_version > rdmo_version:
-            logger.info('Import failed: Required version (%s) > RDMO instance version (%s)', required_version,
-                        rdmo_version)
+            logger.info(
+                'Import failed: Required version (%s) > RDMO instance version (%s)', required_version, rdmo_version
+            )
             errors = [
                 _('This RDMO XML file requires a newer RDMO version to be imported.'),
-                f'Required version: {required_version}, Current version: {rdmo_version}.'
+                f'Required version: {required_version}, Current version: {rdmo_version}.',
             ]
             return None, errors
 
@@ -87,7 +88,7 @@ def validate_legacy_elements(elements: dict, root_version: Version) -> list[str]
         logger.info('Import failed with ValueError (%s)', str(e))
         errors = [
             _('XML Parsing Error') + f': {e!s}',
-            _('This is not a valid RDMO XML file.')
+            _('This is not a valid RDMO XML file.'),
         ]
         return errors
 
@@ -180,7 +181,7 @@ def flat_xml_to_elements(root) -> dict:
 
         element = {
             'uri': get_uri(node, ns_map),
-            'model': RDMO_MODELS[node.tag]
+            'model': RDMO_MODELS[node.tag],
         }
 
         for sub_node in node:
@@ -189,7 +190,7 @@ def flat_xml_to_elements(root) -> dict:
             if uri_attrib in sub_node.attrib:
                 # this node has an uri!
                 element[tag] = {
-                    'uri': sub_node.attrib[uri_attrib]
+                    'uri': sub_node.attrib[uri_attrib],
                 }
                 if sub_node.tag in RDMO_MODELS:
                     element[tag]['model'] = RDMO_MODELS[sub_node.tag]
@@ -201,7 +202,7 @@ def flat_xml_to_elements(root) -> dict:
                 element[tag] = []
                 for sub_sub_node in sub_node:
                     sub_element = {
-                        'uri': sub_sub_node.attrib[uri_attrib]
+                        'uri': sub_sub_node.attrib[uri_attrib],
                     }
                     if sub_sub_node.tag in RDMO_MODELS:
                         sub_element['model'] = RDMO_MODELS[sub_sub_node.tag]
@@ -275,22 +276,24 @@ def validate_pre_conversion_for_missing_key_in_legacy_elements(elements, version
         # inspect the elements for missing 'key' fields
         elements_to_inspect = filter(lambda x: x['model'] not in ELEMENTS_USING_KEY, elements.values())
         if not any('key' in el for el in elements_to_inspect):
-            raise ValueError(f"Missing legacy elements, elements containing 'key' were expected for this XML with version {version} and elements {models_in_elements}.")   # noqa: E501
+            raise ValueError(
+                "Missing legacy elements, elements containing 'key' were expected for"
+                f' this XML with version {version} and elements {models_in_elements}.'
+            )
 
 
-def update_related_legacy_elements(elements: dict,
-                                   target_uri: str, source_model: str,
-                                   legacy_element_field: str, element_field: str):
+def update_related_legacy_elements(
+    elements: dict, target_uri: str, source_model: str, legacy_element_field: str, element_field: str
+):
     # search for the related elements that use the uri
     related_elements = [
-        element for element in elements.values()
-        if element['model'] == source_model
-        and element.get(legacy_element_field, {}).get('uri') == target_uri
+        element
+        for element in elements.values()
+        if element['model'] == source_model and element.get(legacy_element_field, {}).get('uri') == target_uri
     ]
     # write the related elements back into the related element
     elements[target_uri][element_field] = [
-        {k: v for k, v in element.items() if k in ('uri', 'model', 'order')}
-        for element in related_elements
+        {k: v for k, v in element.items() if k in ('uri', 'model', 'order')} for element in related_elements
     ]
 
 
@@ -347,11 +350,13 @@ def convert_legacy_elements(elements):
                     # this questionset belongs to a page now
                     parent_questionsets = elements[parent].get('questionset')
                     parent_questionsets = parent_questionsets or []
-                    parent_questionsets.append({
-                        'uri': element['uri'],
-                        'model': element['model'],
-                        'order': element.pop('order')
-                    })
+                    parent_questionsets.append(
+                        {
+                            'uri': element['uri'],
+                            'model': element['model'],
+                            'order': element.pop('order'),
+                        }
+                    )
                     elements[parent]['questionset'] = parent_questionsets
                     del element['questionset']
                 else:
@@ -365,11 +370,13 @@ def convert_legacy_elements(elements):
             parent = element.get('questionset').get('uri')
             if parent is not None:
                 parent_questionsets = elements[parent].get('questions', [])
-                parent_questionsets.append({
-                    'uri': element['uri'],
-                    'model': element['model'],
-                    'order': element.pop('order')
-                })
+                parent_questionsets.append(
+                    {
+                        'uri': element['uri'],
+                        'model': element['model'],
+                        'order': element.pop('order'),
+                    }
+                )
                 elements[parent]['questions'] = parent_questionsets
                 del element['questionset']
 
@@ -383,7 +390,6 @@ def convert_legacy_elements(elements):
             element['uri_path'] = element.pop('path')
 
             del element['optionset']  # options do not have optionsets anymore
-
 
         if element['model'] == 'tasks.task':
             element['uri_path'] = element.pop('key')
@@ -422,7 +428,12 @@ def convert_autocomplete(elements):
 def order_elements(elements: OrderedDict) -> OrderedDict:
     ordered_elements = OrderedDict()
     for uri, element in reversed(elements.items()):
-        append_element(ordered_elements, elements, uri, element,)
+        append_element(
+            ordered_elements,
+            elements,
+            uri,
+            element,
+        )
     return ordered_elements
 
 

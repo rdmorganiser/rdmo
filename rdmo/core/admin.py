@@ -5,10 +5,10 @@ from django.contrib.sites.models import Site
 
 
 class ElementAdminForm(forms.ModelForm):
-
     def __init__(self, *args, **kwargs):
         super().__init__(*args, **kwargs)
         self.fields['uri_path'].required = True
+
 
 # the original Django SiteAdmin needs to be unregistered first
 if admin.site.is_registered(Site):

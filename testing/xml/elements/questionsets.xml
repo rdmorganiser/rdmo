@@ -1,21 +1,333 @@
 <?xml version="1.0" encoding="UTF-8"?>
-<rdmo xmlns:dc="http://purl.org/dc/elements/1.1/" created="2023-04-20T09:39:04.312932+02:00" version="2.0.0">
+<rdmo xmlns:dc="http://purl.org/dc/elements/1.1/" created="2026-12-20T23:19:30.538173+01:00" required="2.1.0" version="3.0.0">
+	<questionset dc:uri="http://example.com/terms/questions/catalog/blocks/collection/block">
+		<uri_prefix>http://example.com/terms</uri_prefix>
+		<uri_path>catalog/blocks/collection/block</uri_path>
+		<dc:comment/>
+		<attribute/>
+		<is_collection>True</is_collection>
+		<title lang="en">Collection of blocks</title>
+		<help lang="en">This block can be added several times.</help>
+		<verbose_name lang="en"/>
+		<title lang="de">Sammlung von Blöcken</title>
+		<help lang="de">Dieser Block kann mehrfach hinzugefügt werden.</help>
+		<verbose_name lang="de"/>
+		<title lang="fr">Collection de blocs</title>
+		<help lang="fr">Ce bloc peut être ajouté plusieurs fois.</help>
+		<verbose_name lang="fr"/>
+		<title lang="it">Collezione di blocchi</title>
+		<help lang="it">Questo blocco può essere aggiunto più volte.</help>
+		<verbose_name lang="it"/>
+		<title lang="es">Colección de bloques</title>
+		<help lang="es">Este bloque se puede añadir varias veces.</help>
+		<verbose_name lang="es"/>
+		<questionsets/>
+		<questions>
+			<question dc:uri="http://example.com/terms/questions/catalog/blocks/collection/block/question" order="1"/>
+		</questions>
+		<conditions/>
+	</questionset>
+	<question dc:uri="http://example.com/terms/questions/catalog/blocks/collection/block/question">
+		<uri_prefix>http://example.com/terms</uri_prefix>
+		<uri_path>catalog/blocks/collection/block/question</uri_path>
+		<dc:comment/>
+		<attribute dc:uri="http://example.com/terms/domain/blocks/collection"/>
+		<is_collection>True</is_collection>
+		<is_optional>False</is_optional>
+		<help lang="en">This question is part of a block, which can be added several times, and accepts several answers.</help>
+		<text lang="en">Please enter one or more texts for this block.</text>
+		<default_text lang="en"/>
+		<verbose_name lang="en"/>
+		<help lang="de">Diese Frage ist Teil eines Blocks, der mehrfach hinzugefügt werden kann, und erlaubt mehrere Antworten.</help>
+		<text lang="de">Bitte geben Sie einen oder mehrere Texte für diesen Block ein.</text>
+		<default_text lang="de"/>
+		<verbose_name lang="de"/>
+		<help lang="fr">Cette question fait partie d'un bloc qui peut être ajouté plusieurs fois, et accepte plusieurs réponses.</help>
+		<text lang="fr">Veuillez saisir un ou plusieurs textes pour ce bloc.</text>
+		<default_text lang="fr"/>
+		<verbose_name lang="fr"/>
+		<help lang="it">Questa domanda fa parte di un blocco che può essere aggiunto più volte e accetta più risposte.</help>
+		<text lang="it">Inserire uno o più testi per questo blocco.</text>
+		<default_text lang="it"/>
+		<verbose_name lang="it"/>
+		<help lang="es">Esta pregunta forma parte de un bloque que se puede añadir varias veces y admite varias respuestas.</help>
+		<text lang="es">Introduzca uno o varios textos para este bloque.</text>
+		<default_text lang="es"/>
+		<verbose_name lang="es"/>
+		<default_option/>
+		<default_external_id/>
+		<widget_type>text</widget_type>
+		<value_type>text</value_type>
+		<maximum/>
+		<minimum/>
+		<step/>
+		<unit/>
+		<width/>
+		<optionsets/>
+		<conditions/>
+	</question>
+	<questionset dc:uri="http://example.com/terms/questions/catalog/blocks/double/first">
+		<uri_prefix>http://example.com/terms</uri_prefix>
+		<uri_path>catalog/blocks/double/first</uri_path>
+		<dc:comment/>
+		<attribute/>
+		<is_collection>True</is_collection>
+		<title lang="en">First collection</title>
+		<help lang="en">The first of two collections of blocks on this page.</help>
+		<verbose_name lang="en"/>
+		<title lang="de">Erste Sammlung</title>
+		<help lang="de">Die erste von zwei Sammlungen von Blöcken auf dieser Seite.</help>
+		<verbose_name lang="de"/>
+		<title lang="fr">Première collection</title>
+		<help lang="fr">La première des deux collections de blocs de cette page.</help>
+		<verbose_name lang="fr"/>
+		<title lang="it">Prima collezione</title>
+		<help lang="it">La prima delle due collezioni di blocchi di questa pagina.</help>
+		<verbose_name lang="it"/>
+		<title lang="es">Primera colección</title>
+		<help lang="es">La primera de las dos colecciones de bloques de esta página.</help>
+		<verbose_name lang="es"/>
+		<questionsets/>
+		<questions>
+			<question dc:uri="http://example.com/terms/questions/catalog/blocks/double/first/question" order="1"/>
+		</questions>
+		<conditions/>
+	</questionset>
+	<question dc:uri="http://example.com/terms/questions/catalog/blocks/double/first/question">
+		<uri_prefix>http://example.com/terms</uri_prefix>
+		<uri_path>catalog/blocks/double/first/question</uri_path>
+		<dc:comment/>
+		<attribute dc:uri="http://example.com/terms/domain/blocks/first"/>
+		<is_collection>False</is_collection>
+		<is_optional>False</is_optional>
+		<help lang="en">This page contains two separate collections of blocks.</help>
+		<text lang="en">Please enter a text for the first collection of blocks.</text>
+		<default_text lang="en"/>
+		<verbose_name lang="en"/>
+		<help lang="de">Diese Seite enthält zwei separate Sammlungen von Blöcken.</help>
+		<text lang="de">Bitte geben Sie einen Text für die erste Sammlung von Blöcken ein.</text>
+		<default_text lang="de"/>
+		<verbose_name lang="de"/>
+		<help lang="fr">Cette page contient deux collections de blocs distinctes.</help>
+		<text lang="fr">Veuillez saisir un texte pour la première collection de blocs.</text>
+		<default_text lang="fr"/>
+		<verbose_name lang="fr"/>
+		<help lang="it">Questa pagina contiene due collezioni di blocchi separate.</help>
+		<text lang="it">Inserire un testo per la prima collezione di blocchi.</text>
+		<default_text lang="it"/>
+		<verbose_name lang="it"/>
+		<help lang="es">Esta página contiene dos colecciones de bloques separadas.</help>
+		<text lang="es">Introduzca un texto para la primera colección de bloques.</text>
+		<default_text lang="es"/>
+		<verbose_name lang="es"/>
+		<default_option/>
+		<default_external_id/>
+		<widget_type>text</widget_type>
+		<value_type>text</value_type>
+		<maximum/>
+		<minimum/>
+		<step/>
+		<unit/>
+		<width/>
+		<optionsets/>
+		<conditions/>
+	</question>
+	<questionset dc:uri="http://example.com/terms/questions/catalog/blocks/double/second">
+		<uri_prefix>http://example.com/terms</uri_prefix>
+		<uri_path>catalog/blocks/double/second</uri_path>
+		<dc:comment/>
+		<attribute/>
+		<is_collection>True</is_collection>
+		<title lang="en">Second collection</title>
+		<help lang="en">The second of two collections of blocks on this page.</help>
+		<verbose_name lang="en"/>
+		<title lang="de">Zweite Sammlung</title>
+		<help lang="de">Die zweite von zwei Sammlungen von Blöcken auf dieser Seite.</help>
+		<verbose_name lang="de"/>
+		<title lang="fr">Deuxième collection</title>
+		<help lang="fr">La deuxième des deux collections de blocs de cette page.</help>
+		<verbose_name lang="fr"/>
+		<title lang="it">Seconda collezione</title>
+		<help lang="it">La seconda delle due collezioni di blocchi di questa pagina.</help>
+		<verbose_name lang="it"/>
+		<title lang="es">Segunda colección</title>
+		<help lang="es">La segunda de las dos colecciones de bloques de esta página.</help>
+		<verbose_name lang="es"/>
+		<questionsets/>
+		<questions>
+			<question dc:uri="http://example.com/terms/questions/catalog/blocks/double/second/question" order="1"/>
+		</questions>
+		<conditions/>
+	</questionset>
+	<question dc:uri="http://example.com/terms/questions/catalog/blocks/double/second/question">
+		<uri_prefix>http://example.com/terms</uri_prefix>
+		<uri_path>catalog/blocks/double/second/question</uri_path>
+		<dc:comment/>
+		<attribute dc:uri="http://example.com/terms/domain/blocks/second"/>
+		<is_collection>False</is_collection>
+		<is_optional>False</is_optional>
+		<help lang="en">This page contains two separate collections of blocks.</help>
+		<text lang="en">Please enter a text for the second collection of blocks.</text>
+		<default_text lang="en"/>
+		<verbose_name lang="en"/>
+		<help lang="de">Diese Seite enthält zwei separate Sammlungen von Blöcken.</help>
+		<text lang="de">Bitte geben Sie einen Text für die zweite Sammlung von Blöcken ein.</text>
+		<default_text lang="de"/>
+		<verbose_name lang="de"/>
+		<help lang="fr">Cette page contient deux collections de blocs distinctes.</help>
+		<text lang="fr">Veuillez saisir un texte pour la deuxième collection de blocs.</text>
+		<default_text lang="fr"/>
+		<verbose_name lang="fr"/>
+		<help lang="it">Questa pagina contiene due collezioni di blocchi separate.</help>
+		<text lang="it">Inserire un testo per la seconda collezione di blocchi.</text>
+		<default_text lang="it"/>
+		<verbose_name lang="it"/>
+		<help lang="es">Esta página contiene dos colecciones de bloques separadas.</help>
+		<text lang="es">Introduzca un texto para la segunda colección de bloques.</text>
+		<default_text lang="es"/>
+		<verbose_name lang="es"/>
+		<default_option/>
+		<default_external_id/>
+		<widget_type>text</widget_type>
+		<value_type>text</value_type>
+		<maximum/>
+		<minimum/>
+		<step/>
+		<unit/>
+		<width/>
+		<optionsets/>
+		<conditions/>
+	</question>
+	<questionset dc:uri="http://example.com/terms/questions/catalog/blocks/optional/block">
+		<uri_prefix>http://example.com/terms</uri_prefix>
+		<uri_path>catalog/blocks/optional/block</uri_path>
+		<dc:comment/>
+		<attribute/>
+		<is_collection>False</is_collection>
+		<title lang="en">Mandatory and optional question</title>
+		<help lang="en">This block contains a mandatory and an optional question.</help>
+		<verbose_name lang="en"/>
+		<title lang="de">Verpflichtende und optionale Frage</title>
+		<help lang="de">Dieser Block enthält eine verpflichtende und eine optionale Frage.</help>
+		<verbose_name lang="de"/>
+		<title lang="fr">Question obligatoire et facultative</title>
+		<help lang="fr">Ce bloc contient une question obligatoire et une question facultative.</help>
+		<verbose_name lang="fr"/>
+		<title lang="it">Domanda obbligatoria e opzionale</title>
+		<help lang="it">Questo blocco contiene una domanda obbligatoria e una opzionale.</help>
+		<verbose_name lang="it"/>
+		<title lang="es">Pregunta obligatoria y opcional</title>
+		<help lang="es">Este bloque contiene una pregunta obligatoria y una opcional.</help>
+		<verbose_name lang="es"/>
+		<questionsets/>
+		<questions>
+			<question dc:uri="http://example.com/terms/questions/catalog/blocks/optional/block/mandatory" order="1"/>
+			<question dc:uri="http://example.com/terms/questions/catalog/blocks/optional/block/optional" order="2"/>
+		</questions>
+		<conditions/>
+	</questionset>
+	<question dc:uri="http://example.com/terms/questions/catalog/blocks/optional/block/mandatory">
+		<uri_prefix>http://example.com/terms</uri_prefix>
+		<uri_path>catalog/blocks/optional/block/mandatory</uri_path>
+		<dc:comment/>
+		<attribute dc:uri="http://example.com/terms/domain/blocks/mandatory"/>
+		<is_collection>False</is_collection>
+		<is_optional>False</is_optional>
+		<help lang="en">This question is mandatory and counts towards the progress.</help>
+		<text lang="en">Please enter a text (mandatory).</text>
+		<default_text lang="en"/>
+		<verbose_name lang="en"/>
+		<help lang="de">Diese Frage ist verpflichtend und zählt zum Fortschritt.</help>
+		<text lang="de">Bitte geben Sie einen Text ein (verpflichtend).</text>
+		<default_text lang="de"/>
+		<verbose_name lang="de"/>
+		<help lang="fr">Cette question est obligatoire et compte dans l'avancement.</help>
+		<text lang="fr">Veuillez saisir un texte (obligatoire).</text>
+		<default_text lang="fr"/>
+		<verbose_name lang="fr"/>
+		<help lang="it">Questa domanda è obbligatoria e conta ai fini del progresso.</help>
+		<text lang="it">Inserire un testo (obbligatorio).</text>
+		<default_text lang="it"/>
+		<verbose_name lang="it"/>
+		<help lang="es">Esta pregunta es obligatoria y cuenta para el progreso.</help>
+		<text lang="es">Introduzca un texto (obligatorio).</text>
+		<default_text lang="es"/>
+		<verbose_name lang="es"/>
+		<default_option/>
+		<default_external_id/>
+		<widget_type>text</widget_type>
+		<value_type>text</value_type>
+		<maximum/>
+		<minimum/>
+		<step/>
+		<unit/>
+		<width/>
+		<optionsets/>
+		<conditions/>
+	</question>
+	<question dc:uri="http://example.com/terms/questions/catalog/blocks/optional/block/optional">
+		<uri_prefix>http://example.com/terms</uri_prefix>
+		<uri_path>catalog/blocks/optional/block/optional</uri_path>
+		<dc:comment/>
+		<attribute dc:uri="http://example.com/terms/domain/blocks/optional"/>
+		<is_collection>False</is_collection>
+		<is_optional>True</is_optional>
+		<help lang="en">This question is optional and does not count towards the progress.</help>
+		<text lang="en">Please enter a text (optional).</text>
+		<default_text lang="en"/>
+		<verbose_name lang="en"/>
+		<help lang="de">Diese Frage ist optional und zählt nicht zum Fortschritt.</help>
+		<text lang="de">Bitte geben Sie einen Text ein (optional).</text>
+		<default_text lang="de"/>
+		<verbose_name lang="de"/>
+		<help lang="fr">Cette question est facultative et ne compte pas dans l'avancement.</help>
+		<text lang="fr">Veuillez saisir un texte (facultatif).</text>
+		<default_text lang="fr"/>
+		<verbose_name lang="fr"/>
+		<help lang="it">Questa domanda è opzionale e non conta ai fini del progresso.</help>
+		<text lang="it">Inserire un testo (opzionale).</text>
+		<default_text lang="it"/>
+		<verbose_name lang="it"/>
+		<help lang="es">Esta pregunta es opcional y no cuenta para el progreso.</help>
+		<text lang="es">Introduzca un texto (opcional).</text>
+		<default_text lang="es"/>
+		<verbose_name lang="es"/>
+		<default_option/>
+		<default_external_id/>
+		<widget_type>text</widget_type>
+		<value_type>text</value_type>
+		<maximum/>
+		<minimum/>
+		<step/>
+		<unit/>
+		<width/>
+		<optionsets/>
+		<conditions/>
+	</question>
 	<questionset dc:uri="http://example.com/terms/questions/catalog/blocks/set/block">
 		<uri_prefix>http://example.com/terms</uri_prefix>
 		<uri_path>catalog/blocks/set/block</uri_path>
 		<dc:comment/>
 		<attribute/>
 		<is_collection>True</is_collection>
-		<title lang="en">Block</title>
-		<help lang="en"/>
+		<title lang="en">Block of questions</title>
+		<help lang="en">A block of questions and nested blocks, which can be added several times for each set (tab).</help>
 		<verbose_name lang="en">block</verbose_name>
-		<verbose_name_plural lang="en">blocks</verbose_name_plural>
-		<title lang="de">Block</title>
-		<help lang="de"/>
+		<title lang="de">Fragenblock</title>
+		<help lang="de">Ein Block aus Fragen und verschachtelten Blöcken, der für jedes Set (jeden Tab) mehrfach hinzugefügt werden kann.</help>
 		<verbose_name lang="de">Block</verbose_name>
-		<verbose_name_plural lang="de">Blocks</verbose_name_plural>
+		<title lang="fr">Bloc de questions</title>
+		<help lang="fr">Un bloc de questions et de blocs imbriqués, qui peut être ajouté plusieurs fois dans chaque ensemble (onglet).</help>
+		<verbose_name lang="fr">bloc</verbose_name>
+		<title lang="it">Blocco di domande</title>
+		<help lang="it">Un blocco di domande e blocchi annidati, che può essere aggiunto più volte in ogni set (scheda).</help>
+		<verbose_name lang="it">blocco</verbose_name>
+		<title lang="es">Bloque de preguntas</title>
+		<help lang="es">Un bloque de preguntas y bloques anidados, que se puede añadir varias veces en cada conjunto (pestaña).</help>
+		<verbose_name lang="es">bloque</verbose_name>
 		<questionsets>
 			<questionset dc:uri="http://example.com/terms/questions/catalog/blocks/set/block/block" order="10"/>
+			<questionset dc:uri="http://example.com/terms/questions/catalog/blocks/set/block/block2" order="11"/>
 		</questionsets>
 		<questions>
 			<question dc:uri="http://example.com/terms/questions/catalog/blocks/set/block/a" order="0"/>
@@ -30,14 +342,21 @@
 		<dc:comment/>
 		<attribute/>
 		<is_collection>True</is_collection>
-		<title lang="en">Block</title>
-		<help lang="en"/>
+		<title lang="en">Nested block</title>
+		<help lang="en">A block nested in another block, which can be added several times.</help>
 		<verbose_name lang="en"/>
-		<verbose_name_plural lang="en"/>
-		<title lang="de">Block</title>
-		<help lang="de"/>
+		<title lang="de">Verschachtelter Block</title>
+		<help lang="de">Ein in einen anderen Block verschachtelter Block, der mehrfach hinzugefügt werden kann.</help>
 		<verbose_name lang="de"/>
-		<verbose_name_plural lang="de"/>
+		<title lang="fr">Bloc imbriqué</title>
+		<help lang="fr">Un bloc imbriqué dans un autre bloc, qui peut être ajouté plusieurs fois.</help>
+		<verbose_name lang="fr"/>
+		<title lang="it">Blocco annidato</title>
+		<help lang="it">Un blocco annidato in un altro blocco, che può essere aggiunto più volte.</help>
+		<verbose_name lang="it"/>
+		<title lang="es">Bloque anidado</title>
+		<help lang="es">Un bloque anidado en otro bloque, que se puede añadir varias veces.</help>
+		<verbose_name lang="es"/>
 		<questionsets/>
 		<questions>
 			<question dc:uri="http://example.com/terms/questions/catalog/blocks/set/block/block/y" order="0"/>
@@ -51,16 +370,26 @@
 		<attribute dc:uri="http://example.com/terms/domain/blocks/y"/>
 		<is_collection>False</is_collection>
 		<is_optional>True</is_optional>
-		<help lang="en">Stet clita kasd gubergren, no sea takimata sanctus est. Lorem ipsum dolor sit amet.</help>
-		<text lang="en">Y?</text>
+		<help lang="en">This question is part of a block nested in another block, which can be added several times.</help>
+		<text lang="en">Please select or enter an option for this nested block.</text>
 		<default_text lang="en"/>
 		<verbose_name lang="en"/>
-		<verbose_name_plural lang="en"/>
-		<help lang="de">Stet clita kasd gubergren, no sea takimata sanctus est. Lorem ipsum dolor sit amet.</help>
-		<text lang="de">Y?</text>
+		<help lang="de">Diese Frage ist Teil eines in einen anderen Block verschachtelten Blocks, der mehrfach hinzugefügt werden kann.</help>
+		<text lang="de">Bitte wählen Sie eine Option für diesen verschachtelten Block aus oder geben Sie eine neue ein.</text>
 		<default_text lang="de"/>
 		<verbose_name lang="de"/>
-		<verbose_name_plural lang="de"/>
+		<help lang="fr">Cette question fait partie d'un bloc imbriqué dans un autre bloc, qui peut être ajouté plusieurs fois.</help>
+		<text lang="fr">Veuillez sélectionner ou saisir une option pour ce bloc imbriqué.</text>
+		<default_text lang="fr"/>
+		<verbose_name lang="fr"/>
+		<help lang="it">Questa domanda fa parte di un blocco annidato in un altro blocco, che può essere aggiunto più volte.</help>
+		<text lang="it">Selezionare o inserire un'opzione per questo blocco annidato.</text>
+		<default_text lang="it"/>
+		<verbose_name lang="it"/>
+		<help lang="es">Esta pregunta forma parte de un bloque anidado en otro bloque, que se puede añadir varias veces.</help>
+		<text lang="es">Seleccione o introduzca una opción para este bloque anidado.</text>
+		<default_text lang="es"/>
+		<verbose_name lang="es"/>
 		<default_option dc:uri="http://example.com/terms/options/one_two_three/three"/>
 		<default_external_id/>
 		<widget_type>select_creatable</widget_type>
@@ -75,6 +404,72 @@
 		</optionsets>
 		<conditions/>
 	</question>
+	<questionset dc:uri="http://example.com/terms/questions/catalog/blocks/set/block/block2">
+		<uri_prefix>http://example.com/terms</uri_prefix>
+		<uri_path>catalog/blocks/set/block/block2</uri_path>
+		<dc:comment/>
+		<attribute/>
+		<is_collection>False</is_collection>
+		<title lang="en">Nested single block</title>
+		<help lang="en">A block nested in another block, which is shown once.</help>
+		<verbose_name lang="en"/>
+		<title lang="de">Verschachtelter einzelner Block</title>
+		<help lang="de">Ein in einen anderen Block verschachtelter Block, der einmal angezeigt wird.</help>
+		<verbose_name lang="de"/>
+		<title lang="fr">Bloc unique imbriqué</title>
+		<help lang="fr">Un bloc imbriqué dans un autre bloc, qui s'affiche une fois.</help>
+		<verbose_name lang="fr"/>
+		<title lang="it">Blocco singolo annidato</title>
+		<help lang="it">Un blocco annidato in un altro blocco, che viene mostrato una volta.</help>
+		<verbose_name lang="it"/>
+		<title lang="es">Bloque único anidado</title>
+		<help lang="es">Un bloque anidado en otro bloque, que se muestra una vez.</help>
+		<verbose_name lang="es"/>
+		<questionsets/>
+		<questions>
+			<question dc:uri="http://example.com/terms/questions/catalog/blocks/set/block/block2/z" order="1"/>
+		</questions>
+		<conditions/>
+	</questionset>
+	<question dc:uri="http://example.com/terms/questions/catalog/blocks/set/block/block2/z">
+		<uri_prefix>http://example.com/terms</uri_prefix>
+		<uri_path>catalog/blocks/set/block/block2/z</uri_path>
+		<dc:comment/>
+		<attribute dc:uri="http://example.com/terms/domain/blocks/z"/>
+		<is_collection>False</is_collection>
+		<is_optional>False</is_optional>
+		<help lang="en">This question is part of a block nested in another block, which is shown once.</help>
+		<text lang="en">Please enter a text for this nested block.</text>
+		<default_text lang="en"/>
+		<verbose_name lang="en"/>
+		<help lang="de">Diese Frage ist Teil eines in einen anderen Block verschachtelten Blocks, der einmal angezeigt wird.</help>
+		<text lang="de">Bitte geben Sie einen Text für diesen verschachtelten Block ein.</text>
+		<default_text lang="de"/>
+		<verbose_name lang="de"/>
+		<help lang="fr">Cette question fait partie d'un bloc imbriqué dans un autre bloc, qui s'affiche une fois.</help>
+		<text lang="fr">Veuillez saisir un texte pour ce bloc imbriqué.</text>
+		<default_text lang="fr"/>
+		<verbose_name lang="fr"/>
+		<help lang="it">Questa domanda fa parte di un blocco annidato in un altro blocco, che viene mostrato una volta.</help>
+		<text lang="it">Inserire un testo per questo blocco annidato.</text>
+		<default_text lang="it"/>
+		<verbose_name lang="it"/>
+		<help lang="es">Esta pregunta forma parte de un bloque anidado en otro bloque, que se muestra una vez.</help>
+		<text lang="es">Introduzca un texto para este bloque anidado.</text>
+		<default_text lang="es"/>
+		<verbose_name lang="es"/>
+		<default_option/>
+		<default_external_id/>
+		<widget_type>text</widget_type>
+		<value_type>text</value_type>
+		<maximum/>
+		<minimum/>
+		<step/>
+		<unit/>
+		<width/>
+		<optionsets/>
+		<conditions/>
+	</question>
 	<question dc:uri="http://example.com/terms/questions/catalog/blocks/set/block/a">
 		<uri_prefix>http://example.com/terms</uri_prefix>
 		<uri_path>catalog/blocks/set/block/a</uri_path>
@@ -82,16 +477,26 @@
 		<attribute dc:uri="http://example.com/terms/domain/blocks/a"/>
 		<is_collection>False</is_collection>
 		<is_optional>False</is_optional>
-		<help lang="en"/>
-		<text lang="en">A?</text>
+		<help lang="en">This question is part of a block, which can be added several times for each set (tab).</help>
+		<text lang="en">Please enter the first text of this block.</text>
 		<default_text lang="en"/>
 		<verbose_name lang="en"/>
-		<verbose_name_plural lang="en"/>
-		<help lang="de"/>
-		<text lang="de">A?</text>
+		<help lang="de">Diese Frage ist Teil eines Blocks, der für jedes Set (jeden Tab) mehrfach hinzugefügt werden kann.</help>
+		<text lang="de">Bitte geben Sie den ersten Text dieses Blocks ein.</text>
 		<default_text lang="de"/>
 		<verbose_name lang="de"/>
-		<verbose_name_plural lang="de"/>
+		<help lang="fr">Cette question fait partie d'un bloc qui peut être ajouté plusieurs fois dans chaque ensemble (onglet).</help>
+		<text lang="fr">Veuillez saisir le premier texte de ce bloc.</text>
+		<default_text lang="fr"/>
+		<verbose_name lang="fr"/>
+		<help lang="it">Questa domanda fa parte di un blocco che può essere aggiunto più volte in ogni set (scheda).</help>
+		<text lang="it">Inserire il primo testo di questo blocco.</text>
+		<default_text lang="it"/>
+		<verbose_name lang="it"/>
+		<help lang="es">Esta pregunta forma parte de un bloque que se puede añadir varias veces en cada conjunto (pestaña).</help>
+		<text lang="es">Introduzca el primer texto de este bloque.</text>
+		<default_text lang="es"/>
+		<verbose_name lang="es"/>
 		<default_option/>
 		<default_external_id/>
 		<widget_type>text</widget_type>
@@ -111,16 +516,26 @@
 		<attribute dc:uri="http://example.com/terms/domain/blocks/b"/>
 		<is_collection>False</is_collection>
 		<is_optional>False</is_optional>
-		<help lang="en"/>
-		<text lang="en">B?</text>
+		<help lang="en">This question is part of a block, which can be added several times for each set (tab).</help>
+		<text lang="en">Please enter the second text of this block.</text>
 		<default_text lang="en"/>
 		<verbose_name lang="en"/>
-		<verbose_name_plural lang="en"/>
-		<help lang="de"/>
-		<text lang="de">B?</text>
+		<help lang="de">Diese Frage ist Teil eines Blocks, der für jedes Set (jeden Tab) mehrfach hinzugefügt werden kann.</help>
+		<text lang="de">Bitte geben Sie den zweiten Text dieses Blocks ein.</text>
 		<default_text lang="de"/>
 		<verbose_name lang="de"/>
-		<verbose_name_plural lang="de"/>
+		<help lang="fr">Cette question fait partie d'un bloc qui peut être ajouté plusieurs fois dans chaque ensemble (onglet).</help>
+		<text lang="fr">Veuillez saisir le deuxième texte de ce bloc.</text>
+		<default_text lang="fr"/>
+		<verbose_name lang="fr"/>
+		<help lang="it">Questa domanda fa parte di un blocco che può essere aggiunto più volte in ogni set (scheda).</help>
+		<text lang="it">Inserire il secondo testo di questo blocco.</text>
+		<default_text lang="it"/>
+		<verbose_name lang="it"/>
+		<help lang="es">Esta pregunta forma parte de un bloque que se puede añadir varias veces en cada conjunto (pestaña).</help>
+		<text lang="es">Introduzca el segundo texto de este bloque.</text>
+		<default_text lang="es"/>
+		<verbose_name lang="es"/>
 		<default_option/>
 		<default_external_id/>
 		<widget_type>text</widget_type>
@@ -140,16 +555,26 @@
 		<attribute dc:uri="http://example.com/terms/domain/blocks/c"/>
 		<is_collection>True</is_collection>
 		<is_optional>False</is_optional>
-		<help lang="en"/>
-		<text lang="en">C?</text>
+		<help lang="en">This question is part of a block and accepts several answers.</help>
+		<text lang="en">Please enter one or more further texts for this block.</text>
 		<default_text lang="en"/>
 		<verbose_name lang="en"/>
-		<verbose_name_plural lang="en"/>
-		<help lang="de"/>
-		<text lang="de">C?</text>
+		<help lang="de">Diese Frage ist Teil eines Blocks und erlaubt mehrere Antworten.</help>
+		<text lang="de">Bitte geben Sie einen oder mehrere weitere Texte für diesen Block ein.</text>
 		<default_text lang="de"/>
 		<verbose_name lang="de"/>
-		<verbose_name_plural lang="de"/>
+		<help lang="fr">Cette question fait partie d'un bloc et accepte plusieurs réponses.</help>
+		<text lang="fr">Veuillez saisir un ou plusieurs autres textes pour ce bloc.</text>
+		<default_text lang="fr"/>
+		<verbose_name lang="fr"/>
+		<help lang="it">Questa domanda fa parte di un blocco e accetta più risposte.</help>
+		<text lang="it">Inserire uno o più ulteriori testi per questo blocco.</text>
+		<default_text lang="it"/>
+		<verbose_name lang="it"/>
+		<help lang="es">Esta pregunta forma parte de un bloque y admite varias respuestas.</help>
+		<text lang="es">Introduzca uno o varios textos más para este bloque.</text>
+		<default_text lang="es"/>
+		<verbose_name lang="es"/>
 		<default_option/>
 		<default_external_id/>
 		<widget_type>text</widget_type>
@@ -162,55 +587,70 @@
 		<optionsets/>
 		<conditions/>
 	</question>
-	<questionset dc:uri="http://example.com/terms/questions/catalog/blocks/set/block/block">
+	<questionset dc:uri="http://example.com/terms/questions/catalog/blocks/single/block">
 		<uri_prefix>http://example.com/terms</uri_prefix>
-		<uri_path>catalog/blocks/set/block/block</uri_path>
+		<uri_path>catalog/blocks/single/block</uri_path>
 		<dc:comment/>
 		<attribute/>
-		<is_collection>True</is_collection>
-		<title lang="en">Block</title>
-		<help lang="en"/>
+		<is_collection>False</is_collection>
+		<title lang="en">Single block</title>
+		<help lang="en">This block is shown once.</help>
 		<verbose_name lang="en"/>
-		<verbose_name_plural lang="en"/>
-		<title lang="de">Block</title>
-		<help lang="de"/>
+		<title lang="de">Einzelner Block</title>
+		<help lang="de">Dieser Block wird einmal angezeigt.</help>
 		<verbose_name lang="de"/>
-		<verbose_name_plural lang="de"/>
+		<title lang="fr">Bloc unique</title>
+		<help lang="fr">Ce bloc s'affiche une fois.</help>
+		<verbose_name lang="fr"/>
+		<title lang="it">Blocco singolo</title>
+		<help lang="it">Questo blocco viene mostrato una volta.</help>
+		<verbose_name lang="it"/>
+		<title lang="es">Bloque único</title>
+		<help lang="es">Este bloque se muestra una vez.</help>
+		<verbose_name lang="es"/>
 		<questionsets/>
 		<questions>
-			<question dc:uri="http://example.com/terms/questions/catalog/blocks/set/block/block/y" order="0"/>
+			<question dc:uri="http://example.com/terms/questions/catalog/blocks/single/block/question" order="1"/>
 		</questions>
 		<conditions/>
 	</questionset>
-	<question dc:uri="http://example.com/terms/questions/catalog/blocks/set/block/block/y">
+	<question dc:uri="http://example.com/terms/questions/catalog/blocks/single/block/question">
 		<uri_prefix>http://example.com/terms</uri_prefix>
-		<uri_path>catalog/blocks/set/block/block/y</uri_path>
+		<uri_path>catalog/blocks/single/block/question</uri_path>
 		<dc:comment/>
-		<attribute dc:uri="http://example.com/terms/domain/blocks/y"/>
+		<attribute dc:uri="http://example.com/terms/domain/blocks/single"/>
 		<is_collection>False</is_collection>
-		<is_optional>True</is_optional>
-		<help lang="en">Stet clita kasd gubergren, no sea takimata sanctus est. Lorem ipsum dolor sit amet.</help>
-		<text lang="en">Y?</text>
+		<is_optional>False</is_optional>
+		<help lang="en">This question is part of a block, which is shown once.</help>
+		<text lang="en">Please enter a text for this block.</text>
 		<default_text lang="en"/>
 		<verbose_name lang="en"/>
-		<verbose_name_plural lang="en"/>
-		<help lang="de">Stet clita kasd gubergren, no sea takimata sanctus est. Lorem ipsum dolor sit amet.</help>
-		<text lang="de">Y?</text>
+		<help lang="de">Diese Frage ist Teil eines Blocks, der einmal angezeigt wird.</help>
+		<text lang="de">Bitte geben Sie einen Text für diesen Block ein.</text>
 		<default_text lang="de"/>
 		<verbose_name lang="de"/>
-		<verbose_name_plural lang="de"/>
-		<default_option dc:uri="http://example.com/terms/options/one_two_three/three"/>
+		<help lang="fr">Cette question fait partie d'un bloc qui s'affiche une fois.</help>
+		<text lang="fr">Veuillez saisir un texte pour ce bloc.</text>
+		<default_text lang="fr"/>
+		<verbose_name lang="fr"/>
+		<help lang="it">Questa domanda fa parte di un blocco che viene mostrato una volta.</help>
+		<text lang="it">Inserire un testo per questo blocco.</text>
+		<default_text lang="it"/>
+		<verbose_name lang="it"/>
+		<help lang="es">Esta pregunta forma parte de un bloque que se muestra una vez.</help>
+		<text lang="es">Introduzca un texto para este bloque.</text>
+		<default_text lang="es"/>
+		<verbose_name lang="es"/>
+		<default_option/>
 		<default_external_id/>
-		<widget_type>select_creatable</widget_type>
+		<widget_type>text</widget_type>
 		<value_type>text</value_type>
 		<maximum/>
 		<minimum/>
 		<step/>
 		<unit/>
-		<width>9</width>
-		<optionsets>
-			<optionset dc:uri="http://example.com/terms/options/one_two_three"/>
-		</optionsets>
+		<width/>
+		<optionsets/>
 		<conditions/>
 	</question>
 	<questionset dc:uri="http://example.com/terms/questions/catalog/conditions/set_set/set">
@@ -219,14 +659,21 @@
 		<dc:comment/>
 		<attribute dc:uri="http://example.com/terms/domain/conditions/set/set"/>
 		<is_collection>True</is_collection>
-		<title lang="en">Set</title>
-		<help lang="en"/>
+		<title lang="en">Conditional question set</title>
+		<help lang="en">This question set is only shown if the previous question has been answered with yes in the same set.</help>
 		<verbose_name lang="en"/>
-		<verbose_name_plural lang="en"/>
-		<title lang="de">Set</title>
-		<help lang="de"/>
+		<title lang="de">Bedingtes Fragenset</title>
+		<help lang="de">Dieses Fragenset wird nur angezeigt, wenn die vorherige Frage im selben Set mit Ja beantwortet wurde.</help>
 		<verbose_name lang="de"/>
-		<verbose_name_plural lang="de"/>
+		<title lang="fr">Ensemble de questions conditionnel</title>
+		<help lang="fr">Cet ensemble de questions ne s'affiche que si la question précédente a reçu la réponse oui dans le même ensemble.</help>
+		<verbose_name lang="fr"/>
+		<title lang="it">Set di domande condizionale</title>
+		<help lang="it">Questo set di domande viene mostrato solo se alla domanda precedente è stato risposto sì nello stesso set.</help>
+		<verbose_name lang="it"/>
+		<title lang="es">Conjunto de preguntas condicional</title>
+		<help lang="es">Este conjunto de preguntas solo se muestra si la pregunta anterior se ha respondido con sí en el mismo conjunto.</help>
+		<verbose_name lang="es"/>
 		<questionsets/>
 		<questions>
 			<question dc:uri="http://example.com/terms/questions/catalog/conditions/set_set/set/text" order="0"/>
@@ -242,16 +689,26 @@
 		<attribute dc:uri="http://example.com/terms/domain/conditions/set/set/text"/>
 		<is_collection>False</is_collection>
 		<is_optional>False</is_optional>
-		<help lang="en"/>
-		<text lang="en">Text</text>
+		<help lang="en">This question is part of a question set, which is only shown if the previous question has been answered with yes in the same set.</help>
+		<text lang="en">Please enter a text for this question set.</text>
 		<default_text lang="en"/>
 		<verbose_name lang="en"/>
-		<verbose_name_plural lang="en"/>
-		<help lang="de"/>
-		<text lang="de">Text</text>
+		<help lang="de">Diese Frage ist Teil eines Fragensets, das nur angezeigt wird, wenn die vorherige Frage im selben Set mit Ja beantwortet wurde.</help>
+		<text lang="de">Bitte geben Sie einen Text für dieses Fragenset ein.</text>
 		<default_text lang="de"/>
 		<verbose_name lang="de"/>
-		<verbose_name_plural lang="de"/>
+		<help lang="fr">Cette question fait partie d'un ensemble de questions qui ne s'affiche que si la question précédente a reçu la réponse oui dans le même ensemble.</help>
+		<text lang="fr">Veuillez saisir un texte pour cet ensemble de questions.</text>
+		<default_text lang="fr"/>
+		<verbose_name lang="fr"/>
+		<help lang="it">Questa domanda fa parte di un set di domande che viene mostrato solo se alla domanda precedente è stato risposto sì nello stesso set.</help>
+		<text lang="it">Inserire un testo per questo set di domande.</text>
+		<default_text lang="it"/>
+		<verbose_name lang="it"/>
+		<help lang="es">Esta pregunta forma parte de un conjunto de preguntas que solo se muestra si la pregunta anterior se ha respondido con sí en el mismo conjunto.</help>
+		<text lang="es">Introduzca un texto para este conjunto de preguntas.</text>
+		<default_text lang="es"/>
+		<verbose_name lang="es"/>
 		<default_option/>
 		<default_external_id/>
 		<widget_type>text</widget_type>
@@ -263,5 +720,73 @@
 		<width/>
 		<optionsets/>
 		<conditions/>
+	</question>
+	<questionset dc:uri="http://example.com/terms/questions/catalog/conditions/set_set_question/set">
+		<uri_prefix>http://example.com/terms</uri_prefix>
+		<uri_path>catalog/conditions/set_set_question/set</uri_path>
+		<dc:comment/>
+		<attribute dc:uri="http://example.com/terms/domain/conditions/set/set"/>
+		<is_collection>True</is_collection>
+		<title lang="en">Question set with a conditional question</title>
+		<help lang="en">The question in this question set is only shown if the previous question has been answered with yes in the same set.</help>
+		<verbose_name lang="en"/>
+		<title lang="de">Fragenset mit einer bedingten Frage</title>
+		<help lang="de">Die Frage in diesem Fragenset wird nur angezeigt, wenn die vorherige Frage im selben Set mit Ja beantwortet wurde.</help>
+		<verbose_name lang="de"/>
+		<title lang="fr">Ensemble de questions avec une question conditionnelle</title>
+		<help lang="fr">La question de cet ensemble de questions ne s'affiche que si la question précédente a reçu la réponse oui dans le même ensemble.</help>
+		<verbose_name lang="fr"/>
+		<title lang="it">Set di domande con una domanda condizionale</title>
+		<help lang="it">La domanda in questo set di domande viene mostrata solo se alla domanda precedente è stato risposto sì nello stesso set.</help>
+		<verbose_name lang="it"/>
+		<title lang="es">Conjunto de preguntas con una pregunta condicional</title>
+		<help lang="es">La pregunta de este conjunto de preguntas solo se muestra si la pregunta anterior se ha respondido con sí en el mismo conjunto.</help>
+		<verbose_name lang="es"/>
+		<questionsets/>
+		<questions>
+			<question dc:uri="http://example.com/terms/questions/catalog/conditions/set_set_question/set/text" order="0"/>
+		</questions>
+		<conditions/>
+	</questionset>
+	<question dc:uri="http://example.com/terms/questions/catalog/conditions/set_set_question/set/text">
+		<uri_prefix>http://example.com/terms</uri_prefix>
+		<uri_path>catalog/conditions/set_set_question/set/text</uri_path>
+		<dc:comment/>
+		<attribute dc:uri="http://example.com/terms/domain/conditions/set/set/text"/>
+		<is_collection>False</is_collection>
+		<is_optional>False</is_optional>
+		<help lang="en">This question is only shown if the previous question has been answered with yes in the same set.</help>
+		<text lang="en">Please enter a text for this question set.</text>
+		<default_text lang="en"/>
+		<verbose_name lang="en"/>
+		<help lang="de">Diese Frage wird nur angezeigt, wenn die vorherige Frage im selben Set mit Ja beantwortet wurde.</help>
+		<text lang="de">Bitte geben Sie einen Text für dieses Fragenset ein.</text>
+		<default_text lang="de"/>
+		<verbose_name lang="de"/>
+		<help lang="fr">Cette question ne s'affiche que si la question précédente a reçu la réponse oui dans le même ensemble.</help>
+		<text lang="fr">Veuillez saisir un texte pour cet ensemble de questions.</text>
+		<default_text lang="fr"/>
+		<verbose_name lang="fr"/>
+		<help lang="it">Questa domanda viene mostrata solo se alla domanda precedente è stato risposto sì nello stesso set.</help>
+		<text lang="it">Inserire un testo per questo set di domande.</text>
+		<default_text lang="it"/>
+		<verbose_name lang="it"/>
+		<help lang="es">Esta pregunta solo se muestra si la pregunta anterior se ha respondido con sí en el mismo conjunto.</help>
+		<text lang="es">Introduzca un texto para este conjunto de preguntas.</text>
+		<default_text lang="es"/>
+		<verbose_name lang="es"/>
+		<default_option/>
+		<default_external_id/>
+		<widget_type>text</widget_type>
+		<value_type>text</value_type>
+		<maximum/>
+		<minimum/>
+		<step/>
+		<unit/>
+		<width/>
+		<optionsets/>
+		<conditions>
+			<condition dc:uri="http://example.com/terms/conditions/set_bool_is_true"/>
+		</conditions>
 	</question>
 </rdmo>

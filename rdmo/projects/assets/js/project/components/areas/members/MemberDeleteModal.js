@@ -1,0 +1,90 @@
+import React from 'react'
+import PropTypes from 'prop-types'
+import { useDispatch, useSelector } from 'react-redux'
+
+import Modal from 'rdmo/core/assets/js/components/Modal'
+
+import { deleteProjectInvite, deleteProjectMember, leaveProject } from '../../../actions/memberActions'
+import { useFieldErrors } from '../../../hooks'
+
+const MemberDeleteModal = ({
+  type, show, person, onClose, isAdminOrSiteManager = false,
+  isCurrentUser = false
+}) => {
+  const dispatch = useDispatch()
+  const { project } = useSelector((state) => state.project)
+  const errors = useFieldErrors()
+
+  const name = person.user?.full_name || person.email || ''
+
+  const text = (type == 'members') ? (
+    isCurrentUser ? gettext('Leave project') : gettext('Remove member')
+  ) : gettext('Delete invite')
+
+  return (
+    <Modal
+      title={text}
+      show={show}
+      onClose={onClose}
+      onSubmit={
+        async () => {
+          try {
+            if (type == 'members') {
+              isCurrentUser ? (
+                await dispatch(leaveProject(person.id, { redirect: !isAdminOrSiteManager }))
+              ) : await dispatch(deleteProjectMember(person.id))
+            } else {
+              await dispatch(deleteProjectInvite(person.id))
+            }
+            onClose()
+          } catch {
+            // keep modal open on error
+          }
+        }
+      }
+      submitLabel={text}
+      submitProps={{ className: 'btn btn-danger' }}
+    >
+      {
+        isCurrentUser ? (
+          <>
+            <p>{gettext('You are about to leave the project:')} <strong>{project?.title}</strong></p>
+            <p>{gettext('To access this project again, you will need to be invited.')}</p>
+          </>
+        ) : (
+          (type == 'members') ? (
+            <p>{gettext('You are about to remove the following user from the project:')} <strong>{name}</strong></p>
+          ) : (
+            <p>{gettext('You are about to remove the invite for:')} <strong>{name}</strong></p>
+          )
+        )
+      }
+      {
+        errors.non_field_errors?.map((err, i) => (
+          <div key={i} className="text-danger mt-1">{err}</div>
+        ))
+      }
+    </Modal>
+  )
+}
+
+MemberDeleteModal.propTypes = {
+  type: PropTypes.oneOf(['members', 'invites']),
+  show: PropTypes.bool.isRequired,
+  person: PropTypes.shape({
+    id: PropTypes.number.isRequired,
+    user: PropTypes.shape({
+      first_name: PropTypes.string,
+      last_name: PropTypes.string,
+      full_name: PropTypes.string,
+      email: PropTypes.string,
+    }),
+    email: PropTypes.string,
+  }),
+  onClose: PropTypes.func.isRequired,
+  isAdminOrSiteManager: PropTypes.bool,
+  isMember: PropTypes.bool,
+  isCurrentUser: PropTypes.bool,
+}
+
+export default MemberDeleteModal

@@ -16,123 +16,137 @@ from .utils import ProjectWrapper
 
 
 class View(models.Model, TranslationMixin):
-
     uri = models.URLField(
-        max_length=800, blank=True,
+        max_length=800,
+        blank=True,
         verbose_name=_('URI'),
-        help_text=_('The Uniform Resource Identifier of this view (auto-generated).')
+        help_text=_('The Uniform Resource Identifier of this view (auto-generated).'),
     )
     uri_prefix = models.URLField(
         max_length=256,
-        verbose_name=_('URI Prefix'),
-        help_text=_('The prefix for the URI of this view.')
+        verbose_name=_('URI prefix'),
+        help_text=_('The prefix for the URI of this view.'),
     )
     uri_path = models.CharField(
-        max_length=512, blank=True, default="",
-        verbose_name=_('URI Path'),
-        help_text=_('The path for the URI of this view.')
+        max_length=512,
+        blank=True,
+        default='',
+        verbose_name=_('URI path'),
+        help_text=_('The path for the URI of this view.'),
     )
     comment = models.TextField(
         blank=True,
         verbose_name=_('Comment'),
-        help_text=_('Additional internal information about this view.')
+        help_text=_('Additional internal information about this view.'),
     )
     locked = models.BooleanField(
         default=False,
         verbose_name=_('Locked'),
-        help_text=_('Designates whether this view can be changed.')
+        help_text=_('Designates whether this view can be changed.'),
     )
     order = models.IntegerField(
         default=0,
         verbose_name=_('Order'),
-        help_text=_('The position of this view in lists.')
+        help_text=_('The position of this view in lists.'),
     )
     catalogs = models.ManyToManyField(
-        Catalog, blank=True,
-        verbose_name=_('Catalogs'),
-        help_text=_('The catalogs this view can be used with. '
-                    'An empty list implies that this view can be used with every catalog.')
+        Catalog,
+        blank=True,
+        verbose_name=_('Catalogues'),
+        help_text=_(
+            'The catalogues with which this view can be used. An empty list means that this '
+            'view can be used with any catalogue.'
+        ),
     )
     sites = models.ManyToManyField(
-        Site, blank=True,
+        Site,
+        blank=True,
         verbose_name=_('Sites'),
-        help_text=_('The sites this view belongs to (in a multi site setup).')
+        help_text=_('The sites this view belongs to (in a multi-site setup).'),
     )
     editors = models.ManyToManyField(
-        Site, related_name='views_as_editor', blank=True,
+        Site,
+        related_name='views_as_editor',
+        blank=True,
         verbose_name=_('Editors'),
-        help_text=_('The sites that can edit this view (in a multi site setup).')
+        help_text=_('The sites that can edit this view (in a multi-site setup).'),
     )
     groups = models.ManyToManyField(
-        Group, blank=True,
+        Group,
+        blank=True,
         verbose_name=_('Group'),
-        help_text=_('The groups for which this view is active.')
+        help_text=_('The groups for which this view is active.'),
     )
     template = models.TextField(
         blank=True,
         verbose_name=_('Template'),
-        help_text=_('The template for this view, written in Django template language.')
+        help_text=_('The template for this view, written in the Django template language.'),
     )
     title_lang1 = models.CharField(
-        max_length=256, blank=True,
-        verbose_name=_('Title (primary)'),
-        help_text=_('The title for this view (in the primary language).')
+        max_length=256,
+        blank=True,
+        verbose_name=_('Title (primary language)'),
+        help_text=_('The title for this view (in the primary language).'),
     )
     title_lang2 = models.CharField(
-        max_length=256, blank=True,
-        verbose_name=_('Title (secondary)'),
-        help_text=_('The title for this view (in the secondary language).')
+        max_length=256,
+        blank=True,
+        verbose_name=_('Title (secondary language)'),
+        help_text=_('The title for this view (in the secondary language).'),
     )
     title_lang3 = models.CharField(
-        max_length=256, blank=True,
-        verbose_name=_('Title (tertiary)'),
-        help_text=_('The title for this view (in the tertiary language).')
+        max_length=256,
+        blank=True,
+        verbose_name=_('Title (tertiary language)'),
+        help_text=_('The title for this view (in the tertiary language).'),
     )
     title_lang4 = models.CharField(
-        max_length=256, blank=True,
-        verbose_name=_('Title (quaternary)'),
-        help_text=_('The title for this view (in the quaternary language).')
+        max_length=256,
+        blank=True,
+        verbose_name=_('Title (quaternary language)'),
+        help_text=_('The title for this view (in the quaternary language).'),
     )
     title_lang5 = models.CharField(
-        max_length=256, blank=True,
-        verbose_name=_('Title (quinary)'),
-        help_text=_('The title for this view (in the quinary language).')
+        max_length=256,
+        blank=True,
+        verbose_name=_('Title (quinary language)'),
+        help_text=_('The title for this view (in the quinary language).'),
     )
     help_lang1 = models.TextField(
         blank=True,
-        verbose_name=_('Help (primary)'),
-        help_text=_('The help text for this view (in the primary language).')
+        verbose_name=_('Help (primary language)'),
+        help_text=_('The help text for this view (in the primary language).'),
     )
     help_lang2 = models.TextField(
         blank=True,
-        verbose_name=_('Help (secondary)'),
-        help_text=_('The help text for this view (in the secondary language).')
+        verbose_name=_('Help (secondary language)'),
+        help_text=_('The help text for this view (in the secondary language).'),
     )
     help_lang3 = models.TextField(
         blank=True,
-        verbose_name=_('Help (tertiary)'),
-        help_text=_('The help text for this view (in the tertiary language).')
+        verbose_name=_('Help (tertiary language)'),
+        help_text=_('The help text for this view (in the tertiary language).'),
     )
     help_lang4 = models.TextField(
         blank=True,
-        verbose_name=_('Help (quaternary)'),
-        help_text=_('The help text for this view (in the quaternary language).')
+        verbose_name=_('Help (quaternary language)'),
+        help_text=_('The help text for this view (in the quaternary language).'),
     )
     help_lang5 = models.TextField(
         blank=True,
-        verbose_name=_('Help (quinary)'),
-        help_text=_('The help text for this view (in the quinary language).')
+        verbose_name=_('Help (quinary language)'),
+        help_text=_('The help text for this view (in the quinary language).'),
     )
     available = models.BooleanField(
         default=True,
         verbose_name=_('Available'),
-        help_text=_('Designates whether this view is generally available for projects.')
+        help_text=_('Designates whether this view is generally available for projects.'),
     )
 
     objects = ViewManager()
 
     class Meta:
-        ordering = ('uri', )
+        ordering = ('uri',)
         verbose_name = _('View')
         verbose_name_plural = _('Views')
 
@@ -160,22 +174,26 @@ class View(models.Model, TranslationMixin):
         # it is important not to use models here
         site = Site.objects.get_current()
         project_wrapper = ProjectWrapper(project, snapshot)
-        return Template(self.template).render(Context({
-            'project': project_wrapper,
-            'conditions': project_wrapper.conditions,
-            'format': export_format,
-            'rdmo_version': __version__,
-            'view': {
-                'id': self.id,
-                'title': self.title,
-                'help': self.help
-            },
-            'site': {
-                'name': site.name,
-                'domain': site.domain
-            },
-            'pandoc_version': get_pandoc_version().major
-        }))
+        return Template(self.template).render(
+            Context(
+                {
+                    'project': project_wrapper,
+                    'conditions': project_wrapper.conditions,
+                    'format': export_format,
+                    'rdmo_version': __version__,
+                    'view': {
+                        'id': self.id,
+                        'title': self.title,
+                        'help': self.help,
+                    },
+                    'site': {
+                        'name': site.name,
+                        'domain': site.domain,
+                    },
+                    'pandoc_version': get_pandoc_version().major,
+                }
+            )
+        )
 
     @classmethod
     def build_uri(cls, uri_prefix, uri_path):

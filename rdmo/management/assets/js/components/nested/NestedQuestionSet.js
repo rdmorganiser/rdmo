@@ -1,100 +1,110 @@
 import React from 'react'
 import PropTypes from 'prop-types'
-import get from 'lodash/get'
-import isEmpty from 'lodash/isEmpty'
+import { useDispatch } from 'react-redux'
+import { isEmpty } from 'lodash'
 
-import Link from 'rdmo/core/assets/js/components/Link'
+import { useConfig, useConfigToggle } from 'rdmo/core/assets/js/hooks'
 
+import { toggleDescendants } from '../../actions/elementActions'
 import { getUriPrefixes } from '../../utils/filter'
 
-import { FilterString, FilterUriPrefix } from '../common/Filter'
-import { Checkbox } from '../common/Checkboxes'
-import { BackButton } from '../common/Buttons'
 import { Drop } from '../common/DragAndDrop'
-
-import QuestionSet from '../element/QuestionSet'
+import Dropdown from '../common/Dropdown'
+import { FilterString, FilterUriPrefix } from '../common/Filter'
 import Question from '../element/Question'
+import QuestionSet from '../element/QuestionSet'
 
-const NestedQuestionSet = ({ config, questionset, configActions, elementActions }) => {
+const NestedQuestionSet = ({ questionset }) => {
+  const dispatch = useDispatch()
 
-  const updateFilterString = (uri) => configActions.updateConfig('filter.questionset.search', uri)
-  const updateFilterUriPrefix = (uriPrefix) => configActions.updateConfig('filter.questionset.uri_prefix', uriPrefix)
+  const [filterString, setFilterString] = useConfig('filter.questionset.search', '')
+  const [filterUriPrefix, setFilterUriPrefix] = useConfig('filter.questionset.uri_prefix', '')
 
-  const toggleQuestionSets = () => elementActions.toggleDescendants(questionset, 'questionsets')
+  const toggleQuestionSets = () => dispatch(toggleDescendants(questionset, 'questionsets'))
 
-  const updateDisplayQuestionSetsURI = (value) => configActions.updateConfig('display.uri.questionsets', value)
-  const updateDisplayQuestionsURI = (value) => configActions.updateConfig('display.uri.questions', value)
-  const updateDisplayAttributesURI = (value) => configActions.updateConfig('display.uri.attributes', value)
-  const updateDisplayConditionsURI = (value) => configActions.updateConfig('display.uri.conditions', value)
-  const updateDisplayOptionSetURI = (value) => configActions.updateConfig('display.uri.optionsets', value)
+  const [displayUriQuestionSets, toggleDisplayUriQuestionSets] = useConfigToggle('display.uri.questionsets', true)
+  const [displayUriQuestions, toggleDisplayUriQuestions] = useConfigToggle('display.uri.questions', true)
+  const [displayUriAttributes, toggleDisplayUriAttributes] = useConfigToggle('display.uri.attributes', true)
+  const [displayUriConditions, toggleDisplayUriConditions] = useConfigToggle('display.uri.conditions', true)
+  const [displayUriOptionSets, toggleDisplayUriOptionSets] = useConfigToggle('display.uri.optionsets', true)
 
   return (
-    <>
-      <div className="panel panel-default panel-nested">
-        <div className="panel-heading">
-          <div className="pull-right">
-            <BackButton />
-          </div>
-          <QuestionSet config={config} questionset={questionset}
-                       configActions={configActions} elementActions={elementActions} display="plain" />
+    <div className="card card-tile card-nested">
+      <div className="card-sticky">
+        <div className="card-header">
+          <QuestionSet questionset={questionset} display="plain" backButton={true} />
         </div>
 
-        <div className="panel-body">
-          <div className="row">
-            <div className="col-sm-8">
-              <FilterString value={get(config, 'filter.questionset.search', '')} onChange={updateFilterString}
-                            label={gettext('Filter question sets')} />
-            </div>
-            <div className="col-sm-4">
-              <FilterUriPrefix value={get(config, 'filter.questionset.uri_prefix', '')} onChange={updateFilterUriPrefix}
-                               options={getUriPrefixes(questionset.elements)} />
+        <div className="card-body">
+          <div className="mb-lg-2">
+            <div className="row">
+              <div className="col-sm-8">
+                <FilterString
+                  value={filterString} onChange={setFilterString}
+                  label={gettext('Filter question sets')} />
+              </div>
+              <div className="col-sm-4">
+                <FilterUriPrefix
+                  value={filterUriPrefix} onChange={setFilterUriPrefix}
+                  options={getUriPrefixes(questionset.elements)} />
+              </div>
             </div>
           </div>
-          <div className="mt-10">
-            <span className="mr-10">{gettext('Show elements:')}</span>
-            <Link className="mr-10" onClick={toggleQuestionSets}>{gettext('Question sets')}</Link>
-          </div>
-          <div className="checkboxes">
-            <span className="mr-10">{gettext('Show URIs:')}</span>
-            <Checkbox label={<code className="code-questions">{gettext('Question sets')}</code>}
-                      value={get(config, 'display.uri.questionsets', true)} onChange={updateDisplayQuestionSetsURI} />
-            <Checkbox label={<code className="code-questions">{gettext('Questions')}</code>}
-                      value={get(config, 'display.uri.questions', true)} onChange={updateDisplayQuestionsURI} />
-            <Checkbox label={<code className="code-domain">{gettext('Attributes')}</code>}
-                      value={get(config, 'display.uri.attributes', true)} onChange={updateDisplayAttributesURI} />
-            <Checkbox label={<code className="code-conditions">{gettext('Conditions')}</code>}
-                      value={get(config, 'display.uri.conditions', true)} onChange={updateDisplayConditionsURI} />
-            <Checkbox label={<code className="code-options">{gettext('Option sets')}</code>}
-                      value={get(config, 'display.uri.optionsets', true)} onChange={updateDisplayOptionSetURI} />
+          <div className="d-flex flex-wrap gap-2">
+            <Dropdown
+              label={gettext('Show URIs')} autoClose="outside"
+              items={
+                [
+                  {
+                    label: gettext('Question sets'), active: displayUriQuestionSets,
+                    onClick: toggleDisplayUriQuestionSets
+                  },
+                  { label: gettext('Questions'), active: displayUriQuestions, onClick: toggleDisplayUriQuestions },
+                  { label: gettext('Attributes'), active: displayUriAttributes, onClick: toggleDisplayUriAttributes },
+                  { label: gettext('Conditions'), active: displayUriConditions, onClick: toggleDisplayUriConditions },
+                  { label: gettext('Option sets'), active: displayUriOptionSets, onClick: toggleDisplayUriOptionSets }
+                ]
+              } />
+            <Dropdown
+              label={gettext('Toggle elements')}
+              items={
+                [
+                  { label: gettext('Question sets'), onClick: toggleQuestionSets }
+                ]
+              } />
           </div>
         </div>
       </div>
-      {
-        !isEmpty(questionset.elements) &&
-        <Drop element={questionset.elements[0]} elementActions={elementActions} indent={1} mode="before" />
-      }
-      {
-        questionset.elements.map((element, index) => {
-          if (element.model == 'questions.questionset') {
-            return <QuestionSet key={index} config={config} questionset={element}
-                                configActions={configActions} elementActions={elementActions}
-                                display="nested" filter="questionset" indent={1} />
-          } else {
-            return <Question key={index} config={config} question={element}
-                             configActions={configActions} elementActions={elementActions}
-                             display="nested" filter="questionset" indent={1} />
-          }
-        })
-      }
-    </>
+
+      <div className="card-body border-top pt-0">
+        {
+          !isEmpty(questionset.elements) &&
+            <Drop element={questionset.elements[0]} indent={1} mode="before" />
+        }
+        {
+          questionset.elements.map((element, index) => {
+            if (element.model == 'questions.questionset') {
+              return (
+                <QuestionSet
+                  key={index} questionset={element} parent={{ questionset }}
+                  display="nested" filter="questionset" indent={1} />
+              )
+            } else {
+              return (
+                <Question
+                  key={index} question={element} parent={{ questionset }}
+                  display="nested" filter="questionset" indent={1} />
+              )
+            }
+          })
+        }
+      </div>
+    </div>
   )
 }
 
 NestedQuestionSet.propTypes = {
-  config: PropTypes.object.isRequired,
   questionset: PropTypes.object.isRequired,
-  configActions: PropTypes.object.isRequired,
-  elementActions: PropTypes.object.isRequired
 }
 
 export default NestedQuestionSet

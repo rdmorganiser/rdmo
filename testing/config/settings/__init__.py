@@ -11,7 +11,7 @@ STATIC_ROOT = BASE_DIR / 'static_root'
 
 include(
     optional('base.py'),
-    optional('local.py')
+    optional('local.py'),
 )
 
 # prepend the BASE_URL to the different URL settings

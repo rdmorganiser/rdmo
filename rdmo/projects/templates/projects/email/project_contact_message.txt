@@ -21,7 +21,7 @@ In particular, about the question: {{ question_text }}
 {% endif %}
 
 {% if page and set_value %}
-{% firstof page.verbose_name 'Set' %}: {{ set_value.value }}
+{% firstof page.verbose_name|capfirst 'Set' %}: {{ set_value.value }}
 {% endif %}
 
 {% if values|length == 1 %}

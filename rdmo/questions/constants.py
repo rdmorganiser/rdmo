@@ -20,5 +20,5 @@ WIDGET_TYPE_CHOICES = (
     (WIDGET_TYPE_SELECT_CREATABLE, _('Select drop-down (free)')),
     (WIDGET_TYPE_RANGE, _('Range slider')),
     (WIDGET_TYPE_DATE, _('Date picker')),
-    (WIDGET_TYPE_FILE, _('File upload'))
+    (WIDGET_TYPE_FILE, _('File upload')),
 )

@@ -7,4 +7,4 @@ class ProjectsConfig(AppConfig):
     verbose_name = _('Projects')
 
     def ready(self):
-        from . import handlers, rules  # noqa: F401
+        from . import checks, handlers, rules  # noqa: F401

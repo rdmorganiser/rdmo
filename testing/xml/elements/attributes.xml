@@ -1,5 +1,5 @@
 <?xml version="1.0" encoding="UTF-8"?>
-<rdmo xmlns:dc="http://purl.org/dc/elements/1.1/" created="2023-04-20T09:40:24.085182+02:00" version="2.0.0">
+<rdmo xmlns:dc="http://purl.org/dc/elements/1.1/" created="2026-12-20T23:19:47.879786+01:00" required="2.1.0" version="3.0.0">
 	<attribute dc:uri="http://example.com/terms/domain/blocks">
 		<uri_prefix>http://example.com/terms</uri_prefix>
 		<key>blocks</key>
@@ -28,6 +28,48 @@
 		<dc:comment/>
 		<parent dc:uri="http://example.com/terms/domain/blocks"/>
 	</attribute>
+	<attribute dc:uri="http://example.com/terms/domain/blocks/collection">
+		<uri_prefix>http://example.com/terms</uri_prefix>
+		<key>collection</key>
+		<path>blocks/collection</path>
+		<dc:comment/>
+		<parent dc:uri="http://example.com/terms/domain/blocks"/>
+	</attribute>
+	<attribute dc:uri="http://example.com/terms/domain/blocks/first">
+		<uri_prefix>http://example.com/terms</uri_prefix>
+		<key>first</key>
+		<path>blocks/first</path>
+		<dc:comment/>
+		<parent dc:uri="http://example.com/terms/domain/blocks"/>
+	</attribute>
+	<attribute dc:uri="http://example.com/terms/domain/blocks/mandatory">
+		<uri_prefix>http://example.com/terms</uri_prefix>
+		<key>mandatory</key>
+		<path>blocks/mandatory</path>
+		<dc:comment/>
+		<parent dc:uri="http://example.com/terms/domain/blocks"/>
+	</attribute>
+	<attribute dc:uri="http://example.com/terms/domain/blocks/optional">
+		<uri_prefix>http://example.com/terms</uri_prefix>
+		<key>optional</key>
+		<path>blocks/optional</path>
+		<dc:comment/>
+		<parent dc:uri="http://example.com/terms/domain/blocks"/>
+	</attribute>
+	<attribute dc:uri="http://example.com/terms/domain/blocks/second">
+		<uri_prefix>http://example.com/terms</uri_prefix>
+		<key>second</key>
+		<path>blocks/second</path>
+		<dc:comment/>
+		<parent dc:uri="http://example.com/terms/domain/blocks"/>
+	</attribute>
+	<attribute dc:uri="http://example.com/terms/domain/blocks/single">
+		<uri_prefix>http://example.com/terms</uri_prefix>
+		<key>single</key>
+		<path>blocks/single</path>
+		<dc:comment/>
+		<parent dc:uri="http://example.com/terms/domain/blocks"/>
+	</attribute>
 	<attribute dc:uri="http://example.com/terms/domain/blocks/x">
 		<uri_prefix>http://example.com/terms</uri_prefix>
 		<key>x</key>
@@ -41,6 +83,20 @@
 		<path>blocks/y</path>
 		<dc:comment/>
 		<parent dc:uri="http://example.com/terms/domain/blocks"/>
+	</attribute>
+	<attribute dc:uri="http://example.com/terms/domain/blocks/z">
+		<uri_prefix>http://example.com/terms</uri_prefix>
+		<key>z</key>
+		<path>blocks/z</path>
+		<dc:comment/>
+		<parent dc:uri="http://example.com/terms/domain/blocks"/>
+	</attribute>
+	<attribute dc:uri="http://example.com/terms/domain/bool">
+		<uri_prefix>http://example.com/terms</uri_prefix>
+		<key>bool</key>
+		<path>bool</path>
+		<dc:comment/>
+		<parent/>
 	</attribute>
 	<attribute dc:uri="http://example.com/terms/domain/conditions">
 		<uri_prefix>http://example.com/terms</uri_prefix>
@@ -119,6 +175,13 @@
 		<dc:comment/>
 		<parent dc:uri="http://example.com/terms/domain/conditions"/>
 	</attribute>
+	<attribute dc:uri="http://example.com/terms/domain/identifier">
+		<uri_prefix>http://example.com/terms</uri_prefix>
+		<key>identifier</key>
+		<path>identifier</path>
+		<dc:comment/>
+		<parent/>
+	</attribute>
 	<attribute dc:uri="http://example.com/terms/domain/individual">
 		<uri_prefix>http://example.com/terms</uri_prefix>
 		<key>individual</key>
@@ -132,13 +195,6 @@
 		<path>individual/collection</path>
 		<dc:comment/>
 		<parent dc:uri="http://example.com/terms/domain/individual"/>
-	</attribute>
-	<attribute dc:uri="http://example.com/terms/domain/individual/collection/select_creatable">
-		<uri_prefix>http://example.com/terms</uri_prefix>
-		<key>select_creatable</key>
-		<path>individual/collection/select_creatable</path>
-		<dc:comment/>
-		<parent dc:uri="http://example.com/terms/domain/individual/collection"/>
 	</attribute>
 	<attribute dc:uri="http://example.com/terms/domain/individual/collection/bool">
 		<uri_prefix>http://example.com/terms</uri_prefix>
@@ -203,6 +259,13 @@
 		<dc:comment/>
 		<parent dc:uri="http://example.com/terms/domain/individual/collection"/>
 	</attribute>
+	<attribute dc:uri="http://example.com/terms/domain/individual/collection/select_creatable">
+		<uri_prefix>http://example.com/terms</uri_prefix>
+		<key>select_creatable</key>
+		<path>individual/collection/select_creatable</path>
+		<dc:comment/>
+		<parent dc:uri="http://example.com/terms/domain/individual/collection"/>
+	</attribute>
 	<attribute dc:uri="http://example.com/terms/domain/individual/collection/text">
 		<uri_prefix>http://example.com/terms</uri_prefix>
 		<key>text</key>
@@ -230,13 +293,6 @@
 		<path>individual/single</path>
 		<dc:comment/>
 		<parent dc:uri="http://example.com/terms/domain/individual"/>
-	</attribute>
-	<attribute dc:uri="http://example.com/terms/domain/individual/single/select_creatable">
-		<uri_prefix>http://example.com/terms</uri_prefix>
-		<key>select_creatable</key>
-		<path>individual/single/select_creatable</path>
-		<dc:comment/>
-		<parent dc:uri="http://example.com/terms/domain/individual/single"/>
 	</attribute>
 	<attribute dc:uri="http://example.com/terms/domain/individual/single/bool">
 		<uri_prefix>http://example.com/terms</uri_prefix>
@@ -294,6 +350,13 @@
 		<dc:comment/>
 		<parent dc:uri="http://example.com/terms/domain/individual/single"/>
 	</attribute>
+	<attribute dc:uri="http://example.com/terms/domain/individual/single/select_creatable">
+		<uri_prefix>http://example.com/terms</uri_prefix>
+		<key>select_creatable</key>
+		<path>individual/single/select_creatable</path>
+		<dc:comment/>
+		<parent dc:uri="http://example.com/terms/domain/individual/single"/>
+	</attribute>
 	<attribute dc:uri="http://example.com/terms/domain/individual/single/text">
 		<uri_prefix>http://example.com/terms</uri_prefix>
 		<key>text</key>
@@ -336,13 +399,6 @@
 		<dc:comment/>
 		<parent dc:uri="http://example.com/terms/domain/options"/>
 	</attribute>
-	<attribute dc:uri="http://example.com/terms/domain/options/plugin/select_creatable">
-		<uri_prefix>http://example.com/terms</uri_prefix>
-		<key>select_creatable</key>
-		<path>options/plugin/select_creatable</path>
-		<dc:comment/>
-		<parent dc:uri="http://example.com/terms/domain/options/plugin"/>
-	</attribute>
 	<attribute dc:uri="http://example.com/terms/domain/options/plugin/checkboxes">
 		<uri_prefix>http://example.com/terms</uri_prefix>
 		<key>checkboxes</key>
@@ -371,6 +427,13 @@
 		<dc:comment/>
 		<parent dc:uri="http://example.com/terms/domain/options/plugin"/>
 	</attribute>
+	<attribute dc:uri="http://example.com/terms/domain/options/plugin/select_creatable">
+		<uri_prefix>http://example.com/terms</uri_prefix>
+		<key>select_creatable</key>
+		<path>options/plugin/select_creatable</path>
+		<dc:comment/>
+		<parent dc:uri="http://example.com/terms/domain/options/plugin"/>
+	</attribute>
 	<attribute dc:uri="http://example.com/terms/domain/set">
 		<uri_prefix>http://example.com/terms</uri_prefix>
 		<key>set</key>
@@ -384,13 +447,6 @@
 		<path>set/collection</path>
 		<dc:comment/>
 		<parent dc:uri="http://example.com/terms/domain/set"/>
-	</attribute>
-	<attribute dc:uri="http://example.com/terms/domain/set/collection/select_creatable">
-		<uri_prefix>http://example.com/terms</uri_prefix>
-		<key>select_creatable</key>
-		<path>set/collection/select_creatable</path>
-		<dc:comment/>
-		<parent dc:uri="http://example.com/terms/domain/set/collection"/>
 	</attribute>
 	<attribute dc:uri="http://example.com/terms/domain/set/collection/bool">
 		<uri_prefix>http://example.com/terms</uri_prefix>
@@ -455,6 +511,13 @@
 		<dc:comment/>
 		<parent dc:uri="http://example.com/terms/domain/set/collection"/>
 	</attribute>
+	<attribute dc:uri="http://example.com/terms/domain/set/collection/select_creatable">
+		<uri_prefix>http://example.com/terms</uri_prefix>
+		<key>select_creatable</key>
+		<path>set/collection/select_creatable</path>
+		<dc:comment/>
+		<parent dc:uri="http://example.com/terms/domain/set/collection"/>
+	</attribute>
 	<attribute dc:uri="http://example.com/terms/domain/set/collection/text">
 		<uri_prefix>http://example.com/terms</uri_prefix>
 		<key>text</key>
@@ -489,13 +552,6 @@
 		<path>set/single</path>
 		<dc:comment/>
 		<parent dc:uri="http://example.com/terms/domain/set"/>
-	</attribute>
-	<attribute dc:uri="http://example.com/terms/domain/set/single/select_creatable">
-		<uri_prefix>http://example.com/terms</uri_prefix>
-		<key>select_creatable</key>
-		<path>set/single/select_creatable</path>
-		<dc:comment/>
-		<parent dc:uri="http://example.com/terms/domain/set/single"/>
 	</attribute>
 	<attribute dc:uri="http://example.com/terms/domain/set/single/bool">
 		<uri_prefix>http://example.com/terms</uri_prefix>
@@ -553,6 +609,13 @@
 		<dc:comment/>
 		<parent dc:uri="http://example.com/terms/domain/set/single"/>
 	</attribute>
+	<attribute dc:uri="http://example.com/terms/domain/set/single/select_creatable">
+		<uri_prefix>http://example.com/terms</uri_prefix>
+		<key>select_creatable</key>
+		<path>set/single/select_creatable</path>
+		<dc:comment/>
+		<parent dc:uri="http://example.com/terms/domain/set/single"/>
+	</attribute>
 	<attribute dc:uri="http://example.com/terms/domain/set/single/text">
 		<uri_prefix>http://example.com/terms</uri_prefix>
 		<key>text</key>
@@ -588,18 +651,67 @@
 		<dc:comment/>
 		<parent dc:uri="http://example.com/terms/domain/uri_prefixes"/>
 	</attribute>
-	<attribute dc:uri="http://example.com/terms3/domain/uri_prefixes/text">
-		<uri_prefix>http://example.com/terms3</uri_prefix>
-		<key>text</key>
-		<path>uri_prefixes/text</path>
+	<attribute dc:uri="http://example.com/terms/domain/validation">
+		<uri_prefix>http://example.com/terms</uri_prefix>
+		<key>validation</key>
+		<path>validation</path>
 		<dc:comment/>
-		<parent dc:uri="http://example.com/terms/domain/uri_prefixes"/>
+		<parent/>
 	</attribute>
-	<attribute dc:uri="http://example.com/terms2/domain/uri_prefixes/text">
-		<uri_prefix>http://example.com/terms2</uri_prefix>
-		<key>text</key>
-		<path>uri_prefixes/text</path>
+	<attribute dc:uri="http://example.com/terms/domain/validation/bool">
+		<uri_prefix>http://example.com/terms</uri_prefix>
+		<key>bool</key>
+		<path>validation/bool</path>
 		<dc:comment/>
-		<parent dc:uri="http://example.com/terms/domain/uri_prefixes"/>
+		<parent dc:uri="http://example.com/terms/domain/validation"/>
+	</attribute>
+	<attribute dc:uri="http://example.com/terms/domain/validation/date">
+		<uri_prefix>http://example.com/terms</uri_prefix>
+		<key>date</key>
+		<path>validation/date</path>
+		<dc:comment/>
+		<parent dc:uri="http://example.com/terms/domain/validation"/>
+	</attribute>
+	<attribute dc:uri="http://example.com/terms/domain/validation/datetime">
+		<uri_prefix>http://example.com/terms</uri_prefix>
+		<key>datetime</key>
+		<path>validation/datetime</path>
+		<dc:comment/>
+		<parent dc:uri="http://example.com/terms/domain/validation"/>
+	</attribute>
+	<attribute dc:uri="http://example.com/terms/domain/validation/email">
+		<uri_prefix>http://example.com/terms</uri_prefix>
+		<key>email</key>
+		<path>validation/email</path>
+		<dc:comment/>
+		<parent dc:uri="http://example.com/terms/domain/validation"/>
+	</attribute>
+	<attribute dc:uri="http://example.com/terms/domain/validation/float">
+		<uri_prefix>http://example.com/terms</uri_prefix>
+		<key>float</key>
+		<path>validation/float</path>
+		<dc:comment/>
+		<parent dc:uri="http://example.com/terms/domain/validation"/>
+	</attribute>
+	<attribute dc:uri="http://example.com/terms/domain/validation/integer">
+		<uri_prefix>http://example.com/terms</uri_prefix>
+		<key>integer</key>
+		<path>validation/integer</path>
+		<dc:comment/>
+		<parent dc:uri="http://example.com/terms/domain/validation"/>
+	</attribute>
+	<attribute dc:uri="http://example.com/terms/domain/validation/phone">
+		<uri_prefix>http://example.com/terms</uri_prefix>
+		<key>phone</key>
+		<path>validation/phone</path>
+		<dc:comment/>
+		<parent dc:uri="http://example.com/terms/domain/validation"/>
+	</attribute>
+	<attribute dc:uri="http://example.com/terms/domain/validation/url">
+		<uri_prefix>http://example.com/terms</uri_prefix>
+		<key>url</key>
+		<path>validation/url</path>
+		<dc:comment/>
+		<parent dc:uri="http://example.com/terms/domain/validation"/>
 	</attribute>
 </rdmo>

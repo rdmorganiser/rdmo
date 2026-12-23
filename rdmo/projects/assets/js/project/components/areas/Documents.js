@@ -1,0 +1,73 @@
+import React from 'react'
+import { useDispatch, useSelector } from 'react-redux'
+import { isNil } from 'lodash'
+
+import { downloadAnswers, downloadQuestions, downloadView } from '../../actions/documentActions'
+import { navigateDashboard } from '../../actions/navigationActions'
+import { documentLabels } from '../../constants/documents'
+
+import DocumentTile from './documents/DocumentTile'
+import SnapshotsDropdown from './documents/SnapshotsDropdown'
+
+const Documents = () => {
+  const dispatch = useDispatch()
+
+  const { snapshotId, viewId, detail } = useSelector((state) => state.location)
+  const views = useSelector((state) => state.document.views) ?? []
+  const area = snapshotId ? 'snapshots' : 'documents'
+
+  const handleSnapshotChange = (snapshot) => {
+    if (isNil(snapshot)) {
+      dispatch(navigateDashboard({ area: 'documents', viewId, detail }))
+    } else {
+      dispatch(navigateDashboard({ area: 'snapshots', snapshotId: snapshot.id, viewId, detail }))
+    }
+  }
+
+  return (
+    <div className="project-documents">
+      <div className="d-lg-flex justify-content-between align-items-center mb-5">
+        <h1 className="mb-lg-0">{gettext('Documents')}</h1>
+        <SnapshotsDropdown onChange={handleSnapshotChange}/>
+      </div>
+
+      <h2>{gettext('Data management plans')}</h2>
+      <div className="row mb-4">
+        {
+          views.map((view) => (
+            <div key={view.id} className="col-lg-6">
+              <DocumentTile
+                title={view.title}
+                help={view.help}
+                location={{ area, snapshotId, viewId: view.id }}
+                onExport={(format) => dispatch(downloadView(snapshotId, view.id, format))}
+              />
+            </div>
+          ))
+        }
+      </div>
+
+      <h2>{gettext('Additional documents')}</h2>
+      <div className="row mb-4">
+        <div className="col-lg-6">
+          <DocumentTile
+            title={documentLabels.questions.title}
+            help={documentLabels.questions.help}
+            location={{ area, snapshotId, detail: 'questions' }}
+            onExport={(format) => dispatch(downloadQuestions(format, {}))}
+          />
+        </div>
+        <div className="col-lg-6">
+          <DocumentTile
+            title={documentLabels.answers.title}
+            help={documentLabels.answers.help}
+            location={{ area, snapshotId, detail: 'answers' }}
+            onExport={(format) => dispatch(downloadAnswers(snapshotId, format, {}))}
+          />
+        </div>
+      </div>
+    </div>
+  )
+}
+
+export default Documents

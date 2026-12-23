@@ -18,7 +18,7 @@ license-files = ["LICENSE", "NOTICE", "AUTHORS"]
 authors = [
   {name = "RDMO Community and individual contributors", email = "contact@rdmo.org"},
 ]
-requires-python = ">=3.10"
+requires-python = ">=3.11"
 classifiers = [
   "Development Status :: 5 - Production/Stable",
   "Environment :: Web Environment",
@@ -27,7 +27,6 @@ classifiers = [
   "Operating System :: OS Independent",
   "Programming Language :: Python",
   "Programming Language :: Python :: 3 :: Only",
-  "Programming Language :: Python :: 3.10",
   "Programming Language :: Python :: 3.11",
   "Programming Language :: Python :: 3.12",
   "Programming Language :: Python :: 3.13",
@@ -44,10 +43,8 @@ dependencies = [
   "defusedxml>=0.7.1,<1.0",
   "django>=5.2.8,<6.0",
   "django-cleanup>=8.0,<10.0",
-  "django-compressor>=4.6,<5.0",
   "django-extensions>=3.2,<5.0",
-  "django-filter>=23.2,<27.0",
-  "django-libsass>=0.9,<1.0",
+  "django-filter>=23.2,<26.0",
   "django-mathfilters>=1.0,<2.0",
   "django-mptt>=0.16.0,<1.0.0",
   "django-settings-export>=1.2,<2.0",
@@ -84,7 +81,7 @@ dev = [
   "setuptools>=73,<85",
 ]
 gunicorn = [
-  "gunicorn>=23.0,<27.0",
+  "gunicorn>=23.0,<28.0",
 ]
 ldap = [
   "django-auth-ldap>=4.5,<6.0",
@@ -103,7 +100,7 @@ pytest = [
   "pytest-cov>=7.0,<8.0",
   "pytest-django>=4.11,<5.0",
   "pytest-mock>=3.15,<4.0",
-  "pytest-playwright>=0.7.2,<0.10.0",
+  "pytest-playwright>=0.7.2,<0.11.0",
   "pytest-randomly>=4.0,<6.0",
   "pytest-xdist>=3.8,<4.0",
 ]
@@ -132,6 +129,9 @@ version_scheme = "release-branch-semver"
 
 [tool.ruff]
 line-length = 120
+
+[tool.ruff.format]
+quote-style = "single"
 
 [tool.ruff.lint]
 select = [
@@ -200,9 +200,10 @@ parametrize-names-type = "csv"
 strict = true
 DJANGO_SETTINGS_MODULE = "config.settings"
 testpaths = ["rdmo/*/tests"]
-pythonpath = [".", "testing"]
-addopts = ["-ra", "-p no:randomly", "-m", "not e2e"]
+pythonpath = ["testing"]
+addopts = ["-ra", "-p no:randomly", "-m", "not e2e and not ci", "--import-mode=importlib"]
 markers = [
+  "ci: marks tests that run only in CI",
   "e2e: marks tests as end-to-end tests using playwright (deselect with '-m \"not e2e\"')",
   "performance: marks query-count regression tests",
 ]
@@ -215,9 +216,15 @@ filterwarnings = [
 ]
 
 [tool.coverage.run]
-source = ["rdmo"]
+source_pkgs = ["rdmo"]
 branch = true
 parallel = true
+
+[tool.coverage.paths]
+source = [
+    "rdmo/",
+    "*/site-packages/rdmo/",
+]
 
 [tool.coverage.report]
 omit = [
@@ -229,11 +236,14 @@ exclude_lines = [
 ]
 
 [tool.typos] # Ref: https://github.com/crate-ci/typos/blob/master/docs/reference.md
-# add "spellchecker:disable-line" to ignore specific lines
+# add "spellchecker:disable-line" to ignore specific lines,
+# or wrap blocks in "<!-- spellchecker:off -->" and "<!-- spellchecker:on -->"
 default.extend-ignore-re = [
   "(?Rm)^.*(#|//)\\s*spellchecker:disable-line$", # for .py files
   "(?Rm)^.*<!-- spellchecker:disable-line -->$", # for .html files
+  "(?s)<!-- spellchecker:off -->.*?<!-- spellchecker:on -->", # for blocks in .md files
 ]
+files.extend-exclude = ["rdmo/core/templates/core/home.html"]
 
 [tool.check-wheel-contents] # Ref: https://github.com/jwodder/check-wheel-contents
 ignore = [

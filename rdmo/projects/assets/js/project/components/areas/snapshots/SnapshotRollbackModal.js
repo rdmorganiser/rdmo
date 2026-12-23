@@ -1,0 +1,49 @@
+import React from 'react'
+import PropTypes from 'prop-types'
+import { useDispatch } from 'react-redux'
+
+import Modal from 'rdmo/core/assets/js/components/Modal'
+
+import { rollbackSnapshot } from '../../../actions/snapshotActions'
+import { useFieldErrors } from '../../../hooks'
+
+const SnapshotRollbackModal = ({ show, onClose, snapshot }) => {
+  const dispatch = useDispatch()
+  const errors = useFieldErrors()
+  const handleSubmit = async () => {
+    try {
+      await dispatch(rollbackSnapshot(snapshot.id))
+      onClose()
+    } catch {
+      // keep modal open; errors are shown via useFieldErrors
+    }
+  }
+
+  return (
+    <Modal
+      title={gettext('Roll back to snapshot')}
+      show={show}
+      onClose={onClose}
+      onSubmit={handleSubmit}
+      submitLabel={gettext('Roll back')}
+      submitProps={{ className: 'btn btn-danger' }}
+    >
+      <p>{gettext('You are about to roll back all values to the snapshot:')} <strong>{snapshot?.title}</strong></p>
+      <p>{gettext('All newer changes will be permanently discarded.')}</p>
+      <p className="mb-0">{gettext('This action cannot be undone!')}</p>
+      {
+        errors.non_field_errors?.map((err, i) => (
+          <div key={i} className="text-danger mt-1">{err}</div>
+        ))
+      }
+    </Modal>
+  )
+}
+
+SnapshotRollbackModal.propTypes = {
+  show: PropTypes.bool.isRequired,
+  onClose: PropTypes.func.isRequired,
+  snapshot: PropTypes.object,
+}
+
+export default SnapshotRollbackModal

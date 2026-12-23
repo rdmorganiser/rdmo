@@ -7,25 +7,33 @@ from rdmo.core.serializers import (
     ReadOnlyObjectPermissionSerializerMixin,
     TranslationSerializerMixin,
 )
+from rdmo.projects.models import Project
 
 from ..models import Task
 from ..validators import TaskLockedValidator, TaskUniqueURIValidator
 
 
-class TaskSerializer(TranslationSerializerMixin, ElementModelSerializerMixin,
-                     ElementWarningSerializerMixin, ReadOnlyObjectPermissionSerializerMixin,
-                     MarkdownSerializerMixin, serializers.ModelSerializer):
-
+class TaskSerializer(
+    TranslationSerializerMixin,
+    ElementModelSerializerMixin,
+    ElementWarningSerializerMixin,
+    ReadOnlyObjectPermissionSerializerMixin,
+    MarkdownSerializerMixin,
+    serializers.ModelSerializer,
+):
     markdown_fields = ('title', 'text')
 
     model = serializers.SerializerMethodField()
+
+    task_type_display = serializers.CharField(source='get_task_type_display', read_only=True)
+    task_area_display = serializers.CharField(source='get_task_area_display', read_only=True)
 
     warning = serializers.SerializerMethodField()
     read_only = serializers.SerializerMethodField()
 
     condition_uris = serializers.SerializerMethodField()
 
-    projects_count = serializers.IntegerField(read_only=True)
+    projects_count = serializers.SerializerMethodField()
 
     class Meta:
         model = Task
@@ -43,6 +51,10 @@ class TaskSerializer(TranslationSerializerMixin, ElementModelSerializerMixin,
             'sites',
             'editors',
             'groups',
+            'task_type',
+            'task_type_display',
+            'task_area',
+            'task_area_display',
             'start_attribute',
             'end_attribute',
             'days_before',
@@ -54,31 +66,38 @@ class TaskSerializer(TranslationSerializerMixin, ElementModelSerializerMixin,
             'read_only',
             'condition_uris',
             'projects_count',
+            'is_sendable',
         )
         trans_fields = (
             'title',
-            'text'
+            'text',
         )
         extra_kwargs = {
-            'uri_path': {'required': True}
+            'uri_path': {'required': True},
         }
         validators = (
             TaskUniqueURIValidator(),
-            TaskLockedValidator()
+            TaskLockedValidator(),
         )
-        warning_fields = (
-            'title',
-        )
+        warning_fields = ('title',)
 
     def get_condition_uris(self, obj) -> list[str]:
         return [condition.uri for condition in obj.conditions.all()]
 
+    def get_projects_count(self, obj) -> int | None:
+        # the project counts are only needed for the detail view
+        if self.parent is not None:
+            return None
+        return Project.objects.filter_task_or_view(obj).count()
 
-class TaskIndexSerializer(serializers.ModelSerializer):
+
+class TaskIndexSerializer(ElementModelSerializerMixin, serializers.ModelSerializer):
+    model = serializers.SerializerMethodField()
 
     class Meta:
         model = Task
         fields = (
             'id',
-            'uri'
+            'model',
+            'uri',
         )

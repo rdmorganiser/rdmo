@@ -15,33 +15,31 @@ from .serializers import GroupSerializer, SiteSerializer
 
 
 class SettingsViewSet(viewsets.GenericViewSet):
-
-    permission_classes = (IsAuthenticated, )
+    permission_classes = (IsAuthenticated,)
 
     def list(self, request, *args, **kwargs):
-        return Response({
-            key.lower(): getattr(settings, key) for key in settings.SETTINGS_API
-        })
+        return Response({key.lower(): getattr(settings, key) for key in settings.SETTINGS_API})
 
 
 class SitesViewSet(viewsets.ReadOnlyModelViewSet):
-    permission_classes = (HasModelPermission, )
+    permission_classes = (HasModelPermission,)
     queryset = Site.objects.all()
     serializer_class = SiteSerializer
 
 
 class GroupViewSet(viewsets.ReadOnlyModelViewSet):
-    permission_classes = (HasModelPermission, )
+    permission_classes = (HasModelPermission,)
     queryset = Group.objects.all()
     serializer_class = GroupSerializer
 
 
 class TemplatesViewSet(viewsets.GenericViewSet):
-
-    permission_classes = (IsAuthenticated, )
+    permission_classes = (IsAuthenticated,)
 
     def list(self, request, *args, **kwargs):
-        return Response({
-            Path(template_path).stem: get_template(template_path).render(request=request).strip()
-            for template_path in settings.TEMPLATES_API
-        })
+        return Response(
+            {
+                Path(template_path).stem: get_template(template_path).render(request=request).strip()
+                for template_path in settings.TEMPLATES_API
+            }
+        )

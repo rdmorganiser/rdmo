@@ -9,15 +9,20 @@ from rdmo.core.serializers import (
     ReadOnlyObjectPermissionSerializerMixin,
     TranslationSerializerMixin,
 )
+from rdmo.projects.models import Project
 
 from ..models import View
 from ..validators import ViewLockedValidator, ViewUniqueURIValidator
 
 
-class ViewSerializer(TranslationSerializerMixin, ElementModelSerializerMixin,
-                     ElementWarningSerializerMixin, ReadOnlyObjectPermissionSerializerMixin,
-                     MarkdownSerializerMixin, serializers.ModelSerializer):
-
+class ViewSerializer(
+    TranslationSerializerMixin,
+    ElementModelSerializerMixin,
+    ElementWarningSerializerMixin,
+    ReadOnlyObjectPermissionSerializerMixin,
+    MarkdownSerializerMixin,
+    serializers.ModelSerializer,
+):
     markdown_fields = ('title', 'help')
 
     model = serializers.SerializerMethodField()
@@ -25,7 +30,7 @@ class ViewSerializer(TranslationSerializerMixin, ElementModelSerializerMixin,
     warning = serializers.SerializerMethodField()
     read_only = serializers.SerializerMethodField()
 
-    projects_count = serializers.IntegerField(read_only=True)
+    projects_count = serializers.SerializerMethodField()
 
     def validate(self, data):
         # try to render the template to see that the syntax is ok
@@ -59,29 +64,35 @@ class ViewSerializer(TranslationSerializerMixin, ElementModelSerializerMixin,
             'help',
             'warning',
             'read_only',
-            'projects_count'
+            'projects_count',
         )
         trans_fields = (
             'title',
-            'help'
+            'help',
         )
         extra_kwargs = {
-            'uri_path': {'required': True}
+            'uri_path': {'required': True},
         }
         validators = (
             ViewUniqueURIValidator(),
-            ViewLockedValidator()
+            ViewLockedValidator(),
         )
-        warning_fields = (
-            'title',
-        )
+        warning_fields = ('title',)
+
+    def get_projects_count(self, obj) -> int | None:
+        # the project counts are only needed for the detail view
+        if self.parent is not None:
+            return None
+        return Project.objects.filter_task_or_view(obj).count()
 
 
-class ViewIndexSerializer(serializers.ModelSerializer):
+class ViewIndexSerializer(ElementModelSerializerMixin, serializers.ModelSerializer):
+    model = serializers.SerializerMethodField()
 
     class Meta:
         model = View
         fields = (
             'id',
-            'uri'
+            'model',
+            'uri',
         )

@@ -5,7 +5,6 @@ from django.core.management.base import BaseCommand
 
 
 class Command(BaseCommand):
-
     def add_arguments(self, parser):
         parser.add_argument('locale')
         parser.add_argument('--js', action='store_true')

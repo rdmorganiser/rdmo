@@ -15,40 +15,44 @@ from .question import QuestionNestedSerializer
 
 
 class QuestionSetQuestionSetSerializer(serializers.ModelSerializer):
-
     class Meta:
         model = QuestionSetQuestionSet
         fields = (
             'questionset',
-            'order'
+            'order',
         )
 
 
 class QuestionSetQuestionSerializer(serializers.ModelSerializer):
-
     class Meta:
         model = QuestionSetQuestion
         fields = (
             'question',
-            'order'
+            'order',
         )
 
 
-class QuestionSetSerializer(ThroughModelSerializerMixin, TranslationSerializerMixin,
-                            ElementModelSerializerMixin, ElementWarningSerializerMixin,
-                            ReadOnlyObjectPermissionSerializerMixin, MarkdownSerializerMixin,
-                            serializers.ModelSerializer):
-
+class QuestionSetSerializer(
+    ThroughModelSerializerMixin,
+    TranslationSerializerMixin,
+    ElementModelSerializerMixin,
+    ElementWarningSerializerMixin,
+    ReadOnlyObjectPermissionSerializerMixin,
+    MarkdownSerializerMixin,
+    serializers.ModelSerializer,
+):
     markdown_fields = ('title', 'help')
 
     model = serializers.SerializerMethodField()
 
     pages = serializers.PrimaryKeyRelatedField(queryset=Page.objects.all(), required=False, many=True)
     parents = serializers.PrimaryKeyRelatedField(queryset=QuestionSet.objects.all(), required=False, many=True)
-    questionsets = QuestionSetQuestionSetSerializer(source='questionset_questionsets',
-                                                    read_only=False, required=False, many=True)
-    questions = QuestionSetQuestionSerializer(source='questionset_questions',
-                                              read_only=False, required=False, many=True)
+    questionsets = QuestionSetQuestionSetSerializer(
+        source='questionset_questionsets', read_only=False, required=False, many=True
+    )
+    questions = QuestionSetQuestionSerializer(
+        source='questionset_questions', read_only=False, required=False, many=True
+    )
 
     warning = serializers.SerializerMethodField()
     read_only = serializers.SerializerMethodField()
@@ -77,32 +81,30 @@ class QuestionSetSerializer(ThroughModelSerializerMixin, TranslationSerializerMi
             'warning',
             'read_only',
             'attribute_uri',
-            'condition_uris'
+            'condition_uris',
         )
         trans_fields = (
             'title',
             'help',
-            'verbose_name'
+            'verbose_name',
         )
         parent_fields = (
             ('pages', 'page', 'questionset', 'page_questionsets'),
-            ('parents', 'parent', 'questionset', 'questionset_questionsets')
+            ('parents', 'parent', 'questionset', 'questionset_questionsets'),
         )
         through_fields = (
             ('questionsets', 'parent', 'questionset', 'questionset_questionsets'),
-            ('questions', 'questionset', 'question', 'questionset_questions')
+            ('questions', 'questionset', 'question', 'questionset_questions'),
         )
         extra_kwargs = {
-            'uri_path': {'required': True}
+            'uri_path': {'required': True},
         }
         validators = (
             QuestionSetUniqueURIValidator(),
             QuestionSetQuestionSetValidator(),
-            QuestionSetLockedValidator()
+            QuestionSetLockedValidator(),
         )
-        warning_fields = (
-            'title',
-        )
+        warning_fields = ('title',)
 
 
 class QuestionSetNestedSerializer(
@@ -110,20 +112,20 @@ class QuestionSetNestedSerializer(
     ElementWarningSerializerMixin,
     ReadOnlyObjectPermissionSerializerMixin,
     MarkdownSerializerMixin,
-    serializers.ModelSerializer
+    serializers.ModelSerializer,
 ):
     markdown_fields = ('title',)
 
     model = serializers.SerializerMethodField()
 
     questionsets = QuestionSetQuestionSetSerializer(
-        source="questionset_questionsets",
+        source='questionset_questionsets',
         read_only=False,
         required=False,
         many=True,
     )
     questions = QuestionSetQuestionSerializer(
-        source="questionset_questions",
+        source='questionset_questions',
         read_only=False,
         required=False,
         many=True,
@@ -153,9 +155,7 @@ class QuestionSetNestedSerializer(
             'condition_uris',
             'elements',
         )
-        warning_fields = (
-            'title',
-        )
+        warning_fields = ('title',)
 
     def get_elements(self, obj):
         for element in obj.elements:
@@ -165,11 +165,13 @@ class QuestionSetNestedSerializer(
                 yield QuestionNestedSerializer(element, context=self.context).data
 
 
-class QuestionSetIndexSerializer(serializers.ModelSerializer):
+class QuestionSetIndexSerializer(ElementModelSerializerMixin, serializers.ModelSerializer):
+    model = serializers.SerializerMethodField()
 
     class Meta:
         model = QuestionSet
         fields = (
             'id',
-            'uri'
+            'model',
+            'uri',
         )

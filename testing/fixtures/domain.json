@@ -1551,8 +1551,8 @@
     "model": "domain.attribute",
     "pk": 122,
     "fields": {
-      "uri": "https://foo.com/terms/domain/foo-attribute",
-      "uri_prefix": "https://foo.com/terms",
+      "uri": "https://foo.example.com/terms/domain/foo-attribute",
+      "uri_prefix": "https://foo.example.com/terms",
       "key": "foo-attribute",
       "path": "foo-attribute",
       "comment": "",
@@ -1571,8 +1571,8 @@
     "model": "domain.attribute",
     "pk": 123,
     "fields": {
-      "uri": "https://bar.com/terms/domain/bar-attribute",
-      "uri_prefix": "https://bar.com/terms",
+      "uri": "https://bar.example.com/terms/domain/bar-attribute",
+      "uri_prefix": "https://bar.example.com/terms",
       "key": "bar-attribute",
       "path": "bar-attribute",
       "comment": "",
@@ -1890,6 +1890,24 @@
       "rght": 25,
       "tree_id": 6,
       "level": 1,
+      "editors": []
+    }
+  },
+  {
+    "model": "domain.attribute",
+    "pk": 141,
+    "fields": {
+      "uri": "http://example.com/terms/domain/identifier",
+      "uri_prefix": "http://example.com/terms",
+      "key": "identifier",
+      "path": "identifier",
+      "comment": "",
+      "locked": false,
+      "parent": null,
+      "lft": 1,
+      "rght": 2,
+      "tree_id": 11,
+      "level": 0,
       "editors": []
     }
   }

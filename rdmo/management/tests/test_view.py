@@ -8,13 +8,11 @@ users = (
     ('reviewer', 'reviewer'),
     ('user', 'user'),
     ('api', 'api'),
-    ('anonymous', None)
+    ('anonymous', None),
 )
 
 status_map = {
-    'management': {
-        'admin': 200, 'editor': 200, 'reviewer': 200, 'api': 200, 'user': 403, 'anonymous': 302
-    }
+    'management': {'admin': 200, 'editor': 200, 'reviewer': 200, 'api': 200, 'user': 403, 'anonymous': 302},
 }
 
 

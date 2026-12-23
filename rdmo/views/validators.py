@@ -4,10 +4,8 @@ from .models import View
 
 
 class ViewUniqueURIValidator(UniqueURIValidator):
-
     model = View
 
 
 class ViewLockedValidator(LockedValidator):
-
     pass
