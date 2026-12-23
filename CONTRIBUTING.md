@@ -51,6 +51,8 @@ In any case, to avoid unintentional duplication of effort, **always create an is
 
 All changes to RDMO must be submitted as [pull request](https://github.com/rdmorganiser/rdmo/pulls) (PR) on GitHub. As stated above, an issue should be reported beforehand. Each pull request undergoes a review process involving the release manager and/or other experienced developers before it can be merged. Reviewers are expected to assess the changes for correctness, code quality, compatibility, and alignment with the conventions described in this document.
 
+If a pull request needs changes before it can be merged, please collect your feedback in a single GitHub review. Use **Start a review** to add inline comments where they apply to specific lines, and use the review summary for feedback that applies to the pull request as a whole. Once you have added all your feedback, select **Request changes** and submit the review. If no changes are required, you can select **Approve**, with an optional comment, or **Comment** to leave feedback without approving.
+
 Pull requests may only be merged once all required reviews have been approved and any raised concerns have been addressed. The release manager holds final responsibility for approving and coordinating the merge of contributions into the main code base. Before merge, PR need to be rebased to the target branch by the creator of the PR.
 
 The review by the release manager and the other developers **does not replace thorough testing of functionality and performance** by the contributor. Please make the process as easy as possible for the reviewers.
