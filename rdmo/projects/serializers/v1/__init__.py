@@ -638,7 +638,7 @@ class ProjectInviteCreateSerializer(UserLookupSerializer, serializers.ModelSeria
             user, email = self.resolve_lookup(lookup)
             if user:
                 self.validate_user(user)
-            if email:
+            elif email:
                 self.validate_email(email)
             data['user'], data['email'] = user, email
 
@@ -654,12 +654,15 @@ class ProjectInviteCreateSerializer(UserLookupSerializer, serializers.ModelSeria
 
         if user:
             data['email'] = user.email
-
-        if email:
+        elif email:
             try:
                 data['user'] = User.objects.get(email=email)
             except User.DoesNotExist:
                 data['user'] = None
+            except User.MultipleObjectsReturned as e:
+                raise serializers.ValidationError(
+                    {'email': _('Multiple user accounts found with that email address.')}
+                ) from e
 
         return data
 

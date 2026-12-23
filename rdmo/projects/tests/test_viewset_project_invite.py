@@ -302,6 +302,38 @@ def test_create_with_lookup_as_email_on_non_existing_user(
         assert len(mail.outbox) == 0
 
 
+@pytest.mark.parametrize('is_member', [True, False])
+def test_create_lookup_username_shared_email(db, client, is_member):
+    # a different account uses the same email address, and might already be a member of the project
+    user = get_user_model().objects.get(username='user')
+    other_user = get_user_model().objects.create_user(username='same-email', email=user.email)
+    if is_member:
+        Membership.objects.create(project_id=1, user=other_user, role='guest')
+
+    client.login(username='owner', password='owner')
+    url = reverse(urlnames['list'], args=[1])
+    response = client.post(url, {'lookup': 'user', 'role': 'guest'})
+
+    assert response.status_code == 201
+    invite = Invite.objects.exclude(id__in=excluded_invite_ids).get()
+    assert invite.user == user
+    assert invite.email == user.email
+
+
+@pytest.mark.parametrize('field', ['email', 'lookup'])
+def test_create_error_shared_email(db, client, field):
+    user = get_user_model().objects.get(username='user')
+    get_user_model().objects.create_user(username='same-email', email=user.email)
+
+    client.login(username='owner', password='owner')
+    url = reverse(urlnames['list'], args=[1])
+    response = client.post(url, {field: user.email, 'role': 'guest'})
+
+    assert response.status_code == 400
+    assert response.json()[field] == ['Multiple user accounts found with that email address.']
+    assert not Invite.objects.exclude(id__in=excluded_invite_ids).exists()
+
+
 def test_create_email_mail_send_error(db, client, settings, mocker):
     settings.PROJECT_SEND_INVITE = True
     client.login(username='owner', password='owner')
