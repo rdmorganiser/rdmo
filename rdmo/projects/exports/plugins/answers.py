@@ -1,9 +1,10 @@
-import csv
 import io
 import json
 import re
 
 from django.utils.translation import gettext_lazy as _
+
+from defusedcsv import csv
 
 from rdmo.core.plugins import PluginResponse
 from rdmo.views.templatetags import view_tags

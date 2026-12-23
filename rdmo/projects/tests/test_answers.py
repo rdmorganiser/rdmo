@@ -4,7 +4,7 @@ from rdmo.conditions.models import Condition
 from rdmo.projects.answers import AnswerTree
 from rdmo.questions.models import Page, Question, QuestionSet
 
-from ..exports import CSVCommaExport, JSONExport
+from ..exports import CSVCommaExport, CSVExport, CSVSemicolonExport, JSONExport
 from ..models import Project, Value
 
 
@@ -453,3 +453,31 @@ def test_questionnaire_export_without_catalog(db, export_class, key, label):
     export = export_class(key, label, class_name)
     export.project = project
     assert export.get_data() == []
+
+
+@pytest.mark.parametrize(
+    'export_class,delimiter',
+    [
+        (CSVExport, ','),
+        (CSVCommaExport, ','),
+        (CSVSemicolonExport, ';'),
+    ],
+)
+def test_csv_export_escapes_formulas(monkeypatch, export_class, delimiter):
+    # answers must not be evaluated as formulas, when the file is opened in a spreadsheet
+    export = export_class('csv', 'PROJECT_EXPORTS')
+    export.project = Project(title='Test')
+    monkeypatch.setattr(
+        export,
+        'get_data',
+        lambda: [
+            {'question': 'Formula', 'set': '', 'values': '=1+1'},
+            {'question': 'Number', 'set': '', 'values': '-1.5'},
+        ],
+    )
+
+    rows = export.download().content.decode().splitlines()
+    assert rows == [
+        delimiter.join(['Formula', '', "'=1+1"]),
+        delimiter.join(['Number', '', '-1.5']),
+    ]
