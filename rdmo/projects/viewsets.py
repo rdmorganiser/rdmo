@@ -1129,7 +1129,11 @@ class ProjectViewSet(ModelViewSet):
 
         # in order to return all the fields from the subqueries, we need to re-fetch the project
         # from the database again, and inject it into the the response
-        project = self.get_queryset().get(pk=response.data['id'])
+        project = self.get_queryset().filter(pk=response.data['id']).first()
+        if project is None:
+            # the project was updated, but the user had only access through the previous parent
+            return Response(status=status.HTTP_204_NO_CONTENT)
+
         response.data = self.get_serializer(project).data
         return response
 

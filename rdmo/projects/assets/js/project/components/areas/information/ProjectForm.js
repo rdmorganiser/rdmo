@@ -191,6 +191,9 @@ const ProjectForm = ({
     }
 
     return dispatch(updateProject(currentFormData))?.then((updatedProject) => {
+      // the user lost access to the project, since the parent was removed
+      if (isNil(updatedProject)) return
+
       updateFormData(prevFormData => ({
         ...prevFormData,
         fields: updateSavedFields(prevFormData.fields, currentFormData.fields, updatedProject.fields)

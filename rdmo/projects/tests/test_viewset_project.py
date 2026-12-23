@@ -784,6 +784,50 @@ def test_update_parent(db, client, username, password, project_id):
         assert Project.objects.get(pk=project_id).parent == project.parent
 
 
+def test_update_parent_inherited_access_lost(db, client):
+    # the user can only access project 5 as owner of its parent 3
+    Membership.objects.create(project_id=3, user=User.objects.get(username='user'), role='owner')
+
+    client.login(username='user', password='user')
+    url = reverse(urlnames['detail'], args=[5])
+    assert client.get(url).status_code == 200
+
+    response = client.patch(url, {'parent': None}, content_type='application/json')
+    assert response.status_code == 204
+    assert Project.objects.get(pk=5).parent is None
+
+    # the user can not access the project anymore
+    assert client.get(url).status_code == 404
+
+
+def test_update_parent_inherited_access_kept(db, client):
+    # the user can access project 5 as owner of its parent 3, and is also owner of project 1, which has no children
+    user = User.objects.get(username='user')
+    Membership.objects.create(project_id=3, user=user, role='owner')
+    Membership.objects.create(project_id=1, user=user, role='owner')
+
+    client.login(username='user', password='user')
+    url = reverse(urlnames['detail'], args=[5])
+    response = client.patch(url, {'parent': 1}, content_type='application/json')
+    assert response.status_code == 200
+    assert Project.objects.get(pk=5).parent_id == 1
+
+    response_data = response.json()
+    assert [p['id'] for p in response_data['ancestors']] == [1, 5]
+    assert response_data['highest_role']['role'] == 'owner'
+    assert response_data['highest_role']['project_id'] == 1
+
+
+def test_update_parent_direct_access(db, client):
+    # the owner is also a direct member of project 5
+    client.login(username='owner', password='owner')
+    url = reverse(urlnames['detail'], args=[5])
+    response = client.patch(url, {'parent': None}, content_type='application/json')
+    assert response.status_code == 200
+    assert response.json()['parent'] is None
+    assert Project.objects.get(pk=5).parent is None
+
+
 @pytest.mark.parametrize('username,password', users)
 @pytest.mark.parametrize('project_id', projects)
 def test_delete(db, client, username, password, project_id):

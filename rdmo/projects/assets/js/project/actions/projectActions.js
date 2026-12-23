@@ -1,3 +1,5 @@
+import { isNil } from 'lodash'
+
 import { addToPending, removeFromPending } from 'rdmo/core/assets/js/actions/pendingActions'
 import { serializeError } from 'rdmo/core/assets/js/utils/errors'
 import { baseUrl } from 'rdmo/core/assets/js/utils/meta'
@@ -76,12 +78,18 @@ export function updateProject(data) {
     dispatch(actions.updateProjectInit())
 
     return ProjectApi.updateProject(id, data)
-      .then((project) =>
-        ProjectApi.fetchProjectHierarchy(id).then((hierarchy) => {
+      .then((project) => {
+        // the project was updated, but the user lost access to it, since the parent was removed
+        if (isNil(project)) {
+          window.location.href = `${baseUrl}/projects/`
+          return null
+        }
+
+        return ProjectApi.fetchProjectHierarchy(id).then((hierarchy) => {
           dispatch(actions.updateProjectSuccess({ project, hierarchy }))
           return project
         })
-      )
+      })
       .catch((error) => {
         dispatch(actions.updateProjectError(serializeError(error)))
         throw error
