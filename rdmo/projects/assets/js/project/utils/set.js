@@ -36,13 +36,15 @@ export const generateSetIndex = (sets, set) => {
 
 export const getDescendants = (values, sets, set) => {
   // get all descendant sets for this set and this element and all its descendant questionsets
+  const childPrefix = getChildPrefix(set)
   const descendantSets = sets.filter((s) => (
     (
       (
         (s.set_prefix === set.set_prefix) &&
         (s.set_index === set.set_index)
       ) || (
-        (s.set_prefix.startsWith(getChildPrefix(set)))
+        (s.set_prefix === childPrefix) ||
+        (s.set_prefix.startsWith(`${childPrefix}|`))
       )
     ) && [set.element, ...set.element.questionsets].includes(s.element)
   ))
