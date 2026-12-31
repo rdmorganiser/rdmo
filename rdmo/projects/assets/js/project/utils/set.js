@@ -21,6 +21,10 @@ export const getSetId = (set) => {
   return set.element.model == 'questions.questionset' ? `${prefix}-${set.element.id}` : prefix
 }
 
+export const getDeleteSetId = (page, set) => (
+  `valueSet/delete/${page.id}/${set.element.ancestorIds.join('-')}/${getSetId(set)}`
+)
+
 export const getSetPrefixLength = (value) => (
   isEmpty(value.set_prefix) ? 0 : value.set_prefix.split('|').length
 )
@@ -56,7 +60,12 @@ export const getDescendants = (values, sets, set) => {
     return descendantSets.find(set => (
       (set.set_prefix == value.set_prefix) &&
       (set.set_index == value.set_index) &&
-      (set.element.attributes.includes(value.attribute))
+      (
+        set.element.attribute === value.attribute ||
+        set.element.elements.some(element => (
+          element.model === 'questions.question' && element.attribute === value.attribute
+        ))
+      )
     )) ? [...descendantValues, value] : descendantValues
   }, [])
 
@@ -85,14 +94,15 @@ export const findSetsForElement = (values, element) => {
     }, [])
 }
 
-export const gatherSets = (values, element) => {
+export const gatherSets = (values, element, localSets = []) => {
   // get the values for the questions of this page/questionset
   const currentQuestionsets = element.elements.filter((e) => (e.model === 'questions.questionset'))
   const currentSets = findSetsForElement(values, element)
+  localSets.filter(set => set.element === element).forEach(set => createSetIfNotExisting(currentSets, set))
 
   // recursively reduce over child questionsets
   const childSets = currentQuestionsets.reduce((sets, questionset) => (
-    [...sets, ...gatherSets(values, questionset)]
+    [...sets, ...gatherSets(values, questionset, localSets)]
   ), [])
 
   // create a list of all currentSets and childSets

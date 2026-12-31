@@ -3,6 +3,7 @@ from functools import cached_property
 
 from django.conf import settings
 from django.contrib.sites.shortcuts import get_current_site
+from django.core.exceptions import ValidationError as DjangoValidationError
 from django.db import transaction
 from django.db.models import Case, F, IntegerField, OuterRef, Prefetch, Q, Subquery, When
 from django.db.models.functions import Coalesce, Greatest
@@ -41,7 +42,7 @@ from rdmo.questions.prefetch import get_page_prefetch_lookups
 from rdmo.views.models import View
 
 from .constants import ROLE_CHOICES, ROLE_RANKS
-from .exceptions import CatalogMissingConflict, CatalogMissingNotFound
+from .exceptions import CatalogMissingConflict, CatalogMissingNotFound, SetConflict
 from .exports.utils import get_exports, handle_download, handle_export
 from .filters import (
     AttributeFilterBackend,
@@ -120,15 +121,17 @@ from .serializers.v1 import (
     UserInviteSerializer,
     ValueSearchSerializer,
     ValueSerializer,
+    ValueSetCopyResultSerializer,
+    ValueSetCopySerializer,
+    ValueSetSelectorSerializer,
 )
 from .serializers.v1.overview import CatalogSerializer, ProjectOverviewSerializer
 from .serializers.v1.page import PageSerializer, QuestionSerializer
+from .set_operations import copy_value_set, delete_value_set, reuse_value_set
 from .signals import value_created, value_deleted, value_updated
 from .utils import (
     check_conditions,
-    check_options,
     compute_answers_document_nodes,
-    compute_set_prefix_from_set_value,
     compute_value_maps,
     get_contact_message,
     get_issue_send_content,
@@ -1499,135 +1502,85 @@ class ProjectValueViewSet(ProjectNestedViewSetMixin, ModelViewSet):
     def get_queryset(self):
         return self.project.values.filter(snapshot=None).select_related('attribute', 'option')
 
-    @action(
-        detail=False, methods=['POST'], url_path='set', permission_classes=(HasModelPermission | HasProjectPermission,)
-    )
-    def copy_set(self, request, parent_lookup_project, pk=None):
-        catalog = self.project.catalog
-        if catalog is None:
+    def handle_exception(self, exc):
+        if getattr(self, 'action', None) in ('copy_set', 'delete_set', 'delete_element_set'):
+            if isinstance(exc, SetConflict):
+                return Response({'detail': str(exc)}, status=status.HTTP_409_CONFLICT)
+            if isinstance(exc, DjangoValidationError):
+                exc = ValidationError(exc.messages)
+        return super().handle_exception(exc)
+
+    def check_catalog(self):
+        if self.project.catalog is None:
             raise CatalogMissingConflict()
 
-        # copy all values for questions in questionset collections with the attribute
-        # for this value and the same set_prefix and set_index
+    @action(detail=False, methods=['POST'], url_path='set')
+    def copy_set(self, request, parent_lookup_project, pk=None):
+        self.check_catalog()
 
-        # obtain the id of the set value for the set we want to copy
+        # A collection without a dedicated set value can still be identified by
+        # its catalogue element, set_prefix and set_index.
+        if 'element_type' in request.data or 'element_id' in request.data:
+            serializer = ValueSetCopySerializer(data=request.data)
+            serializer.is_valid(raise_exception=True)
+            data = serializer.validated_data
+            minimum = data.pop('minimum_set_index', 0)
+            expected = data.pop('expected_value_id')
+            title = data.pop('title', None)
+            result = copy_value_set(
+                self.project, data, expected_value_id=expected, minimum_set_index=minimum, title=title
+            )
+            response = ValueSetCopyResultSerializer(
+                {
+                    'set_prefix': result.destination.set_prefix,
+                    'set_index': result.destination.set_index,
+                    'values': result.created + result.updated,
+                }
+            )
+            return Response(response.data, status=status.HTTP_201_CREATED)
+
+        # The source set value may belong to another project or a snapshot.
+        # Look it up using the user's read permissions on the source project.
         copy_value_id = request.data.get('copy_set_value')
         if not copy_value_id:
             raise ValidationError({'copy_set_value': [_('This field is required.')]})
-
-        # look for the source value using the user's permissions
-        copy_value = get_object_or_404(Value.objects.filter_user(request.user), id=copy_value_id)
-        source_catalog = copy_value.project.catalog
-        if source_catalog is None:
+        copy_value = get_object_or_404(Value.objects.filter_user(request.user), pk=copy_value_id)
+        if copy_value.project.catalog is None:
             raise CatalogMissingConflict(_('The original project has no catalogue.'))
-
-        # when the user can see this value, collect all values for this set and its descendants
-        copy_values = Value.objects.filter_user(request.user).filter_set(copy_value, source_catalog)
-
-        # init list of values to return
-        response_values = []
 
         set_value_id = request.data.get('id')
         if set_value_id:
-            # if an id is given in the post request, this is an import
-
-            # look for the set value for the set we want to import into
-            # this is done with get_queryset since we already checked that the user
-            # has write permissions on this project
-            set_value = get_object_or_404(self.get_queryset(), id=set_value_id)
-
-            # collect all non-empty values for this set and all descendants and convert
-            # them to a list to compare them later to the new values
-            set_values = self.get_queryset().filter_set(set_value, catalog)
-            set_values_list = set_values.exclude_empty().values_list('attribute', 'set_prefix', 'set_index')
-            set_empty_values_list = set_values.filter_empty().values_list(
-                'attribute',
-                'set_prefix',
-                'set_index',
-                'collection_index',
-            )
+            # An id selects an existing set to import into. Write permission has
+            # already been checked for this project and get_queryset excludes snapshots.
+            set_value = get_object_or_404(self.get_queryset(), pk=set_value_id)
+            result = reuse_value_set(copy_value, set_value)
         else:
-            # otherwise, we want to create a new set and need to create a new set value,
-            # for this, we de-serialize the posted new set value and save it
-            set_value_serializer = self.get_serializer(data=request.data)
-            set_value_serializer.is_valid(raise_exception=True)
-            set_value = set_value_serializer.save(project=self.project, snapshot=None)
+            # Validate the new set value here and save it together with the copied answers.
+            serializer = self.get_serializer(data=request.data)
+            serializer.is_valid(raise_exception=True)
+            set_value = Value(project=self.project, **serializer.validated_data)
+            result = copy_value_set(copy_value.project, copy_value, new_set_value=set_value)
 
-            set_values = Value.objects.none()
-            set_values_list = set_empty_values_list = []
+        # Requests using copy_set_value return the created and updated values as a flat list.
+        return Response(
+            ValueSerializer(result.created + result.updated, many=True).data, status=status.HTTP_201_CREATED
+        )
 
-            # add the new set value to response_values
-            response_values.append(ValueSerializer(instance=set_value).data)
+    @copy_set.mapping.delete
+    def delete_element_set(self, request, parent_lookup_project):
+        self.check_catalog()
+        serializer = ValueSetSelectorSerializer(data=request.query_params)
+        serializer.is_valid(raise_exception=True)
+        data = serializer.validated_data
+        expected = data.pop('expected_value_id')
+        delete_value_set(self.project, data, expected_value_id=expected)
+        return Response(status=status.HTTP_204_NO_CONTENT)
 
-        # create new values for the new set
-        new_values = []
-        updated_values = []
-        for value in copy_values:
-            value.id = None
-            value.project = set_value.project
-            value.snapshot = None
-            if value.set_prefix == set_value.set_prefix:
-                value.set_index = set_value.set_index
-            else:
-                value.set_prefix = compute_set_prefix_from_set_value(set_value, value)
-
-            # skip this value if value.option does not match the optionsets of its question
-            if not check_options(catalog, value):
-                continue
-
-            # check if the value already exists, we do not consider collection_index
-            # since we do not want to import e.g. into partially filled checkboxes
-            if (value.attribute_id, value.set_prefix, value.set_index) in set_values_list:
-                # do not overwrite existing values
-                pass
-            elif (
-                value.attribute_id,
-                value.set_prefix,
-                value.set_index,
-                value.collection_index,
-            ) in set_empty_values_list:
-                # update empty values
-                updated_value = set_values.get(
-                    attribute_id=value.attribute_id,
-                    set_prefix=value.set_prefix,
-                    set_index=value.set_index,
-                    collection_index=value.collection_index,
-                )
-                updated_value.text = value.text
-                updated_value.option = value.option
-                updated_value.external_id = value.external_id
-                updated_value.save()
-
-                updated_values.append(updated_value)
-            else:
-                new_values.append(value)
-
-        # bulk create the new values
-        created_values = Value.objects.bulk_create(new_values)
-        response_values += [ValueSerializer(instance=value).data for value in created_values]
-        response_values += [ValueSerializer(instance=value).data for value in updated_values]
-
-        # return all new values
-        return Response(response_values, status=status.HTTP_201_CREATED)
-
-    @action(
-        detail=True, methods=['DELETE'], url_path='set', permission_classes=(HasModelPermission | HasProjectPermission,)
-    )
+    @action(detail=True, methods=['DELETE'], url_path='set')
     def delete_set(self, request, parent_lookup_project, pk=None):
         set_value = self.get_object()
-
-        catalog = self.project.catalog
-        if catalog is None:
-            raise CatalogMissingConflict()
-
-        # delete all values for questions in questionset collections with the attribute
-        # for this value and the same set_prefix and set_index
-        set_value.delete()
-
-        # collect all values for this set and all descendants and delete them
-        values = self.get_queryset().filter_set(set_value, catalog)
-        values.delete()
-
+        self.check_catalog()
+        delete_value_set(self.project, set_value)
         return Response(status=status.HTTP_204_NO_CONTENT)
 
     @action(detail=True, methods=['GET', 'POST'], permission_classes=(HasModelPermission | HasProjectPermission,))

@@ -1,13 +1,15 @@
 import logging
+import re
 from collections import defaultdict
 from pathlib import Path
 
 from django.conf import settings
 from django.contrib.sites.models import Site
-from django.core.exceptions import ObjectDoesNotExist
+from django.core.exceptions import ObjectDoesNotExist, ValidationError
 from django.template.defaultfilters import filesizeformat
 from django.template.loader import render_to_string
 from django.urls import reverse
+from django.utils.translation import gettext_lazy as _
 
 from rdmo.core.mail import send_mail
 from rdmo.core.utils import get_file_size, markdown2html, remove_double_newlines, render_to_format
@@ -188,6 +190,30 @@ def is_last_owner(project, user):
         return False
 
 
+def compute_child_set_prefix(parent_set):
+    # Every Page and QuestionSet contributes an index, including non-collections.
+    if parent_set is None:
+        return ''
+    prefix, index = parent_set
+    return f'{prefix}|{index}' if prefix else str(index)
+
+
+def compute_set_indices(set_prefix, set_index):
+    # Never collapse imported prefixes such as '0|01' into '0|1'.
+    parts = set_prefix.split('|') if set_prefix else []
+    if len(set_prefix) > 16 or any(not re.fullmatch(r'0|[1-9][0-9]*', part) for part in parts):
+        raise ValidationError(_('Invalid set prefix.'))
+    if set_index < 0:
+        raise ValidationError(_('Invalid set index.'))
+    return [int(part) for part in parts] + [set_index]
+
+
+def match_set_indices(elements, indices):
+    return len(elements) == len(indices) and all(
+        element.is_collection or index == 0 for element, index in zip(elements, indices, strict=True)
+    )
+
+
 def compute_value_maps(values):
     attribute_values_map = defaultdict(list)
     attribute_sets_map = defaultdict(set)
@@ -219,22 +245,6 @@ def check_conditions(conditions, attribute_values_map, set_prefix=None, set_inde
             return True
 
     return False
-
-
-def check_options(catalog, value):
-    # loop over all values of a question and check if value.option matches the optionsets of the question
-    for question in filter(lambda q: q.attribute == value.attribute, catalog.questions):
-        question_options = [option.id for optionset in question.optionsets.all() for option in optionset.options.all()]
-
-        # fail if question requires an option but value has none
-        if question_options and value.option is None:
-            return False
-
-        # fail if the value's option is not allowed for this question
-        if value.option is not None and value.option.id not in question_options:
-            return False
-
-    return True
 
 
 def get_invite_email_project_path(request, invite):
@@ -270,16 +280,6 @@ def send_invite_email(request, invite):
 
     # send the email
     send_mail(subject, message, to=[invite.email])
-
-
-def compute_set_prefix_from_set_value(set_value, value):
-    set_prefix_length = len(set_value.set_prefix.split('|')) if set_value.set_prefix else 0
-    return '|'.join(
-        [
-            str(set_value.set_index) if (index == set_prefix_length) else value
-            for index, value in enumerate(value.set_prefix.split('|'))
-        ]
-    )
 
 
 def get_contact_message(request, project):

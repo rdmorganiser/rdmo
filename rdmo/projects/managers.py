@@ -8,6 +8,8 @@ from mptt.querysets import TreeQuerySet
 from rdmo.core.managers import CurrentSiteManagerMixin
 from rdmo.tasks.models import Task
 
+from .utils import compute_child_set_prefix
+
 
 class ProjectQuerySet(TreeQuerySet):
     def around(self, project_id):
@@ -283,16 +285,13 @@ class ValueQuerySet(models.QuerySet):
 
         # Get all attributes from matching elements and their descendants
         attributes = {
-            descendant.attribute
+            descendant.attribute_id
             for element in (catalog.pages + catalog.questions)
-            if element.attribute == set_value.attribute
+            if set_value.attribute_id and element.attribute_id == set_value.attribute_id
             for descendant in element.descendants
         }
 
-        # construct the set_prefix for descendants for this set
-        descendants_set_prefix = (
-            f'{set_value.set_prefix}|{set_value.set_index}' if set_value.set_prefix else str(set_value.set_index)
-        )
+        descendants_set_prefix = compute_child_set_prefix((set_value.set_prefix, set_value.set_index))
 
         # collect all values for this set and all descendants
         return self.filter(project=set_value.project, snapshot=set_value.snapshot, attribute__in=attributes).filter(

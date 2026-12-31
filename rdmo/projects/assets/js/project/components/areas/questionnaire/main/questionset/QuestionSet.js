@@ -1,11 +1,12 @@
 import React from 'react'
 import PropTypes from 'prop-types'
+import { useSelector } from 'react-redux'
 import { isEmpty } from 'lodash'
 
 import Html from 'rdmo/core/assets/js/components/Html'
 
 import { checkQuestionSet, getElementKey } from '../../../../../utils/page'
-import { getChildPrefix } from '../../../../../utils/set'
+import { getChildPrefix, getDeleteSetId } from '../../../../../utils/set'
 
 import Question from '../question/Question'
 
@@ -25,6 +26,9 @@ const QuestionSet = ({ questionset, sets, values, parentSet }) => {
     (set.set_prefix == setPrefix) &&
     (set.element == questionset)
   ))
+  const deleting = useSelector(state => currentSets.find(set => (
+    state.pending.items.includes(getDeleteSetId(state.questionnaire.page, set))
+  )))
 
   return checkQuestionSet(questionset, parentSet) && (
     <div className="project-questionnaire-questionset col-md-12">
@@ -40,7 +44,7 @@ const QuestionSet = ({ questionset, sets, values, parentSet }) => {
           <div className="d-flex flex-column justify-content-between gap-2 mb-2">
             {
               currentSets.map((set, setIndex) => (
-                <div key={setIndex} className="project-questionnaire-block">
+                <div key={setIndex} className="project-questionnaire-block" inert={set === deleting}>
                   <div className="d-flex gap-1 float-end">
                     <QuestionSetCopySet questionset={questionset} sets={sets} currentSet={set} />
                     <QuestionSetRemoveSet questionset={questionset} currentSet={set} />

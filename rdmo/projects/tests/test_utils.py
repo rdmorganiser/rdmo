@@ -4,7 +4,6 @@ from django.contrib.auth.models import User
 
 from ..models import Invite, Project, Value
 from ..utils import (
-    compute_set_prefix_from_set_value,
     compute_value_maps,
     get_invite_email_project_path,
     render_attachments,
@@ -41,24 +40,6 @@ GET_queries = [
     'title=project',
     '',
 ]
-
-SET_VALUES = [
-    ({'set_prefix': '', 'set_index': 1}, {'set_prefix': '0'}, '1'),
-    ({'set_prefix': '', 'set_index': 1}, {'set_prefix': '0|0'}, '1|0'),
-    ({'set_prefix': '', 'set_index': 1}, {'set_prefix': '0|0|0'}, '1|0|0'),
-    ({'set_prefix': '', 'set_index': 2}, {'set_prefix': '0'}, '2'),
-    ({'set_prefix': '', 'set_index': 2}, {'set_prefix': '0|0'}, '2|0'),
-    ({'set_prefix': '', 'set_index': 2}, {'set_prefix': '0|0|0'}, '2|0|0'),
-    ({'set_prefix': '0', 'set_index': 1}, {'set_prefix': '0|0'}, '0|1'),
-    ({'set_prefix': '0', 'set_index': 1}, {'set_prefix': '0|0|0'}, '0|1|0'),
-    ({'set_prefix': '0|0', 'set_index': 1}, {'set_prefix': '0|0|0'}, '0|0|1'),
-]
-
-
-@pytest.mark.parametrize('set_value, value, result', SET_VALUES)
-def test_compute_set_prefix_from_set_value(set_value, value, result):
-    assert compute_set_prefix_from_set_value(Value(**set_value), Value(**value)) == result
-
 
 INVITE_EMAIL_PROJECT_PATHS = [
     (

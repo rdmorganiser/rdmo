@@ -35,6 +35,16 @@ class ValueApi extends BaseApi {
     }
   }
 
+  static copyElementSet(projectId, selector, minimumIndex, title) {
+    return this.post(`/api/v1/projects/projects/${projectId}/values/set/`, {
+      ...selector, minimum_set_index: minimumIndex, title
+    })
+  }
+
+  static deleteElementSet(projectId, selector) {
+    return this.delete(`/api/v1/projects/projects/${projectId}/values/set/?${encodeParams(selector)}`)
+  }
+
   static copySet(projectId, setValue, copySetValue) {
     return this.post(`/api/v1/projects/projects/${projectId}/values/set/`, {
       ...setValue, copy_set_value: copySetValue.id
