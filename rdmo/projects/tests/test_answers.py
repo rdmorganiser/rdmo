@@ -6,6 +6,7 @@ from rdmo.questions.models import Page, Question, QuestionSet
 
 from ..exports import CSVCommaExport, CSVExport, CSVSemicolonExport, JSONExport
 from ..models import Project, Value
+from ..utils import compute_child_set_prefix
 
 
 def iter_answer_tree_nodes(node):
@@ -404,7 +405,7 @@ def test_compute_set_level(parent_set, set_level):
     ],
 )
 def test_compute_child_set_prefix(parent_set, set_prefix):
-    assert AnswerTree.compute_child_set_prefix(parent_set) == set_prefix
+    assert compute_child_set_prefix(parent_set) == set_prefix
 
 
 @pytest.mark.parametrize(

@@ -1,7 +1,7 @@
 from rdmo.core.utils import markdown2html
 
 from .models.value import Value
-from .utils import check_conditions, compute_value_maps
+from .utils import check_conditions, compute_child_set_prefix, compute_value_maps
 
 
 class AnswerTree:
@@ -204,7 +204,7 @@ class AnswerTree:
 
         # create one empty set for non-collection pages/questionsets
         if not element.is_collection:
-            set_prefix = self.compute_child_set_prefix(parent_set)
+            set_prefix = compute_child_set_prefix(parent_set)
             element_sets.add((set_prefix, 0))
 
         return sorted(element_sets)
@@ -249,7 +249,7 @@ class AnswerTree:
         descendant_sets = self.attribute_sets_map[descendant.attribute_id]
 
         if parent_set:
-            child_set_prefix = self.compute_child_set_prefix(parent_set)
+            child_set_prefix = compute_child_set_prefix(parent_set)
 
             return {
                 (set_prefix, set_index)
@@ -268,18 +268,6 @@ class AnswerTree:
             return set_prefix.count('|') + 1
         else:
             return 0
-
-    @staticmethod
-    def compute_child_set_prefix(parent_set):
-        # compute the set_prefix for child sets from a parent set
-        if parent_set:
-            set_prefix, set_index = parent_set
-            if set_prefix:
-                return f'{set_prefix}|{set_index}'
-            else:
-                return str(set_index)
-        else:
-            return ''
 
     @staticmethod
     def compute_ancestor_set(descendant_set_prefix, level):

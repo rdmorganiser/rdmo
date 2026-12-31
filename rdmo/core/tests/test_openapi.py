@@ -28,6 +28,16 @@ def test_openapi_schema(db, client, login, username):
         schema = yaml.safe_load(response.content)
         assert schema['openapi'] == '3.0.3'
         assert len(schema['paths']) == n_path
+        operations = next(value for path, value in schema['paths'].items() if path.endswith('/values/set/'))
+        assert '201' in operations['post']['responses']
+        assert '204' in operations['delete']['responses']
+        assert {'page_id', 'element_id', 'set_prefix', 'set_index', 'expected_value_id'} <= {
+            item['name'] for item in operations['delete']['parameters']
+        }
+        request = operations['post']['requestBody']['content']['application/json']['schema']
+        result = operations['post']['responses']['201']['content']['application/json']['schema']
+        assert request['$ref'].endswith('/ValueSetCopyRequest')
+        assert result['$ref'].endswith('/ValueSetCopyResult')
     else:
         assert response.status_code == 403
 

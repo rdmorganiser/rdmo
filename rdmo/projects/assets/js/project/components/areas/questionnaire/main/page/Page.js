@@ -6,6 +6,7 @@ import get from 'lodash/get'
 import { useConfig } from 'rdmo/core/assets/js/hooks'
 
 import { getElementKey, groupElements } from '../../../../../utils/page'
+import { getDeleteSetId } from '../../../../../utils/set'
 
 import Question from '../question/Question'
 import QuestionSet from '../questionset/QuestionSet'
@@ -36,6 +37,8 @@ const Page = () => {
     currentSet = sets.find((set) => (set.set_prefix == currentSetPrefix && set.set_index == currentSetIndex))
   }
 
+  const deleting = useSelector(state => !!currentSet && state.pending.items.includes(getDeleteSetId(page, currentSet)))
+
   // group the visible elements into cards
   const cards = groupElements(page.elements, currentSet)
 
@@ -55,7 +58,7 @@ const Page = () => {
   }, [page.id])
 
   return ready && (
-    <div className="project-questionnaire-page">
+    <div className="project-questionnaire-page" inert={deleting}>
       <PageHelp />
       <PageManagement />
       <PageHead

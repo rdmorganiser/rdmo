@@ -289,6 +289,34 @@ class ProjectValueViewSetExtension(ParentLookupIdMixin, ModelViewSetMixin, ViewE
     target_class = 'rdmo.projects.viewsets.ProjectValueViewSet'
     actions = [*ModelViewSetMixin.actions, 'copy_set', 'delete_set', 'file']
 
+    def get_extend_schema_args(self, action):
+        args = super().get_extend_schema_args(action)
+        if action == 'copy_set':
+            from rdmo.projects.serializers.v1 import ValueSetCopyResultSerializer, ValueSetCopySerializer
+
+            args.update(
+                description=(
+                    'Copy a tab or block and return its destination coordinates and Values. '
+                    'Existing clients can also send copy_set_value with new tab fields or an existing '
+                    'destination id for reuse. These requests return an array of created and updated Values.'
+                ),
+                request=ValueSetCopySerializer,
+                responses={201: ValueSetCopyResultSerializer},
+            )
+        return args
+
+    def view_replacement(self):
+        from rdmo.projects.serializers.v1 import ValueSetSelectorSerializer
+
+        cls = super().view_replacement()
+        # The secondary handler on copy_set.mapping is not a standalone DRF action.
+        args = super().get_extend_schema_args('delete_element_set')
+        args['parameters'].append(ValueSetSelectorSerializer)
+        extend_schema(**args, operation_id='projects_projects_values_set_delete_element', responses={204: None})(
+            isolate_view_method(cls, 'delete_element_set')
+        )
+        return cls
+
 
 class MembershipViewSetExtension(ReadOnlyModelViewSetMixin, ViewExtension):
     target_class = 'rdmo.projects.viewsets.MembershipViewSet'

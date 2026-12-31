@@ -118,7 +118,6 @@ const questionnaireSlice = createSlice({
       state.values = original(state.values).filter(value => !values.includes(value))
       state.sets = original(state.sets).filter(set => !sets.includes(set))
     },
-    copySetSuccess: setValues,
     resortValues(state) {
       state.values = sortValues(state.values)
     },

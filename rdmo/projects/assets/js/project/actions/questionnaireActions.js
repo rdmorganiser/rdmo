@@ -9,7 +9,7 @@ import { selectReadOnly } from '../../common/selectors/permissions'
 import { actions } from '../reducers/questionnaireSlice'
 import { projectId } from '../utils/meta'
 import { initPage } from '../utils/page'
-import { copyResolvedConditions, gatherSets, getDescendants, initSets } from '../utils/set'
+import { copyResolvedConditions, gatherSets, getDeleteSetId, getDescendants, initSets } from '../utils/set'
 import {
   compareValueId, compareValues, gatherDefaultValues, initValues, isEmptyValue, sortValues
 } from '../utils/value'
@@ -125,7 +125,16 @@ export function fetchOptions(page, optionset) {
   }
 }
 
-export function fetchValues(page, refresh = false) {
+// Retain local edits even if an earlier version of the answer was fetched.
+const reconcileValues = (values, local) => {
+  const edits = local.filter(v => v.pending || v.dirty || v.error)
+  const unsaved = local.filter(v => isNil(v.id) && !edits.includes(v) &&
+    !values.some(saved => compareValues(saved, v)))
+  const saved = values.filter(v => !edits.some(edit => compareValues(edit, v)))
+  return sortValues([...saved, ...edits, ...unsaved])
+}
+
+export function fetchValues(page, refresh = false, newBlock = null) {
   const pendingId = `fetchValues/${page.id}`
 
   return (dispatch, getState) => {
@@ -136,25 +145,26 @@ export function fetchValues(page, refresh = false) {
 
     return ValueApi.fetchValues(projectId, { attribute: page.attributes })
       .then((values) => {
+        if (getState().questionnaire.page !== page) return
+        const localSets = []
         if (refresh) {
-          // if the values are just refreshed after a value is stored or deleted, loop
-          // over the existing values and add all temporary values which were not stored yet
-          const unsavedValues = getState().questionnaire.values.filter((value) => isNil(value.id))
-
-          // extend values with all unsaved values, which are not found in values
-          const keptUnsavedValues = unsavedValues.filter(
-            (value) => isNil(values.find((v) => compareValues(v, value)))
-          )
-
-          // resort the values, to ensure the correct collection_index order
-          values = sortValues([...values, ...keptUnsavedValues])
+          const local = getState().questionnaire
+          for (const set of local.sets) {
+            if (set.local && !getDescendants(local.values, local.sets, set).values.some(value => !isNil(value.id))) {
+              localSets.push(set)
+            }
+          }
+          values = reconcileValues(values, local.values)
         }
-
-        const sets = gatherSets(values, page)
+        if (newBlock) localSets.push(newBlock)
+        const sets = gatherSets(values, page, localSets)
 
         initSets(sets, page)
         initValues(sets, values, page)
 
+        if (refresh) {
+          copyResolvedConditions(getState().questionnaire.sets, sets)
+        }
         dispatchOnPage(resolveConditions(page, sets))
         dispatchOnPage(actions.fetchValuesSuccess({ values, sets }))
       })
@@ -330,7 +340,12 @@ export function createValue(attrs, store) {
   if (isNil(store)) {
     return actions.createValue(value)
   } else {
-    return storeValue(value)
+    // Checkbox answers have no placeholder. Track them before starting the save
+    // so the enclosing block can see the pending write.
+    return (dispatch) => {
+      dispatch(actions.createValue(value))
+      return dispatch(storeValue(value))
+    }
   }
 }
 
@@ -469,8 +484,15 @@ export function activateSet(set) {
   }
 }
 
+const setPending = (state, values = []) => (
+  state.pending.items.some(item => item.startsWith('valueSet/')) || values.some(v => v?.pending || v?.dirty)
+)
+
 export function createSet(attrs) {
   return (dispatch, getState) => {
+    if (setPending(getState())) {
+      return null
+    }
     const dispatchOnPage = getDispatchOnPage(dispatch, getState, getState().questionnaire.page)
 
     // create a new set
@@ -478,6 +500,7 @@ export function createSet(attrs) {
 
     // create a value for the text if the page has an attribute
     const value = isNil(attrs.attribute) ? null : ValueFactory.create(attrs)
+    if (isNil(value)) set.local = true
 
     // create a callback function to be called immediately or after saving the value,
     // the stored value was already added to the store by storeValueSuccess
@@ -514,154 +537,106 @@ export function updateSet(setValue, attrs) {
   return updateValue(setValue, attrs)
 }
 
+const setSelector = (page, set, expectedValue) => ({
+  page_id: page.id,
+  element_type: set.element === page ? 'page' : 'questionset',
+  element_id: set.element.id,
+  expected_value_id: expectedValue.id,
+  ancestor_ids: set.element.ancestorIds,
+  set_prefix: set.set_prefix,
+  set_index: set.set_index
+})
+
+const refreshSets = (page, newBlock = null) => (dispatch) => {
+  dispatch(fetchNavigation())
+  dispatch(updateProgress())
+  return dispatch(fetchValues(page, true, newBlock))
+}
+
 export function deleteSet(set, setValue) {
-  const pendingId = `deleteSet/${set.set_prefix}/${set.set_index}`
-
   return (dispatch, getState) => {
-    const dispatchOnPage = getDispatchOnPage(dispatch, getState, getState().questionnaire.page)
-
-    // gather all values for this set and it's descendants
-    const { values } = getDescendants(getState().questionnaire.values, getState().questionnaire.sets, set)
-
-    // do not delete the set while one of its values is stored, since it would be created again,
-    // return null, so that the component can check if the set is deleted (e.g. to keep a modal open)
-    if (setValue?.pending || values.some((value) => value.pending)) {
+    const { page, values, sets } = getState().questionnaire
+    const descendants = getDescendants(values, sets, set)
+    if (setPending(getState(), [setValue, ...descendants.values])) {
       return null
     }
 
-    dispatch(addToPending(pendingId))
-    dispatchOnPage(clearError('deleteSet'))
-
-    if (isNil(setValue)) {
-      return Promise.all(values.map((value) => ValueApi.deleteValue(projectId, value)))
-        .then(() => {
-          dispatch(updateProgress())
-          dispatchOnPage(deleteSetSuccess(set))
-        })
-        .catch((error) => dispatchOnPage(setError('deleteSet', error, gettext('Delete set'))))
-        .finally(() => dispatch(removeFromPending(pendingId)))
-    } else {
-      return ValueApi.deleteSet(projectId, setValue)
-        .then(() => {
-          dispatch(fetchNavigation())
-          dispatch(updateProgress())
-
-          const sets = getState().questionnaire.sets.filter((s) => (s.set_prefix == set.set_prefix))
-
-          if (sets.length > 1) {
-            const index = sets.indexOf(set)
-            if (index < sets.length - 1) {
-              dispatchOnPage(activateSet(sets[index + 1]))
-            } else {
-              // If it's the last set, activate the new last set
-              dispatchOnPage(activateSet(sets[index - 1]))
-            }
-          }
-
-          dispatchOnPage(deleteSetSuccess(set))
-        })
-        .catch((error) => dispatchOnPage(setError('deleteSet', error, gettext('Delete set'))))
-        .finally(() => dispatch(removeFromPending(pendingId)))
+    dispatch(clearError('deleteSet'))
+    const expectedValue = descendants.values.find(v => !isNil(v.id))
+    if (isNil(setValue?.id) && isNil(expectedValue)) {
+      return dispatch(actions.deleteSetSuccess(descendants))
     }
-  }
-}
 
-export function deleteSetSuccess(set) {
-  return (dispatch, getState) => {
-    // again, gather all values for this set and it's descendants
-    const { sets, values } = getDescendants(getState().questionnaire.values, getState().questionnaire.sets, set)
+    const dispatchOnPage = getDispatchOnPage(dispatch, getState, page)
+    const pendingId = getDeleteSetId(page, set)
+    dispatch(addToPending(pendingId))
+    const request = isNil(setValue?.id) ? (
+      ValueApi.deleteElementSet(projectId, setSelector(page, set, expectedValue))
+    ) : (
+      ValueApi.deleteSet(projectId, setValue)
+    )
 
-    return dispatch(actions.deleteSetSuccess({ sets, values }))
+    return request
+      .then(() => {
+        if (set.element === page) {
+          const tabs = sets.filter(s => s.element === page)
+          const index = tabs.indexOf(set)
+          const next = tabs[index + 1] || tabs[index - 1]
+          if (next) dispatchOnPage(activateSet(next))
+        }
+        // Remove local placeholders only after the server confirms the deletion.
+        const current = getState().questionnaire
+        if (current.page !== page) return
+        dispatchOnPage(actions.deleteSetSuccess(getDescendants(current.values, current.sets, set)))
+        return dispatchOnPage(refreshSets(page))
+      })
+      .catch(error => dispatchOnPage(setError('deleteSet', error, gettext('Delete set'))))
+      .finally(() => dispatch(removeFromPending(pendingId)))
   }
 }
 
 export function copySet(currentSet, copySetValue, attrs) {
-  const pendingId = isNil(currentSet) ? 'copySet' : `copySet/${currentSet.set_prefix}/${currentSet.set_index}`
-
   return (dispatch, getState) => {
-    const dispatchOnPage = getDispatchOnPage(dispatch, getState, getState().questionnaire.page)
-
-    // do not copy the set while one of its values is stored, since the copy would miss the changes,
-    // return null, so that the component can check if the set is copied (e.g. to keep a modal open)
-    const { values: descendantValues } = isNil(currentSet) ? { values: [] } : (
-      getDescendants(getState().questionnaire.values, getState().questionnaire.sets, currentSet)
-    )
-    if (copySetValue?.pending || descendantValues.some((value) => value.pending)) {
+    const { page, values, sets } = getState().questionnaire
+    const descendants = isNil(currentSet) ? [] : getDescendants(values, sets, currentSet).values
+    if (setPending(getState(), [copySetValue, ...descendants])) {
       return null
     }
 
+    dispatch(clearError('copySet'))
+    if (descendants.some(value => value.error)) {
+      dispatch(setError('copySet', { errors: { values: [gettext('Resolve failed answer edits before copying.')] } },
+        gettext('Copy set')))
+      return null
+    }
+
+    const expectedValue = descendants.find(v => !isNil(v.id))
+    const useElement = isNil(copySetValue?.id)
+    if (useElement && isNil(expectedValue)) {
+      return dispatch(createSet(attrs))
+    }
+
+    const dispatchOnPage = getDispatchOnPage(dispatch, getState, page)
+    const pendingId = 'valueSet/copy'
     dispatch(addToPending(pendingId))
-    dispatchOnPage(clearError('copySet'))
-
-    // create a new set (create) or use the current one (import)
-    const set = isNil(attrs.id) ? SetFactory.create(attrs) : currentSet
-
-    // create a value for the text if the page has an attribute (create) or use the current one (import)
-    const value = isNil(attrs.attribute) ? null : (
-      isNil(attrs.id) ? ValueFactory.create(attrs) : attrs
+    const request = useElement ? (
+      ValueApi.copyElementSet(projectId, setSelector(page, currentSet, expectedValue), attrs.set_index, attrs.text)
+    ) : (
+      ValueApi.copySet(projectId, isNil(attrs.id) ? ValueFactory.create(attrs) : attrs, copySetValue)
     )
 
-    // create a callback function to be called immediately or after saving the value
-    const copySetCallbackAction = (setValues) => {
-      dispatchOnPage(activateSet(set))
-
-      const state = getState().questionnaire
-
-      const page = state.page
-      const values = [
-        // remove updated values, when importing into an existing set
-        ...state.values.filter(v => !setValues.some(sv => compareValues(v, sv))),
-        ...setValues
-      ]
-      const sets = gatherSets(values, page)
-
-      initSets(sets, page)
-      initValues(sets, values, page)
-
-      // copy already resolved conditions to prevent short hiding of questions
-      copyResolvedConditions(state.sets, sets)
-
-      dispatchOnPage(resolveConditions(page, sets))
-      dispatchOnPage(actions.copySetSuccess({ values, sets }))
-    }
-
-    let promise
-    if (isNil(value)) {
-      // gather all values for the currentSet and it's descendants
-      const { values: currentValues } = getDescendants(getState().questionnaire.values,
-        getState().questionnaire.sets, currentSet)
-
-      // store each value in currentSet with the new set_index
-      promise = Promise.all(
-        currentValues.filter((currentValue) => !isEmptyValue(currentValue)).map((currentValue) => {
-          const value = {...currentValue}
-          const setPrefixLength = isEmpty(set.set_prefix) ? 0 : set.set_prefix.split('|').length
-
-          if (value.set_prefix == set.set_prefix) {
-            value.set_index = set.set_index
-          } else {
-            value.set_prefix = value.set_prefix.split('|').map((sp, idx) => {
-              // for the set_prefix of the new value, set the number at the position, which is one more
-              // than the length of the set_prefix of the new (and old) set, to the set_index of the new set.
-              // since idx counts from 0, this equals setPrefixLength
-              return (idx == setPrefixLength) ? set.set_index : sp
-            }).join('|')
-          }
-
-          delete value.id
-          return ValueApi.storeValue(projectId, value)
-        })
-      )
-    } else {
-      promise = ValueApi.copySet(projectId, value, copySetValue)
-    }
-
-    return promise
-      .then((values) => {
-        dispatch(removeFromPending(pendingId))
-        copySetCallbackAction(values)
+    return request
+      .then(result => {
+        const destination = useElement ? result : attrs
+        dispatchOnPage(activateSet(SetFactory.create(destination)))
+        // A persisted block with only empty answers produces no new rows.
+        if (useElement && currentSet.element !== page && !result.values.length) {
+          const block = SetFactory.create({ ...attrs, set_index: result.set_index, local: true })
+          return dispatchOnPage(refreshSets(page, block))
+        }
+        return dispatchOnPage(refreshSets(page))
       })
-      .catch((error) => dispatchOnPage(setError('copySet', error, gettext('Copy set'))))
+      .catch(error => dispatchOnPage(setError('copySet', error, gettext('Copy set'))))
       .finally(() => dispatch(removeFromPending(pendingId)))
   }
 }

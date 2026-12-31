@@ -823,6 +823,30 @@ class ProjectValueSerializer(serializers.ModelSerializer):
         )
 
 
+class ValueSetSelectorSerializer(serializers.Serializer):
+    element_type = serializers.ChoiceField(choices=('page', 'questionset'))
+    element_id = serializers.IntegerField(min_value=1)
+    expected_value_id = serializers.IntegerField(min_value=1)
+    page_id = serializers.IntegerField(min_value=1)
+    ancestor_ids = serializers.ListField(child=serializers.IntegerField(min_value=1), required=False)
+    set_prefix = serializers.CharField(allow_blank=True, max_length=16, trim_whitespace=False)
+    set_index = serializers.IntegerField(min_value=0)
+
+    def validate(self, attrs):
+        if hasattr(self.initial_data, 'getlist') and any(
+            key != 'ancestor_ids' and len(self.initial_data.getlist(key)) != 1 for key in self.initial_data
+        ):
+            raise serializers.ValidationError(_('Repeated set parameters.'))
+        if self.initial_data.keys() - self.fields.keys():
+            raise serializers.ValidationError(_('Unexpected set parameters.'))
+        return attrs
+
+
+class ValueSetCopySerializer(ValueSetSelectorSerializer):
+    minimum_set_index = serializers.IntegerField(min_value=0, required=False)
+    title = serializers.CharField(required=False)
+
+
 class ProjectViewsSerializer(MarkdownSerializerMixin, serializers.ModelSerializer):
     markdown_fields = ('title', 'help')
 
@@ -1176,6 +1200,12 @@ class ValueSerializer(serializers.ModelSerializer):
             'external_id',
             'disabled',
         )
+
+
+class ValueSetCopyResultSerializer(serializers.Serializer):
+    set_prefix = serializers.CharField(allow_blank=True)
+    set_index = serializers.IntegerField()
+    values = ValueSerializer(many=True)
 
 
 class ValueSearchSerializer(serializers.ModelSerializer):

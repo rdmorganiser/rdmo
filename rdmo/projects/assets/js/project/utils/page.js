@@ -52,12 +52,13 @@ const groupElements = (elements, set) => {
   return cards
 }
 
-const initQuestionSet = (questionset, level = 0) => {
+const initQuestionSet = (questionset, level = 0, ancestorIds = []) => {
   questionset.level = level
+  questionset.ancestorIds = ancestorIds
 
   questionset.elements.forEach((element) => {
     if (element.model == 'questions.questionset') {
-      initQuestionSet(element, level + 1)
+      initQuestionSet(element, level + 1, level ? [...ancestorIds, questionset.id] : [])
     } else {
       initQuestion(element, questionset)
     }

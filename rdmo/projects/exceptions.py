@@ -16,3 +16,7 @@ class CatalogMissingConflict(APIException):
     status_code = status.HTTP_409_CONFLICT
     default_detail = CATALOG_MISSING_DETAIL
     default_code = CATALOG_MISSING_CODE
+
+
+class SetConflict(Exception):
+    """The stored coordinates do not identify a safe mutation."""
