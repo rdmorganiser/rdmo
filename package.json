@@ -57,9 +57,9 @@
     "eslint-plugin-react": "^7.37.2",
     "eslint-plugin-simple-import-sort": "^12.1.1",
     "mini-css-extract-plugin": "^2.10.2",
-    "sass": "^1.108.2",
-    "sass-loader": "^17.1.1",
-    "webpack": "^5.113.0",
+    "sass": "^2.3.0",
+    "sass-loader": "^17.2.0",
+    "webpack": "^5.114.3",
     "webpack-cli": "^7.3.3",
     "webpack-merge": "6.0.1"
   }
